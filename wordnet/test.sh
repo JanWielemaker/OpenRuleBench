@@ -1,4 +1,4 @@
-ALLSYS='cyc dlv drools iris jena jess ontoBroker owlim prova xsb yap'
+ALLSYS='cyc dlv drools iris jena jess ontoBroker owlim prova xsb yap swi'
 
 # flags for processing command line arguments
 sys_state=0	# 0: waiting for --systems
@@ -71,7 +71,7 @@ if [ ${#systems} -eq 0 ]; then
 fi
 
 source ../sysconf/system.setup
-	
+
 echo '--------------------------------------------------------------------------------'
 echo 'running wordnet tests for the following systems:'
 echo 'systems:' $systems
