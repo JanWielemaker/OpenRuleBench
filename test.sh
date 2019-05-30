@@ -1,6 +1,7 @@
-# all the tested systems 
+# all the tested systems
 #ALLSYS='cyc dlv drools iris jena jess ontoBroker owlim prova swi xsb yap'
-ALLSYS='dlv ontoBroker xsb yap'
+#ALLSYS='dlv ontoBroker xsb yap'
+ALLSYS='swi'
 
 # all the tests
 #ALLTEST='compound-terms database-updates indexing large-joins lubm
@@ -20,7 +21,7 @@ test_state=0    # 0: waiting for --programs
 systems=''
 tests=''
 
-# usage 
+# usage
 usage()
 {
     echo "usage:"
@@ -88,7 +89,7 @@ do
                 echo 'error in parsing command: duplicate specification of --systems'
                 usage
             fi;;
-        --tests) 
+        --tests)
             if [ $test_state -eq 0 ]; then
                 test_state=1
                 if [ $sys_state -eq 1 ]; then	# --systems is processed
