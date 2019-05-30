@@ -38,7 +38,7 @@ def collect_data(sys, infile):
 
 ################################################################################
 #syslist = ['cyc','dlv','drools','iris','jena','jess','ontoBroker','owlim','prova','swi','xsb','yap']
-syslist = ['dlv']
+syslist = ['swi', 'xsb']
 infile = 'results.txt'
 result_file = 'result_wordnet.tex'
 remark_file = 'remarks.tex'
