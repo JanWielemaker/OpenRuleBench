@@ -12,8 +12,8 @@ export M2=$M2_HOME/bin
 export PATH=$PATH:$M2:
 
 # 1. XSB
-export XSB_HOME=/usr/share/XSB
-alias xsb='/usr/share/XSB/bin/xsb -c512m -m512m -o512m -u512m'
+export XSB_HOME=$HOME/3rdparty/XSB/XSB
+alias xsb='xsb -c512m -m512m -o512m -u512m'
 export PATH=$PATH:$XSB_HOME/bin:XSB_HOME/XSB/emu:$XSB_HOME/config/i686-pc-linux-gnu/bin:
 export INTERPROLOG_HOME=$XSB_HOME/interprolog212
 export CLASSPATH=$CLASSPATH:$INTERPROLOG_HOME/interprolog.jar:/lib:$INTERPROLOG_HOME/junit.jar:
