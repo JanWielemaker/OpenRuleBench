@@ -95,6 +95,6 @@ export CLASSPATH=$CLASSPATH:$SESAME_LIB/rio.jar:$SESAME_LIB/openrdf-model.jar:$S
 export CLASSPATH=$CLASSPATH:$OWLIM_CLASSPATH
 
 # 12. SWI
-export SWI_HOME=/usr/share/swi
-alias swipl='swipl -L128m -G128m -T128m -A128m'
+export SWI_HOME=$HOME
+alias swipl='swipl --stack_limit=4G'
 export PATH=$PATH:$SWI_HOME/bin
