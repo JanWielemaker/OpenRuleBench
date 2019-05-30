@@ -1,0 +1,15 @@
+queens: 8
+computing cputime: 0.02
+computing walltime: 0.02
+queens: 10
+computing cputime: 0.57
+computing walltime: 0.57
+queens: 12
+computing cputime: 17.82
+computing walltime: 17.82
+queens: 14
+computing cputime: 709.53
+computing walltime: 709.53
+queens: 16
+computing cputime: timeout
+computing walltime: timeout

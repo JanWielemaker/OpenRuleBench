@@ -1,0 +1,59 @@
+pfodor@silk:~/_workspaces/_BenchmarkWorkspace/edu.sunysb.bench/tests/database-tests/ontoBroker/wine_test$ benchmark.sh wine_01.xml
+ONTOBROKER_HOME=/usr/share/OntoBroker_B641
+Using Java: [/usr/lib/jvm/java-6-sun-1.6.0.03/bin/java]
+INFO  [SERVER] Serial number: [100010709]
+INFO  [SERVER] Customer: [kifer]
+INFO  [SERVER] Licence is valid until [Fri Jan 01 00:00:00 EST 2010].
+INFO  [SERVER] Product code: ob_prof
+INFO  [SERVER] Product name: OntoBroker 5.1[5.x]
+INFO  [SERVER] Available components: reasoner,rdf,owl,flogic,server,collabserver,semanticminerwebservices,internal_ob
+INFO  [SERVER] OntoBroker 5.1 [B641] launching ...
+INFO  [SERVER] Java version: 1.6.0_03 [Recommended: 1.5.0_11]
+INFO  [SERVER] Startup options: [-X:performancetest wine_01 -X:performancetest:QueryFile wine_01.queries -X:performancetest:OutputFile wine_01.xml_results.txt -flo wine_01.flo ]
+INFO  [SERVER] Loading '/home/pfodor/_workspaces/_BenchmarkWorkspace/edu.sunysb.bench/tests/database-tests/ontoBroker/wine_test/wine_01.flo' ...
+INFO  [SERVER] Loaded: '/home/pfodor/_workspaces/_BenchmarkWorkspace/edu.sunysb.bench/tests/database-tests/ontoBroker/wine_test/wine_01.flo'
+INFO  [SERVER] Loading all files took 1088 ms.
+INFO  [SERVER] Memory usage: 25 MB allocated, 17 MB used.
+INFO  [SERVER] 2 CPUs are available.
+INFO  [CONFIG] AttributeNamesGround [off]
+INFO  [CONFIG] BottomUpEvaluator [BottomUp2]
+INFO  [CONFIG] ConceptNamesGround [off]
+INFO  [CONFIG] DynamicFiltering.UnfoldRules [on]
+INFO  [CONFIG] EliminateDuplicates [off]
+INFO  [CONFIG] EvaluationMethod [BottomUp]
+INFO  [CONFIG] ModuleNamesGround [on]
+INFO  [CONFIG] OntologyLanguage [FLogic]
+INFO  [CONFIG] Parallelize.Reasoner [on]
+INFO  [CONFIG] Parallelize.Reasoner.Connectors.MaxThreads [auto]
+INFO  [CONFIG] Parallelize.Reasoner.MaxThreads [auto]
+INFO  [CONFIG] Rewriter.EvaluationEDBConnectorRewriter [off]
+INFO  [CONFIG] Rewriter.FLToSqlDBAccessUserRewriter [off]
+INFO  [CONFIG] Rewriter.OBAccessRewriter [off]
+INFO  [CONFIG] Rewriter.RemoveDBData [off]
+INFO  [CONFIG] Rewriter.RemoveOBData [off]
+INFO  [CONFIG] Rewriter.ShrinkDBAccess [off]
+INFO  [CONFIG] Storage [RAM.AVL.Packed]
+INFO  [CONFIG] WellfoundedEvaluation [off]
+INFO  [KERNEL] Executing queries of query file: wine_01.queries
+INFO  [KERNEL] 0 tuples created during the query.
+INFO  [KERNEL] 90 results.
+INFO  [KERNEL] Preexecution #0 (cost model, index generation) took 8612 ms. Memory usage: 0 MB. GC time: 0 ms.
+INFO  [KERNEL] 0 tuples created during the query.
+INFO  [KERNEL] 90 results.
+INFO  [KERNEL] Preexecution #1 (cost model, index generation) took 5619 ms. Memory usage: 0 MB. GC time: 0 ms.
+INFO  [KERNEL] 0 tuples created during the query.
+INFO  [KERNEL] 90 results.
+INFO  [KERNEL] Preexecution #2 (cost model, index generation) took 5840 ms. Memory usage: 0 MB. GC time: 0 ms.
+INFO  [KERNEL] 0 tuples created during the query.
+INFO  [KERNEL] 90 results.
+INFO  [KERNEL] #0 took 5454 ms. Memory usage: 0 MB. GC time: 0 ms.
+INFO  [KERNEL] 0 tuples created during the query.
+INFO  [KERNEL] 90 results.
+INFO  [KERNEL] #1 took 5254 ms. Memory usage: 0 MB. GC time: 0 ms.
+INFO  [KERNEL] 0 tuples created during the query.
+INFO  [KERNEL] 90 results.
+INFO  [KERNEL] #2 took 5189 ms. Memory usage: 0 MB. GC time: 0 ms.
+INFO  [KERNEL] wine_01	FORALL X <- californiawine(X)@m1.	5299	ms	0	MB	0	ms
+
+INFO  [SERVER] OntoBroker shutting down NOW ...
+INFO  [SERVER] OntoBroker shut down completed.

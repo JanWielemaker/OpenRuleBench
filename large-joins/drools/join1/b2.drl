@@ -1,0 +1,16 @@
+package tests;
+
+import tests.JOIN.DataClass;
+
+rule "ruleForB2"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2", first == x, second == y)
+    then
+	insert(new DataClass("b2", c3.getFirst(), c4.getSecond()));
+end
+
+query "selectQuery"
+    data : DataClass(name == "b2")
+end

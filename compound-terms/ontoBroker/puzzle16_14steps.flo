@@ -1,0 +1,143 @@
+// 16 Puzzle Problem, programmed in OntoBroker
+// Description: Given an initial configuration of a 2D puzzle, the player has to
+// find transformations (of maximum length Max) to the final state by only
+// changing tile_0 with its neighboring titles (and not moving or proceeding
+// beyond the borders).
+//
+// Note: This is a bottom-up implementation of the puzzle problem. Starting with
+// the initial state, it generates new states by moving tile_0 and stopping when
+// we reach the final state, or failing after the maximum number of steps.
+//
+//  Initial configuration:
+//    \Y  1   2   3   4
+//    X ----------------
+//    1 | 12  4   8   13
+//    2 | 9   10  3   11
+//    3 | 1   7   0   2
+//    4 | 14  5   15  6
+//  Represented as a list of positions (X,Y) of tile_0, ..., tile_15. The initial state can be represented: [3,3,  3,1,  3,4,  2,3,  1,2,  4,2,  4,4,  3,2,  1,3,  2,1,  2,2,  2,4,  1,1,  1,4,  4,1,  4,3]
+//
+//  Final configuration:
+//    \Y  1   2   3   4
+//    X ----------------
+//    1 | 0   1   2   3
+//    2 | 4   5   6   7
+//    3 | 8   9   10  11
+//    4 | 12  13  14  15
+//  Represented as a list of position (X,Y) as Final = [1,1, 1,2, 1,3, 1,4, 2,1, 2,2, 2,3, 2,4, 3,1, 3,2, 3,3, 3,4, 4,1, 4,2, 4,3, 4,4]
+
+// The 2x2 puzzle is successfully solved in 500 ms.
+// The 4x4 puzzle example runs out of memory even with 1000 MB Java heap space
+// after 45 minutes.
+// 
+// There are two reasons why OntoBroker has some problems with these puzzle
+// rules. First, it relies very heavily on list operations. Lists are normally
+// no important feature in typical use cases of OntoBroker. They are
+// implemented without any care about performance. More worse their internal
+// representation waste a lot of space as they are representated as recurvise
+// functions internally. Therefore this puzzle measures the poor performance of
+// the list implementation of OntoBroker. Secondly, wellfounded evaluation is
+// also avoided in production scenarios because of the general performance
+// penalty. Therefore OntoBroker optimizations are concentrated on stratifiable
+// rule sets.
+
+// Query: FORALL Transformation <- myPuzzleTest(Transformation).
+FORALL Transformation,InitialState,FinalState,NoSteps,MaxSteps
+  puzzleTest(Transformation) <-
+    initial(InitialState),
+    final(FinalState),
+    puzzle(InitialState,FinalState,Transformation,NoSteps),
+    maxSteps(MaxSteps),
+    less(NoSteps,MaxSteps).
+
+// puzzle(State1,State2,Transformation,NoSteps)
+FORALL State
+  puzzle(State,State,[],0)<-
+    final(State).
+
+FORALL State,FinalState,Action,RestTransformation,NoSteps,NewState,NewNoSteps,MaxSteps
+  puzzle(State,FinalState,[Action|RestTransformation],NoSteps) and state(State) <-
+    NOT state(State),
+    move(State,NewState,Action),
+    puzzle(NewState,FinalState,RestTransformation,NewNoSteps),
+    add(1,NewNoSteps,NoSteps),
+    maxSteps(MaxSteps),
+    less(NoSteps,MaxSteps).
+
+// move(+State1,-State2,-Action)
+FORALL X1,Y1,RestState1,Y2,RestState2,Ysize // right
+  move([X1,Y1|RestState1],[X1,Y2|RestState2],[X1,Y2])<- 
+    puzzleYsize(Ysize),
+    less(Y1,Ysize), 
+    add(1,Y1,Y2),
+    replace(X1,Y1,X1,Y2,RestState1,RestState2).
+FORALL X1,Y1,RestState1,Y2,RestState2 // left
+  move([X1,Y1|RestState1],[X1,Y2|RestState2],[X1,Y2])<- 
+    less(1,Y1), 
+    add(1,Y2,Y1),
+    replace(X1,Y1,X1,Y2,RestState1,RestState2).
+FORALL X1,Y1,RestState1,X2,RestState2,Xsize // up
+  move([X1,Y1|RestState1],[X2,Y1|RestState2],[X2,Y1])<- 
+    puzzleYsize(Xsize),
+    less(X1,Xsize),
+    add(1,X1,X2),
+    replace(X1,Y1,X2,Y1,RestState1,RestState2).
+FORALL X1,Y1,RestState1,X2,RestState2 // down
+  move([X1,Y1|RestState1],[X2,Y1|RestState2],[X2,Y1])<- 
+    greater(X1,1),
+    add(1,X2,X1),
+    replace(X1,Y1,X2,Y1,RestState1,RestState2).
+
+// replace(+X1,+Y1,+X2,+Y2,+State1,-RestState2)
+FORALL X1,Y1,X2,Y2,Rest,Size
+  replace(X1,Y1,X2,Y2,[X2,Y2|Rest],[X1,Y1|Rest])<-
+    positionX(X1),positionY(Y1),positionX(X2),positionY(Y2),
+    listMaxSize(Rest,Size).
+FORALL X1,Y1,X2,Y2,X3,Y3,Rest1,Rest2
+  replace(X1,Y1,X2,Y2,[X3,Y3|Rest1],[X3,Y3|Rest2])<-
+    positionX(X3),
+    positionY(Y3),
+    NOT( equal(X2,X3) AND equal(Y2,Y3) ),
+    replace(X1,Y1,X2,Y2,Rest1,Rest2).
+
+listMaxSize([],0).
+FORALL X,Y,Rest,Size,OldSize,MaxSize
+  listMaxSize([X,Y|Rest],Size)<-
+    listMaxSize(Rest,OldSize),
+    add(1,OldSize,Size),
+    maxSize(MaxSize),
+    less(Size,MaxSize),
+    positionX(X),
+    positionY(Y).
+
+FORALL State 
+  state(State)<-
+    final(State).
+
+//maxSteps(8). // test for 14,16,18,20 and 22
+//initial([1,1,2,1,2,2,1,2]).
+//final([1,1,1,2,2,1,2,2]).
+//puzzleXsize(2).
+//puzzleYsize(2).
+//positionX(1).
+//positionX(2).
+//positionY(1).
+//positionY(2).
+//maxSize(4).
+
+maxSteps(14). // test for 14,16,18,20 and 22
+initial([3,3, 3,1, 3,4, 2,3, 1,2, 4,2, 4,4, 3,2, 1,3, 2,1, 2,2, 2,4, 1,1, 1,4, 4,1, 4,3]).
+final([1,1, 1,2, 1,3, 1,4, 2,1, 2,2, 2,3, 2,4, 3,1, 3,2, 3,3, 3,4, 4,1, 4,2, 4,3, 4,4]).
+puzzleXsize(4).
+puzzleYsize(4).
+positionX(1).
+positionX(2).
+positionX(3).
+positionX(4).
+positionY(1).
+positionY(2).
+positionY(3).
+positionY(4).
+maxSize(16).
+
+//FORALL Transformation <- puzzleTest(Transformation).

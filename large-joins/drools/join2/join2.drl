@@ -1,0 +1,81 @@
+package tests;
+
+import tests.JOIN.DataClass1;
+import tests.JOIN.DataClass5;
+
+rule "ruleForRa"
+    when
+	DataClass1(name == "p", a : first)
+	DataClass1(name == "p", b : first)
+	DataClass1(name == "p", c : first)
+	DataClass1(name == "p", d : first)
+	DataClass1(name == "p", e : first)
+	not DataClass5(name == "ra", first == a, second == b, third == c, fouth == d, fifth == e)
+    then
+	insert(new DataClass5("ra", a, b, c, d, e));
+end
+
+rule "ruleForRb"
+    when
+    	DataClass1(name == "p", a : first)
+	DataClass1(name == "p", b : first)
+	DataClass1(name == "p", c : first)
+	DataClass1(name == "p", d : first)
+	DataClass1(name == "p", e : first)
+	not DataClass5(name == "rb", first == a, second == b, third == c, fouth == d, fifth == e)
+    then
+	insert(new DataClass5("rb", a, b, c, d, e));
+end
+
+rule "ruleForR"
+    when
+        DataClass5(name == "ra", a : first, b : second, c : third, d : fouth, e : fifth)
+	DataClass5(name == "rb", first == a, second == b, third == c, fouth == d, fifth == e)
+	not DataClass5(name == "r", first == a, second == b, third == c, fouth == d, fifth == e)
+    then
+    	insert(new DataClass5("r", a, b, c, d, e));
+end
+
+rule "ruleForQ1"
+    when
+	DataClass5(name == "r", a : first, b : second, c : third, d : fouth, e : fifth)
+	not DataClass1(name == "q", first == a)
+    then
+	insert(new DataClass1("q", a));
+end
+
+rule "ruleForQ2"
+    when
+        DataClass5(name == "r", a : first, b : second, c : third, d : fouth, e : fifth)
+	not DataClass1(name == "q", first == b)
+    then
+	insert(new DataClass1("q", b));
+end
+
+rule "ruleForQ3"
+    when
+	DataClass5(name == "r", a : first, b : second, c : third, d : fouth, e : fifth)
+	not DataClass1(name == "q", first == c)
+    then
+	insert(new DataClass1("q", c));
+end
+
+rule "ruleForQ4"
+    when
+        DataClass5(name == "r", a : first, b : second, c : third, d : fouth, e : fifth)
+	not DataClass1(name == "q", first == d)
+    then
+	insert(new DataClass1("q", d));
+end
+
+rule "ruleForQ5"
+    when
+        DataClass5(name == "r", a : first, b : second, c : third, d : fouth, e : fifth)
+	not DataClass1(name == "q", first == e)
+    then
+	insert(new DataClass1("q", e));
+end
+
+query "selectQuery"
+    data : DataClass1(name == "q")
+end

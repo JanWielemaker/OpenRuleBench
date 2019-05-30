@@ -1,0 +1,4 @@
+TIMEOUT limit is set to 3
+
+computing cputime: timeout
+computing walltime: timeout

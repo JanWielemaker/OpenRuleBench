@@ -1,0 +1,14 @@
+p1_b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p2_b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p3_b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p4_b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p5_b2(X, Y) :- c3(X, Z), c4(Z, Y).
+
+b2(X, Y) :- p1_b2(X, Y).
+b2(X, Y) :- p2_b2(X, Y).
+b2(X, Y) :- p3_b2(X, Y).
+b2(X, Y) :- p4_b2(X, Y).
+b2(X, Y) :- p5_b2(X, Y).
+
+
+b2(X,Y)?

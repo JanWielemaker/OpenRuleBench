@@ -1,0 +1,5 @@
+log
+outputDirectory_*
+win_nonwin_cycle_*_output
+magicset_*.obl
+win_nonwin_cycle_*.obl

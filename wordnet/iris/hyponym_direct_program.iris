@@ -1,0 +1,1 @@
+hyponym(?Word1,?Word2):-  s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1),  hyp(?Synsetid2,?Synsetid1),  s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2).

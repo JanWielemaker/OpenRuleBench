@@ -1,0 +1,50 @@
+package tests;
+
+import tests.JOIN.DataClass;
+
+rule "ruleForISA"
+    when
+	p : DataClass(name == "p", x : third, y : fouth)
+	not DataClass(name == "isa", first == y, second == x, third == "provi")	
+    then
+	insert(new DataClass("isa", p.getFouth(), p.getThird(), "provi", "", "", ""));
+end
+
+rule "ruleForAtt1"
+    when
+	p : DataClass(name == "p", a : first, x : third, y : fouth)
+	not DataClass(name == "att", first == y, second == x, third == "number", fouth == a)
+    then
+	insert(new DataClass("att", p.getFouth(), p.getThird(), "number", p.getFirst(), "", ""));
+end
+
+rule "ruleForAtt2"
+    when
+        p : DataClass(name == "p", d : second, x : third, y : fouth)
+	not DataClass(name == "att", first == y, second == x, third == "number2", fouth == d)
+    then
+	insert(new DataClass("att", p.getFouth(), p.getThird(), "number2", p.getSecond(), "", ""));
+end
+
+rule "ruleForP"
+    when
+	p : DataClass(name == "province", y : first, x : second, d : third)
+	c : DataClass(name == "city", second == x, third == y, a : fouth)
+	not DataClass(name == "p", first == a, second == d, third == x, fouth == y)
+    then
+	insert(new DataClass("p", c.getFouth(), p.getThird(), p.getSecond(), p.getFirst(), "", ""));
+end
+
+rule "ruleForQueryRule"
+    when
+	i : DataClass(name == "isa", x : first, second == "cn", third == "provi")
+	a1: DataClass(name == "att", first == x, second == "cn", third == "number", a : fouth)
+	a2: DataClass(name == "att", first == x, second == "cn", third == "number2", d : fouth)
+	not DataClass(name == "queryrule", first == x, second == a, third == d)
+    then
+	insert(new DataClass("queryrule", i.getFirst(), a1.getFouth(), a2.getFouth(), "", "", ""));
+end
+
+query "selectQuery"
+    data : DataClass(name == "queryrule")
+end

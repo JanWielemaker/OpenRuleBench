@@ -1,0 +1,75 @@
+allSameSynset
+loading time:
+0.7000
+computing time:
+0.2120
+allGlosses
+loading time:
+1.2480
+computing time:
+0.1400
+allDirectHypernyms
+loading time:
+0.8840
+computing time:
+0.2760
+allHypernyms
+loading time:
+0.9250
+computing time:
+1.2560
+allDirectHyponyms
+loading time:
+0.9000
+computing time:
+0.3160
+allHyponyms
+loading time:
+0.8930
+computing time:
+1.5880
+allDirectMeronyms
+loading time:
+0.7210
+computing time:
+0.1200
+allMeronyms
+loading time:
+0.7440
+computing time:
+0.5480
+allDirectHolonyms
+loading time:
+0.7240
+computing time:
+0.1160
+allHolonyms
+loading time:
+0.7120
+computing time:
+0.4680
+allDirectTroponyms
+loading time:
+0.7130
+computing time:
+0.0560
+allTroponyms
+loading time:
+0.7200
+computing time:
+0.2840
+allDirectAdjectiveClusters
+loading time:
+0.7440
+computing time:
+0.1400
+allAdjectiveClusters
+loading time:
+0.7680
+computing time:
+0.6560
+allAntonyms
+loading time:
+0.7250
+computing time:
+0.0920

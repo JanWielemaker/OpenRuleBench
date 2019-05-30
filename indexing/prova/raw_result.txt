@@ -1,0 +1,15 @@
+../data/upper50000_pattern(1,i)_prova.prova
+../data/upper100000_pattern(1,i)_prova.prova
+../data/upper250000_pattern(1,i)_prova.prova
+../data/upper500000_pattern(1,i)_prova.prova
+../data/upper1000000_pattern(1,i)_prova.prova
+../data/upper50000_pattern(i,1)_prova.prova
+../data/upper100000_pattern(i,1)_prova.prova
+../data/upper250000_pattern(i,1)_prova.prova
+../data/upper500000_pattern(i,1)_prova.prova
+../data/upper1000000_pattern(i,1)_prova.prova
+../data/upper50000_pattern(i,i)_prova.prova
+../data/upper100000_pattern(i,i)_prova.prova
+../data/upper250000_pattern(i,i)_prova.prova
+../data/upper500000_pattern(i,i)_prova.prova
+../data/upper1000000_pattern(i,i)_prova.prova

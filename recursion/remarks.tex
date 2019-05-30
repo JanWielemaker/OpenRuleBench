@@ -1,0 +1,32 @@
+Remarks:
+\begin{enumerate}
+\item Error: error encountered during evaluation, mainly out of memory problem.
+\item Timtout: evaluation does not finish with in 30 minutes.
+\item XSB: index is used on all fields.
+\item JENA: uses top-down evaluation. (bottom-up is hundred times slower.)
+\item Prova cannot load large amounts of data, i.e., more than 5000 facts, 
+  where most of our tests use KBs larger than that (see Prova mailing list 
+  for questions by Paul Fodor). To solve this issue, for many of our tests, 
+  we insert the data into a relational database (i.e., MySQL) and use the DB 
+  interface in Prova to retrieve these facts. The implementation of memoization
+  is also faulty and does not compute the right number of solutions for the 
+  transitive closure test when the base graph contains cycles.
+\item ResearchCyc: there are two ways to implement the tests in Cyc: the 
+  general-purpose backchaining and the HL reasoning mechanisms (which are faster 
+  than the general-purpose backchaining). Using the first method (i.e., the 
+  general-purpose backchaining) the tests are very slow (e.g., 2043.549sec for 
+  the transitive closure test for the dataset data0).
+  The second method (e.g., using \#$genlPreds, \#$TransitiveBinaryPredicate and
+  HL reasoning mechanisms, see declarations below) is faster and it is the 
+  method used in the transitive closure tests included in the tables below.
+\begin{verbatim}
+ (#$isa #$tc-predicate #$TransitiveBinaryPredicate)
+ (#$genlPreds #$par-predicate #$tc-predicate)
+ (#$completeExtentAsserted   #$par-predicate)
+ (#$completeExtentEnumerable #$tc-predicate)
+ (#$fanOutArg #$par-predicate 1)
+ (#$fanOutArg #$tc-predicate  1)
+ (#$backchainForbidden #$par-predicate)
+ (#$backchainForbidden #$tc-predicate)
+\end{verbatim}
+\end{enumerate}

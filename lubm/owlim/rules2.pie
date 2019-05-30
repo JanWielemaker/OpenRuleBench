@@ -1,0 +1,106 @@
+Prefices
+{
+     rdf      :  http://www.w3.org/1999/02/22-rdf-syntax-ns#
+     rdfs     :  http://www.w3.org/2000/01/rdf-schema#
+     owl      :  http://www.w3.org/2002/07/owl#
+     xsd      :  http://www.w3.org/2001/XMLSchema#
+     ub		  :  http://www.lehigh.edu/%7Ezhp2/2004/0401/univ-bench.owl#
+}
+
+Axioms
+{
+    <rdf:type> <rdfs:range> <rdfs:Class>
+    <rdfs:range> <rdfs:domain> <rdf:Property>
+}
+
+Rules
+{
+Id: ruleforquery
+	x <rdf:type> <ub:GraduateStudent>
+	x <ub:memberOf> z
+	x <ub:undergraduateDegreeFrom> y
+	y <rdf:type> <ub:University>
+	z <rdf:type> <ub:Department>
+	z <ub:subOrganizationOf_0> y
+    --------------------
+	x <ub:query2> y
+
+Id: rule1
+	x <ub:worksFor> y
+    --------------------
+	x <ub:memberOf> y
+
+Id: rule2
+	x <ub:headOf> y
+    --------------------
+	x <ub:worksFor> y
+
+
+Id: rule3
+	x <ub:undergraduateDegreeFrom> y
+    --------------------
+	y <rdf:type> <ub:University>
+
+Id: rule4
+	x <ub:degreeFrom> y
+    --------------------
+	y <rdf:type> <ub:University>
+
+Id: rule5
+	x <ub:doctoralDegreeFrom> y
+    --------------------
+	y <rdf:type> <ub:University>
+
+Id: rule6
+	x <ub:mastersDegreeFrom> y
+    --------------------
+	y <rdf:type> <ub:University>
+
+Id: rule7
+	x <ub:hasAlumus> y
+    --------------------
+	x <rdf:type> <ub:University>
+
+
+Id: rule8
+	x <ub:doctoralDegreeFrom> y
+    --------------------
+	x <ub:degreeFrom> y
+
+Id: rule9
+	x <ub:mastersDegreeFrom> y
+    --------------------
+	x <ub:degreeFrom> y
+
+Id: rule10
+	x <ub:undergraduateDegreeFrom> y
+    --------------------
+	x <ub:degreeFrom> y
+
+
+Id: rule11
+	x <ub:degreeFrom> y
+    --------------------
+	y <ub:hasAlumnus> x
+
+
+Id: rule12
+	x <ub:subOrganizationOf> y
+    --------------------
+	x <ub:subOrganizationOf_0> y
+
+Id: rule13
+	x <ub:subOrganizationOf> y
+	y <ub:subOrganizationOf_0> z
+    --------------------
+	x <ub:subOrganizationOf_0> z
+
+
+Id: fakeRule
+    "fake" <rdf:type> b
+    "fake" <rdf:type> b
+    --------------------
+    b <rdfs:subClassOf> b
+    b <rdfs:subPropertyOf> b
+    b <rdf:type> b
+}

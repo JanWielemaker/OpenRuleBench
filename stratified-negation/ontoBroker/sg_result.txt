@@ -1,0 +1,15 @@
+../data/sg_d500_parsize5000_sibsize1000_ontoBroker.ontoBroker
+computing cputime: 1.239
+computing walltime: 1.239
+../data/sg_d500_parsize10000_sibsize2000_ontoBroker.ontoBroker
+computing cputime: 2.602
+computing walltime: 2.602
+../data/sg_d500_parsize20000_sibsize4000_ontoBroker.ontoBroker
+computing cputime: 3.634
+computing walltime: 3.634
+../data/sg_d1000_parsize5000_sibsize1000_ontoBroker.ontoBroker
+computing cputime: 3.857
+computing walltime: 3.857
+../data/sg_d1000_parsize10000_sibsize2000_ontoBroker.ontoBroker
+computing cputime: 5.713
+computing walltime: 5.713

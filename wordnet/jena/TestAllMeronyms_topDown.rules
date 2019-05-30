@@ -1,0 +1,10 @@
+// backward rules for transitive closure
+
+-> table(meronymSynsets).
+
+[baseRule: (?X meronymSynsets ?Y) <- (?X mm ?Y)]
+
+[recursiveRule: (?X meronymSynsets ?Y) <- (?Z mm ?Y), (?X meronymSynsets ?Z)]
+
+[ruleFortestAllMeronyms: (?Word1 testAllMeronyms ?Word2) <- (?Synset_id1 s ?Word1), (?Synset_id2 meronymSynsets ?Synset_id1), (?Synset_id2 s ?Word2)]
+

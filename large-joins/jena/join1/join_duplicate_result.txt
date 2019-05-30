@@ -1,0 +1,54 @@
+../../data/d1000_relsize10000_jena_cyc.jena
+b2
+loading cputime: 0.26
+loading walltime: 0.368
+solutions: 96762
+computing cputime: 1.2
+computing walltime: 1.428
+b1
+loading cputime: 0.36
+loading walltime: 0.657
+solutions: 639445
+computing cputime: 8.78
+computing walltime: 9.682
+a
+loading cputime: 0.32
+loading walltime: 0.545
+solutions: 1000000
+computing cputime: 727.01
+computing walltime: 734.951
+../../data/d1000_relsize250000_jena_cyc.jena
+b2
+loading cputime: 3.7800000000000002
+loading walltime: 6.495
+solutions: 1000000
+computing cputime: 480.35
+computing walltime: 486.712
+b1
+loading cputime: 3.72
+loading walltime: 7.215
+computing cputime: timeout
+computing walltime: timeout
+a
+loading cputime: 3.84
+loading walltime: 5.865
+computing cputime: timeout
+computing walltime: timeout
+../../data/d1000_relsize50000_jena_cyc.jena
+b2
+loading cputime: 0.8200000000000001
+loading walltime: 1.1400000000000001
+solutions: 940386
+computing cputime: 19.76
+computing walltime: 21.542
+b1
+loading cputime: 0.78
+loading walltime: 1.116
+solutions: 1000000
+computing cputime: 861.21
+computing walltime: 867.672
+a
+loading cputime: 0.76
+loading walltime: 1.032
+computing cputime: timeout
+computing walltime: timeout

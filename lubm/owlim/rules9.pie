@@ -1,0 +1,145 @@
+Prefices
+{
+     rdf      :  http://www.w3.org/1999/02/22-rdf-syntax-ns#
+     rdfs     :  http://www.w3.org/2000/01/rdf-schema#
+     owl      :  http://www.w3.org/2002/07/owl#
+     xsd      :  http://www.w3.org/2001/XMLSchema#
+     ub		  :  http://www.lehigh.edu/%7Ezhp2/2004/0401/univ-bench.owl#
+}
+
+Axioms
+{
+    <rdf:type> <rdfs:range> <rdfs:Class>
+    <rdfs:range> <rdfs:domain> <rdf:Property>
+}
+
+Rules
+{
+Id: ruleforquery
+	x <ub:advisor> y
+	y <ub:teacherOf> z
+	x <ub:takesCourse> z
+	x <rdf:type> <ub:Student>
+	y <rdf:type> <ub:Faculty>
+	z <rdf:type> <ub:Course>
+    --------------------
+	x <ub:query9> y
+
+
+Id: rule1
+	x <rdf:type> <ub:ResearchAssistant>
+    --------------------
+	x <rdf:type> <ub:Student>
+	
+Id: rule2
+	x <ub:takesCourse> y
+	y <rdf:type> <ub:Course>
+    --------------------
+	x <rdf:type> <ub:Student>
+	
+Id: rule3
+	x <rdf:type> <ub:UndergraduateStudent>
+    --------------------
+	x <rdf:type> <ub:Student>
+
+Id: rule4
+	x <rdf:type> <ub:GraduateCourse>
+    --------------------
+	x <rdf:type> <ub:Course>
+
+Id: rule5
+	x <ub:listedCourse> y
+    --------------------
+	y <rdf:type> <ub:Course>
+
+Id: rule6
+	x <ub:teacherOf> y
+    --------------------
+	y <rdf:type> <ub:Course>
+
+Id: rule7
+	x <ub:teachingAssistantOf> y
+    --------------------
+	y <rdf:type> <ub:Course>
+
+Id: rule8
+	x <rdf:type> <ub:Lecturer>
+    --------------------
+	x <rdf:type> <ub:Faculty>
+
+Id: rule9
+	x <rdf:type> <ub:ub:PostDoc>
+    --------------------
+	x <rdf:type> <ub:Faculty>
+
+Id: rule10
+	x <rdf:type> <ub:Professor>
+    --------------------
+	x <rdf:type> <ub:Faculty>
+
+Id: rule11
+	x <ub:teacherOf> y
+    --------------------
+	x <rdf:type> <ub:Faculty>
+
+Id: rule12
+	x <rdf:type> <ub:AssistantProfessor>
+    --------------------
+	x <rdf:type> <ub:Professor>
+	
+Id: rule13
+	x <rdf:type> <ub:AssociateProfessor>
+    --------------------
+	x <rdf:type> <ub:Professor>
+
+Id: rule14
+	x <rdf:type> <ub:FullProfessor>
+    --------------------
+	x <rdf:type> <ub:Professor>
+
+Id: rule15
+	x <rdf:type> <ub:VisitingProfessor>
+    --------------------
+	x <rdf:type> <ub:Professor>
+
+Id: rule16
+	x <rdf:type> <ub:Chair>
+    --------------------
+	x <rdf:type> <ub:Professor>
+
+Id: rule17
+	x <rdf:type> <ub:Dean>
+    --------------------
+	x <rdf:type> <ub:Professor>
+
+Id: rule18
+	x <ub:advisor> y
+    --------------------
+	y <rdf:type> <ub:Professor>
+
+Id: rule19
+	x <ub:tenured> y
+    --------------------
+	x <rdf:type> <ub:Professor>
+
+Id: rule20
+	x <ub:headOf> y
+	y <rdf:type> <ub:Department>
+    --------------------
+	x <rdf:type> <ub:Chair>
+
+Id: rule21
+	x <ub:headOf> y
+	y <rdf:type> <ub:College>
+    --------------------
+	x <rdf:type> <ub:Dean>
+
+
+Id: fakeRule
+    "fake" <rdf:type> b
+    "fake" <rdf:type> b
+    --------------------
+    b <rdfs:subClassOf> b
+    b <rdfs:subPropertyOf> b
+    b <rdf:type> b
+}

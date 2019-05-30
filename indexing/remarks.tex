@@ -1,0 +1,20 @@
+Remarks:
+\begin{enumerate}
+\item Error: error encountered during evaluation, mainly out of memory problem.
+\item Timtout: evaluation does not finish with in 30 minutes.
+\item In XSB, deletion takes VERY long with trie indexing.\\
+  With GC off, XSB still takes very long time, which is quite similar when tested 
+  with GC on.
+\item DLV does not compile the code, instead it loads the facts into a data
+  structrure. (like relation database tables.)\\
+  Given the query, DLV starts grounding the rules (rules are also stored in a
+  special data structure) until truth values can estabished. So it may produce
+  a partially grounded version.\\
+  So DLV is not comparable with XSB. 
+\item In JESS, cputime is calculated from Java's method getCurrentThreadCpuTime,
+  which takes time itself. 
+  So in some cases (for small tests), walltime is even less than cputime,
+  (check ./jess for details.) and in such cases we take cputime as walltime.
+\item PROVA failed to select/retrieve set of all the inserted values for all of 
+  the tests.
+\end{enumerate} 

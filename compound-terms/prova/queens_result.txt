@@ -1,0 +1,15 @@
+queens: 8
+computing cputime: timeout
+computing walltime: timeout
+queens: 10
+computing cputime: timeout
+computing walltime: timeout
+queens: 12
+computing cputime: timeout
+computing walltime: timeout
+queens: 14
+computing cputime: timeout
+computing walltime: timeout
+queens: 16
+computing cputime: timeout
+computing walltime: timeout

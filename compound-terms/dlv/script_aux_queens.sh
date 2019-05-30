@@ -1,0 +1,1 @@
+time /usr/share/DLV/dlv -silent -stats -N=$1 $2 > /dev/null

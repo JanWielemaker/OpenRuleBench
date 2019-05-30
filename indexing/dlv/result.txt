@@ -1,0 +1,75 @@
+../data/upper1000000_pattern(1,i)_dlv.dlv
+inserting cputime: 3.569096
+inserting walltime: 4.183
+selecting cputime: 7.063318
+selecting walltime: 3.852
+../data/upper1000000_pattern(i,1)_dlv.dlv
+inserting cputime: 3.481058
+inserting walltime: 4.106
+selecting cputime: 6.626904
+selecting walltime: 3.509
+../data/upper1000000_pattern(i,i)_dlv.dlv
+inserting cputime: 3.499674
+inserting walltime: 4.133
+selecting cputime: 6.640364
+selecting walltime: 3.488
+../data/upper100000_pattern(1,i)_dlv.dlv
+inserting cputime: 0.332011
+inserting walltime: 0.394
+selecting cputime: 0.628148
+selecting walltime: 0.332
+../data/upper100000_pattern(i,1)_dlv.dlv
+inserting cputime: 0.324009
+inserting walltime: 0.388
+selecting cputime: 0.586880
+selecting walltime: 0.296
+../data/upper100000_pattern(i,i)_dlv.dlv
+inserting cputime: 0.325063
+inserting walltime: 0.39
+selecting cputime: 0.589174
+selecting walltime: 0.296
+../data/upper250000_pattern(1,i)_dlv.dlv
+inserting cputime: 0.852436
+inserting walltime: 1.007
+selecting cputime: 1.654059
+selecting walltime: 0.894
+../data/upper250000_pattern(i,1)_dlv.dlv
+inserting cputime: 0.827935
+inserting walltime: 0.985
+selecting cputime: 1.543987
+selecting walltime: 0.805
+../data/upper250000_pattern(i,i)_dlv.dlv
+inserting cputime: 0.838089
+inserting walltime: 0.996
+selecting cputime: 1.549811
+selecting walltime: 0.796
+../data/upper500000_pattern(1,i)_dlv.dlv
+inserting cputime: 1.740631
+inserting walltime: 2.053
+selecting cputime: 3.408639
+selecting walltime: 1.836
+../data/upper500000_pattern(i,1)_dlv.dlv
+inserting cputime: 1.697628
+inserting walltime: 2.011
+selecting cputime: 3.176877
+selecting walltime: 1.658
+../data/upper500000_pattern(i,i)_dlv.dlv
+inserting cputime: 1.702407
+inserting walltime: 2.02
+selecting cputime: 3.188550
+selecting walltime: 1.646
+../data/upper50000_pattern(1,i)_dlv.dlv
+inserting cputime: 0.165566
+inserting walltime: 0.196
+selecting cputime: 0.303956
+selecting walltime: 0.156
+../data/upper50000_pattern(i,1)_dlv.dlv
+inserting cputime: 0.159724
+inserting walltime: 0.19
+selecting cputime: 0.282492
+selecting walltime: 0.14
+../data/upper50000_pattern(i,i)_dlv.dlv
+inserting cputime: 0.157790
+inserting walltime: 0.188
+selecting cputime: 0.280598
+selecting walltime: 0.139

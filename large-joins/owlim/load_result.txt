@@ -1,0 +1,9 @@
+./ontology/d1000_relsize10000_owlim_cyc.owlim
+computing cputime: 1.1400000000000001
+computing walltime: 1.41
+./ontology/d1000_relsize250000_owlim_cyc.owlim
+computing cputime: 6.46
+computing walltime: 6.87
+./ontology/d1000_relsize50000_owlim_cyc.owlim
+computing cputime: 2.04
+computing walltime: 2.334

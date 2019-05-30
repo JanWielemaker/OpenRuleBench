@@ -1,0 +1,16 @@
+echo '==================== YAP LUBM Answer Test - 10 universities ===================='
+yap << EOF
+[test_10_univs].
+[answer_test_yap].
+test.
+halt.
+EOF
+
+echo '==================== YAP LUBM Answer Test - 50 universities ===================='
+yap << EOF
+[test_50_univs].
+[answer_test_yap].
+test.
+halt.
+EOF
+

@@ -1,0 +1,5 @@
+consult: sg_prova_with_cycle_01.prova
+start test for same generation: sg_prova_with_cycle_01.prova
+SGFile=sg_prova_with_cycle_01.prova,cputime=4 sec
+SGFile=sg_prova_with_cycle_01.prova,walltime=3391 milisec
+

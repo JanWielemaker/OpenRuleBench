@@ -1,0 +1,25 @@
+../data/ms_d1000_relsize10000_prova.prova
+loading cputime:
+loading wallitme:
+computing cputime:
+computing walltime:
+../data/ms_d1000_relsize250000_prova.prova
+loading cputime:
+loading wallitme:
+computing cputime:
+computing walltime:
+../data/ms_d1000_relsize50000_prova.prova
+loading cputime:
+loading wallitme:
+computing cputime:
+computing walltime:
+../data/ms_d5000_relsize100000_prova.prova
+loading cputime:
+loading wallitme:
+computing cputime:
+computing walltime:
+../data/ms_d5000_relsize500000_prova.prova
+loading cputime:
+loading wallitme:
+computing cputime:
+computing walltime:

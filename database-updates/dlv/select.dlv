@@ -1,0 +1,2 @@
+
+#import(mydb,"xsb","xsb","SELECT * FROM testTable",pred).

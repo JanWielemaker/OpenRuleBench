@@ -1,0 +1,55 @@
+package tests;
+
+import tests.Test.ClassSib;
+import tests.Test.ClassPar;
+import tests.Test.ClassSG;
+
+rule "direct1"
+    when
+        par : ClassPar(x : first, y : second)
+	not ClassSG(first == x, second == x)
+    then
+	insert(new ClassSG(par.getFirst(), par.getFirst()));
+end
+
+rule "direct2"
+    when
+        par : ClassPar(x : first, y : second)
+	not ClassSG(first == y, second == y)
+    then
+	insert(new ClassSG(par.getSecond(), par.getSecond()));
+end
+
+rule "direct3"
+    when
+        sib : ClassSib(x : first, y : second)
+	not ClassSG(first == x, second == x)
+    then
+	insert(new ClassSG(sib.getFirst(), sib.getFirst()));
+end
+
+rule "direct4"
+    when
+        sib : ClassSib(x : first, y : second)
+	not ClassSG(first == y, second == y)
+    then
+	insert(new ClassSG(sib.getSecond(), sib.getSecond()));
+end
+
+rule "direct5"
+    when
+        sib : ClassSib(x : first, y : second)
+	not ClassSG(first == x, second == y)
+    then
+	insert(new ClassSG(sib.getFirst(), sib.getSecond()));
+end
+
+rule "indirect"
+    when
+        par1 : ClassPar(x : first, z : second)
+	sg   : ClassSG(first == z, z1: second)
+	par2 : ClassPar(y : first, second == z1)
+	not ClassSG(first == x, second == y)
+    then
+        insert(new ClassSG(par1.getFirst(), par2.getFirst()));
+end

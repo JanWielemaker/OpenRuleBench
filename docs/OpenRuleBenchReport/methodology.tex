@@ -1,0 +1,976 @@
+\section{Methodology}\label{sec-methods}
+
+
+All tests were performed on a dual core 3GHz Dell Optiplex 755 with 4
+gigabytes of main memory (of which only 3G are visible to applications).
+The machine was running Ubuntu 7.10, a distribution of Linux with kernel
+2.6.22.
+
+The test suite itself consists of different, carefully selected
+rule sets, which are intended
+to test several well-known tasks that rule systems are
+known to be good at. Since the tested systems have very different
+syntax, semantics, and capabilities, the rules had to be manually (and
+often non-trivially) adapted for each system.  On the other hand, data sets
+were created with the help of data generators.  Typically OpenRuleBench
+uses data sets with
+sizes 50000, 100000, 250000, 500000, and 1000000 facts.
+%%, but
+%%here we report the results for only some of these data sets.
+The suite also includes
+``real-world'' benchmarks: the wine ontology, Mondial, WordNet, and the
+DBLP database. Here
+the data sets are fixed and range from a few hundreds in the wine ontology
+to several
+millions in the DBLP database. Finally, the test suite includes
+scripts for running the different systems in batch, measuring their run
+time, collecting the results, and creating LaTeX tables such as those
+included in Section~\ref{sec-results}.
+
+This report describes and analyzes the results.
+Every one of the systems has met a foe it could
+not beat---tests that it failed
+because of a timed-out, or due to a crash. Three
+systems, Yap, XSB, and Ontobroker, stood out both as the most feature-full
+and also as (by far) the best-performing in the entire bench. However,
+variation in the results among these
+three for different tests was significant.
+
+In this section, we discuss performance related factors
+and describe the test programs.
+
+\subsection{Performance Related Factors}
+%%A few words about our methodology.
+As mentioned earlier, the
+tested systems vary greatly in their capabilities, degrees of
+sophistication, and in what they do with their input rule sets before cranking
+an inference engine.
+As our goal was to compare \emph{technologies}, not to run a beauty pageant
+among systems, we tried to look into the potential of the tested systems
+and often applied manual optimizations when algorithms for such
+optimizations were known.
+Here are some of the considerations that were factored into the test.
+
+
+\smallskip
+
+\noindent
+{\bf Indexing}. A well-chosen set of indices may mean the
+  difference between many hours and a few seconds.
+
+  Some systems, e.g., DLV, Ontobroker, Yap, and Jess analyze the rule sets and
+  data and create useful indices on-the-fly. Others, like Jena and OWLIM,
+  index on every argument. Yet others, like XSB, offer
+  a repertoire of indexing techniques, which must be
+  specified manually. However, XSB's default indexing is rather
+  simple-minded, and a naive user might see wide variations in performance
+  depending on the characteristics of the data. Yet other systems
+  always index on the first argument and do not
+  provide any other options.
+  In some cases we had to
+  significantly rewrite the tests when automatic indexing failed to do
+  adequate job (for instance, 
+  the LUBM-derived tests in case of Jess).
+
+  To reduce variability, we decided to use the most advantageous
+  indices for each system.
+  For instance, when we knew that XSB would
+  perform best with certain indices present then we would declare such
+  indices manually. For Yap and some others, on the other hand, we had to do nothing.
+
+  \smallskip
+
+  \noindent
+{\bf Optimization knobs}. Some systems provide various options for optimization.
+  For instance, in Ontobroker one can enable or disable the
+  parallel engine or choose specialized inference engines. In XSB and Yap,
+  predicates can be declared as tabled in order to improve
+  performance or ensure termination, and there are different tabling modes
+  that one can choose (XSB has four, for example). In SwiftOWLIM, tabling
+  can be turned off in some cases, although this did not matter in
+  our tests. Another example: IRIS, Ontobroker, and DLV
+  take advantage of the Magic Sets optimization.
+
+  In all cases, we tried to use the optimizations that we were aware
+  of, if we found them beneficial.  In several cases
+  the suggestions came from the system maintainers themselves.
+
+  \smallskip
+
+  \noindent
+{\bf Query-based systems versus production rules}. Most of the
+  tested systems are capable of taking queries and avoiding the computation
+  of intermediate results that are irrelevant to the given query. However,
+  production rule systems, such as Jess and Drools, are designed to compute
+  all possible derivations and do not take queries into account.
+  In such cases, we changed the rule sets to remove the
+  irrelevant rules and thus to compensate for the lack of optimization.
+
+  \smallskip
+
+  \noindent
+{\bf Cost-based optimizers versus none}.  We have already mentioned
+  that Ontobroker and BigOWLIM can perform cost-based optimization which,
+  in particular, may reorder predicates in the rule premises. Sometimes
+  such reordering may drastically reduce the computation time and, in some
+  cases, even reduce the computational complexity of the query. As with all
+  the previous performance factors, we tried to find the most beneficial
+  order of the predicates for each system and rewrite the rules manually.
+
+  \smallskip
+
+  \noindent
+{\bf Loading versus inference.}  Our main interest was in measuring
+  the time to do \emph{inference} rather than \emph{loading} of the data
+  sets.  Most systems had clearly separated loading and inference phases,
+  so measuring the speed of inference alone was easy to perform. However,
+  some systems (for example, DLV, IRIS, and OWLIM) combine loading and much
+  of the inference in one step. This made comparison with other systems harder, since it
+  forced us to run additional tests to estimate the time of loading alone. This
+  made our time measurements for smaller tests less precise than we liked.
+
+%%  \smallskip
+
+\subsection{Tests}
+
+%%  \noindent
+%%{\bf Choice of tests.}  
+Our tests are
+representative of database and knowledge representation problems. They do
+not include actions, such as those found in production rule systems and Prolog.
+Although half of the tested systems supports actions, they use different
+paradigms. There is no obvious way to translate between these paradigms in
+a way that would be meaningful for performance tests.
+
+%%  \medskip
+
+We will now describe the tests in each category separately. 
+
+%%\paragraph*{Large join tests}~\vspace{1mm}\\
+\subsubsection{Large Join Tests}
+These include database joins (Join1, Join2), LUBM-derived tests, 
+the Mondial, and the DBLP tests.
+
+\smallskip
+
+\textbf{Join1} has a form of a non-recursive tree of binary joins,
+  which is expressed using these inference rules:\footnote{
+    %% 
+     All our examples use Prolog syntax.
+    %% 
+  }
+  %% 
+  \begin{quote}
+\tt a(X,Y)  :- b1(X,Z), b2(Z,Y).\\
+\tt b1(X,Y) :- c1(X,Z), c2(Z,Y).\\
+\tt b2(X,Y) :- c3(X,Z), c4(Z,Y).\\
+\tt c1(X,Y) :- d1(X,Z), d2(Z,Y).
+  \end{quote}
+  %%
+  The base relations, {\tt c2}, {\tt c3}, {\tt c4}, {\tt d1}, and {\tt d2}, were
+  randomly generated. We used three total data sizes: 50000, 250000 and
+  1250000.
+  The queries are based on the derived predicates,
+  {\tt a}, {\tt b1}, {\tt b2}, with different bindings for the variables: free-free,
+  free-bound, and bound-free. 
+
+  \smallskip
+
+The test \textbf{5*Join1} was created by making five copies of
+the above rule set with the predicate {\tt a(X,Y)} renamed to {\tt a1},
+..., {\tt a5}, and then unioning the results using the rule
+%% 
+\begin{verbatim}
+a(X,Y) :- a1(X,Y); a2(X,Y); a3(X,Y); a4(X,Y); a5(X,Y).
+\end{verbatim}
+%% 
+here we used the same base relations as for the Join1 test.
+
+
+  \smallskip
+
+\textbf{Join2} is another handcrafted pattern of joins, borrowed from
+\cite{iris-2008}. It produces a
+  large intermediate result, but only a small set of answers.
+  %%
+  \begin{quote}
+\tt ra(A,B,C,D,E) :- p(A),p(B),p(C),p(D),p(E).\\
+\tt rb(A,B,C,D,E) :- p(A),p(B),p(C),p(D),p(E).\\
+\tt r(A,B,C,D,E)  :- ra(A,B,C,D,E),rb(A,B,C,D,E).\\
+\tt q(A) :- r(A,\_,\_,\_,\_).\\
+\tt q(B) :- r(\_,B,\_,\_,\_).\\
+\tt q(C) :- r(\_,\_,C,\_,\_).\\
+\tt q(D) :- r(\_,\_,\_,D,\_).\\
+\tt q(E) :- r(\_,\_,\_,\_,E).
+  \end{quote}
+  %%
+  The content of the base relation is {\tt p(a0)}, \ldots,
+  {\tt p(a18)}, and the query seeks all the facts for the predicate {\tt q}.
+
+  \smallskip
+
+\textbf{LUBM-derived tests} include three rule sets (Query1, Query2, and
+Query9) that are adapted
+  from the original Lehigh benchmark, LUBM \cite{lubm-05}. It is a university
+  database where the number of universities, departments, and students can
+  vary. We tested two data sets: one for 10 universities, which has over
+  1000000 tuples and one for 50 universities, which includes over 6000000
+  tuples.
+
+  \emph{Query1} retrieves students who take a particular graduate
+  course. It is a join of two relations on an attribute that has \emph{high
+    selectivity} (i.e., each tuple in one relation joins with only a small
+  number of tuples in the other relation). As a result, although the input
+  database is large, the query answer is very small.  \emph{Query2} seeks
+  those triples {\tt <$s,d,u$>} where $s$ is a graduate student in department
+  $d$, $s$ has an undergraduate degree from university $u$, and $d$ is
+  a department in $u$.  This query joins three unary and three binary
+  relations, but, again, the selectivity of the join attributes is high, so
+  the final answer is small (around 100 tuples for the 50-university data
+  set).  \emph{Query9} seeks those
+  triples of the form {\tt <$s,f,c$>} where $f$ is a faculty advisor of student
+  $s$, and $s$ takes course $c$ from $f$. This query joins three binary and
+  three unary relations, but the join attributes have lower selectivity
+  than in Queries 1 and 2. So, the query answer is relatively large (more
+  than 10000 for the 50-university data set).
+
+\begin{verbatim}
+   query1(X) :- takesCourse(X,graduateCourse0),
+                graduateStudent(X). 
+   query2(X,Y,Z) :- graduateStudent(X), memberOf(X,Z),
+                    undergraduateDegreeFrom(X,Y),
+                    university(Y), department(Z),
+                    subOrganizationOf_0(Z,Y).
+   query9(X,Y,Z) :- advisor(X,Y), teacherOf(Y,Z),
+                    takesCourse(X,Z), student(X),
+                    faculty(Y), course(Z).
+\end{verbatim} 
+
+  LUBM Data Generater (UBA)\footnote{http://projects.semwebcentral.org/frs/download.php/26/uba1.7.zip} 
+generates data (in owl format), which is then 
+ transformed by our tools into data formats required by different systems.
+
+  Rules are translated manually from the LUBM
+  ontology,\footnote{http://www.lehigh.edu/\%7Ezhp2/2004/0401/univ-bench.owl}
+and relevant rules are selected to help answer the above queries.
+  \emph{Query1} can be answered directly with input data. 
+  \emph{Query2} is formulated in terms of a number of derived predicates,
+  which are defined using the following rules:
+\begin{verbatim}
+   memberOf(X,Y):- worksFor(X,Y).
+   worksFor(X,Y):- headOf(X,Y).
+   university(Y):- undergraduateDegreeFrom(_,Y).	
+   university(Y):- degreeFrom(_,Y).
+   university(X):- hasAlumnus(X,_).
+   university(Y):- doctoralDegreeFrom(_,Y).
+   university(Y):- mastersDegreeFrom(_,Y).
+   degreeFrom(X,Y):- doctoralDegreeFrom(X,Y).
+   degreeFrom(X,Y):- mastersDegreeFrom(X,Y).
+   degreeFrom(X,Y):- undergraduateDegreeFrom(X,Y).
+   hasAlumnus(X,Y):- degreeFrom(Y,X).
+   subOrganizationOf_0(X,Y):- subOrganizationOf(X,Y).
+   subOrganizationOf_0(X,Z):- subOrganizationOf(X,Y),
+                              subOrganizationOf_0(Y,Z).
+\end{verbatim}
+  \emph{Query9} uses derived predicates, which are defined by the following
+  rules:
+\begin{verbatim}
+   student(X):- researchassistant(X).
+   student(X):- takesCourse(X,Y), course(Y).
+   student(X):- undergraduatestudent(X).
+   course(X):- graduatecourse(X).
+   course(Y):- listedCourse(_,Y).
+   course(Y):- teacherOf(_,Y).
+   course(Y):- teachingAssistantOf(_,Y).
+   faculty(X):- lecturer(X).
+   faculty(X):- postdoc(X).
+   faculty(X):- professor(X).
+   faculty(X):- teacherOf(X,_).
+   professor(X):- assistantprofessor(X).
+   professor(X):- associateprofessor(X).
+   professor(X):- fullprofessor(X).
+   professor(X):- visitingprofessor(X).
+   professor(X):- chair(X).
+   professor(X):- dean(X).
+   professor(Y):- advisor(_,Y).
+   professor(X):- tenured(X,_).
+   chair(X):- headOf(X,Y), department(Y).
+   dean(X):- headOf(X,Y), college(Y).	
+\end{verbatim}
+
+
+  \smallskip
+
+\textbf{Mondial}\footnote{
+    %%
+    \url{http://www.dbis.informatik.uni-goettingen.de/Mondial/}
+    %% 
+  }
+  %% 
+  is a geographical database derived from the CIA Factbook.\footnote{
+    %% 
+     \url{https://www.cia.gov/library/publications/the-world-factbook/}
+    %% 
+  }
+  %% 
+  The base relations, {\tt province} and {\tt city},
+  contain around 60000 facts, and each fact provides
+  information about cities, provinces, and countries around the world.  The
+  only query in this test seeks certain statistical information about
+  provinces in China. The query is interesting because it produces an
+  intermediate result (1676942 facts) that is orders of magnitude larger than the
+  final results (888 facts). So, the query offers opportunities for optimization.
+  %%
+\begin{verbatim}
+   isa(prov(Y,X),provi) :- p(_,_,X,Y).
+   att(prov(Y,X),number,A) :- p(A,_,X,Y).
+   att(prov(Y,X),number2,D) :- p(_,D,X,Y).
+   p(A,D,X,Y) :- province(Y,X,D,_,_,_), city(_,X,Y,A,_,_).
+   query(X,A,D) :- isa(prov(X,'cn'),provi),
+                   att(prov(X,'cn'),number,A), 
+                   att(prov(X,'cn'),number2,D).
+\end{verbatim}
+  %%
+
+  \smallskip
+
+\textbf{DBLP} is a database of publications in the fields of
+  databases and logic programming derived from the well-known Web-based
+  bibliography under the same name.\footnote{
+    %% 
+     \url{http://www.informatik.uni-trier.de/~ley/db/}
+    %% 
+  }
+  %% 
+  The test contains a single relation that has close to 2500000 facts about
+  more than 200000 publications.
+  The only query in this test is a 4-way join of parts of the same database
+  relation, which seeks the ID, title, authors, year and month for all 
+  publications:
+  %% 
+\begin{verbatim}
+   query(Id,T,A,Y,M) :- att(Id,title,T), att(Id,year,Y),
+                        att(Id,author,A), att(Id,month,M).  
+\end{verbatim}
+  %% 
+
+
+\subsubsection{Datalog Recursion}\label{sec-datalog-recursion}
+
+Recursion is perhaps the most important feature that distinguishes
+rule-based systems from traditional database management systems (SQL:1999
+extensions notwithstanding). Development of efficient techniques for
+computing recursive queries was a large subarea within the database and logic
+programming research in the 80's and 90's.
+The recursive tests in OpenRuleBench are intended to evaluate the
+performance of such queries.
+
+The tests include the classical transitive closure, the well-known
+same-generation siblings problem,
+applications from natural language processing based on WordNet,\footnote{
+  %%
+  \url{http://wordnet.princeton.edu}
+  %%
+}
+%%
+ and a rule representation of the well-known wine ontology.\footnote{
+  %%
+  \url{http://www.w3.org/TR/2004/REC-owl-guide-20040210/\#WinePortal}
+  %%
+}
+
+\smallskip
+
+The \textbf{transitive closure} of a binary relation, {\tt par},
+  is the smallest transitive relation that contains
+  {\tt par}. It is written in Prolog notation as follows:
+  %%
+  \begin{quote}
+\tt tc(X,Y) :- par(X,Y).\\
+\tt tc(X,Y) :- par(X,Z), tc(Z,Y).
+  \end{quote}
+  %%
+  Traditional prologs have trouble computing the derived relation {\tt tc},
+  if the predicates in the second rule switch places. However, even with the
+  favorable order of the predicates Prolog might go into an infinite loop if the
+  relation {\tt par} represents a cyclic graph. 
+
+  The tuples for the base relation {\tt par} were randomly generated, and two 
+  types of data sets were generated: one with cycles and the other without.
+  In each case, we generate data from a domain {\tt D}, and different data
+  sizes are used: 50000, 250000, 500000, and 1000000.
+
+\smallskip
+
+ The \textbf{same-generation} problem seeks to find all siblings 
+  in the same generation, i.e., siblings that are equally remoted from a
+  common ancestor. Of course, the relation {\tt par} can represent an arbitrary graph, so
+  the human analogy should not be taken too far.
+  %%
+  \begin{quote}
+\tt sg(X,Y) :- sib(X,Y).\\
+\tt sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1). 
+  \end{quote}
+  %%
+  The base relations of {\tt par} and {\tt sib} were randomly generated. As
+  before, we considered both cyclic and acyclic data. In each case, data
+  are generated from a domain {\tt D} and the size of {\tt par} is five 
+  times of the size of {\tt sib}. Different sizes are used: 6000, 12000,
+  and 24000.
+
+\smallskip
+
+\begin{comment}
+ The \textbf{WordNet tests} include common queries from natural
+  language processing based on WordNet, a semantic lexicon for the English
+  language. 
+  These queries seek to find all
+  \emph{hypernyms} (words more general than a given word),
+  \emph{hyponyms} (words more specific than a given word),
+  \emph{meronyms} (words related by the part-of-a-whole semantic relation),
+  \emph{holonyms} (words related by the composed-of relation),
+  \emph{troponyms}, \emph{same-synset}, \emph{glosses}, \emph{antonyms}, and
+  \emph{adjective-clusters}. 
+%  These queries include finding of synonyms, antonyms, hypernyms
+%  (words that are more general than a given word), hyponyms (words that are
+%  more specific than a given word), meronyms (words related by the
+%  part-of-a-whole semantic relation), holonyms (words related by the
+%  composed-of relation), and so on. 
+  The base facts were extracted from
+  WordNet Version 3.0 and converted to the specific syntaxes of our test
+  systems. The database consists of about 115000 \emph{synsets} (i.e.,
+  groups of semantically equivalent words) containing over 150000 words in
+  total. 
+%  The predicate names in the rules reflect the concepts that we have
+%  just described. For instance, \emph{hyp(S1,S2)} means
+%  that the second synset is a hypernym of the first synset;
+%  \emph{mm(S1,S2)} means that the second synset is a member meronym of the
+%  first synset; \emph{sim(S1,S2)} says that the second synset is a
+%  satellite of the first synset in the adjective clusters;
+%  \emph{ant(S1,w\_num1,S2,w\_num2)} represents antonymous words;
+%  \emph{ent(S1,S2)} says that the second synset is entailed by the
+%  first synset for verbs. Our tests include the following queries:
+%  \emph{allHypernyms}, \emph{allHyponyms}, \emph{allMeronyms},
+%  \emph{allHolonyms}, \emph{allTroponyms}, \emph{sameSynset},
+%  \emph{allGlosses}, \emph{allAntonyms}, and
+%  \emph{allAdjective\-Clusters}. 
+  Due to space limitation, we show only the
+  hypernyms test here---see \cite{open-rule-bench} for a complete
+  description of the tests.  In these tests, choosing a good index is of
+  paramount importance, and we tried to adjust the rules and set up indices
+  to benefit each individual system.  To give an idea about the sizes of
+  these tests, Table~\ref{wordnetCount} lists the numbers of solutions
+  obtained in each case.
+
+\begin{verbatim}
+   hypernyms(W1,W2) :- s(S1,_,W1,_,_,_),
+                       hypernymSynsets(S1,S2),
+                       s(S2,_,W2,_,_,_).
+   hypernymSynsets(S1,S2) :- hypernym(S1,S2).
+   hypernymSynsets(S1,S2) :- hypernym(S1,S3),
+                             hypernymSynsets(S3,S2).
+\end{verbatim}
+
+\begin{table}
+\centering
+\small
+\begin{tabular}{|c||c|  }
+\hline
+query & number of solutions \\ \hline \hline
+hypernyms (recursive            & 2323413 \\ \hline
+hyponyms (recursive)            & 2323413 \\ \hline
+meronyms (recursive)            & 487501   \\ \hline
+holonyms (recursive)            & 487501   \\ \hline
+troponyms (recursive)	        & 2653     \\ \hline
+adjective-clusters (recursive)	& 688452   \\ \hline
+same-synset (plain join)	& 558996   \\ \hline
+glosses (plain join)            & 223716   \\ \hline
+antonyms (plain join)           & 12949    \\ \hline
+\end{tabular}
+\caption{Number of answers for WordNet queries}
+\label{wordnetCount}
+\end{table}
+\end{comment}
+
+The \textbf{WordNet benchmarks}
+contain applications from natural language processing based on the WordNet semantic lexicon \footnote{
+  %%
+  \url{http://wordnet.princeton.edu}
+  %%
+}
+%%
+in the OpenRuleBench benchmark. The WordNet benchmarks are real-life tests
+dealing with common tasks from natural language processing with WordNet,
+such as, detection of synonyms (i.e., search of words in the same synset
+with a given word), hypernyms (i.e., given a word, find all words that are
+more generic than the given word), hyponyms (i.e., given a word, find all
+words that are more specific than the given word), meronyms (part-of a
+whole, for instance, ``brim'' and ``crown'' are meronyms of ``hat''),
+holonyms (composed-of), antonyms, and similar adjectives.
+
+The input data was extracted from the version 3.0 of the WordNet ontology and contains the following relations:
+
+\begin{enumerate}
+\item The predicate
+  \emph{s(synset\_id,w\_num,'word',ss\_type,sense\_number,tag\_count)}
+  stipulates the synset, word number, sense and tag count for every word
+  sense in WordNet, where the synset identifier is a numeric value, the
+  word number is the sequence number of the current word in the synset
+  list, the sense type $ss\_type$ is a one character code indicating the
+  synset type: {\bf n} for noun, {\bf v} for verb, {\bf a} for adjective,
+  {\bf s} for adjective satellite, and {\bf r} for adverb.
+  Size 212158 tuples; over 7.2M in total.
+
+\item The predicate \emph{g(synset\_id,'gloss')} provides the gloss for a
+  synset, i.e., a detailed description in English of the meaning 
+  of the words in the synset. This description typically
+  includes examples of the use of the most
+  frequently used word in the synset in a sentence.
+  Size: 121280 tuples; over 11M in total.
+
+\item The predicate \emph{hyp(synset\_id,synset\_id)} stipulates that the
+  second synset is a hypernym of the first synset. This relation holds for
+  nouns and verbs. 
+  Size: 89089 tuples; over 2M in total.
+
+\item The predicate \emph{mm(synset\_id,synset\_id)} stipulates that the
+  second synset is a member meronym (i.e., "part-of") of the first
+  synset. This relation only holds for nouns. 
+  Size: 12293 tuples; about 300K in total.
+
+\item The predicate \emph{sim(synset\_id,synset\_id)} is a relation between 
+  adjective synsets. It says that the second synset is a satellite to 
+  the first synset. The adjective synsets are organized in clusters, where one 
+  synset is the head of the cluster and other synsets are satellites of the
+  head. Size: 21386 tuples;  over 500K in total.
+
+\item The predicate \emph{ant(synset\_id,w\_num,synset\_id,w\_num)}
+  stipulates antonymous words. This is a lexical relation that holds for
+  all syntactic categories. Size: 8689 tuples; 250K in total.
+
+\item The predicate \emph{ent(synset\_id,synset\_id)} stipulates that the
+  second synset is an entailment of first synset. This relation only holds
+  for verbs.
+  Size: 408; over 10K in total.
+\end{enumerate} 
+
+Our benchmarks contain the following queries, which are often used
+natural language processing applications and question-answering systems,
+including parsers, question analysis, and answer selection.
+
+\begin{enumerate}
+
+\item The query \texttt{sameSynset} finds all synonyms for every word sense
+  in WordNet. This query is a large join of the relation s/6 with itself on
+  the first argument (\emph{synsetId}), followed by projection on the third
+  arguments (the actual words).
+\begin{verbatim}
+sameSynset(W1,W2):-
+  s(S,_,W1,_,_,_),
+  s(S,_,W2,_,_,_).
+?- findall(sameSynset(W1,W2),sameSynset(W1,W2),L).
+\end{verbatim}
+
+\item The query \texttt{wordGloss} finds all the glosses (i.e., longer
+  descriptions) for each word in
+  WordNet. This query is
+  a join of the relations s/6 with g/2 on the first arguments (the synset),
+  followed by projection of the third argument of s/6 (the actual word) and
+  the second argument of g/2 (the gloss).
+\begin{verbatim}
+wordGloss(W,G):-
+  s(S,_,W,_,_,_),
+  gloss(S,G).
+?- findall(wordGloss(W,G),wordGloss(W,G),L).
+\end{verbatim}
+
+
+\item The queries \texttt{directHypernym} and \texttt{hypernyms} finds all
+  hypernyms for every word sense in WordNet. The first query
+  joins s/6 with hyp/2 and s/6 again, while
+  computing direct hypernyms (just one level part-of relations). The second
+  query computes multiple levels of hypernyms using
+  recursion (essentially the transitive closure of the relation hyp/2
+  followed by a join).
+\begin{verbatim}
+directHypernym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  hyp(S1,S2),
+  s(S2,_,W2,_,_,_).
+?- findall(directHypernym(W1,W2),directHypernym(W1,W2),L).
+
+hypernymSynsets(S1,S2):-
+  hyp(S1,S2). % direct hypernym sets
+hypernymSynsets(S1,S2):-
+  hyp(S1,S3),
+  hypernymSynsets(S3,S2). % multiple-levels hypernym sets
+
+hypernym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  hypernymSynsets(S1,S2),
+  s(S2,_,W2,_,_,_).
+?- findall(hypernym(W1,W2),hypernym(W1,W2),L).
+\end{verbatim}
+
+
+\item The queries \texttt{directHyponym} and \texttt{hyponyms} find all
+  hyponyms (direct and all) for every word in
+  WordNet. These tests are the reverse of the hypernym tests above;
+  they are sensitive to the choice of indexing for
+  hyp/2.
+  For XSB, the default index is on the
+  first argument, so the \texttt{directHyponym} test is very slow
+  (491.125 seconds), while using an index defined for the second argument is
+  much faster (0.391 seconds).
+\begin{verbatim}
+directHyponym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  hyp(S2,S1),
+  s(S2,_,W2,_,_,_).
+?- findall(directHyponym(W1,W2),directHyponym(W1,W2),L).
+
+hyponymSynsets(S2,S1):-
+  hyp(S2,S1). % direct hyponym sets
+hyponymSynsets(S2,S1):-
+  hyp(S3,S1),
+  hyponymSynsets(S2,S3). % multiple-levels hyponym sets
+
+hyponym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  hyponymSynsets(S2,S1),
+  s(S2,_,W2,_,_,_).
+?- findall(hyponym(W1,W2),hyponym(W1,W2),L).
+\end{verbatim}
+
+\item The queries \texttt{directMeronyms} and \texttt{meronyms} find
+  direct meronyms and all meronyms for every word in WordNet.
+  This test can also be sped up by a proper choice of indices:
+  from 67.546 seconds to 0.172 seconds.
+\begin{verbatim}
+directMeronym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  mm(S2,S1),
+  s(S2,_,W2,_,_,_).
+?- findall(directMeronym(W1,W2),directMeronym(W1,W2),L).
+
+meronymSynsets(S2,S1):-
+  mm(S2,S1). % direct meronym sets
+meronymSynsets(S2,S1):-
+  mm(S3,S1),
+  meronymSynsets(S2,S3). % multiple-levels meronym sets
+
+meronym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  meronymSynsets(S2,S1),
+  s(S2,_,W2,_,_,_).
+?- findall(meronym(W1,W2),meronym(W1,W2),L).
+\end{verbatim}
+
+
+\item The queries \texttt{allDirectHolonyms} and \texttt{allHolonyms} find
+  all direct holonyms and all holonyms, respectively, for every word
+  in WordNet.
+\begin{verbatim}
+directHolonym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  mm(S2,S1),
+  s(S2,_,W2,_,_,_).
+?- findall(directHolonym(W1,W2),directHolonym(W1,W2),L).
+
+holonymSynsets(S1,S2):-
+  mm(S1,S2). % direct holonym sets
+holonymSynsets(S1,S2):-
+  mm(S1,S3),
+  holonymSynsets(S3,S2). % multiple-levels holonym sets
+
+holonym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  holonymSynsets(S2,S1),
+  s(S2,_,W2,_,_,_).
+?- findall(holonym(W1,W2),holonym(W1,W2),L).
+\end{verbatim}
+
+\item The queries \texttt{directTroponyms} and \emph{troponyms} find all
+  direct troponyms and all troponyms for every word in WordNet.
+\begin{verbatim}
+directTroponym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  ent(S1,S2),
+  s(S2,_,W2,_,_,_).
+?- findall(directTroponym(W1,W2),directTroponym(W1,W2),L).
+
+troponymSynsets(S1,S2):-
+  ent(S1,S2). % direct troponym sets
+troponymSynsets(S1,S2):-
+  ent(S1,S3),
+  troponymSynsets(S3,S2). % multiple-levels troponym sets
+
+troponym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  troponymSynsets(S1,S2),
+  s(S2,_,W2,_,_,_).
+?- findall(troponym(W1,W2),troponym(W1,W2),L).
+\end{verbatim}
+
+
+\item The queries \texttt{directAdjectiveClusters} and
+  \texttt{adjectiveClusters} find all direct similar adjectives
+  and all (direct or indirect)  similar adjectives for every word in
+  WordNet.
+\begin{verbatim}
+directAdjectiveCluster(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  sim(S1,S2),
+  s(S2,_,W2,_,_,_).
+?- findall(directAdjectiveCluster(W1,W2),directAdjectiveCluster(W1,W2),L).
+
+adjectiveClusterSynsets(S1,S2):-
+  sim(S1,S2). % direct adjectiveCluster sets
+adjectiveClusterSynsets(S1,S2):-
+  sim(S1,S3),
+  adjectiveClusterSynsets(S3,S2). % multiple-level adjectiveCluster sets
+
+adjectiveCluster(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  adjectiveClusterSynsets(S1,S2),
+  s(S2,_,W2,_,_,_).
+?- findall(adjectiveCluster(W1,W2),adjectiveCluster(W1,W2),L).
+\end{verbatim}
+
+
+\item The query \texttt{antonyms} find all antonyms for every adjective in
+  WordNet.
+\begin{verbatim}
+antonym(W1,W2):-
+  s(S1,_,W1,_,_,_),
+  ant(S1,_,S2,_),
+  s(S2,_,W2,_,_,_).
+?- findall(antonym(W1,W2),antonym(W1,W2),L).
+\end{verbatim}
+
+\end{enumerate}
+
+
+The following table shows the
+number of solutions for each of these WordNet tests.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{|c||c|  }
+\hline
+Test & Number of Solutions \\ \hline \hline
+sameSynset (join)    &    558996     \\ \hline
+Glosses (join)    &    223716     \\ \hline
+directHypernyms (join)    &    329402     \\ \hline
+hypernyms (recursion)    &    2323413     \\ \hline
+directHyponyms (join)    &    329402     \\ \hline
+hyponyms (recursion)    &    2323413     \\ \hline
+directMeronyms (join)    &    60486     \\ \hline
+meronyms (recursion)    &    487501     \\ \hline
+directHolonyms (join)    &    60486     \\ \hline
+holonyms (recursion)    &    487501     \\ \hline
+directTroponyms (join)    &    2352     \\ \hline
+troponyms (recursion)    &    2653     \\ \hline
+directAdjectiveClusters (join)    &    50746     \\ \hline
+adjectiveClusters (recursion)    &    688452     \\ \hline
+antonyms (join)    &    12949     \\ \hline
+\end{tabular}
+\caption{Number of results for the WordNet experiments}
+\end{table}
+
+ The \textbf{wine ontology} is a rule-based representation of the well-known
+  OWL wine ontology.\footnote{
+    %% 
+    \url{http://www.w3.org/TR/2004/REC-owl-guide-20040210/\#WinePortal}
+    %% 
+  }
+  %% 
+  It has 815 rules and 654 facts. Since a ruleset this large cannot
+  be included here, we refer the reader to the source files 
+  on  this Web site \cite{open-rule-bench}.
+  The query seeks all Californian wines.
+  Perhaps the most important feature of this test is that a large
+  number of predicates are recursively dependent on each other through several
+  rules. This creates large cliques of predicates with
+  respect to the depends-on relationship. Such cliques present special
+  problems for top-down engines, and we had to use special optimizations
+  in order for the best of our systems, Yap and XSB, to pass this test.
+
+%%\paragraph*{Default negation}~\vspace{1mm}\\
+\subsubsection{Default Negation}
+These tests include rules with default negation, {\tt not},  in the body. Three
+different patterns of recursion through negation are considered:
+predicate-stratified negation \cite{apt-blair-walker}, locally stratified
+\cite{przymusinski-perfect-model}, and negation under
+the well-founded semantics \cite{gelder-ross-schlipf-91} for rule sets
+that are not even locally stratified.  The
+predicate-stratified negation is represented by a \emph{modified same
+  generation} problem. Locally stratified negation is represented by the
+well-known \emph{win-not-win} example \cite{gelder-ross-schlipf-91} applied
+to acyclic data. The non-stratified case is obtained from the same rule set
+when the data has cycles. In addition, we include a rule set, referred to
+as \emph{MS}, obtained from
+stratified rules by applying the Magic Sets transformation.  The
+resulting rule set is not predicate-stratified and most likely not
+locally stratified either (this depends on the randomly generated data).
+
+\smallskip
+
+The \textbf{modified same generation} test is as follows:
+  \begin{quote}
+    \tt nonsg(X,Y) :- tc(X,Y).\\
+    \tt nonsg(X,Y) :- tc(Y,X).\\
+    \tt sg2(X,Y)   :- sg(X,Y), not nonsg(X,Y).
+  \end{quote}
+  The derived predicates {\tt tc} and {\tt sg} were defined in
+  Section~\ref{sec-datalog-recursion}.
+  The base relations of {\tt par} and {\tt sib} were randomly generated, 
+  and there are cycles in the data.
+  The base relations for {\tt par} and {\tt sib} were randomly generated. As
+  before, we considered both cyclic and acyclic data. In each case, data
+  are generated from a domain {\tt D} and the size of {\tt par} is five 
+  time of the size of {\tt sib}. Different sizes are used: 6000, 12000,
+  and 24000.
+
+\smallskip
+
+ The \textbf{win-not-win} test consists of a single rule, where
+  \texttt{move} is the base relation:  
+  \begin{quote}
+    \tt win(X) :- move(X,Y), not win(Y).
+  \end{quote}
+  
+  When the base facts form a cycle: ${\tt \{move(1,2)}$, $\ldots$,
+  ${\tt move(i,}$ ${\tt i+1)}$, $\ldots$, ${\tt move(n-1,n)}$, ${\tt move(n,1)\}}$, the 
+  rule set (together with the data) is not locally stratified. 
+  When the data is tree-structured:
+  ${\tt \{move(i,2*i)}$, ${\tt move(i,2*i+1)}$ $\mid$
+  ${\tt 1 \leq i \leq n\}}$, the 
+  rule set is locally stratified.
+  We used three cyclic and three tree-structured data sets with
+  $n =$ 50000, 100000, 250000, 500000, and 1000000.
+
+\smallskip
+
+ The \textbf{MS} test was borrowed from \cite{balbin-port};
+  it is a typical example of when the magic transformation
+  turns stratified negation into a non-stratified one.
+  %% 
+\begin{verbatim}
+   fb(X) :- magicfb(X),d(X),not ab(X),h(X,Y),ab(Y).
+   ab(X) :- magicab(X),g(X).
+   ab(X) :- magicab(X), b(X,Y),ab(Y).
+   magicab(Y) :- magicab(X),b(X,Y).
+   magicab(Y) :- magicfb(X),d(X),not ab(X),h(X,Y).
+   magicab(X) :- magicfb(X),d(X).
+\end{verbatim}
+  %%
+  Base relations {\tt b} and {\tt h} are randomly generated, and
+  we used different data sizes: 10000, 50000, 100000, 250000, and
+  500000.
+
+\subsubsection{Tests Involving Function Symbols and Database Updates}
+
+These tests include thee programs described below.
+Only Yap, XSB, DLV, Jess, Ontobroker,
+and Prova could represent the corresponding rule
+sets. The rule sets for Yap and XSB are
+essentially identical. For DLV, we rewrote the tests to allow this system
+take advantage of its
+answer set programming capabilities.
+Jess is less expressive: it can represent only the BitRev test.
+Ontobroker and Prova can express all three programs but, as we shall see in
+Section~\ref{sec-funsym-tests},
+they cannot run most of these tests.
+
+\smallskip
+
+The \textbf{16-Puzzle} is a sliding puzzle that consists of a ${4
+  \times 4}$ grid of numbered square blocks (from 1 to 15) with one
+square empty.  A \emph{move} slides a block into the adjacent empty
+space.  Given an initial configuration $I$ and a final configuration $F$
+of the grid, the goal is to find a sequence of moves that transforms
+$I$ into $F$.
+Our tests limit the maximal number of moves to 14, 16, 18, 20, and 22.
+  
+\smallskip
+
+\textbf{N-Queens} is a problem of putting $n$ queens on a chessboard of
+the size ${n \times n}$ so
+that none of them will be attacking any other.
+Our tests were performed for $n$ = 8, 10, 12, 14, and 16.
+
+\smallskip
+
+\textbf{Bitrev} is taken from the 2007 Prolog Programming Contest.\footnote{
+  %%
+  \url{http://www.cs.kuleuven.be/~bmd/PrologProgrammingContests/Contest2007.html}
+  %%
+}
+${bitrev(n, i)}$ is a binary number obtained from the
+first $n$ bits of the binary representation of $i$ and reversing them.
+For example, ${bitrev(4, 12)}$ = ${reverse(1100_2)}$ = ${0011_2}$ = 3.
+The predicate ${\tt bitrev(L,P)}$ accepts a list $L$ of length ${2^n}$, 
+and unifies  $P$ with a permutation of $L$ such that the ${i^{th}}$
+element of $L$ is the ${bitrev(n, i)^{th}}$ element of $P$.
+In our tests, we used $n$ = 16, 17, 18, 19, and 20.
+
+
+\subsubsection{Dynamic Indexing}
+
+These tests include insertion, querying, and deletion of facts based on
+patterns that are meant to measure the performances of default indexing
+strategies for the various systems. Each test inserts a sequence of facts
+one-by-one, queries all the inserted facts, and then deletes the facts
+one-by-one.  Some indexing methods, such as the hash-based methods, are
+very sensitive to skewed data patterns, since this causes excessive
+collisions. Prolog semantics may also affect the performance because it is
+sensitive to the order in which facts have been inserted. Our tests show
+that XSB is particularly sensitive to data skews and the order of
+insertions and deletions.
+
+The fact-sequences have one of the following three patterns: {\tt p(1,i)},
+{\tt p(i,1)}, and {\tt p(i,i)}, where {\tt p} is a predicate name and 
+${\tt 1 \leq i \leq n}$. 
+For each pattern, the sequences had the sizes 50000, 100000, 250000,
+500000, and 1000000.
+
+%%\emph{Dynamic indexing tests} measure the time it takes to insert
+%%  and delete facts one-by-one in main memory. Some indexing methods, such
+%%  as the hash-based methods, are very sensitive to skewed data patterns
+%%  which cause excessive collisions. Prolog semantics may also affect the
+%%  performance because it is sensitive to the order of in which facts have
+%%  been inserted. Our tests show that XSB is particularly sensitive to data
+%%  skews and the order of insertions and deletions. Details can be found in
+%%  \cite{open-rule-bench}.
+
+%%  \smallskip
+
+\subsubsection{Interfaces to Database Management Systems}
+  We also developed tests for evaluating \emph{interfaces
+  to database management systems}, such as MySQL. However, in the end we
+  abandoned this effort for two reasons. First, our aim was to evaluate the
+  different technologies for performing rule-based inference per se.
+  Database interfaces are important, but they are
+  not inherent to the rules technology. Second, the problem of pushing
+  data to and from disk is not unique to rule systems.
+  The only issue that is truly unique is
+  the need to store and retrieve tree-structured data---facts
+  that include function symbols.\footnote{
+  %%
+  Some might argue that XML database do something similar already.
+  %%
+}
+%% 
+However, only one system, XSB, has support for storing this kind of facts,
+and even that support is implemented in a naive way.
+We also note that systems such as BigOWLIM and
+DLV$^{DB}$ \cite{dlv-db-08} (which we did not test) can deal with
+applications that do not fit in main memory.
+
+  
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "report.tex"
+%%% End: 

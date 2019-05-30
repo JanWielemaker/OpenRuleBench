@@ -1,0 +1,3174 @@
+
+\section{Results}\label{sec-results}
+
+Three systems, Yap, XSB, and Ontobroker (sometimes referred to as OB), were
+clear leaders in most of the tests with one system holding an edge in some
+tests and another in others.  DLV was also a good performer overall, and
+in some cases it did on a par or even better than the
+above systems. Since a
+short summary cannot adequately describe our results, we will present them
+in a tabular form with a brief analysis following each table.
+In these tables,
+%% \emph{size} means the total size of all base relations;
+\emph{error} means that the system gave an error during the evaluation;
+\emph{timeout} indicates that evaluation did not finish within a set time
+limit of 30 minutes. All times are given in seconds; they
+measure the total elapsed time since the start of a test till its end
+(known as \emph{walltime}).
+
+The reported times \emph{exclude} the loading time.
+We note that Ontobroker and XSB are significantly slower in loading large
+data sets
+than Yap and DLV. So, counting the loading time, XSB and
+Ontobroker fall behind DLV and Yap on DBLP and LUBM tests.
+
+
+%%\paragraph*{Large join tests}~\vspace{1mm}\\
+\subsection{Large Join Tests}
+The execution times are shown in Tables \ref{j1}, \ref{j2}, and \ref{j3} 
+(Join1), Table \ref{j4} (5*Join1)
+(Join1 and 5*Join1 test datasets are described in Table \ref{jd}),
+Table \ref{j5} (Join2), 
+Table \ref{lubm} (LUBM-derived queries), 
+Table \ref{mondial} (Mondial),
+and Table \ref{dblp} (DBLP).
+XSB, Yap, SWI, and Ontobroker contested the crown, outperforming each other on
+some tests and falling behind on others.
+DLV was sometimes close and sometimes did even better than XSB or Yap.
+Other systems were usually one or two orders of magnitude slower or could
+not run the tests at all.
+Note that Join2, Mondial, and the DBLP tests are not applicable to Jena
+and OWLIM because of the restrictions on the predicate arity in those
+systems.
+
+Interestingly, all Prolog systems, SWI, XSB, and Yap time out for query 
+{\tt a(X,Y)} on a large data set (see data1 and data2 in Table \ref{jd}) 
+in tests
+shown in Tables \ref{j1} and \ref{j4}. The likely explanation is that
+this is due to the fact that Prolog-based systems are limited to only one kind
+of a join method, indexed nested loops \cite{kifer-lewis-05}, while
+Ontobroker automatically chooses the most appropriate method from a small
+repertoire of algorithms. In this case, it uses the sort-merge join
+\cite{kifer-lewis-05}, which scales better than nested loops.
+Interestingly, in Table \ref{j1} SWI, XSB, and Yap do a little better than
+Ontobroker for queries {\tt b1(X,Y)} and {\tt b2(X,Y)} when smaller data
+sets are used, because of the initial overhead (of sorting the relations)
+associated with sort-merge joins.  For larger datasets, this overhead gets
+amortized and Ontobroker comes out on top.
+DLV scales better for {\tt a(X,Y)} than XSB and Yap, but it
+trails far behind Ontobroker.
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+     r |
+}
+\hline 
+
+%header 
+\multirow{2}{*}{system} & 
+\multicolumn{3}{c||}{a} & 
+\multicolumn{3}{c||}{b1} & 
+\multicolumn{3}{c|}{b2} 
+\\ 
+\cline{2-10} 
+&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2
+\\ 
+\hline \hline 
+
+% data area
+
+ontoBroker&
+4.089&
+28.385&
+155.510&
+0.213&
+4.806&
+38.332&
+0.019&
+0.168&
+3.479
+\\ 
+\hline
+
+xsb&
+15.906&
+timeout&
+timeout&
+0.310&
+20.699&
+timeout&
+0.034&
+0.860&
+15.772
+\\ 
+\hline
+
+yap&
+10.534&
+timeout&
+timeout&
+0.109&
+12.123&
+timeout&
+0.013&
+0.269&
+8.325
+\\ 
+\hline
+
+dlv&
+85.698&
+850.719&
+1160.265&
+7.235&
+60.873&
+290.874&
+0.677&
+9.260&
+69.704
+\\ 
+\hline
+
+jena&
+139.570&
+timeout&
+timeout&
+3.095&
+169.655&
+timeout&
+0.485&
+5.756&
+97.416
+\\ 
+\hline
+
+drools&
+error&
+error&
+error&
+25.703&
+error&
+error&
+2.406&
+41.912&
+error
+\\ 
+\hline
+
+jess&
+310.000&
+timeout&
+error&
+12.000&
+317.000&
+error&
+1.000&
+26.000&
+error
+\\ 
+\hline
+
+owlim&
+105.426&
+1521.430&
+timeout&
+2.133&
+85.361&
+550.693&
+0.142&
+5.022&
+101.633
+\\ 
+\hline
+
+iris&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+
+swi&
+10.530&
+timeout&
+timeout&
+0.100&
+10.040&
+timeout&
+0.010&
+0.180&
+14.890
+\\ 
+\hline
+\end{tabular}
+\caption{Join1, no query bindings}
+\label{j1}
+\end{table}
+
+For the tests where one of the arguments in the query is bound to a constant
+(=$1$),
+in Tables \ref{j2}, and \ref{j3}, Jess, Drools, and OWLIM are omitted, as
+they cannot take advantage of query bindings and so their times are
+comparable to Table~\ref{j1}. For these tests, the comparative results are
+essentially the same as before, with Ontobroker doing the best overall and
+DLV scaling better than XSB and Yap for queries {\tt a(1,Y)} and {\tt a(X,1)}. For the
+bound-free case in Table \ref{j2}, XSB, Yap, and SWI do surprisingly well for queries
+{\tt b1(1,Y)} and {\tt b2(1,Y)}. This might be due to the overhead of the
+Magic Sets method, which Ontobroker uses in order to take advantage of the
+bindings in the query. For larger datasets this overhead gets amortized.
+
+Most interesting, however, is the observation that, for Ontobroker, the times for the query {\tt
+  a(1,Y)} in Table~\ref{j2} and for the queries {\tt a(X,1)} and {\tt
+  b1(X,1)} in Table~\ref{j3} do not change substantially when the dataset
+size increases from 50000 (data0) to 250000 tuples (data1). 
+And the time for {\tt b2(1,Y)} 
+and {\tt b2(X,1)} even goes down significantly. All other
+systems report drastic time increases or even time out! This unexpected
+behavior is due to the fact that Ontobroker performs rule analysis
+and determines that rule \emph{unfolding} (compile-time substitution of
+rule heads by rule bodies) followed by cost-based premise reordering may be
+called for. The other systems, if they do premise reordering at all, do
+not apparently precede this step with unfolding, so
+reordering does not yield substantial benefits for them. The decrease in
+the execution time for {\tt b2} is due to a data skew (but
+Ontobroker is the only system that takes advantage of this).
+
+\begin{table}[h]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+     r |
+}
+\hline 
+
+%header 
+\multirow{2}{*}{system} & 
+\multicolumn{3}{c||}{a} & 
+\multicolumn{3}{c||}{b1} & 
+\multicolumn{3}{c|}{b2} 
+\\ 
+\cline{2-10} 
+&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2
+\\ 
+\hline \hline 
+
+% data area
+
+ontoBroker&
+0.035&
+0.038&
+0.175&
+0.013&
+0.051&
+0.149&
+0.070&
+0.012&
+0.034
+\\ 
+\hline
+
+xsb&
+0.015&
+40.156&
+timeout&
+0.001&
+0.018&
+3.073&
+0.000&
+0.000&
+0.012
+\\ 
+\hline
+
+yap&
+0.021&
+30.233&
+timeout&
+0.007&
+0.050&
+2.310&
+0.004&
+0.025&
+0.189
+\\ 
+\hline
+
+dlv&
+0.275&
+5.916&
+68.643&
+0.014&
+0.140&
+0.776&
+0.006&
+0.062&
+0.496
+\\ 
+\hline
+
+jena&
+0.492&
+332.292&
+timeout&
+0.026&
+0.349&
+17.739&
+0.013&
+0.036&
+0.247
+\\ 
+\hline
+
+iris&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+
+swi&
+0.010&
+26.160&
+timeout&
+0.000&
+0.020&
+3.120&
+0.010&
+0.000&
+0.050
+\\ 
+\hline
+\end{tabular}
+\caption{Join1 with 1st argument bound}
+\label{j2} 
+\end{table}
+
+\begin{table}[h]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+     r |
+}
+\hline 
+
+%header 
+\multirow{2}{*}{system} & 
+\multicolumn{3}{c||}{a} & 
+\multicolumn{3}{c||}{b1} & 
+\multicolumn{3}{c|}{b2} 
+\\ 
+\cline{2-10} 
+&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2
+\\ 
+\hline \hline 
+
+% data area
+
+ontoBroker&
+0.030&
+0.036&
+0.229&
+0.011&
+0.010&
+0.045&
+0.028&
+0.009&
+0.030
+\\ 
+\hline
+
+xsb&
+4.997&
+timeout&
+timeout&
+0.049&
+4.754&
+1586.839&
+0.005&
+0.092&
+6.404
+\\ 
+\hline
+
+yap&
+0.814&
+539.710&
+timeout&
+0.014&
+0.246&
+8.557&
+0.004&
+0.025&
+0.165
+\\ 
+\hline
+
+dlv&
+0.540&
+59.642&
+288.908&
+0.021&
+0.328&
+15.943&
+0.006&
+0.063&
+0.504
+\\ 
+\hline
+
+jena&
+73.849&
+timeout&
+timeout&
+1.168&
+73.834&
+timeout&
+0.331&
+1.857&
+44.197
+\\ 
+\hline
+
+iris&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+
+swi&
+4.330&
+timeout&
+timeout&
+0.040&
+6.340&
+timeout&
+0.010&
+0.110&
+10.370
+\\ 
+\hline
+\end{tabular}
+\caption{Join1 with 2nd argument bound}
+\label{j3} 
+\end{table}
+
+
+The 5*Join1 test would have been unremarkable if not for another surprise
+from Ontobroker. This test directs the systems to compute the same
+query, Join1, five times. It does so by renaming the derived predicates and
+fooling the systems into thinking that these are five different queries.
+If we now compare Tables~\ref{j1} and \ref{j4}, we see that all systems
+increased their running times by the factor of about five, but Ontobroker's
+times stay roughly the same! It turns out that, after unfolding (the same
+optimization that gave Ontobroker an edge in the Join1 tests)
+the system determines that all five queries have common subexpressions
+(4-way joins), and factors them out.
+So, for Ontobroker, Join1 and 5*Join1
+are essentially the same query.
+
+\begin{table}[h]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+    r ||
+    r |
+    r |
+     r |
+}
+\hline 
+
+%header 
+\multirow{2}{*}{system} & 
+\multicolumn{3}{c||}{a} & 
+\multicolumn{3}{c||}{b1} & 
+\multicolumn{3}{c|}{b2} 
+\\ 
+\cline{2-10} 
+&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2&
+data0&
+data1&
+data2
+\\ 
+\hline \hline 
+
+% data area
+
+ontoBroker&
+3.647&
+28.497&
+156.138&
+0.163&
+4.601&
+38.556&
+0.029&
+0.189&
+3.533
+\\ 
+\hline
+
+xsb&
+61.879&
+timeout&
+timeout&
+0.601&
+71.419&
+timeout&
+0.061&
+1.392&
+54.956
+\\ 
+\hline
+
+yap&
+52.202&
+timeout&
+timeout&
+0.522&
+61.650&
+timeout&
+0.054&
+1.246&
+39.287
+\\ 
+\hline
+
+dlv&
+418.555&
+timeout&
+timeout&
+28.313&
+292.042&
+1443.781&
+2.471&
+35.380&
+339.457
+\\ 
+\hline
+
+jena&
+734.951&
+timeout&
+timeout&
+9.682&
+867.672&
+timeout&
+1.428&
+21.542&
+486.712
+\\ 
+\hline
+
+drools&
+error&
+error&
+error&
+error&
+error&
+error&
+14.462&
+error&
+error
+\\ 
+\hline
+
+jess&
+error&
+error&
+error&
+65.000&
+error&
+error&
+6.000&
+error&
+error
+\\ 
+\hline
+
+owlim&
+688.103&
+timeout&
+timeout&
+16.279&
+590.559&
+timeout&
+0.901&
+42.844&
+810.811
+\\ 
+\hline
+
+iris&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+
+swi&
+48.060&
+timeout&
+timeout&
+0.410&
+63.050&
+timeout&
+0.040&
+1.120&
+63.140
+\\ 
+\hline
+\end{tabular}
+\caption{5*Join1, no query binding}
+\label{j4}
+\end{table}
+
+For Join2, XSB and Yap take about the same time, while SWI and Ontobroker come in
+third and fourth. SWI does worse than XSB and Yap because the latter
+take advantage of tabling and avoid repeated computation, while SWI does
+not have this option.
+A possible explanation for Ontobroker's performance in
+this test (four times slower than XSB and Yap) is that Join2 starts by producing
+large relations using the Cartesian product operation, and database
+technology,
+on which many of Ontobroker's optimizations are based, does not have a good
+strategy for Cartesian products. In this situation, the well-optimized
+tabled SLG-WAM platform gives Prolog engines an advantage.
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}{|c||r|r|}
+\hline 
+data files & domain size & base relation size 
+\\ 
+\hline \hline 
+% data area
+data0&    1000&   10000\\ 
+\hline
+data1&    1000&   50000\\ 
+\hline
+data2&    1000&  250000\\ 
+\hline
+\end{tabular}
+\caption{Join1 and 5*Join1 test datafiles}
+\label{jd}
+\end{center}
+\end{table}
+
+
+\begin{table}
+\scriptsize
+\begin{center}
+  \begin{tabular} { | c || c | c | c | c | c | c | c |c | } \hline 
+    system  & ontoBroker& xsb   & yap   & dlv    & jess    & drools& iris    & swi\\  \hline \hline 
+    time    & 11.935    & 2.021 & 2.087 & 49.540 & timeout & error & timeout & 5.500\\  \hline 
+  \end{tabular} 
+  \caption{Times for Join2}
+  \label{j5}
+\end{center}
+\end{table}
+
+
+In the LUBM tests, Drools and Jess 
+ran out of memory while loading the larger of the two data sets
+(for 50 universities this test has over six million tuples and takes more
+than 600MB of memory).
+XSB is the overall winner with Ontobroker coming close second. Yap
+is slow on Query 1, but it bests Ontobroker and sometimes XSB on
+other queries. Jena, and OWLIM do very well on queries 1 and 9, but poorly
+on Query2. DLV, on the other hand, does well overall: slightly behind OWLIM
+on queries 1 and 9, but far ahead of both Jena and OWLIM on Query 2.
+
+The better performance of XSB may be explained by the
+fact that we manually requested indexing on all arguments (recall that XSB
+does not create suitable indices without being asked), while Yap,
+Ontobroker, and others use heuristics to determine which indices to create. 
+We conjecture that these heuristics might have overlooked better alternatives.
+
+\begin{table}
+  \scriptsize
+\begin{center}
+  \begin{tabular}{ | c || r | r || r | r || r | r| } \hline 
+    query & \multicolumn{2}{c||}{Query1} & \multicolumn{2}{c||}{Query2} & \multicolumn{2}{c|}{Query9}\\
+    \hline
+    size & 10univs & 50univs & 10univs & 50univs & 10univs & 50univs \\
+    \hline \hline
+    ontobroker& 0.014& 0.024& 0.333& 2.615& 1.022& 8.493 \\  \hline
+    xsb&        0.000& 0.001& 0.142& 0.968& 0.162 & 1.124 \\  \hline
+    yap&        0.106& 0.607& 0.139& 0.938& 0.417 & 3.300 \\  \hline
+    dlv&        0.251& 3.188& 1.041& 7.388& 1.260 & 7.068 \\ \hline
+    jena&       0.017& 0.018& 5.282& 63.782& 2.390& 14.889 \\  \hline
+    owlim&      0.110& 1.050& 4.420& 195.480& 1.000& 3.130 \\  \hline
+    drools&     0.001& error& 13.537& error& 22.483 &error \\  \hline
+    jess&       0.000& error& 1.000& error& 2.000& error \\  \hline
+    swi&        0.070 & 0.399 & 362.000 & timeout & 589.000 & timeout\\ \hline
+\end{tabular}
+\end{center}
+  \caption{\small Times for LUBM tests}
+  \label{lubm} 
+\end{table}
+
+The Mondial test shows that XSB outperforms the other
+systems by an order of magnitude. Again, this is likely
+the effect of a better manual choice of indexing versus
+heuristic indexing of Yap, Ontobroker, Drools, and Jess.
+SWI's poor performance is due to the fact that it does not support
+tabling and is forced to perform repeated identical computations.
+
+\begin{table}
+\scriptsize
+\begin{center}
+  \begin{tabular} { | c || c | c | c | c | c | c | c | c | c | } \hline 
+    system & xsb   & yap   & ontobroker & jess  & dlv   & drools & cyc     & swi     & iris\\  \hline \hline 
+    time   & 0.004 & 0.037 & 0.042      & 2.000 & 0.890 & 3.476  & timeout & 118.020 & timeout\\  \hline 
+  \end{tabular} 
+  \caption{Times for Mondial} 
+  \label{mondial} 
+\end{center}
+\end{table}
+
+\begin{table}
+  \scriptsize
+  \begin{center}
+  \begin{tabular} { | c || c | c | c | c | c | c | c | c | c|} \hline 
+    system & ontobroker & xsb   & yap   & drools & dlv   &jess   & cyc     & swi   & iris\\  \hline \hline 
+    time   & 1.602      & 1.752 & 2.447 & 0.186  & 2.041 & error & timeout & 0.660 & timeout\\  \hline 
+  \end{tabular} 
+  \caption{Times for DBLP} 
+  \label{dblp} 
+  \end{center}
+\end{table}
+
+The DBLP test is a 4-way self-join of a very large relation (see
+Section~\ref{sec-methods}), which yields a small answer set.  Good
+indexing is a must in order to pass this test, and the usual suspects,
+Ontobroker, XSB, DLV, SWI, and Yap, do well.  But the true surprise is that the best
+time (by an order of magnitude!) belongs to none other than
+Drools---a system that was lagging in other tests. On close examination, it
+appears that here Drools uses the same query plan as a
+well-optimized database system would: first it selects
+the relation {\tt att} on the second argument (thus reducing the size of
+the relation ten-fold), then builds index on the join attribute, and then
+computes the join. Other systems appear to be computing the 4-way
+join of {\tt att} with itself \emph{directly}, albeit using different join
+algorithms and different indices.
+For comparison, the same query takes 18.966 seconds for MySQL if indexing
+is built on the first argument.
+
+At this point it is instructive to revisit the issue of optimization
+in order to better appreciate
+its impact on performance. The Mondial test and XSB offer a striking example.
+In this test, XSB tables some predicates in order to avoid re-computation
+and indices are used for faster access to data.
+With these optimizations, Table~\ref{mondial} shows that XSB
+finishes in just 0.004 seconds. However, if tabling is turned off, the time jumps to
+1.713 seconds, a 400-fold increase! With no indexing, the time
+jumps further to 129.89 seconds---yet another 76-fold increase.
+Altogether, these optimizations yield a better than 30000 times
+speed-up!
+
+%%\paragraph*{Datalog recursion}~\vspace{1mm}\\
+\subsection{Datalog Recursion}
+We examined the runtime for the transitive closure query {\tt tc} 
+(the results are described in Tables \ref{tc1}, \ref{tc2} and \ref{tc3}, and 
+the test datasets in Table \ref{tc-data})
+and the same generation query {\tt sg}
+(see the results in Tables \ref{sg1}, \ref{sg2} and \ref{sg3}, and the
+test datasets in Table \ref{sg-data})
+with different variable bindings: free-free,
+bound-free and free-bound.  Again, Yap, XSB, and Ontobroker did the best
+job,
+followed by OWLIM, Jena, DLV, Jess, and Drools with performance lags ranging
+from 30\% to an order of magnitude.\footnote{
+  OWLIM, Jess, and Drools are omitted for queries with argument bindings,
+  as these systems cannot benefit from such information.
+  }
+In addition, we looked at the cases when the base relation {\tt par} is
+an acyclic graph as well as when it is cyclic.
+These two sets of tests reveal one interesting phenomenon, which is yet to
+be explained: on the {\tt tc} tests, XSB is typically 2-3 times faster and
+scales better than Ontobroker, while on the {\tt sg} tests Ontobroker
+is both faster and scales better.
+We did not include SWI in these tests, since, being a pure Prolog system,
+it runs into an infinite loop for many of the tests.
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1.5cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9
+\\ 
+\hline \hline 
+
+% data area
+ontoBroker&
+6.129&
+19.145&
+29.172&
+95.970&
+49.722&
+182.633&
+156.202&
+443.891&
+277.840&
+911.730
+\\ 
+\hline
+
+xsb&
+2.725&
+7.081&
+15.322&
+38.205&
+35.036&
+88.028&
+61.042&
+148.582&
+136.213&
+323.492
+\\ 
+\hline
+
+yap&
+2.066&
+13.026&
+13.690&
+48.934&
+33.128&
+82.900&
+48.979&
+269.419&
+128.128&
+428.680
+\\ 
+\hline
+
+dlv&
+21.673&
+74.512&
+89.084&
+331.483&
+128.215&
+880.706&
+380.292&
+1521.722&
+651.966&
+timeout
+\\ 
+\hline
+
+jena&
+16.332&
+47.674&
+66.291&
+222.092&
+108.940&
+451.590&
+325.269&
+1024.108&
+584.158&
+timeout
+\\ 
+\hline
+
+drools&
+120.416&
+error&
+error&
+error&
+error&
+error&
+error&
+error&
+error&
+error
+\\ 
+\hline
+
+jess&
+55.000&
+184.000&
+242.000&
+1102.000&
+411.000&
+timeout&
+1350.000&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+
+owlim&
+8.549&
+35.717&
+42.176&
+189.332&
+73.486&
+393.178&
+603.174&
+timeout&
+1165.760&
+timeout
+\\ 
+\hline
+\end{tabular}
+\caption{Transitive closure, no query bindings}
+\label{tc1} 
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9
+\\ 
+\hline \hline 
+
+% data area
+ontoBroker&
+5.708&
+21.787&
+25.145&
+108.835&
+47.804&
+180.758&
+224.979&
+510.653&
+361.114&
+899.843
+\\ 
+\hline
+
+xsb&
+1.437&
+5.563&
+8.922&
+27.921&
+18.532&
+55.447&
+35.473&
+112.490&
+73.373&
+226.064
+\\ 
+\hline
+
+yap&
+0.722&
+5.666&
+4.327&
+19.675&
+9.026&
+31.454&
+16.945&
+106.590&
+35.259&
+169.589
+\\ 
+\hline
+
+dlv&
+17.230&
+64.031&
+74.162&
+285.374&
+109.321&
+507.360&
+362.113&
+1282.090&
+638.588&
+timeout
+\\ 
+\hline
+
+jena&
+3.884&
+11.593&
+19.694&
+60.170&
+35.383&
+122.466&
+84.581&
+239.950&
+156.934&
+479.196
+\\ 
+\hline
+\end{tabular}
+\caption{Transitive closure, 1st argument bound.}
+\label{tc2} 
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9
+\\ 
+\hline \hline 
+
+% data area
+ontoBroker&
+0.015&
+0.054&
+0.033&
+0.148&
+0.042&
+0.271&
+0.016&
+0.255&
+0.017&
+0.566
+\\ 
+\hline
+
+xsb&
+0.016&
+0.015&
+0.088&
+0.079&
+0.180&
+0.157&
+0.186&
+0.167&
+0.371&
+0.332
+\\ 
+\hline
+
+yap&
+0.036&
+0.048&
+0.243&
+0.300&
+0.575&
+0.689&
+0.572&
+0.692&
+1.270&
+1.800
+\\ 
+\hline
+
+dlv&
+0.020&
+0.062&
+0.165&
+0.414&
+0.293&
+0.840&
+0.394&
+0.902&
+0.729&
+1.837
+\\ 
+\hline
+
+jena&
+0.792&
+0.884&
+2.552&
+2.433&
+5.314&
+5.032&
+6.720&
+5.341&
+16.887&
+11.925
+\\ 
+\hline
+\end{tabular}
+\caption{Transitive closure, 2nd argument bound.}
+\label{tc3} 
+\end{table}
+
+%% tc data files
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{
+    |c|| r|r|c|
+}
+\hline 
+
+data files & domain size & par/2 size & cycles in data 
+\\ 
+\hline \hline 
+
+% data area
+data0&    1000&   50000& no\\ 
+\hline
+data1&    1000&   50000& yes\\ 
+\hline
+data2&    1000&  250000& no\\ 
+\hline
+data3&    1000&  250000& yes\\ 
+\hline
+data4&    1000&  500000& no\\ 
+\hline
+data5&    1000&  500000& yes\\ 
+\hline
+data6&    2000&  500000& no\\ 
+\hline
+data7&    2000&  500000& yes\\ 
+\hline
+data8&    2000& 1000000& no\\ 
+\hline
+data9&    2000& 1000000& yes\\ 
+\hline
+\end{tabular}
+\caption{Transitive closure test datafiles}
+\label{tc-data}
+\end{center}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9
+\\ 
+\hline \hline 
+
+% data area
+ontoBroker&
+1.499&
+1.923&
+2.691&
+3.274&
+5.234&
+5.548&
+2.863&
+6.943&
+7.224&
+10.150
+\\ 
+\hline
+
+xsb&
+2.359&
+3.408&
+10.197&
+11.905&
+42.824&
+44.487&
+1.410&
+4.671&
+9.673&
+14.342
+\\ 
+\hline
+
+yap&
+1.875&
+3.148&
+8.929&
+11.339&
+43.510&
+43.452&
+0.858&
+4.042&
+7.292&
+13.224
+\\ 
+\hline
+
+dlv&
+19.901&
+31.419&
+86.164&
+109.201&
+396.417&
+435.069&
+11.074&
+45.673&
+73.487&
+141.776
+\\ 
+\hline
+
+jena&
+21.007&
+37.692&
+85.526&
+106.461&
+387.268&
+415.376&
+12.647&
+43.570&
+78.708&
+136.261
+\\ 
+\hline
+
+drools&
+104.884&
+error&
+error&
+error&
+error&
+error&
+59.623&
+error&
+error&
+error
+\\ 
+\hline
+
+jess&
+64.000&
+error&
+324.000&
+error&
+1517.000&
+error&
+31.000&
+error&
+312.000&
+error
+\\ 
+\hline
+
+owlim&
+5.279&
+10.541&
+29.181&
+40.254&
+130.378&
+156.194&
+4.211&
+36.498&
+52.369&
+134.917
+\\ 
+\hline
+\end{tabular}
+\caption{Same generation, no query bindings.}
+\label{sg1} 
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9
+\\ 
+\hline \hline 
+
+% data area
+ontoBroker&
+0.918&
+1.720&
+1.707&
+2.772&
+4.122&
+5.166&
+0.481&
+7.197&
+4.075&
+10.094
+\\ 
+\hline
+
+xsb&
+1.338&
+3.245&
+7.954&
+11.305&
+35.823&
+42.297&
+0.045&
+4.329&
+5.514&
+13.727
+\\ 
+\hline
+
+yap&
+0.619&
+1.398&
+3.120&
+4.993&
+18.238&
+18.866&
+0.066&
+1.791&
+1.186&
+5.916
+\\ 
+\hline
+
+dlv&
+12.322&
+30.044&
+57.496&
+106.105&
+328.246&
+420.572&
+2.309&
+39.475&
+33.636&
+131.668
+\\ 
+\hline
+
+jena&
+6.827&
+15.959&
+33.615&
+54.404&
+155.512&
+191.842&
+2.007&
+14.233&
+17.116&
+59.023
+\\ 
+\hline
+\end{tabular}
+\caption{\small Same generation, 1st argument bound.}
+\label{sg2} 
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9
+\\ 
+\hline \hline 
+
+% data area
+ontoBroker&
+0.947&
+1.748&
+1.958&
+2.920&
+4.562&
+5.380&
+0.449&
+6.934&
+4.440&
+10.167
+\\ 
+\hline
+
+xsb&
+2.859&
+3.954&
+13.307&
+14.488&
+55.855&
+51.406&
+1.690&
+5.673&
+12.828&
+18.478
+\\ 
+\hline
+
+yap&
+0.845&
+1.539&
+3.779&
+5.253&
+19.178&
+19.450&
+0.380&
+2.125&
+3.309&
+6.550
+\\ 
+\hline
+
+dlv&
+14.987&
+39.339&
+71.902&
+125.865&
+402.087&
+502.053&
+3.108&
+84.025&
+53.535&
+280.852
+\\ 
+\hline
+
+jena&
+15.784&
+21.275&
+65.195&
+68.963&
+251.355&
+254.322&
+8.729&
+22.858&
+52.894&
+86.166
+\\ 
+\hline
+\end{tabular}
+\caption{Same generation, 2nd argument bound.}
+\label{sg3} 
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{
+    |c|| r|r|r|c|
+}
+\hline 
+
+data files & domain size & par/2 size & sib/2 size & cycles in data 
+\\ 
+\hline \hline 
+
+% data area
+data0&     500&    5000&    1000& no\\ 
+\hline
+data1&     500&    5000&    1000& yes\\ 
+\hline
+data2&     500&   10000&    2000& no\\ 
+\hline
+data3&     500&   10000&    2000& yes\\ 
+\hline
+data4&     500&   20000&    4000& no\\ 
+\hline
+data5&     500&   20000&    4000& yes\\ 
+\hline
+data6&    1000&    5000&    1000& no\\ 
+\hline
+data7&    1000&    5000&    1000& yes\\ 
+\hline
+data8&    1000&   10000&    2000& no\\ 
+\hline
+data9&    1000&   10000&    2000& yes\\ 
+\hline
+\end{tabular}
+\caption{Same Generation test datafiles}
+\label{sg-data}
+\end{center}
+\end{table}
+
+Yap is the best overall performer in the WordNet tests, followed by XSB
+then Ontobroker. Ontobroker does better than XSB for the \emph{meronyms},
+\emph{holonyms} and \emph{troponyms} tests. We conjecture that this is due to
+Ontobroker's cost-based optimizer, which may have found a better
+query execution plan than what we could do manually for XSB.
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline 
+system & allSameSynset& allGlosses & allDirectHypernyms & allHypernyms & allDirectHyponyms \\ \hline \hline 
+cyc& error & error & error & error & error \\ \hline
+dlv& 5.61 (7.04) & 3.15 (5.6) & 4.67 (6.58) & 33.65 (35.48) & 4.67 (6.62) \\ \hline
+drools& 33.502 & 28.933 & 109.906 & timeout & 111.765 \\ \hline
+iris& 1498.546 & 1463.559 & timeout & timeout & timeout \\ \hline
+jena& 1.570 & 1.090 & 1.350 & 7.613 & 1.340 \\ \hline
+jess& 2.730 & 1.370 & 1.960 & timeout & 1.960 \\ \hline
+ontoBroker& 0.283 & 0.198 & 0.543 & 6.888 & 0.605 \\ \hline
+owlim& 0.828 (5.05) & 0.184 (5.937) & 0.693 (5.44) & 5.713 (10.429) & 0.93 (5.579) \\ \hline
+prova& timeout & timeout & timeout & timeout & timeout \\ \hline
+swi& 0.2 & 0.15 & 0.2 & N/A & 203.86 \\ \hline
+xsb& 0.2200 & 0.1600 & 0.3800 & 1.5240 & 0.3760 \\ \hline
+yap& 0.496 & 0.224 & 0.156 & 0.244 & 0.168 \\ \hline
+\end{tabular} \caption{Computing Time for WordNet tests 1} \end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline 
+system & allSameSynset & allGlosses & allDirectHypernyms & allHypernyms & allDirectHyponyms \\ \hline \hline 
+cyc& error & error & error & error & error \\ \hline
+dlv& 1.43 & 2.45 & 1.91 & 1.83 & 1.95 \\ \hline
+drools& N/A & N/A & N/A & N/A & N/A \\ \hline
+iris& N/A & N/A & N/A & N/A & N/A \\ \hline
+jena& N/A & N/A & N/A & N/A & N/A \\ \hline
+jess& N/A & N/A & N/A & N/A & N/A \\ \hline
+ontoBroker& 19.222 & 28.637 & 23.926 & 24.163 & 24.06 \\ \hline
+owlim& 4.222 & 5.753 & 4.747 & 4.716 & 4.649 \\ \hline
+prova& N/A & N/A & N/A & N/A & N/A \\ \hline
+swi& 1.9 & 3.12 & 2.49 & N/A & 2.42 \\ \hline
+xsb& 0.8080 & 1.4600 & 1.0400 & 1.0370 & 1.0410 \\ \hline
+yap& 1.44 & 2.46 & 1.912 & 2.02 & 2.06 \\ \hline
+\end{tabular} \caption{Loading Time for WordNet tests 1} \end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline 
+system & allHyponyms & allDirectMeronyms & allMeronyms & allDirectHolonyms & allHolonyms \\ \hline \hline 
+cyc& error & error & error & error & error \\ \hline
+dlv& 35.92 (37.9) & 1.86 (3.44) & 7.46 (9.11) & 1.46 (3.15) & 7.2 (8.88) \\ \hline
+drools& timeout & 9.969 & timeout & 12.305 & timeout \\ \hline
+iris& timeout & 1692.542 & timeout & 1685.602 & timeout \\ \hline
+jena& 14.291 & 0.830 & 2.023 & 0.770 & 2.234 \\ \hline
+jess& timeout & 0.510 & 4.060 & 0.520 & 4.050 \\ \hline
+ontoBroker& 6.611 & 0.086 & 1.074 & 0.923 & 0.964 \\ \hline
+owlim& 5.164 (9.987) & 0.008 (4.343) & 1.158 (5.373) & 0.247 (4.413) & 1.485 (5.465) \\ \hline
+prova& timeout & timeout & timeout & timeout & timeout \\ \hline
+swi& N/A & 14.44 & N/A & 0.09 & N/A \\ \hline
+xsb& 1.8680 & 0.1440 & 0.6880 & 0.1240 & 0.6120 \\ \hline
+yap& 0.236 & 0.148 & 0.216 & 0.164 & 0.224 \\ \hline
+\end{tabular} \caption{Computing Time for WordNet tests 2} \end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline 
+system & allHyponyms & allDirectMeronyms & allMeronyms & allDirectHolonyms & allHolonyms \\ \hline \hline 
+cyc& error & error & error & error & error \\ \hline
+dlv& 1.98 & 1.58 & 1.65 & 1.69 & 1.68 \\ \hline
+drools& N/A & N/A & N/A & N/A & N/A \\ \hline
+iris& N/A & N/A & N/A & N/A & N/A \\ \hline
+jena& N/A & N/A & N/A & N/A & N/A \\ \hline
+jess& N/A & N/A & N/A & N/A & N/A \\ \hline
+ontoBroker& 24.166 & 20.319 & 19.914 & 20.231 & 19.942 \\ \hline
+owlim& 4.823 & 4.335 & 4.215 & 4.166 & 3.98 \\ \hline
+prova& N/A & N/A & N/A & N/A & N/A \\ \hline
+swi& N/A & 2.02 & N/A & 1.98 & N/A \\ \hline
+xsb& 1.0130 & 0.8530 & 0.8320 & 0.8410 & 0.8330 \\ \hline
+yap& 2.072 & 1.516 & 1.548 & 1.54 & 1.604 \\ \hline
+\end{tabular} \caption{Loading Time for WordNet tests 2} \end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline 
+system & allDirectTroponyms & allTroponyms & allDirectAdjectiveClusters & allAdjectiveClusters & allAntonyms \\ \hline \hline 
+cyc& error & error & error & error & error \\ \hline
+dlv& 1.18 (2.7) & 1.39 (2.86) & 1.75 (3.63) & 10.35 (11.97) & 1.41 (2.89) \\ \hline
+drools& 0.816 & 0.911 & 7.636 & 9.187 & 2.368 \\ \hline
+iris& 1476.519 & timeout & 1852.489 & timeout & 1640.491 \\ \hline
+jena& 0.550 & 0.059 & 0.800 & 2.892 & 1.060 \\ \hline
+jess& 0.079 & 0.094 & 0.053 & 6.510 & 0.290 \\ \hline
+ontoBroker& 0.031 & 0.042 & 0.267 & 1.23 & 0.206 \\ \hline
+owlim& -0.017 (4.14) & 0.123 (4.102) & 0.857 (5.043) & 1.264 (5.731) & 0.284 (4.32) \\ \hline
+prova& timeout & timeout & timeout & timeout & timeout \\ \hline
+swi& 0.08 & N/A & 0.1 & N/A & 0.1 \\ \hline
+xsb& 0.0680 & 0.3400 & 0.1680 & 0.7440 & 0.1240 \\ \hline
+yap& 0.152 & 0.216 & 0.128 & 0.176 & 0.356 \\ \hline
+\end{tabular} \caption{Computing Time for WordNet tests 3} \end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline 
+system & allDirectTroponyms & allTroponyms & allDirectAdjectiveClusters & allAdjectiveClusters & allAntonyms \\ \hline \hline 
+cyc& error & error & error & error & error \\ \hline
+dlv& 1.52 & 1.47 & 1.88 & 1.62 & 1.48 \\ \hline
+drools& N/A & N/A & N/A & N/A & N/A \\ \hline
+iris& N/A & N/A & N/A & N/A & N/A \\ \hline
+jena& N/A & N/A & N/A & N/A & N/A \\ \hline
+jess& N/A & N/A & N/A & N/A & N/A \\ \hline
+ontoBroker& 19.28 & 20.103 & 21.005 & 21.875 & 20.266 \\ \hline
+owlim& 4.157 & 3.979 & 4.186 & 4.467 & 4.036 \\ \hline
+prova& N/A & N/A & N/A & N/A & N/A \\ \hline
+swi& 1.96 & N/A & 2.08 & N/A & 1.92 \\ \hline
+xsb& 0.8040 & 0.8170 & 0.8880 & 0.8810 & 0.8130 \\ \hline
+yap& 1.516 & 1.5 & 1.604 & 1.664 & 1.564 \\ \hline
+\end{tabular} \caption{Loading Time for WordNet tests 3} \end{table}
+
+For the Wine ontology, XSB is a notch ahead of Ontobroker.
+Yap takes twice the time, but is far ahead of the rest.
+However, both XSB and Yap run out of memory under
+their default settings. Special optimizations (subsumptive and batched
+tabling) and some reordering of rule
+premises are required in order for these systems to pass the test.
+Ontobroker's all-around good performance (with no need for manual intervention) is likely due to its 
+premise-reordering heuristic and its parallel engine, which yields
+a 20\% speedup.
+
+\begin{table} 
+  \scriptsize
+  \begin{tabular} { | c || c | c | c | c | c | c | c | c | } \hline 
+    System& ontobroker   & xsb  & yap   & dlv    & jess & owlim & jena  & drools \\  \hline \hline 
+    time  & 5.23         & 4.47 & 12.05 & 21.067 & 140  & error & error & error \\  \hline 
+  \end{tabular} 
+  \caption{The Wine ontology test.} 
+  \label{wine} 
+\end{table}
+
+%%\paragraph*{Default negation}~\vspace{1mm}\\
+\subsection{Default Negation}
+One can see from Table~\ref{strat} that for stratified rule sets
+(whose corresponding test datasets are described in Table \ref{strat-data}),
+Yap works best, followed by XSB then Ontobroker and DLV in different orders,
+depending on the test. Yap slips behind Ontobroker on the modified same
+generation test with a large dataset. The table indicates that all systems
+have scalability problems in one case or another: Ontobroker might
+time-out, XSB and DLV might take comparatively too long to execute the second
+query, while Yap takes more than 10 times longer when going from 6000
+to 24000 facts in case of the modified same generation test (the
+Ontobroker's test
+shows that such a large jump is not inevitable).
+
+Drools and Jess do well for the stratified win-non-win test on
+smaller datasets, but Drools has a problem with larger sets.
+Both fail for the modified same generation test.
+We did not include SWI, since it runs indefinitely for most of the tests.
+Again, this is due to the lack of support for tabling.
+
+
+\begin{table}[H]
+\scriptsize
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r ||
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+\multirow{2}{*}{system} & 
+\multicolumn{5}{c||}{win-non-win} & 
+\multicolumn{5}{c|}{same generation} 
+\\ 
+\cline{2-11}
+& 
+data0& 
+data1& 
+data2& 
+data3& 
+data4&
+data0&
+data1&
+data2&
+data3&
+data4
+\\ 
+\hline \hline 
+
+% data area
+
+ontoBroker&
+1.327&
+3.175&
+9.988&
+17.482&
+timeout&
+14.883&
+24.963&
+timeout&
+51.957&
+timeout
+\\ 
+\hline
+
+xsb&
+0.231&
+0.470&
+1.218&
+2.475&
+5.081&
+7.265&
+24.215&
+90.928&
+10.947&
+30.052
+\\ 
+\hline
+
+yap&
+0.103&
+0.239&
+0.654&
+1.401&
+2.866&
+3.339&
+11.673&
+44.605&
+4.689&
+13.866
+\\ 
+\hline
+
+dlv&
+0.674&
+1.406&
+3.558&
+7.232&
+14.917&
+37.116&
+118.545&
+447.397&
+62.552&
+165.182
+\\ 
+\hline
+
+jess&
+1.000&
+1.000&
+3.000&
+7.000&
+15.000&
+error&
+error&
+error&
+error&
+error
+\\ 
+\hline
+
+drools&
+1.288&
+2.333&
+7.466&
+14.331&
+error&
+error&
+error&
+error&
+error&
+error
+\\ 
+\hline
+
+%swi& 0.080& 0.210& 0.630& 1.400& 2.580& error& error& error& error& error \\ \hline % Please do not include the SWI times in the results, as the computed models are wrong
+
+prova&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+\end{tabular}
+\caption{Locally- and predicate-stratified negation.}
+\label{strat} 
+\end{table}
+
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{   |c|| r |}
+\hline
+data files & upper bound\\ 
+\hline \hline 
+data0&   50000\\ 
+\hline
+data1&  100000\\ 
+\hline
+data2&  250000\\ 
+\hline
+data3&  500000\\ 
+\hline
+data4& 1000000\\ 
+\hline
+\end{tabular}
+\caption{Win-non-win test datafiles}
+\label{strat-data}
+\end{center}
+\end{table}
+
+Yap does not support rule sets that are not stratified locally, so it is
+not included in Table~\ref{nonstrat} 
+(the datasets used in the tests are described in Table
+\ref{nonstrat-data}). The tests show that XSB is
+significantly faster and scales better than the other two systems, while
+DLV does better than Ontobroker.
+We should note that DLV and
+Ontobroker are both bottom-up systems, and they use similar algorithms for
+the well-founded negation, based on the alternating fixpoint
+computation \cite{gelder-alternating-93}. In contrast, XSB is a top-down system, and its algorithm for
+the well-founded negation is radically different: it is based on
+SLG-resolution, and this might account for the difference in
+performance.
+
+\begin{table}[H]
+\scriptsize
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r ||
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+\multirow{2}{*}{system} & 
+\multicolumn{5}{c||}{win-non-win} & 
+\multicolumn{5}{c|}{magic set} 
+\\ 
+\cline{2-11}
+& 
+data0& 
+data1& 
+data2& 
+data3& 
+data4&
+data0&
+data1&
+data2&
+data3&
+data4
+\\ 
+\hline \hline 
+
+% data area
+
+ontoBroker&
+0.419&
+1.224&
+3.754&
+8.226&
+17.237&
+0.236&
+1.426&
+8.409&
+3.236&
+21.502
+\\ 
+\hline
+
+xsb&
+0.339&
+0.698&
+1.416&
+2.857&
+5.647&
+1.381&
+1.476&
+1.663&
+error&
+error
+\\ 
+\hline
+
+dlv&
+0.348&
+0.753&
+1.892&
+3.995&
+8.223&
+0.084&
+0.386&
+2.041&
+0.963&
+5.009
+\\ 
+\hline
+\end{tabular}
+\caption{Times for rule sets that are not locally stratified.}
+\label{nonstrat} 
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{   |c|| r | r|}
+\hline
+data files & domain size & h/2 and b/2 relation size\\ 
+\hline \hline 
+
+data0&    1000&   10000\\ 
+\hline
+data1&    1000&   50000\\ 
+\hline
+data2&    1000&  250000\\ 
+\hline
+data3&    5000&  100000\\ 
+\hline
+data4&    5000&  500000\\ 
+\hline
+\end{tabular}
+\caption{Magic Sets transformation test datafiles}
+\label{nonstrat-data}
+\end{center}
+\end{table}
+
+\subsection{Tests Involving Function Symbols and Database Updates}
+\label{sec-funsym-tests}
+
+For the 16 puzzle problem, DLV moved to the first place, followed by Yap, SWI
+and XSB.
+DLV was more than three times faster than Yap, about ten times faster than SWI,
+ and twenty times faster than XSB
+when the limit on the number of steps in the game is 20 or less.
+When the limit is 22 steps,
+DLV is still about ten times faster than SWI and XSB, and slightly
+faster than Yap. 
+We believe that this is due to a different
+algorithm used by DLV:
+this test was rewritten for DLV so it could take advantage of its answer-set
+programming capabilities.
+In case of Ontobroker, although it can express all the rule sets,
+these tests favor top-down processing for which Ontobroker is ill-suited;
+it runs out of memory and is not shown in the tables.
+
+Yap is the best performer in the N-Queens test. XSB takes almost twice the time,
+but is still far ahead of SWI, DLV and Prova.
+The reason behind the better performance of Yap and XSB compared to
+DLV might be that the former uses
+heuristic search, while DLV uses
+answer-set programming. In this particular test, answer-set programming
+results in a brute-force search
+through all possible configurations.
+
+The BitRev test does not use function symbols, but it requires databases
+updates. Yap performed best followed by XSB and then by SWI and Jess.
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+14&
+16&
+18&
+20&
+22
+\\ 
+\hline \hline 
+
+% data area
+xsb&
+5.307&
+9.115&
+17.646&
+30.498&
+66.530
+\\ 
+\hline
+
+yap&
+0.769&
+1.428&
+2.602&
+4.513&
+9.816
+\\ 
+\hline
+
+ontoBroker&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+
+dlv&
+0.209&
+0.304&
+0.507&
+1.607&
+7.468
+\\ 
+\hline
+
+swi&
+3.330&
+5.710&
+10.990&
+18.770&
+42.150
+\\ 
+\hline
+\end{tabular}
+\caption{Times for 16 Puzzle}
+\label{puzzle}
+\end{center}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+8&
+10&
+12&
+14&
+16
+\\ 
+\hline \hline 
+
+% data area
+xsb&
+0.005&
+0.135&
+3.822&
+147.430&
+timeout
+\\ 
+\hline
+
+yap&
+0.002&
+0.054&
+1.507&
+58.152&
+timeout
+\\ 
+\hline
+
+dlv&
+0.093&
+1.301&
+33.225&
+1120.251&
+timeout
+\\ 
+\hline
+
+prova&
+timeout&
+timeout&
+timeout&
+timeout&
+timeout
+\\ 
+\hline
+
+swi&
+0.030&
+0.840&
+26.520&
+1062.650&
+error
+\\ 
+\hline
+\end{tabular}
+\caption{Times for N-Queens}
+\label{queens}
+\end{center}
+\end{table}
+
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system&
+16&
+17&
+18&
+19&
+20
+\\ 
+\hline \hline 
+
+% data area
+xsb&
+6.812&
+14.903&
+33.949&
+75.328&
+error
+\\ 
+\hline
+
+yap&
+1.506&
+4.383&
+17.032&
+54.893&
+141.161
+\\ 
+\hline
+
+jess&
+18.000&
+37.000&
+78.000&
+163.000&
+error
+\\ 
+\hline
+
+swi&
+9.460&
+error&
+error&
+error&
+error
+\\ 
+\hline
+\end{tabular}
+\caption{Times for BitRev}
+\label{bitrev}
+\end{center}
+\end{table}
+
+
+%%\paragraph*{Indexing tests} ~\vspace{1mm}\\
+\subsection{Dynamic Indexing}
+For dynamic indexing (see Tables \ref{mm-insert}, \ref{mm-select},
+\ref{mm-delete}, and \ref{mm-data}), 
+Yap and SWI are the best performers, followed by Jena,
+DLV, OWLIM, and then Drools, Jess, Ontobroker in another batch.
+Prova failed to retrieve and delete all inserted
+facts. The default indexing of XSB (hash index on the first argument) 
+was the worst choice for inserting and deleting data with the
+pattern ${\tt p(1, i)}$. This
+caused the creation of an overflow chain, and each time a new
+fact was inserted, the entire chain had to be traversed.
+DLV also has hash indexing 
+on the first argument, but its performance was good for the same pattern.
+The reason for this difference is the Prolog semantics used by XSB, since
+Prolog's \emph{assert} puts the newly inserted facts at the end of the fact
+list (this is the reason for traversing the entire overflow chain).
+If we used \emph{asserta} instead, the result would have been comparable to
+DLV. 
+
+\begin{table}[H]
+\tiny
+\hspace*{-3.3cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system
+&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9&
+data10&
+data11&
+data12&
+data13&
+data14\\ 
+\hline \hline 
+
+% data area
+
+dlv&
+0.221&
+0.219&
+0.211&
+0.440&
+0.433&
+0.429&
+1.125&
+1.102&
+1.109&
+2.272&
+2.218&
+2.238&
+4.629&
+4.526&
+4.590\\ 
+\hline
+
+drools&
+0.611&
+0.184&
+0.184&
+1.209&
+0.650&
+0.694&
+3.203&
+2.822&
+2.501&
+7.861&
+7.320&
+6.063&
+16.108&
+13.303&
+13.033\\ 
+\hline
+
+jena&
+0.415&
+0.202&
+0.136&
+0.228&
+0.274&
+0.408&
+0.896&
+1.209&
+1.204&
+2.281&
+1.772&
+3.053&
+4.701&
+4.995&
+5.843\\ 
+\hline
+
+jess&
+1.000&
+1.000&
+2.000&
+2.000&
+1.000&
+2.000&
+4.000&
+4.000&
+4.000&
+9.000&
+10.000&
+10.000&
+20.000&
+20.000&
+19.000\\ 
+\hline
+
+ontobroker&
+1.015&
+1.009&
+0.998&
+1.565&
+1.557&
+1.540&
+3.837&
+3.703&
+3.738&
+8.551&
+8.929&
+7.201&
+18.239&
+18.896&
+16.760\\ 
+\hline
+
+owlim&
+0.712&
+0.703&
+0.726&
+0.894&
+0.852&
+0.827&
+1.296&
+1.298&
+1.358&
+1.914&
+2.229&
+2.319&
+3.951&
+4.006&
+3.904\\ 
+\hline
+
+prova&
+2.343&
+2.313&
+2.297&
+4.484&
+4.594&
+4.344&
+10.969&
+10.922&
+10.985&
+21.703&
+22.031&
+22.015&
+48.234&
+48.938&
+47.877\\ 
+\hline
+
+xsb&
+6.208&
+0.232&
+0.238&
+370.058&
+0.491&
+0.476&
+491.984&
+1.222&
+1.210&
+timeout&
+2.476&
+2.471&
+timeout&
+22.253&
+0.442\\ 
+\hline
+
+yap&
+0.044&
+0.045&
+0.044&
+0.064&
+0.059&
+0.062&
+0.162&
+0.172&
+0.164&
+0.308&
+0.353&
+0.324&
+0.733&
+0.708&
+0.786\\ 
+\hline
+
+swi&
+0.050&
+0.050&
+0.020&
+0.070&
+0.080&
+0.040&
+0.260&
+0.200&
+0.210&
+error&
+0.440&
+0.440&
+0.770&
+0.780&
+0.880\\ 
+\hline
+\end{tabular}
+\caption{Times for insertion}
+\label{mm-insert}
+\end{table}
+
+
+\begin{table}[H]
+\scriptsize\hspace*{-3.3cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system
+&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9&
+data10&
+data11&
+data12&
+data13&
+data14\\ 
+\hline \hline 
+
+% data area
+
+dlv&
+0.141&
+0.119&
+0.138&
+0.305&
+0.272&
+0.293&
+0.831&
+0.710&
+0.720&
+1.924&
+1.610&
+1.554&
+3.671&
+3.325&
+3.229\\ 
+\hline
+
+drools&
+0.246&
+0.154&
+0.149&
+0.304&
+0.327&
+0.328&
+0.835&
+0.791&
+0.806&
+1.714&
+1.710&
+1.733&
+3.611&
+3.544&
+3.600\\ 
+\hline
+
+jena&
+3.541&
+0.001&
+0.000&
+5.760&
+0.001&
+0.000&
+14.550&
+0.001&
+0.000&
+28.164&
+0.000&
+0.000&
+57.927&
+0.000&
+0.000\\ 
+\hline
+
+jess&
+1.000&
+1.000&
+0.000&
+1.000&
+1.000&
+0.000&
+2.000&
+1.000&
+2.000&
+2.000&
+2.000&
+2.000&
+4.000&
+5.000&
+6.000\\ 
+\hline
+
+ontobroker&
+0.319&
+0.326&
+0.347&
+0.297&
+0.299&
+0.329&
+0.294&
+0.297&
+0.330&
+0.323&
+0.295&
+0.294&
+0.312&
+0.296&
+0.340\\ 
+\hline
+
+owlim&
+0.124&
+0.128&
+0.131&
+0.139&
+0.154&
+0.219&
+0.213&
+0.213&
+0.178&
+0.941&
+0.339&
+0.321&
+1.267&
+1.056&
+1.252\\ 
+\hline
+
+xsb&
+0.002&
+0.002&
+0.002&
+0.004&
+0.004&
+0.004&
+0.010&
+0.010&
+0.010&
+timeout&
+0.020&
+0.019&
+timeout&
+0.091&
+0.039\\ 
+\hline
+
+yap&
+0.007&
+0.006&
+0.007&
+0.017&
+0.016&
+0.016&
+0.040&
+0.039&
+0.039&
+0.082&
+0.083&
+0.082&
+0.160&
+0.156&
+0.155\\ 
+\hline
+
+swi&
+0.000&
+0.000&
+0.000&
+0.010&
+0.000&
+0.010&
+0.030&
+0.030&
+0.030&
+error&
+0.080&
+0.080&
+0.160&
+0.180&
+0.160\\ 
+\hline
+\end{tabular}
+\caption{Times for querying}
+\label{mm-select}
+\end{table}
+
+
+\begin{table}[H]
+\tiny\hspace*{-3.3cm}
+\begin{tabular}
+% column definition
+{
+    | c ||
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+    r |
+}
+\hline 
+
+%header 
+system
+&
+data0&
+data1&
+data2&
+data3&
+data4&
+data5&
+data6&
+data7&
+data8&
+data9&
+data10&
+data11&
+data12&
+data13&
+data14\\ 
+\hline \hline 
+
+% data area
+
+drools&
+0.829&
+0.596&
+0.804&
+1.180&
+1.613&
+1.609&
+4.098&
+4.241&
+4.235&
+6.953&
+8.133&
+6.844&
+14.642&
+14.206&
+14.543\\ 
+\hline
+
+jena&
+0.294&
+0.183&
+0.271&
+0.270&
+0.455&
+0.494&
+0.661&
+1.633&
+1.509&
+2.379&
+2.477&
+2.340&
+5.332&
+5.806&
+6.906\\ 
+\hline
+
+jess&
+1.000&
+1.000&
+1.000&
+2.000&
+2.000&
+3.000&
+4.000&
+5.000&
+4.000&
+8.000&
+8.000&
+9.000&
+16.000&
+16.000&
+17.000\\ 
+\hline
+
+ontobroker&
+0.570&
+0.558&
+0.556&
+1.174&
+1.201&
+1.149&
+2.956&
+3.008&
+2.999&
+5.198&
+5.775&
+5.650&
+12.626&
+11.863&
+12.288\\ 
+\hline
+
+owlim&
+0.096&
+0.100&
+0.112&
+0.133&
+0.123&
+0.120&
+0.286&
+0.155&
+0.274&
+0.304&
+0.410&
+0.448&
+1.121&
+0.477&
+0.538\\ 
+\hline
+
+prova&
+timeout&
+8.453&
+8.437&
+timeout&
+27.610&
+27.578&
+timeout&
+152.953&
+152.453&
+timeout&
+642.062&
+638.485&
+timeout&
+timeout&
+timeout\\ 
+\hline
+
+xsb&
+1641.781&
+0.196&
+0.195&
+timeout&
+0.388&
+0.390&
+timeout&
+0.977&
+0.971&
+timeout&
+2.160&
+2.167&
+timeout&
+15.418&
+15.218\\ 
+\hline
+
+yap&
+0.029&
+0.024&
+0.024&
+0.069&
+0.057&
+0.057&
+0.162&
+0.132&
+0.132&
+0.442&
+0.360&
+0.363&
+0.944&
+0.782&
+0.784\\ 
+\hline
+
+swi&
+error&
+0.040&
+0.040&
+error&
+0.080&
+0.090&
+error&
+0.200&
+0.210&
+error&
+0.410&
+0.380&
+error&
+0.760&
+0.760\\ 
+\hline
+\end{tabular}
+\caption{Times for deletion}
+\label{mm-delete}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{|c|| r|c|}
+\hline 
+
+data files & upper bound & pattern 
+\\ 
+\hline \hline 
+
+% data area
+data0&
+50000&
+(1,i)\\ 
+\hline
+data1&
+50000&
+(i,1)\\ 
+\hline
+data2&
+50000&
+(i,i)\\ 
+\hline
+data3&
+100000&
+(1,i)\\ 
+\hline
+data4&
+100000&
+(i,1)\\ 
+\hline
+data5&
+100000&
+(i,i)\\ 
+\hline
+data6&
+250000&
+(1,i)\\ 
+\hline
+data7&
+250000&
+(i,1)\\ 
+\hline
+data8&
+250000&
+(i,i)\\ 
+\hline
+data9&
+500000&
+(1,i)\\ 
+\hline
+data10&
+500000&
+(i,1)\\ 
+\hline
+data11&
+500000&
+(i,i)\\ 
+\hline
+data12&
+1000000&
+(1,i)\\ 
+\hline
+data13&
+1000000&
+(i,1)\\ 
+\hline
+data14&
+1000000&
+(i,i)\\ 
+\hline
+\end{tabular}
+\caption{Data files for testing dynamic indexing}
+\label{mm-data}
+\end{center}
+\end{table}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "report.tex"
+%%% End: 

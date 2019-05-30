@@ -1,0 +1,15 @@
+../data/ms_d1000_relsize10000_ontoBroker.ontoBroker
+computing cputime: 0.049
+computing walltime: 0.049
+../data/ms_d1000_relsize50000_ontoBroker.ontoBroker
+computing cputime: 0.172
+computing walltime: 0.172
+../data/ms_d1000_relsize250000_ontoBroker.ontoBroker
+computing cputime: 0.678
+computing walltime: 0.678
+../data/ms_d5000_relsize100000_ontoBroker.ontoBroker
+computing cputime: 0.177
+computing walltime: 0.177
+../data/ms_d5000_relsize500000_ontoBroker.ontoBroker
+computing cputime: 0.858
+computing walltime: 0.858

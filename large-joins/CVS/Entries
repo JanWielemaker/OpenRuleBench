@@ -1,0 +1,20 @@
+/.cvsignore/1.1/Wed Nov 19 09:16:05 2008//
+/makefile/1.4/Mon Apr  6 16:02:09 2009//
+/readme.txt/1.2/Mon Apr  6 16:02:09 2009//
+/remarks.tex/1.2/Mon Apr  6 16:02:09 2009//
+/result_collect.py/1.9/Fri Mar 11 00:56:37 2011//
+/result_large_joins.tex/1.30/Mon Mar 14 18:30:07 2011//
+/test.sh/1.2/Mon Apr  6 16:02:09 2009//
+D/cyc////
+D/data////
+D/dlv////
+D/drools////
+D/iris////
+D/jena////
+D/jess////
+D/ontoBroker////
+D/owlim////
+D/prova////
+D/swi////
+D/xsb////
+D/yap////

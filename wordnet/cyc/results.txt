@@ -1,0 +1,75 @@
+allSameSynset
+loading time:
+error
+computing time:
+error
+allGlosses
+loading time:
+error
+computing time:
+error
+allDirectHypernyms
+loading time:
+error
+computing time:
+error
+allHypernyms
+loading time:
+error
+computing time:
+error
+allDirectHyponyms
+loading time:
+error
+computing time:
+error
+allHyponyms
+loading time:
+error
+computing time:
+error
+allDirectMeronyms
+loading time:
+error
+computing time:
+error
+allMeronyms
+loading time:
+error
+computing time:
+error
+allDirectHolonyms
+loading time:
+error
+computing time:
+error
+allHolonyms
+loading time:
+error
+computing time:
+error
+allDirectTroponyms
+loading time:
+error
+computing time:
+error
+allTroponyms
+loading time:
+error
+computing time:
+error
+allDirectAdjectiveClusters
+loading time:
+error
+computing time:
+error
+allAdjectiveClusters
+loading time:
+error
+computing time:
+error
+allAntonyms
+loading time:
+error
+computing time:
+error

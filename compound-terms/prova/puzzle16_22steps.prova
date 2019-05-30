@@ -1,0 +1,83 @@
+:-eval(consult("utils.prova")).
+
+initial([poz(3,3,0), poz(3,1,1), poz(3,4,2), poz(2,3,3), poz(1,2,4), poz(4,2,5), poz(4,4,6), poz(3,2,7),  poz(1,3,8), poz(2,1,9), poz(2,2,10), poz(2,4,11), poz(1,1,12), poz(1,4,13), poz(4,1,14), poz(4,3,15)]).
+
+final([poz(1,1,0), poz(1,2,1), poz(1,3,2), poz(1,4,3), poz(2,1,4), poz(2,2,5), poz(2,3,6), poz(2,4,7), poz(3,1,8), poz(3,2,9), poz(3,3,10), poz(3,4,11), poz(4,1,12), poz(4,2,13), poz(4,3,14), poz(4,4,15)]).
+
+% find the position of tile_0
+find0([poz(X,Y,0)|_L],X,Y).
+find0([poz(_,_,Tile)|L],X,Y) :- Tile <> 0, find0(L,X,Y).
+
+% find the tile at (X,Y)
+findTile(X,Y,[poz(X,Y,Tile)|_L],Tile).
+findTile(X,Y,[_|L],Tile) :- findTile(X,Y,L,Tile).
+
+% remove a tile from list 
+remove(X,[X|T],T).
+remove(X,[Y|T],[Y|T1]) :- remove(X,T,T1).
+
+% equal(L1, L2) tests the equality 
+equal([],_).
+equal([H|T],L) :- member(H,L), equal(T,L).
+
+member(X,[X|_]).
+member(X,[_|L]) :- member(X,L).
+
+right(L,N) :- find0(L,X,Y), Y < 4, Y1=Y + 1, findTile(X,Y1,L,Tile),
+	remove(poz(X,Y,0),L,L1), remove(poz(X,Y1,Tile),L1,L2),
+	N=[poz(X,Y,Tile),poz(X,Y1,0)|L2].
+
+left(L,N) :- find0(L,X,Y), Y > 1, Y1=Y - 1, findTile(X,Y1,L,Tile),
+	remove(poz(X,Y,0),L,L1), remove(poz(X,Y1,Tile),L1,L2),
+	N=[poz(X,Y,Tile),poz(X,Y1,0)|L2].
+
+up(L,N) :- find0(L,X,Y), X < 4, X1=X + 1, findTile(X1,Y,L,Tile),
+	remove(poz(X,Y,0),L,L1), remove(poz(X1,Y,Tile),L1,L2),
+	N=[poz(X,Y,Tile),poz(X1,Y,0)|L2].
+
+down(L,N) :- find0(L,X,Y), X > 1, X1=X - 1, findTile(X1,Y,L,Tile),
+	remove(poz(X,Y,0),L,L1), remove(poz(X1,Y,Tile),L1,L2),
+	N=[poz(X,Y,Tile),poz(X1,Y,0)|L2].
+
+move(L,N) :- right(L,N).
+move(L,N) :- left(L,N).
+move(L,N) :- up(L,N).
+move(L,N) :- down(L,N).
+
+memberList(L,[H|_]) :- equal(L,H).
+memberList(L,[_|T]) :- memberList(L,T).
+
+done(C) :-
+  %println([aa]),
+  WT0=System.currentTimeMillis(),
+  initial(L),
+  ffind(),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['computing cputime: n/a']),println(['computing walltime: ',WT]).
+
+ffind():-
+  find(L,[L],0,C).
+ffind():-
+  1=1.
+     
+find(L,_Seen,Step,C) :- 
+     final(F), 
+     Step < C,
+     equal(L,F), 
+     writeln('Final:'),writeln(L),
+     writeln('Finished').
+
+find(L,Seen,Step,C) :- 
+     Step < C, 
+     move(L,N),
+     not (memberList(N, Seen)),
+     Step1=Step + 1,
+     find(N,[N|Seen],Step1,C).
+
+%:-eval(done(14)).
+%:-eval(done(16)).
+%:-eval(done(18)).
+%:-eval(done(20)).
+:-eval(done(22)).
+

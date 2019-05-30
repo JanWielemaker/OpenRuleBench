@@ -1,0 +1,15 @@
+length: 16
+computing cputime: 2.484
+computing walltime: 2.525
+length: 17
+computing cputime: 7.24
+computing walltime: 7.325
+length: 18
+computing cputime: 19.281
+computing walltime: 19.433
+length: 19
+computing cputime: 45.402
+computing walltime: 45.653
+length: 20
+computing cputime: 106.706
+computing walltime: 107.135

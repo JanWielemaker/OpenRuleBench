@@ -1,0 +1,234 @@
+package tests;
+
+import tests.JOIN.DataClass;
+
+// copy 1
+rule "ruleForC1p1"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p1", first == x, second == y)
+    then
+	insert(new DataClass("c1p1", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p1"
+    when
+        c1p1 : DataClass(name == "c1p1", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p1", first == x, second == y)
+    then
+	insert(new DataClass("b1p1", c1p1.getFirst(), c2.getSecond()));
+end
+
+rule "ruleForB2p1"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p1", first == x, second == y)
+    then
+	insert(new DataClass("b2p1", c3.getFirst(), c4.getSecond()));
+end
+
+rule "ruleForAp1"
+    when
+        b1p1 : DataClass(name == "b1p1", x : first, z : second)
+	b2p1 : DataClass(name == "b2p1", first == z, y : second)
+	not DataClass(name == "ap1", first == x, second == y)
+    then
+	insert(new DataClass("ap1", b1p1.getFirst(), b2p1.getSecond()));
+end
+
+// copy 2
+rule "ruleForC1p2"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p2", first == x, second == y)
+    then
+	insert(new DataClass("c1p2", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p2"
+    when
+        c1p2 : DataClass(name == "c1p2", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p2", first == x, second == y)
+    then
+	insert(new DataClass("b1p2", c1p2.getFirst(), c2.getSecond()));
+end
+
+rule "ruleForB2p2"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p2", first == x, second == y)
+    then
+	insert(new DataClass("b2p2", c3.getFirst(), c4.getSecond()));
+end
+
+rule "ruleForAp2"
+    when
+        b1p2 : DataClass(name == "b1p2", x : first, z : second)
+	b2p2 : DataClass(name == "b2p2", first == z, y : second)
+	not DataClass(name == "ap2", first == x, second == y)
+    then
+	insert(new DataClass("ap2", b1p2.getFirst(), b2p2.getSecond()));
+end
+
+// copy 3
+rule "ruleForC1p3"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p3", first == x, second == y)
+    then
+	insert(new DataClass("c1p3", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p3"
+    when
+        c1p3 : DataClass(name == "c1p3", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p3", first == x, second == y)
+    then
+	insert(new DataClass("b1p3", c1p3.getFirst(), c2.getSecond()));
+end
+
+rule "ruleForB2p3"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p3", first == x, second == y)
+    then
+	insert(new DataClass("b2p3", c3.getFirst(), c4.getSecond()));
+end
+
+rule "ruleForAp3"
+    when
+        b1p3 : DataClass(name == "b1p3", x : first, z : second)
+	b2p3 : DataClass(name == "b2p3", first == z, y : second)
+	not DataClass(name == "ap3", first == x, second == y)
+    then
+	insert(new DataClass("ap3", b1p3.getFirst(), b2p3.getSecond()));
+end
+
+// copy 4
+rule "ruleForC1p4"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p4", first == x, second == y)
+    then
+	insert(new DataClass("c1p4", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p4"
+    when
+        c1p4 : DataClass(name == "c1p4", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p4", first == x, second == y)
+    then
+	insert(new DataClass("b1p4", c1p4.getFirst(), c2.getSecond()));
+end
+
+rule "ruleForB2p4"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p4", first == x, second == y)
+    then
+	insert(new DataClass("b2p4", c3.getFirst(), c4.getSecond()));
+end
+
+rule "ruleForAp4"
+    when
+        b1p4 : DataClass(name == "b1p4", x : first, z : second)
+	b2p4 : DataClass(name == "b2p4", first == z, y : second)
+	not DataClass(name == "ap4", first == x, second == y)
+    then
+	insert(new DataClass("ap4", b1p4.getFirst(), b2p4.getSecond()));
+end
+
+// copy 5
+rule "ruleForC1p5"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p5", first == x, second == y)
+    then
+	insert(new DataClass("c1p5", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p5"
+    when
+        c1p5 : DataClass(name == "c1p5", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p5", first == x, second == y)
+    then
+	insert(new DataClass("b1p5", c1p5.getFirst(), c2.getSecond()));
+end
+
+rule "ruleForB2p5"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p5", first == x, second == y)
+    then
+	insert(new DataClass("b2p5", c3.getFirst(), c4.getSecond()));
+end
+
+rule "ruleForAp5"
+    when
+        b1p5 : DataClass(name == "b1p5", x : first, z : second)
+	b2p5 : DataClass(name == "b2p5", first == z, y : second)
+	not DataClass(name == "ap5", first == x, second == y)
+    then
+	insert(new DataClass("ap5", b1p5.getFirst(), b2p5.getSecond()));
+end
+
+// collect results
+rule "ruleForApp1"
+    when
+	ap1 : DataClass(name == "ap1", x : first, y : second)
+	not DataClass(name == "a", first == x, second == y)
+    then
+	insert(new DataClass("a", ap1.getFirst(), ap1.getSecond()));
+end
+
+rule "ruleForApp2"
+    when
+	ap2 : DataClass(name == "ap2", x : first, y : second)
+	not DataClass(name == "a", first == x, second == y)
+    then
+	insert(new DataClass("a", ap2.getFirst(), ap2.getSecond()));
+end
+
+rule "ruleForApp3"
+    when
+	ap3 : DataClass(name == "ap3", x : first, y : second)
+	not DataClass(name == "a", first == x, second == y)
+    then
+	insert(new DataClass("a", ap3.getFirst(), ap3.getSecond()));
+end
+
+rule "ruleForApp4"
+    when
+	ap4 : DataClass(name == "ap4", x : first, y : second)
+	not DataClass(name == "a", first == x, second == y)
+    then
+	insert(new DataClass("a", ap4.getFirst(), ap4.getSecond()));
+end
+
+rule "ruleForApp5"
+    when
+	ap5 : DataClass(name == "ap5", x : first, y : second)
+	not DataClass(name == "a", first == x, second == y)
+    then
+	insert(new DataClass("a", ap5.getFirst(), ap5.getSecond()));
+end
+
+// define the query
+query "selectQuery"
+    data : DataClass(name == "a")
+end

@@ -1,0 +1,103 @@
+;Comment: node-type/1 - every individual used by this program is a node-type
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "node-type")))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$node-type #$FirstOrderCollection) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genls #$node-type #$Individual) #$UniversalVocabularyMt)))
+
+; att-predicate/3
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "att-predicate")))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$att-predicate #$TernaryPredicate) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$att-predicate 1 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$att-predicate 2 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$att-predicate 3 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genlPreds #$att-predicate #$conceptuallyRelated) #$UniversalVocabularyMt)))
+
+
+

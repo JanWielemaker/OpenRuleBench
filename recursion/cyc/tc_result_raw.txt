@@ -1,0 +1,60 @@
+../data/tc_d1000_parsize250000_cyc_cyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d1000_parsize250000_cyc_nocyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d1000_parsize500000_cyc_cyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d1000_parsize500000_cyc_nocyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d1000_parsize50000_cyc_cyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d1000_parsize50000_cyc_nocyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d2000_parsize1000000_cyc_cyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d2000_parsize1000000_cyc_nocyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d2000_parsize500000_cyc_cyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d2000_parsize500000_cyc_nocyc.cyc
+TIMEOUT limit is set to 3
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+computing cputime: timeout
+computing walltime: timeout

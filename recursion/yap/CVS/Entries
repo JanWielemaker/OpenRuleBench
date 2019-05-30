@@ -1,0 +1,22 @@
+/.cvsignore/1.1/Mon Mar 29 00:24:22 2010//
+/makefile/1.1/Thu Nov 13 09:17:55 2008//
+/readme.txt/1.1/Thu Nov 13 09:17:55 2008//
+/script_sg.sh/1.2/Mon Apr  6 16:02:10 2009//
+/script_tc.sh/1.2/Mon Apr  6 16:02:10 2009//
+/script_wine.sh/1.1/Thu Nov 13 09:17:55 2008//
+/sg.pl/1.2/Wed Apr  8 18:29:30 2009//
+/sg_bf.pl/1.2/Wed Apr  8 18:29:30 2009//
+/sg_fb.pl/1.2/Wed Apr  8 18:29:30 2009//
+/tc.pl/1.2/Wed Apr  8 18:29:30 2009//
+/tc_bf.pl/1.2/Wed Apr  8 18:29:30 2009//
+/tc_fb.pl/1.2/Wed Apr  8 18:29:30 2009//
+/test.sh/1.1/Thu Nov 13 09:17:55 2008//
+/wine.pl/1.2/Wed Apr  8 18:29:30 2009//
+/sg_bf_result.txt/1.4/Thu May 30 18:55:06 2019//
+/sg_fb_result.txt/1.4/Thu May 30 18:55:06 2019//
+/sg_result.txt/1.4/Thu May 30 18:55:06 2019//
+/tc_bf_result.txt/1.4/Thu May 30 18:55:06 2019//
+/tc_fb_result.txt/1.4/Thu May 30 18:55:06 2019//
+/tc_result.txt/1.4/Thu May 30 18:55:06 2019//
+/wine_result.txt/1.4/Thu May 30 18:55:06 2019//
+D

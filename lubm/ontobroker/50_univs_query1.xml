@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>Query1</name>
+		<arguments>-obl test_50_univs_query1.obl -configFile ../../scripts/ontoBroker/config/OntoConfig_DF2.prp</arguments>
+		<queryfile>query1.obl</queryfile>
+	</suite>
+</ontobrokerBenchmark>

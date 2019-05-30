@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ontobrokerBenchmark>
+  <suite>
+    <name>tc_with_cycle</name>
+    <arguments>-obl ../data/tc_d*_parsize*_ontoBroker_*.ontoBroker</arguments>
+    <queryfile>tc_fb_ontoBroker.queries</queryfile>
+  </suite>
+</ontobrokerBenchmark>

@@ -1,0 +1,25 @@
+../data/win_upper1000000_xsb.P
+loading cputime:  16.9530
+loading wallitme: 16.9970
+computing cputime:  3.7360
+computing walltime: 4.1830
+../data/win_upper100000_xsb.P
+loading cputime:  1.7120
+loading wallitme: 1.7160
+computing cputime:  1.2360
+computing walltime: 1.3190
+../data/win_upper250000_xsb.P
+loading cputime:  4.2050
+loading wallitme: 4.2180
+computing cputime:  0.9600
+computing walltime: 1.0370
+../data/win_upper500000_xsb.P
+loading cputime:  8.3400
+loading wallitme: 8.3710
+computing cputime:  1.8760
+computing walltime: 2.0720
+../data/win_upper50000_xsb.P
+loading cputime:  0.8610
+loading wallitme: 0.8610
+computing cputime:  0.5880
+computing walltime: 0.6450

@@ -1,0 +1,145 @@
+//*******************************************************************
+// Rules come from LUBM ontology. 
+// The rules related to query 2 are chosen from LUBM ontology, and hand-translated to drools rules format.
+//*******************************************************************/
+
+package tests;
+
+import tests.Query.DataClass;
+
+////////////////////////////////////////////////////////////////////////////////////////////
+// Query2
+// 
+// PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+// PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+// SELECT ?X, ?Y, ?Z
+// WHERE
+// {?X rdf:type ub:GraduateStudent .
+// ?Y rdf:type ub:University .
+// ?Z rdf:type ub:Department .
+// ?X ub:memberOf ?Z .
+// ?Z ub:subOrganizationOf ?Y .
+// ?X ub:undergraduateDegreeFrom ?Y}
+// 
+// Find the <student, department, university> triples so that the student is a graduate student in the department, the student got his undergraduate degree from the university, the department is part of the university.
+// 
+// This query increases in complexity: 3 classes and 3 properties are involved. Additionally,
+// there is a triangular pattern of relationships between the objects involved.
+////////////////////////////////////////////////////////////////////////////////////////////
+
+rule "ruleForQuery2"
+    when
+        GraduateStudent : DataClass(name == "GraduateStudent", 	x : first, second=="")
+        member_of		: DataClass(name == "member_of", 		first == x, z: second)
+		undergraduateDegreeFrom : DataClass(name == "undergraduateDegreeFrom", first == x, y : second)
+		University		: DataClass(name == "University",		first == y, second=="")
+		Department		: DataClass(name == "Department",		first == z, second=="")
+		subOrganizationOf_0 : DataClass(name == "subOrganizationOf_0", first == z, second == y)
+		not DataClass(name == "query2", first == x, second == y)
+    then
+		insert(new DataClass("query2", GraduateStudent.getFirst(), undergraduateDegreeFrom.getSecond()));
+end
+
+
+query "selectQuery"
+    data : DataClass(name == "query2")
+end
+
+//*****
+// rules
+//*****/
+
+rule "r1"
+    when
+        p1 : DataClass(name == "worksFor", x : first, y : second)
+    then
+		insert(new DataClass("member_of", p1.getFirst(), p1.getSecond()));
+end
+
+rule "r2"
+    when
+        p1 : DataClass(name == "headOf", x : first, y : second)
+    then
+		insert(new DataClass("worksFor", p1.getFirst(), p1.getSecond()));
+end
+
+rule "r3"
+    when
+        p1 : DataClass(name == "undergraduateDegreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("University", p1.getSecond(), ""));
+end
+
+rule "r4"
+    when
+        p1 : DataClass(name == "degreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("University", p1.getSecond(), ""));
+end
+
+rule "r5"
+    when
+        p1 : DataClass(name == "doctoralDegreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("University", p1.getSecond(), ""));
+end
+
+rule "r6"
+    when
+        p1 : DataClass(name == "mastersDegreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("University", p1.getSecond(), ""));
+end
+
+rule "r7"
+    when
+        p1 : DataClass(name == "hasAlumus", x : first, y : second)
+    then
+		insert(new DataClass("University", p1.getFirst(), ""));
+end
+
+rule "r8"
+    when
+        p1 : DataClass(name == "doctoralDegreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("degreeFrom", p1.getFirst(), p1.getSecond()));
+end
+
+rule "r9"
+    when
+        p1 : DataClass(name == "mastersDegreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("degreeFrom", p1.getFirst(), p1.getSecond()));
+end
+
+rule "r10"
+    when
+        p1 : DataClass(name == "undergraduateDegreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("degreeFrom", p1.getFirst(), p1.getSecond()));
+end
+
+rule "r11"
+    when
+        p1 : DataClass(name == "degreeFrom", x : first, y : second)
+    then
+		insert(new DataClass("hasAlumnus", p1.getSecond(), p1.getFirst()));
+end
+
+rule "r12"
+    when
+        p1 : DataClass(name == "subOrganizationOf", x : first, y : second)
+    then
+		insert(new DataClass("subOrganizationOf_0", p1.getFirst(), p1.getSecond()));
+end
+
+rule "r13"
+    when
+        p1 : DataClass(name == "subOrganizationOf", x : first, y : second)
+        p2 : DataClass(name == "subOrganizationOf_0", first == y, z : second)
+    then
+		insert(new DataClass("subOrganizationOf_0", p1.getFirst(), p2.getSecond()));
+end
+
+
+

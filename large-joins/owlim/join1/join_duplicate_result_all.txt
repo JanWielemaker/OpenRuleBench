@@ -1,0 +1,30 @@
+./ontology/d1000_relsize10000_owlim_cyc.owlim
+b2
+computing cputime: 1.76
+computing walltime: 2.183
+b1
+computing cputime: 16.26
+computing walltime: 17.51
+a
+computing cputime: 686.5500000000001
+computing walltime: 689.342
+./ontology/d1000_relsize250000_owlim_cyc.owlim
+b2
+computing cputime: 815.73
+computing walltime: 817.652
+b1
+computing cputime: timeout
+computing walltime: timeout
+a
+computing cputime: timeout
+computing walltime: timeout
+./ontology/d1000_relsize50000_owlim_cyc.owlim
+b2
+computing cputime: 43.28
+computing walltime: 45.125
+b1
+computing cputime: 590.89
+computing walltime: 592.737
+a
+computing cputime: timeout
+computing walltime: timeout

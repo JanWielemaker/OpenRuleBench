@@ -1,0 +1,15 @@
+../data/sg_d1000_parsize10000_sibsize2000_swi.pl
+loading cputime:  0.07
+loading wallitme: 0.07
+../data/sg_d1000_parsize5000_sibsize1000_swi.pl
+loading cputime:  0.04
+loading wallitme: 0.04
+../data/sg_d500_parsize10000_sibsize2000_swi.pl
+loading cputime:  0.07
+loading wallitme: 0.07
+../data/sg_d500_parsize20000_sibsize4000_swi.pl
+loading cputime:  0.14
+loading wallitme: 0.14
+../data/sg_d500_parsize5000_sibsize1000_swi.pl
+loading cputime:  0.03
+loading wallitme: 0.03

@@ -1,0 +1,3 @@
+ontology/wn_s_mm.rdf
+computing cputime: 2.65
+computing walltime: 3.3120000000000003

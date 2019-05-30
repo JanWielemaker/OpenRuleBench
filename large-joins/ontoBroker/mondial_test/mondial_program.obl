@@ -1,0 +1,5 @@
+@{"_R_00f322df6d3215d867f12672d33c458f"} p(?A,?D,?X,?Y)@_defaultModule :- province(?Y,?X,?D,?H,?I,?J)@_defaultModule AND city(?C,?X,?Y,?A,?F,?G)@_defaultModule.
+@{"_R_77b2891bcdd6fbcb40ae3649e50fc23b"} queryrule(?X,?A,?D)@_defaultModule :- isa("prov"(?X,"cn"),"provi")@_defaultModule AND att("prov"(?X,"cn"),"number",?A)@_defaultModule AND att("prov"(?X,"cn"),"number2",?D)@_defaultModule.
+@{"_R_d13dc618bc768d69c89a117fbee6b3a0"} isa("prov"(?Y,?X),"provi")@_defaultModule :- p(?A,?D,?X,?Y)@_defaultModule.
+@{"_R_8a7c820c3c32967c1cf25a8ddfdd44e3"} att("prov"(?Y,?X),"number2",?D)@_defaultModule :- p(?A,?D,?X,?Y)@_defaultModule.
+@{"_R_c1f26e2ce44e4b6297b8d8c6c114352d"} att("prov"(?Y,?X),"number",?A)@_defaultModule :- p(?A,?D,?X,?Y)@_defaultModule.

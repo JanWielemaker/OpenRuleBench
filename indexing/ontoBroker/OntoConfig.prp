@@ -1,0 +1,4 @@
+#OntologyLanguage = RDF
+OntologyLanguage = ObjectLogic
+Storage = RAM.AVL.Packed
+

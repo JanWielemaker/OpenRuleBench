@@ -1,0 +1,75 @@
+../data/upper50000_pattern(1,i)_prova.prova
+inserting cputime: 2.343
+inserting walltime: 2.343
+computing cputime: timeout
+computing walltime: timeout
+../data/upper100000_pattern(1,i)_prova.prova
+inserting cputime: 4.484
+inserting walltime: 4.484
+computing cputime: timeout
+computing walltime: timeout
+../data/upper250000_pattern(1,i)_prova.prova
+inserting cputime: 10.969
+inserting walltime: 10.969
+computing cputime: timeout
+computing walltime: timeout
+../data/upper500000_pattern(1,i)_prova.prova
+inserting cputime: 21.703
+inserting walltime: 21.703
+computing cputime: timeout
+computing walltime: timeout
+../data/upper1000000_pattern(1,i)_prova.prova
+inserting cputime: 48.234
+inserting walltime: 48.234
+computing cputime: timeout
+computing walltime: timeout
+../data/upper50000_pattern(i,1)_prova.prova
+inserting cputime: 2.313
+inserting walltime: 2.313
+deleting cputime: 8.453
+deleting walltime: 8.453
+../data/upper100000_pattern(i,1)_prova.prova
+inserting cputime: 4.594
+inserting walltime: 4.594
+deleting cputime: 27.610
+deleting walltime: 27.610
+../data/upper250000_pattern(i,1)_prova.prova
+inserting cputime: 10.922
+inserting walltime: 10.922
+deleting cputime: 152.953
+deleting walltime: 152.953
+../data/upper500000_pattern(i,1)_prova.prova
+inserting cputime: 22.031
+inserting walltime: 22.031
+deleting cputime: 642.062
+deleting walltime: 642.062
+../data/upper1000000_pattern(i,1)_prova.prova
+inserting cputime: 48.938
+inserting walltime: 48.938
+computing cputime: timeout
+computing walltime: timeout
+../data/upper50000_pattern(i,i)_prova.prova
+inserting cputime: 2.297
+inserting walltime: 2.297
+deleting cputime: 8.437
+deleting walltime: 8.437
+../data/upper100000_pattern(i,i)_prova.prova
+inserting cputime: 4.344
+inserting walltime: 4.344
+deleting cputime: 27.578
+deleting walltime: 27.578
+../data/upper250000_pattern(i,i)_prova.prova
+inserting cputime: 10.985
+inserting walltime: 10.985
+deleting cputime: 152.453
+deleting walltime: 152.453
+../data/upper500000_pattern(i,i)_prova.prova
+inserting cputime: 22.015
+inserting walltime: 22.015
+deleting cputime: 638.485
+deleting walltime: 638.485
+../data/upper1000000_pattern(i,i)_prova.prova
+inserting cputime: 47.877
+inserting walltime: 47.877
+computing cputime: timeout
+computing walltime: timeout

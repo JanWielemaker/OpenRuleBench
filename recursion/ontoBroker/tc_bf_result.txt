@@ -1,0 +1,30 @@
+../data/tc_d1000_parsize250000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 0.009
+computing walltime: 0.009
+../data/tc_d1000_parsize250000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 0.009
+computing walltime: 0.009
+../data/tc_d1000_parsize500000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 0.009
+computing walltime: 0.009
+../data/tc_d1000_parsize500000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 0.01
+computing walltime: 0.01
+../data/tc_d1000_parsize50000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 0.009
+computing walltime: 0.009
+../data/tc_d1000_parsize50000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 0.02
+computing walltime: 0.02
+../data/tc_d2000_parsize1000000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 0.016
+computing walltime: 0.016
+../data/tc_d2000_parsize1000000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 0.025
+computing walltime: 0.025
+../data/tc_d2000_parsize500000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 0.009
+computing walltime: 0.009
+../data/tc_d2000_parsize500000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 0.011
+computing walltime: 0.011

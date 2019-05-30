@@ -1,0 +1,20 @@
+/.cvsignore/1.2/Mon Mar  7 14:48:31 2011//
+/10_univs_query1.xml/1.5/Tue Mar 15 16:09:47 2011//
+/10_univs_query2.xml/1.5/Tue Mar 15 16:09:47 2011//
+/10_univs_query9.xml/1.5/Tue Mar 15 16:09:47 2011//
+/50_univs_query1.xml/1.5/Tue Mar 15 16:09:47 2011//
+/50_univs_query2.xml/1.5/Tue Mar 15 16:09:47 2011//
+/50_univs_query9.xml/1.5/Tue Mar 15 16:09:47 2011//
+/makefile/1.4/Tue Mar 15 16:18:05 2011//
+/ontobroker_load_time.txt/1.1/Thu Feb  5 01:29:08 2009//
+/ontobroker_result_time.txt/1.3/Tue Mar 15 22:00:45 2011//
+/query1.obl/1.1/Mon Mar  7 14:48:31 2011//
+/query2.obl/1.1/Mon Mar  7 14:48:30 2011//
+/query9.obl/1.1/Mon Mar  7 14:48:30 2011//
+/result_convert.py/1.1/Thu Nov 13 09:17:31 2008//
+/rules1.obl/1.1/Mon Mar  7 14:48:30 2011//
+/rules2.obl/1.1/Mon Mar  7 14:48:30 2011//
+/rules9.obl/1.1/Mon Mar  7 14:48:30 2011//
+/test.sh/1.3/Tue Mar 15 16:09:47 2011//
+/tran.P/1.2/Mon Mar  7 14:48:31 2011//
+D/owl2rules////

@@ -1,0 +1,6 @@
+yap -g "[test],test('database_updates_yap_01.pl'),halt." > results.txt
+yap -g "[test],test('database_updates_yap_02.pl'),halt." >> results.txt
+yap -g "[test],test('database_updates_yap_21.pl'),halt." >> results.txt
+yap -g "[test],test('database_updates_yap_41.pl'),halt." >> results.txt
+
+

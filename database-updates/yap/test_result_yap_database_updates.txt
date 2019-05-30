@@ -1,0 +1,19 @@
+Readfile time = 0.02 sec.
+Insert time = 2.572 sec.
+Select time = 4.296 sec.
+Delete time = 0.751999999999999 sec.
+
+Readfile time = 0.056 sec.
+Insert time = 5.068 sec.
+Select time = 9.456 sec.
+Delete time = 1.521 sec.
+
+Readfile time = 0.036 sec.
+Insert time = 2.448 sec.
+Select time = 2.14 sec.
+Delete time = 0.756 sec.
+
+Readfile time = 0.1 sec.
+Insert time = 6.57599999941849 sec.
+Select time = 11.157 sec.
+Delete time = 1.016 sec.

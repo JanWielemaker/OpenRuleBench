@@ -1,0 +1,7 @@
+// backward rules for transitive closure
+
+-> table(tc).
+
+[baseRule: (?X tc ?Y) <- (?X par ?Y)]
+
+[recursiveRule: (?X tc ?Y) <- (?X par ?Z), (?Z tc ?Y)]

@@ -1,0 +1,2298 @@
+// --------------------------------------------------------------------
+//
+//  ontology: "m1"
+//      date: 2010-04-19 12:41:00
+//
+//  created with OntoStudio 3.0.0-B409
+// ---------------------------------------------------------------------
+
+:- version("2.0").
+:- encoding("UTF-8").
+
+// Misc. Facts ------------------------------------------
+
+muscadet("sevreetmainemuscadet").
+meursault("chateaudemeursaultmeursault").
+meritage("kathrynkennedylateral").
+margaux("chateaumargaux").
+icewine("selaksicewine").
+dryriesling("mountadamriesling").
+dessertwine("whitehalllaneprimavera").
+cabernetsauvignon("mariettacabernetsauvignon").
+cabernetsauvignon("pagemillwinerycabernetsauvignon").
+cabernetsauvignon("santacruzmountainvineyardcabernetsauvignon").
+cabernetsauvignon("formancabernetsauvignon").
+cabernetfranc("whitehalllanecabernetfranc").
+beaujolais("chateaumorgonbeaujolais").
+anjou("rosedanjou").
+chardonnay("formanchardonnay").
+chardonnay("petermccoychardonnay").
+chardonnay("bancroftchardonnay").
+chardonnay("mountadamchardonnay").
+chardonnay("mountedenvineyardednavalleychardonnay").
+cheninblanc("foxencheninblanc").
+cheninblanc("ventanacheninblanc").
+chianti("chianticlassico").
+cotesdor("closdevougeotcotesdor").
+merlot("garyfarrellmerlot").
+merlot("longridgemerlot").
+pauillac("chateaulafiterothschildpauillac").
+petitesyrah("mariettapetitesyrah").
+petitesyrah("seanthackreysiriuspetitesyrah").
+pinotnoir("mountadampinotnoir").
+pinotnoir("lanetannerpinotnoir").
+pinotnoir("mountedenvineyardestatepinotnoir").
+port("taylorport").
+redtablewine("mariettaoldvinesred").
+region("californiaregion").
+region("sancerreregion").
+region("loireregion").
+region("usregion").
+region("naparegion").
+region("newzealandregion").
+region("chiantiregion").
+region("sauterneregion").
+region("germanyregion").
+region("pauillacregion").
+region("centraltexasregion").
+region("bordeauxregion").
+region("portugalregion").
+region("anjouregion").
+region("centralcoastregion").
+region("sonomaregion").
+region("santabarbararegion").
+region("medocregion").
+region("australianregion").
+region("southaustraliaregion").
+region("mendocinoregion").
+region("santacruzmountainsregion").
+region("italianregion").
+region("margauxregion").
+region("texasregion").
+region("muscadetregion").
+region("alsaceregion").
+region("stemilionregion").
+region("bourgogneregion").
+region("toursregion").
+region("frenchregion").
+region("cotesdorregion").
+region("beaujolaisregion").
+region("meursaultregion").
+region("ednavalleyregion").
+region("arroyogranderegion").
+riesling("corbansdrywhiteriesling").
+sancerre("closdelapoussiesancerre").
+sauternes("chateaudychemsauterne").
+sauvignonblanc("corbansprivatebinsauvignonblanc").
+sauvignonblanc("corbanssauvignonblanc").
+sauvignonblanc("stonleighsauvignonblanc").
+sauvignonblanc("selakssauvignonblanc").
+semillon("congressspringssemillon").
+semillon("kalincellarssemillon").
+stemilion("chateauchevalblancstemilion").
+sweetriesling("schlossrothermeltrochenbierenausleseriesling").
+sweetriesling("schlossvolradtrochenbierenausleseriesling").
+vintageyear("year1998").
+whiteburgundy("pulignymontrachetwhiteburgundy").
+whiteburgundy("cortonmontrachetwhiteburgundy").
+whitewine("stgenevievetexaswhite").
+winebody("light").
+winebody("full").
+winebody("medium").
+winecolor("white").
+winecolor("rose").
+winecolor("red").
+wineflavor("delicate").
+wineflavor("strong").
+wineflavor("moderate").
+winegrape("petitesyrahgrape").
+winegrape("zinfandelgrape").
+winegrape("sangiovesegrape").
+winegrape("cabernetfrancgrape").
+winegrape("semillongrape").
+winegrape("rieslinggrape").
+winegrape("pinotblancgrape").
+winegrape("gamaygrape").
+winegrape("petiteverdotgrape").
+winegrape("chardonnaygrape").
+winegrape("pinotnoirgrape").
+winegrape("cabernetsauvignongrape").
+winegrape("sauvignonblancgrape").
+winegrape("cheninblancgrape").
+winegrape("malbecgrape").
+winegrape("merlotgrape").
+winesugar("sweet").
+winesugar("dry").
+winesugar("offdry").
+winery("seanthackrey").
+winery("marietta").
+winery("petermccoy").
+winery("danjou").
+winery("stonleigh").
+winery("schlossvolrad").
+winery("selaks").
+winery("cortonmontrachet").
+winery("forman").
+winery("chateaulafiterothschild").
+winery("elyse").
+winery("garyfarrell").
+winery("closdelapoussie").
+winery("santacruzmountainvineyard").
+winery("closdevougeot").
+winery("ventana").
+winery("schlossrothermel").
+winery("longridge").
+winery("mcguinnesso").
+winery("beringer").
+winery("sevreetmaine").
+winery("bancroft").
+winery("whitehalllane").
+winery("lanetanner").
+winery("saucelitocanyon").
+winery("mountedenvineyard").
+winery("taylor").
+winery("stgenevieve").
+winery("corbans").
+winery("kalincellars").
+winery("chateaudychem").
+winery("kathrynkennedy").
+winery("cotturi").
+winery("chateaumargauxwinery").
+winery("congresssprings").
+winery("chateaudemeursault").
+winery("chateauchevalblanc").
+winery("mountadam").
+winery("chateaumorgon").
+winery("pagemillwinery").
+winery("handley").
+winery("pulignymontrachet").
+winery("foxen").
+zinfandel("elysezinfandel").
+zinfandel("cotturizinfandel").
+zinfandel("saucelitocanyonzinfandel1998").
+zinfandel("mariettazinfandel").
+zinfandel("saucelitocanyonzinfandel").
+ot____nom1("sweet").
+ot____nom10("texasregion").
+ot____nom11("sauvignonblancgrape").
+ot____nom12("dry").
+ot____nom13("alsaceregion").
+ot____nom14("anjouregion").
+ot____nom15("californiaregion").
+ot____nom16("muscadetregion").
+ot____nom17("germanyregion").
+ot____nom18("sweet").
+ot____nom18("dry").
+ot____nom18("offdry").
+ot____nom19("loireregion").
+ot____nom2("medocregion").
+ot____nom20("zinfandelgrape").
+ot____nom21("pinotblancgrape").
+ot____nom22("margauxregion").
+ot____nom23("bordeauxregion").
+ot____nom24("chardonnaygrape").
+ot____nom25("petitesyrahgrape").
+ot____nom26("beaujolaisregion").
+ot____nom27("semillongrape").
+ot____nom28("red").
+ot____nom29("cabernetsauvignongrape").
+ot____nom3("cabernetfrancgrape").
+ot____nom30("sancerreregion").
+ot____nom31("meursaultregion").
+ot____nom32("rose").
+ot____nom33("gamaygrape").
+ot____nom34("cheninblancgrape").
+ot____nom35("delicate").
+ot____nom35("strong").
+ot____nom35("moderate").
+ot____nom36("stemilionregion").
+ot____nom37("rieslinggrape").
+ot____nom38("usregion").
+ot____nom39("pinotnoirgrape").
+ot____nom4("toursregion").
+ot____nom40("light").
+ot____nom40("full").
+ot____nom40("medium").
+ot____nom41("frenchregion").
+ot____nom42("cotesdorregion").
+ot____nom43("merlotgrape").
+ot____nom44("bourgogneregion").
+ot____nom45("full").
+ot____nom46("pauillacregion").
+ot____nom47("italianregion").
+ot____nom48("moderate").
+ot____nom49("medium").
+ot____nom5("white").
+ot____nom50("strong").
+ot____nom50("moderate").
+ot____nom51("full").
+ot____nom51("medium").
+ot____nom52("sauterneregion").
+ot____nom53("sweet").
+ot____nom53("offdry").
+ot____nom54("offdry").
+ot____nom55("delicate").
+ot____nom56("light").
+ot____nom57("portugalregion").
+ot____nom58("strong").
+ot____nom59("light").
+ot____nom59("medium").
+ot____nom6("semillongrape").
+ot____nom6("sauvignonblancgrape").
+ot____nom60("sangiovesegrape").
+ot____nom61("chiantiregion").
+ot____nom62("cabernetsauvignongrape").
+ot____nom62("merlotgrape").
+ot____nom63("pinotblancgrape").
+ot____nom63("sauvignonblancgrape").
+ot____nom63("cheninblancgrape").
+ot____nom64("delicate").
+ot____nom64("moderate").
+ot____nom7("dry").
+ot____nom7("offdry").
+ot____nom8("cabernetfrancgrape").
+ot____nom8("petiteverdotgrape").
+ot____nom8("cabernetsauvignongrape").
+ot____nom8("malbecgrape").
+ot____nom8("merlotgrape").
+ot____nom9("white").
+ot____nom9("rose").
+ot____nom9("red").
+adjacentregion("mendocinoregion","sonomaregion").
+hasbody("pulignymontrachetwhiteburgundy","medium").
+hasbody("formanchardonnay","full").
+hasbody("foxencheninblanc","full").
+hasbody("chianticlassico","medium").
+hasbody("cortonmontrachetwhiteburgundy","full").
+hasbody("corbansprivatebinsauvignonblanc","full").
+hasbody("congressspringssemillon","medium").
+hasbody("mariettapetitesyrah","medium").
+hasbody("corbanssauvignonblanc","medium").
+hasbody("petermccoychardonnay","medium").
+hasbody("selaksicewine","medium").
+hasbody("bancroftchardonnay","medium").
+hasbody("elysezinfandel","full").
+hasbody("mountadampinotnoir","medium").
+hasbody("mariettacabernetsauvignon","medium").
+hasbody("schlossrothermeltrochenbierenausleseriesling","full").
+hasbody("garyfarrellmerlot","medium").
+hasbody("cotturizinfandel","full").
+hasbody("mariettaoldvinesred","medium").
+hasbody("longridgemerlot","light").
+hasbody("kalincellarssemillon","full").
+hasbody("pagemillwinerycabernetsauvignon","medium").
+hasbody("seanthackreysiriuspetitesyrah","full").
+hasbody("saucelitocanyonzinfandel1998","medium").
+hasbody("whitehalllaneprimavera","light").
+hasbody("santacruzmountainvineyardcabernetsauvignon","full").
+hasbody("lanetannerpinotnoir","light").
+hasbody("corbansdrywhiteriesling","medium").
+hasbody("mountadamchardonnay","full").
+hasbody("mountadamriesling","medium").
+hasbody("mariettazinfandel","medium").
+hasbody("kathrynkennedylateral","medium").
+hasbody("mountedenvineyardestatepinotnoir","full").
+hasbody("whitehalllanecabernetfranc","medium").
+hasbody("ventanacheninblanc","medium").
+hasbody("saucelitocanyonzinfandel","medium").
+hasbody("formancabernetsauvignon","medium").
+hasbody("schlossvolradtrochenbierenausleseriesling","full").
+hasbody("mountedenvineyardednavalleychardonnay","medium").
+hasbody("stonleighsauvignonblanc","medium").
+hasbody("selakssauvignonblanc","medium").
+hascolor("selaksicewine","white").
+hasflavor("pulignymontrachetwhiteburgundy","moderate").
+hasflavor("formanchardonnay","moderate").
+hasflavor("stgenevievetexaswhite","moderate").
+hasflavor("foxencheninblanc","moderate").
+hasflavor("cortonmontrachetwhiteburgundy","strong").
+hasflavor("corbansprivatebinsauvignonblanc","strong").
+hasflavor("congressspringssemillon","moderate").
+hasflavor("mariettapetitesyrah","moderate").
+hasflavor("corbanssauvignonblanc","strong").
+hasflavor("petermccoychardonnay","moderate").
+hasflavor("selaksicewine","moderate").
+hasflavor("bancroftchardonnay","moderate").
+hasflavor("elysezinfandel","moderate").
+hasflavor("mountadampinotnoir","moderate").
+hasflavor("chateaudychemsauterne","strong").
+hasflavor("mariettacabernetsauvignon","moderate").
+hasflavor("schlossrothermeltrochenbierenausleseriesling","strong").
+hasflavor("garyfarrellmerlot","moderate").
+hasflavor("cotturizinfandel","strong").
+hasflavor("mariettaoldvinesred","moderate").
+hasflavor("longridgemerlot","moderate").
+hasflavor("kalincellarssemillon","strong").
+hasflavor("pagemillwinerycabernetsauvignon","moderate").
+hasflavor("seanthackreysiriuspetitesyrah","strong").
+hasflavor("saucelitocanyonzinfandel1998","moderate").
+hasflavor("chateaudemeursaultmeursault","moderate").
+hasflavor("whitehalllaneprimavera","delicate").
+hasflavor("santacruzmountainvineyardcabernetsauvignon","strong").
+hasflavor("lanetannerpinotnoir","delicate").
+hasflavor("corbansdrywhiteriesling","moderate").
+hasflavor("mountadamchardonnay","strong").
+hasflavor("mountadamriesling","delicate").
+hasflavor("mariettazinfandel","moderate").
+hasflavor("kathrynkennedylateral","delicate").
+hasflavor("mountedenvineyardestatepinotnoir","strong").
+hasflavor("whitehalllanecabernetfranc","moderate").
+hasflavor("ventanacheninblanc","moderate").
+hasflavor("saucelitocanyonzinfandel","moderate").
+hasflavor("formancabernetsauvignon","strong").
+hasflavor("schlossvolradtrochenbierenausleseriesling","moderate").
+hasflavor("mountedenvineyardednavalleychardonnay","moderate").
+hasflavor("stonleighsauvignonblanc","delicate").
+hasflavor("selakssauvignonblanc","moderate").
+hasmaker("pulignymontrachetwhiteburgundy","pulignymontrachet").
+hasmaker("chateaulafiterothschildpauillac","chateaulafiterothschild").
+hasmaker("formanchardonnay","forman").
+hasmaker("stgenevievetexaswhite","stgenevieve").
+hasmaker("foxencheninblanc","foxen").
+hasmaker("chianticlassico","mcguinnesso").
+hasmaker("cortonmontrachetwhiteburgundy","cortonmontrachet").
+hasmaker("corbansprivatebinsauvignonblanc","corbans").
+hasmaker("congressspringssemillon","congresssprings").
+hasmaker("mariettapetitesyrah","marietta").
+hasmaker("corbanssauvignonblanc","corbans").
+hasmaker("petermccoychardonnay","petermccoy").
+hasmaker("selaksicewine","selaks").
+hasmaker("bancroftchardonnay","bancroft").
+hasmaker("chateauchevalblancstemilion","chateauchevalblanc").
+hasmaker("chateaumorgonbeaujolais","chateaumorgon").
+hasmaker("elysezinfandel","elyse").
+hasmaker("mountadampinotnoir","mountadam").
+hasmaker("taylorport","taylor").
+hasmaker("chateaudychemsauterne","chateaudychem").
+hasmaker("mariettacabernetsauvignon","marietta").
+hasmaker("schlossrothermeltrochenbierenausleseriesling","schlossrothermel").
+hasmaker("garyfarrellmerlot","garyfarrell").
+hasmaker("closdevougeotcotesdor","closdevougeot").
+hasmaker("cotturizinfandel","cotturi").
+hasmaker("closdelapoussiesancerre","closdelapoussie").
+hasmaker("mariettaoldvinesred","marietta").
+hasmaker("longridgemerlot","longridge").
+hasmaker("kalincellarssemillon","kalincellars").
+hasmaker("pagemillwinerycabernetsauvignon","pagemillwinery").
+hasmaker("seanthackreysiriuspetitesyrah","seanthackrey").
+hasmaker("saucelitocanyonzinfandel1998","saucelitocanyon").
+hasmaker("chateaudemeursaultmeursault","chateaudemeursault").
+hasmaker("santacruzmountainvineyardcabernetsauvignon","santacruzmountainvineyard").
+hasmaker("lanetannerpinotnoir","lanetanner").
+hasmaker("corbansdrywhiteriesling","corbans").
+hasmaker("rosedanjou","danjou").
+hasmaker("mountadamchardonnay","mountadam").
+hasmaker("mountadamriesling","mountadam").
+hasmaker("mariettazinfandel","marietta").
+hasmaker("chateaumargaux","chateaumargauxwinery").
+hasmaker("kathrynkennedylateral","kathrynkennedy").
+hasmaker("mountedenvineyardestatepinotnoir","mountedenvineyard").
+hasmaker("whitehalllanecabernetfranc","whitehalllane").
+hasmaker("ventanacheninblanc","ventana").
+hasmaker("saucelitocanyonzinfandel","saucelitocanyon").
+hasmaker("formancabernetsauvignon","forman").
+hasmaker("schlossvolradtrochenbierenausleseriesling","schlossvolrad").
+hasmaker("mountedenvineyardednavalleychardonnay","mountedenvineyard").
+hasmaker("stonleighsauvignonblanc","stonleigh").
+hasmaker("selakssauvignonblanc","selaks").
+hasmaker("sevreetmainemuscadet","sevreetmaine").
+hassugar("pulignymontrachetwhiteburgundy","dry").
+hassugar("formanchardonnay","dry").
+hassugar("stgenevievetexaswhite","dry").
+hassugar("foxencheninblanc","dry").
+hassugar("cortonmontrachetwhiteburgundy","dry").
+hassugar("corbansprivatebinsauvignonblanc","dry").
+hassugar("congressspringssemillon","dry").
+hassugar("mariettapetitesyrah","dry").
+hassugar("corbanssauvignonblanc","dry").
+hassugar("petermccoychardonnay","dry").
+hassugar("bancroftchardonnay","dry").
+hassugar("elysezinfandel","dry").
+hassugar("mountadampinotnoir","dry").
+hassugar("mariettacabernetsauvignon","dry").
+hassugar("schlossrothermeltrochenbierenausleseriesling","sweet").
+hassugar("garyfarrellmerlot","dry").
+hassugar("cotturizinfandel","dry").
+hassugar("mariettaoldvinesred","dry").
+hassugar("longridgemerlot","dry").
+hassugar("kalincellarssemillon","dry").
+hassugar("pagemillwinerycabernetsauvignon","dry").
+hassugar("seanthackreysiriuspetitesyrah","dry").
+hassugar("saucelitocanyonzinfandel1998","dry").
+hassugar("whitehalllaneprimavera","sweet").
+hassugar("santacruzmountainvineyardcabernetsauvignon","dry").
+hassugar("lanetannerpinotnoir","dry").
+hassugar("corbansdrywhiteriesling","offdry").
+hassugar("mountadamchardonnay","dry").
+hassugar("mountadamriesling","dry").
+hassugar("mariettazinfandel","dry").
+hassugar("kathrynkennedylateral","dry").
+hassugar("mountedenvineyardestatepinotnoir","dry").
+hassugar("whitehalllanecabernetfranc","dry").
+hassugar("ventanacheninblanc","offdry").
+hassugar("saucelitocanyonzinfandel","dry").
+hassugar("formancabernetsauvignon","dry").
+hassugar("schlossvolradtrochenbierenausleseriesling","sweet").
+hassugar("mountedenvineyardednavalleychardonnay","dry").
+hassugar("stonleighsauvignonblanc","dry").
+hassugar("selakssauvignonblanc","dry").
+hasvintageyear("saucelitocanyonzinfandel1998","year1998").
+locatedin("californiaregion","usregion").
+locatedin("sancerreregion","loireregion").
+locatedin("formanchardonnay","naparegion").
+locatedin("stgenevievetexaswhite","centraltexasregion").
+locatedin("foxencheninblanc","santabarbararegion").
+locatedin("loireregion","frenchregion").
+locatedin("corbansprivatebinsauvignonblanc","newzealandregion").
+locatedin("mariettapetitesyrah","sonomaregion").
+locatedin("corbanssauvignonblanc","newzealandregion").
+locatedin("petermccoychardonnay","sonomaregion").
+locatedin("selaksicewine","newzealandregion").
+locatedin("bancroftchardonnay","naparegion").
+locatedin("elysezinfandel","naparegion").
+locatedin("naparegion","californiaregion").
+locatedin("mountadampinotnoir","southaustraliaregion").
+locatedin("chiantiregion","italianregion").
+locatedin("mariettacabernetsauvignon","sonomaregion").
+locatedin("sauterneregion","bordeauxregion").
+locatedin("pauillacregion","medocregion").
+locatedin("centraltexasregion","texasregion").
+locatedin("schlossrothermeltrochenbierenausleseriesling","germanyregion").
+locatedin("garyfarrellmerlot","sonomaregion").
+locatedin("bordeauxregion","frenchregion").
+locatedin("cotturizinfandel","sonomaregion").
+locatedin("anjouregion","loireregion").
+locatedin("centralcoastregion","californiaregion").
+locatedin("mariettaoldvinesred","sonomaregion").
+locatedin("longridgemerlot","newzealandregion").
+locatedin("sonomaregion","californiaregion").
+locatedin("santabarbararegion","californiaregion").
+locatedin("pagemillwinerycabernetsauvignon","naparegion").
+locatedin("seanthackreysiriuspetitesyrah","naparegion").
+locatedin("saucelitocanyonzinfandel1998","arroyogranderegion").
+locatedin("medocregion","bordeauxregion").
+locatedin("southaustraliaregion","australianregion").
+locatedin("whitehalllaneprimavera","naparegion").
+locatedin("santacruzmountainvineyardcabernetsauvignon","santacruzmountainsregion").
+locatedin("lanetannerpinotnoir","santabarbararegion").
+locatedin("mendocinoregion","californiaregion").
+locatedin("santacruzmountainsregion","californiaregion").
+locatedin("corbansdrywhiteriesling","newzealandregion").
+locatedin("margauxregion","medocregion").
+locatedin("texasregion","usregion").
+locatedin("muscadetregion","loireregion").
+locatedin("mountadamchardonnay","southaustraliaregion").
+locatedin("alsaceregion","frenchregion").
+locatedin("mountadamriesling","southaustraliaregion").
+locatedin("stemilionregion","bordeauxregion").
+locatedin("bourgogneregion","frenchregion").
+locatedin("mariettazinfandel","sonomaregion").
+locatedin("toursregion","loireregion").
+locatedin("cotesdorregion","bourgogneregion").
+locatedin("mountedenvineyardestatepinotnoir","ednavalleyregion").
+locatedin("whitehalllanecabernetfranc","naparegion").
+locatedin("ventanacheninblanc","centralcoastregion").
+locatedin("saucelitocanyonzinfandel","arroyogranderegion").
+locatedin("formancabernetsauvignon","naparegion").
+locatedin("schlossvolradtrochenbierenausleseriesling","germanyregion").
+locatedin("beaujolaisregion","frenchregion").
+locatedin("mountedenvineyardednavalleychardonnay","ednavalleyregion").
+locatedin("meursaultregion","bourgogneregion").
+locatedin("ednavalleyregion","californiaregion").
+locatedin("stonleighsauvignonblanc","newzealandregion").
+locatedin("arroyogranderegion","californiaregion").
+locatedin("selakssauvignonblanc","newzealandregion").
+madefromgrape("chateaudychemsauterne","semillongrape").
+madefromgrape("chateaudychemsauterne","sauvignonblancgrape").
+kaon2namedobjects("chateaudemeursault").
+kaon2namedobjects("seanthackrey").
+kaon2namedobjects("formancabernetsauvignon").
+kaon2namedobjects("texasregion").
+kaon2namedobjects("sonomaregion").
+kaon2namedobjects("corbansdrywhiteriesling").
+kaon2namedobjects("cheninblancgrape").
+kaon2namedobjects("delicate").
+kaon2namedobjects("petermccoy").
+kaon2namedobjects("forman").
+kaon2namedobjects("taylorport").
+kaon2namedobjects("pagemillwinerycabernetsauvignon").
+kaon2namedobjects("chateauchevalblancstemilion").
+kaon2namedobjects("foxencheninblanc").
+kaon2namedobjects("santacruzmountainvineyardcabernetsauvignon").
+kaon2namedobjects("selaksicewine").
+kaon2namedobjects("chardonnaygrape").
+kaon2namedobjects("sauvignonblancgrape").
+kaon2namedobjects("cabernetsauvignongrape").
+kaon2namedobjects("mountadampinotnoir").
+kaon2namedobjects("pinotblancgrape").
+kaon2namedobjects("year1998").
+kaon2namedobjects("cotturizinfandel").
+kaon2namedobjects("whitehalllaneprimavera").
+kaon2namedobjects("longridge").
+kaon2namedobjects("bancroft").
+kaon2namedobjects("mountedenvineyardednavalleychardonnay").
+kaon2namedobjects("moderate").
+kaon2namedobjects("alsaceregion").
+kaon2namedobjects("saucelitocanyonzinfandel1998").
+kaon2namedobjects("corbanssauvignonblanc").
+kaon2namedobjects("full").
+kaon2namedobjects("taylor").
+kaon2namedobjects("malbecgrape").
+kaon2namedobjects("closdevougeot").
+kaon2namedobjects("corbans").
+kaon2namedobjects("stonleighsauvignonblanc").
+kaon2namedobjects("loireregion").
+kaon2namedobjects("corbansprivatebinsauvignonblanc").
+kaon2namedobjects("cortonmontrachet").
+kaon2namedobjects("chateaudychem").
+kaon2namedobjects("australianregion").
+kaon2namedobjects("beringer").
+kaon2namedobjects("formanchardonnay").
+kaon2namedobjects("chateaudemeursaultmeursault").
+kaon2namedobjects("merlotgrape").
+kaon2namedobjects("garyfarrellmerlot").
+kaon2namedobjects("santacruzmountainvineyard").
+kaon2namedobjects("portugalregion").
+kaon2namedobjects("margauxregion").
+kaon2namedobjects("frenchregion").
+kaon2namedobjects("strong").
+kaon2namedobjects("schlossvolradtrochenbierenausleseriesling").
+kaon2namedobjects("cabernetfrancgrape").
+kaon2namedobjects("medium").
+kaon2namedobjects("medocregion").
+kaon2namedobjects("sangiovesegrape").
+kaon2namedobjects("toursregion").
+kaon2namedobjects("chateaumargauxwinery").
+kaon2namedobjects("closdelapoussiesancerre").
+kaon2namedobjects("ednavalleyregion").
+kaon2namedobjects("schlossvolrad").
+kaon2namedobjects("marietta").
+kaon2namedobjects("sweet").
+kaon2namedobjects("arroyogranderegion").
+kaon2namedobjects("elyse").
+kaon2namedobjects("whitehalllanecabernetfranc").
+kaon2namedobjects("anjouregion").
+kaon2namedobjects("beaujolaisregion").
+kaon2namedobjects("petermccoychardonnay").
+kaon2namedobjects("pagemillwinery").
+kaon2namedobjects("stgenevievetexaswhite").
+kaon2namedobjects("congresssprings").
+kaon2namedobjects("germanyregion").
+kaon2namedobjects("muscadetregion").
+kaon2namedobjects("garyfarrell").
+kaon2namedobjects("light").
+kaon2namedobjects("rieslinggrape").
+kaon2namedobjects("pauillacregion").
+kaon2namedobjects("santabarbararegion").
+kaon2namedobjects("lanetanner").
+kaon2namedobjects("mcguinnesso").
+kaon2namedobjects("mendocinoregion").
+kaon2namedobjects("chateaumorgonbeaujolais").
+kaon2namedobjects("santacruzmountainsregion").
+kaon2namedobjects("californiaregion").
+kaon2namedobjects("sancerreregion").
+kaon2namedobjects("selakssauvignonblanc").
+kaon2namedobjects("chateaulafiterothschildpauillac").
+kaon2namedobjects("cortonmontrachetwhiteburgundy").
+kaon2namedobjects("lanetannerpinotnoir").
+kaon2namedobjects("ventana").
+kaon2namedobjects("cotturi").
+kaon2namedobjects("mariettaoldvinesred").
+kaon2namedobjects("rosedanjou").
+kaon2namedobjects("chateaulafiterothschild").
+kaon2namedobjects("chateaumorgon").
+kaon2namedobjects("saucelitocanyon").
+kaon2namedobjects("ventanacheninblanc").
+kaon2namedobjects("chateauchevalblanc").
+kaon2namedobjects("mountadamriesling").
+kaon2namedobjects("mariettacabernetsauvignon").
+kaon2namedobjects("sevreetmaine").
+kaon2namedobjects("saucelitocanyonzinfandel").
+kaon2namedobjects("seanthackreysiriuspetitesyrah").
+kaon2namedobjects("stonleigh").
+kaon2namedobjects("schlossrothermeltrochenbierenausleseriesling").
+kaon2namedobjects("mariettazinfandel").
+kaon2namedobjects("kathrynkennedylateral").
+kaon2namedobjects("mountadamchardonnay").
+kaon2namedobjects("foxen").
+kaon2namedobjects("stgenevieve").
+kaon2namedobjects("offdry").
+kaon2namedobjects("whitehalllane").
+kaon2namedobjects("chianticlassico").
+kaon2namedobjects("pulignymontrachet").
+kaon2namedobjects("meursaultregion").
+kaon2namedobjects("mountedenvineyardestatepinotnoir").
+kaon2namedobjects("kalincellars").
+kaon2namedobjects("petiteverdotgrape").
+kaon2namedobjects("chateaumargaux").
+kaon2namedobjects("kathrynkennedy").
+kaon2namedobjects("sauterneregion").
+kaon2namedobjects("bordeauxregion").
+kaon2namedobjects("white").
+kaon2namedobjects("mariettapetitesyrah").
+kaon2namedobjects("handley").
+kaon2namedobjects("naparegion").
+kaon2namedobjects("chiantiregion").
+kaon2namedobjects("chateaudychemsauterne").
+kaon2namedobjects("elysezinfandel").
+kaon2namedobjects("pulignymontrachetwhiteburgundy").
+kaon2namedobjects("kalincellarssemillon").
+kaon2namedobjects("closdevougeotcotesdor").
+kaon2namedobjects("schlossrothermel").
+kaon2namedobjects("bancroftchardonnay").
+kaon2namedobjects("southaustraliaregion").
+kaon2namedobjects("semillongrape").
+kaon2namedobjects("danjou").
+kaon2namedobjects("gamaygrape").
+kaon2namedobjects("zinfandelgrape").
+kaon2namedobjects("longridgemerlot").
+kaon2namedobjects("mountedenvineyard").
+kaon2namedobjects("bourgogneregion").
+kaon2namedobjects("usregion").
+kaon2namedobjects("centraltexasregion").
+kaon2namedobjects("congressspringssemillon").
+kaon2namedobjects("selaks").
+kaon2namedobjects("dry").
+kaon2namedobjects("newzealandregion").
+kaon2namedobjects("red").
+kaon2namedobjects("closdelapoussie").
+kaon2namedobjects("cotesdorregion").
+kaon2namedobjects("rose").
+kaon2namedobjects("mountadam").
+kaon2namedobjects("sevreetmainemuscadet").
+kaon2namedobjects("pinotnoirgrape").
+kaon2namedobjects("stemilionregion").
+kaon2namedobjects("italianregion").
+kaon2namedobjects("centralcoastregion").
+kaon2namedobjects("petitesyrahgrape").
+
+// Rules ------------------------------------------------
+
+q43(?X) :- q43(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- wine(?Y) AND kaon2equal(?X,?Y).
+
+rosewine(?X) :- rosewine(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom17(?X) :- q49(?X) AND kaon2namedobjects(?X).
+
+madefromgrape(?X,?X_1) :- madefromgrape(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+winedescriptor(?X) :- winetaste(?X).
+
+q15(?X) :- rosewine(?X).
+
+q11(?X) :- q11(?Y) AND kaon2equal(?X,?Y).
+
+winecolor(?X) :- winedescriptor(?X).
+
+ot____nom3(?X) :- cabernetfranc(?X) AND kaon2namedobjects(?X).
+
+q35(?X) :- port(?X).
+
+q12(?X) :- pinotblanc(?X).
+
+riesling(?X) :- dryriesling(?X).
+
+pauillac(?X) :- q43(?X) AND medoc(?X).
+
+q49(?X) :- q49(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom26(?X) :- q22(?X) AND kaon2namedobjects(?X).
+
+q52(?X) :- q51(?X).
+
+ot____nom42(?X) :- ot____nom42(?Y) AND kaon2equal(?X,?Y).
+
+q45(?X) :- beaujolais(?X).
+
+wine(?X) :- q32(?X).
+
+q20(?X) :- margaux(?X).
+
+hasflavor(?X,?X) :- q20(?X) AND kaon2namedobjects(?X).
+
+q3(?X) :- muscadet(?X).
+
+lateharvest(?X) :- lateharvest(?Y) AND kaon2equal(?X,?Y).
+
+haswinedescriptor(?X,?Y) :- hasflavor(?X,?Y).
+
+wine(?X) :- tablewine(?X).
+
+kaon2equal(?X,?X) :- kaon2hu(?X).
+
+q35(?X) :- q35(?Y) AND kaon2equal(?X,?Y).
+
+locatedin(?X,?X) :- q37(?X) AND kaon2namedobjects(?X).
+
+q64(?X) :- q64(?Y) AND kaon2equal(?X,?Y).
+
+locatedin(?X,?X) :- q73(?X) AND kaon2namedobjects(?X).
+
+locatedin(?X,?X) :- port(?X) AND kaon2namedobjects(?X).
+
+hascolor(?X,?X) :- q0(?X) AND kaon2namedobjects(?X).
+
+q45(?X) :- muscadet(?X).
+
+q0(?X) :- chianti(?X).
+
+q31(?X) :- drywine(?X).
+
+q60(?X) :- locatedin(?X,?Y) AND ot____nom13(?Y).
+
+sancerre(?X) :- sancerre(?Y) AND kaon2equal(?X,?Y).
+
+q35(?X) :- sweetriesling(?X).
+
+q17(?X) :- q16(?X).
+
+drywine(?X) :- q46(?X) AND wine(?X).
+
+winery(?X) :- winery(?Y) AND kaon2equal(?X,?Y).
+
+q44(?X) :- q44(?Y) AND kaon2equal(?X,?Y).
+
+q35(?X) :- meursault(?X).
+
+q0(?X) :- stemilion(?X).
+
+wine(?X) :- q5(?X).
+
+winesugar(?X) :- ot____nom18(?X).
+
+whitenonsweetwine(?X) :- ot____nom7(?X) AND whitewine(?X) AND kaon2namedobjects(?X).
+
+q71(?X) :- hassugar(?X,?Y) AND ot____nom1(?Y).
+
+wine(?X) :- madefromgrape(?X,?Y).
+
+vintageyear(?X) :- vintageyear(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom59(?X) :- ot____nom59(?Y) AND kaon2equal(?X,?Y).
+
+q59(?X) :- locatedin(?X,?Y) AND q60(?Y).
+
+q46(?X) :- q46(?Y) AND kaon2equal(?X,?Y).
+
+produceswine(?X,?X_1) :- produceswine(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+q50(?X) :- q50(?Y) AND kaon2equal(?X,?Y).
+
+loire(?X) :- muscadet(?X).
+
+margaux(?X) :- margaux(?Y) AND kaon2equal(?X,?Y).
+
+region(?Y) :- locatedin(?X,?Y).
+
+burgundy(?X) :- burgundy(?Y) AND kaon2equal(?X,?Y).
+
+q31(?X) :- medoc(?X).
+
+sancerre(?X) :- q40(?X) AND loire(?X).
+
+madefromgrape(?X,?X) :- semillon(?X) AND kaon2namedobjects(?X).
+
+q69(?X) :- stemilion(?X).
+
+q5(?X) :- semillonorsauvignonblanc(?X) AND madefromgrape(?X,?Y) AND ot____nom11(?Y).
+
+ot____nom13(?X) :- q59(?X) AND kaon2namedobjects(?X).
+
+winesugar(?Y) :- hassugar(?X,?Y).
+
+locatedin(?X,?X) :- q64(?X) AND kaon2namedobjects(?X).
+
+q67(?X) :- q66(?X).
+
+q4(?X) :- cheninblanc(?X).
+
+wine(?X) :- sweetwine(?X).
+
+hasvintageyear(?X_0,?X) :- hasvintageyear(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+gamay(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom33(?Y).
+
+locatedin(?X,?X) :- q33(?X) AND kaon2namedobjects(?X).
+
+ot____nom20(?X) :- ot____nom20(?Y) AND kaon2equal(?X,?Y).
+
+icewine(?X) :- icewine(?Y) AND kaon2equal(?X,?Y).
+
+frenchwine(?X) :- frenchwine(?Y) AND kaon2equal(?X,?Y).
+
+bordeaux(?X) :- sauternes(?X).
+
+q73(?X) :- q73(?Y) AND kaon2equal(?X,?Y).
+
+whitewine(?X) :- whitenonsweetwine(?X).
+
+italianwine(?X) :- q62(?X) AND wine(?X).
+
+ot____nom52(?X) :- ot____nom52(?Y) AND kaon2equal(?X,?Y).
+
+meursault(?X) :- q17(?X) AND whiteburgundy(?X).
+
+q5(?X) :- q63(?X).
+
+whitebordeaux(?X) :- whitebordeaux(?Y) AND kaon2equal(?X,?Y).
+
+q30(?X) :- locatedin(?X,?Y) AND ot____nom44(?Y).
+
+tours(?X) :- q10(?X) AND loire(?X).
+
+q3(?X) :- cabernetsauvignon(?X).
+
+wine(?X) :- hascolor(?X,?Y).
+
+q63(?X) :- chardonnay(?X).
+
+ot____nom46(?X) :- ot____nom46(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom59(?Y) :- chianti(?X) AND hasbody(?X,?Y).
+
+ot____nom52(?X) :- sauternes(?X) AND kaon2namedobjects(?X).
+
+wine(?X) :- q63(?X).
+
+q31(?X) :- cabernetfranc(?X).
+
+q14(?X) :- beaujolais(?X).
+
+q33(?X) :- medoc(?X).
+
+whitewine(?X) :- whitewine(?Y) AND kaon2equal(?X,?Y).
+
+kaon2equal(?Y1,?Y2) :- hasmaker(?X,?Y1) AND hasmaker(?X,?Y2).
+
+locatedin(?X,?X_1) :- locatedin(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+q20(?X) :- beaujolais(?X).
+
+merlot(?X) :- merlot(?Y) AND kaon2equal(?X,?Y).
+
+q31(?X) :- zinfandel(?X).
+
+petitesyrah(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom25(?Y).
+
+q31(?X) :- q31(?Y) AND kaon2equal(?X,?Y).
+
+bordeaux(?X) :- medoc(?X).
+
+whiteburgundy(?X) :- burgundy(?X) AND whitewine(?X).
+
+hascolor(?X_0,?X) :- hascolor(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+ot____nom41(?X) :- q51(?X) AND kaon2namedobjects(?X).
+
+q29(?X) :- burgundy(?X).
+
+ot____nom34(?X) :- q6(?X) AND kaon2namedobjects(?X).
+
+whiteburgundy(?X) :- whiteburgundy(?Y) AND kaon2equal(?X,?Y).
+
+q3(?X) :- sancerre(?X).
+
+q47(?X) :- q47(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom37(?X) :- ot____nom37(?Y) AND kaon2equal(?X,?Y).
+
+q30(?X) :- q30(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom38(?X) :- q26(?X) AND kaon2namedobjects(?X).
+
+q27(?X) :- q27(?Y) AND kaon2equal(?X,?Y).
+
+winedescriptor(?X) :- winedescriptor(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom15(?X) :- ot____nom15(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom5(?X) :- q12(?X) AND kaon2namedobjects(?X).
+
+wine(?X) :- haswinedescriptor(?X,?Y).
+
+q2(?X) :- q1(?X).
+
+sweetriesling(?X) :- sweetriesling(?Y) AND kaon2equal(?X,?Y).
+
+beaujolais(?X) :- beaujolais(?Y) AND kaon2equal(?X,?Y).
+
+q39(?X) :- locatedin(?X,?Y) AND q40(?Y).
+
+ot____nom53(?Y) :- dessertwine(?X) AND hassugar(?X,?Y).
+
+whitewine(?X) :- whiteloire(?X).
+
+dryriesling(?X) :- dryriesling(?Y) AND kaon2equal(?X,?Y).
+
+q42(?X) :- pauillac(?X).
+
+wine(?X) :- q4(?X).
+
+petitesyrah(?X) :- petitesyrah(?Y) AND kaon2equal(?X,?Y).
+
+q12(?X) :- whitetablewine(?X).
+
+hascolor(?X,?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+q48(?X) :- q47(?X).
+
+kaon2hu(?X) :- kaon2namedobjects(?X).
+
+wine(?X) :- cabernetfranc(?X).
+
+q66(?X) :- locatedin(?X,?Y) AND q67(?Y).
+
+q0(?X) :- q0(?Y) AND kaon2equal(?X,?Y).
+
+q3(?X) :- ot____nom8(?X) AND wine(?X) AND kaon2namedobjects(?X).
+
+q27(?X) :- q26(?X).
+
+q9(?X) :- q9(?Y) AND kaon2equal(?X,?Y).
+
+tablewine(?X) :- q46(?X) AND wine(?X).
+
+locatedin(?X,?X) :- q49(?X) AND kaon2namedobjects(?X).
+
+ot____nom50(?Y) :- petitesyrah(?X) AND hasflavor(?X,?Y).
+
+semillonorsauvignonblanc(?X) :- q68(?X) AND wine(?X).
+
+ot____nom50(?X) :- ot____nom50(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom51(?Y) :- petitesyrah(?X) AND hasbody(?X,?Y).
+
+ot____nom25(?X) :- petitesyrah(?X) AND kaon2namedobjects(?X).
+
+q22(?X) :- beaujolais(?X).
+
+haswinedescriptor(?X,?Y) :- hassugar(?X,?Y).
+
+burgundy(?X) :- redburgundy(?X).
+
+q55(?X) :- muscadet(?X).
+
+ot____nom9(?X) :- winecolor(?X).
+
+q34(?X) :- q33(?X).
+
+ot____nom10(?X) :- q73(?X) AND kaon2namedobjects(?X).
+
+ot____nom61(?X) :- chianti(?X) AND kaon2namedobjects(?X).
+
+wineflavor(?X) :- ot____nom35(?X).
+
+q13(?X) :- q13(?Y) AND kaon2equal(?X,?Y).
+
+madefromgrape(?X,?X) :- riesling(?X) AND kaon2namedobjects(?X).
+
+q40(?X) :- q40(?Y) AND kaon2equal(?X,?Y).
+
+semillonorsauvignonblanc(?X) :- semillon(?X).
+
+kaon2equal(?Y1,?Y2) :- q3(?X) AND madefromgrape(?X,?Y1) AND madefromgrape(?X,?Y2).
+
+q38(?X) :- locatedin(?X,?Y) AND ot____nom42(?Y).
+
+wine(?X) :- q35(?X).
+
+q29(?X) :- locatedin(?X,?Y) AND q30(?Y).
+
+locatedin(?X,?Z) :- locatedin(?X,?Y) AND locatedin(?Y,?Z).
+
+madefromgrape(?X,?X) :- q63(?X) AND kaon2namedobjects(?X).
+
+sweetwine(?X) :- q71(?X) AND wine(?X).
+
+californiawine(?X) :- californiawine(?Y) AND kaon2equal(?X,?Y).
+
+q31(?X) :- petitesyrah(?X).
+
+vintageyear(?Y) :- hasvintageyear(?X,?Y).
+
+q73(?X) :- locatedin(?X,?Y) AND q74(?Y).
+
+cheninblanc(?X) :- q6(?X).
+
+q27(?X) :- locatedin(?X,?Y) AND ot____nom38(?Y).
+
+wine(?X) :- q72(?X).
+
+produceswine(?X_0,?X) :- produceswine(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+germanwine(?X) :- q50(?X) AND wine(?X).
+
+hasvintageyear(?X,?X) :- vintage(?X) AND kaon2namedobjects(?X).
+
+ot____nom35(?X) :- wineflavor(?X).
+
+ot____nom33(?X) :- ot____nom33(?Y) AND kaon2equal(?X,?Y).
+
+q21(?X) :- q12(?X).
+
+winetaste(?X) :- wineflavor(?X).
+
+q74(?X) :- locatedin(?X,?Y) AND ot____nom10(?Y).
+
+dessertwine(?X) :- icewine(?X).
+
+redwine(?X) :- redwine(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom48(?X) :- ot____nom48(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom50(?Y) :- cabernetsauvignon(?X) AND hasflavor(?X,?Y).
+
+whiteburgundy(?X) :- meursault(?X).
+
+kaon2equal(?X,?Z) :- kaon2hu(?X) AND kaon2hu(?Y) AND kaon2hu(?Z) AND kaon2equal(?X,?Y) AND kaon2equal(?Y,?Z).
+
+q31(?X) :- tablewine(?X).
+
+wine(?X) :- semillon(?X).
+
+wine(?X) :- beaujolais(?X).
+
+ot____nom55(?X) :- q20(?X) AND kaon2namedobjects(?X).
+
+hasbody(?X,?X) :- q35(?X) AND kaon2namedobjects(?X).
+
+q65(?X) :- q64(?X).
+
+q59(?X) :- q59(?Y) AND kaon2equal(?X,?Y).
+
+anjou(?X) :- anjou(?Y) AND kaon2equal(?X,?Y).
+
+q31(?X) :- chianti(?X).
+
+q38(?X) :- q37(?X).
+
+ot____nom32(?X) :- q15(?X) AND kaon2namedobjects(?X).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom39(?Y).
+
+dryredwine(?X) :- drywine(?X) AND redwine(?X).
+
+wine(?X) :- q44(?X).
+
+q0(?X) :- zinfandel(?X).
+
+q46(?X) :- hassugar(?X,?Y) AND ot____nom12(?Y).
+
+wine(?X) :- lateharvest(?X).
+
+q19(?X) :- q18(?X).
+
+wine(?X) :- petitesyrah(?X).
+
+merlot(?X) :- q13(?X).
+
+adjacentregion(?X,?X_1) :- adjacentregion(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+loire(?X) :- q58(?X) AND wine(?X).
+
+q72(?X) :- pinotnoir(?X).
+
+hasmaker(?X,?X_1) :- hasmaker(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+ot____nom19(?X) :- ot____nom19(?Y) AND kaon2equal(?X,?Y).
+
+q68(?X) :- q68(?Y) AND kaon2equal(?X,?Y).
+
+redbordeaux(?X) :- redbordeaux(?Y) AND kaon2equal(?X,?Y).
+
+icewine(?X) :- q21(?X) AND dessertwine(?X) AND lateharvest(?X).
+
+q2(?X) :- q2(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom58(?X) :- q11(?X) AND kaon2namedobjects(?X).
+
+q1(?X) :- bordeaux(?X).
+
+q3(?X) :- semillon(?X).
+
+semillonorsauvignonblanc(?X) :- ot____nom6(?X) AND wine(?X) AND kaon2namedobjects(?X).
+
+ot____nom39(?X) :- ot____nom39(?Y) AND kaon2equal(?X,?Y).
+
+q56(?X) :- q56(?Y) AND kaon2equal(?X,?Y).
+
+loire(?X) :- sancerre(?X).
+
+wine(?X) :- zinfandel(?X).
+
+q5(?X) :- q14(?X).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom21(?Y).
+
+q16(?X) :- locatedin(?X,?Y) AND q17(?Y).
+
+whitebordeaux(?X) :- bordeaux(?X) AND whitewine(?X).
+
+winecolor(?X) :- ot____nom9(?X).
+
+q5(?X) :- semillonorsauvignonblanc(?X) AND madefromgrape(?X,?Y) AND ot____nom27(?Y).
+
+q61(?X) :- locatedin(?X,?Y) AND q62(?Y).
+
+q45(?X) :- anjou(?X).
+
+locatedin(?X,?X) :- q66(?X) AND kaon2namedobjects(?X).
+
+winetaste(?X) :- winedescriptor(?X).
+
+madefromgrape(?X,?X) :- q44(?X) AND kaon2namedobjects(?X).
+
+madefromgrape(?X,?X) :- q14(?X) AND kaon2namedobjects(?X).
+
+q42(?X) :- locatedin(?X,?Y) AND q43(?Y).
+
+q40(?X) :- locatedin(?X,?Y) AND ot____nom30(?Y).
+
+ot____nom16(?X) :- ot____nom16(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- bordeaux(?X).
+
+q23(?X) :- q23(?Y) AND kaon2equal(?X,?Y).
+
+q67(?X) :- locatedin(?X,?Y) AND ot____nom14(?Y).
+
+wine(?X) :- frenchwine(?X).
+
+q29(?X) :- q29(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- pinotnoir(?X).
+
+ot____nom12(?X) :- q31(?X) AND kaon2namedobjects(?X).
+
+q3(?X) :- beaujolais(?X).
+
+q74(?X) :- q73(?X).
+
+q19(?X) :- locatedin(?X,?Y) AND ot____nom22(?Y).
+
+ot____nom46(?X) :- q42(?X) AND kaon2namedobjects(?X).
+
+q21(?X) :- q21(?Y) AND kaon2equal(?X,?Y).
+
+rosewine(?X) :- wine(?X) AND hascolor(?X,?Y) AND ot____nom32(?Y).
+
+q43(?X) :- locatedin(?X,?Y) AND ot____nom46(?Y).
+
+q51(?X) :- locatedin(?X,?Y) AND q52(?Y).
+
+locatedin(?X,?X) :- q51(?X) AND kaon2namedobjects(?X).
+
+madefromgrape(?X,?X) :- q72(?X) AND kaon2namedobjects(?X).
+
+ot____nom31(?X) :- ot____nom31(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom51(?X) :- ot____nom51(?Y) AND kaon2equal(?X,?Y).
+
+winetaste(?X) :- winesugar(?X).
+
+sauvignonblanc(?X) :- sauvignonblanc(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- q69(?X).
+
+wine(?X) :- loire(?X).
+
+q60(?X) :- q59(?X).
+
+q59(?X) :- alsatianwine(?X).
+
+madefromgrape(?Y,?X) :- madeintowine(?X,?Y).
+
+q13(?X) :- margaux(?X).
+
+q57(?X) :- q57(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom63(?Y) :- whiteloire(?X) AND madefromgrape(?X,?Y).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom33(?Y).
+
+ot____nom38(?X) :- ot____nom38(?Y) AND kaon2equal(?X,?Y).
+
+q46(?X) :- q31(?X).
+
+medoc(?X) :- medoc(?Y) AND kaon2equal(?X,?Y).
+
+dessertwine(?X) :- dessertwine(?Y) AND kaon2equal(?X,?Y).
+
+kaon2equal(?Y1,?Y2) :- hassugar(?X,?Y1) AND hassugar(?X,?Y2).
+
+drywine(?X) :- drywine(?Y) AND kaon2equal(?X,?Y).
+
+q69(?X) :- cabernetsauvignon(?X).
+
+q62(?X) :- q62(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom8(?Y) :- meritage(?X) AND madefromgrape(?X,?Y).
+
+q62(?X) :- q61(?X).
+
+chardonnay(?X) :- chardonnay(?Y) AND kaon2equal(?X,?Y).
+
+q37(?X) :- locatedin(?X,?Y) AND q38(?Y).
+
+q5(?X) :- q6(?X).
+
+q71(?X) :- q71(?Y) AND kaon2equal(?X,?Y).
+
+locatedin(?X,?X) :- chianti(?X) AND kaon2namedobjects(?X).
+
+hasflavor(?X_0,?X) :- hasflavor(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+q69(?X) :- q69(?Y) AND kaon2equal(?X,?Y).
+
+chianti(?X) :- chianti(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom24(?X) :- q63(?X) AND kaon2namedobjects(?X).
+
+q70(?X) :- port(?X).
+
+locatedin(?X,?X) :- q59(?X) AND kaon2namedobjects(?X).
+
+locatedin(?X,?X) :- q29(?X) AND kaon2namedobjects(?X).
+
+hasbody(?X,?X) :- q7(?X) AND kaon2namedobjects(?X).
+
+texaswine(?X) :- q74(?X) AND wine(?X).
+
+locatedin(?X,?X) :- q26(?X) AND kaon2namedobjects(?X).
+
+q5(?X) :- q44(?X) AND semillonorsauvignonblanc(?X).
+
+q61(?X) :- italianwine(?X).
+
+redburgundy(?X) :- redburgundy(?Y) AND kaon2equal(?X,?Y).
+
+q12(?X) :- whitewine(?X).
+
+wine(?X) :- germanwine(?X).
+
+q14(?X) :- gamay(?X).
+
+wine(?X) :- americanwine(?X).
+
+hasflavor(?X,?X_1) :- hasflavor(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+ot____nom34(?X) :- ot____nom34(?Y) AND kaon2equal(?X,?Y).
+
+loire(?X) :- loire(?Y) AND kaon2equal(?X,?Y).
+
+q17(?X) :- locatedin(?X,?Y) AND ot____nom31(?Y).
+
+madefromgrape(?X,?X) :- q13(?X) AND kaon2namedobjects(?X).
+
+q11(?X) :- pauillac(?X).
+
+bordeaux(?X) :- bordeaux(?Y) AND kaon2equal(?X,?Y).
+
+q3(?X) :- chardonnay(?X).
+
+wine(?X) :- meritage(?X).
+
+q52(?X) :- q52(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- q11(?X).
+
+ot____nom27(?X) :- semillon(?X) AND kaon2namedobjects(?X).
+
+lateharvest(?X) :- sauternes(?X).
+
+alsatianwine(?X) :- q60(?X) AND wine(?X).
+
+hassugar(?X,?X) :- q31(?X) AND kaon2namedobjects(?X).
+
+q3(?X) :- redburgundy(?X).
+
+semillon(?X) :- semillon(?Y) AND kaon2equal(?X,?Y).
+
+winetaste(?X) :- winebody(?X).
+
+hasflavor(?X,?X) :- q11(?X) AND kaon2namedobjects(?X).
+
+q0(?X) :- cabernetfranc(?X).
+
+q72(?X) :- redburgundy(?X).
+
+q3(?X) :- tours(?X).
+
+q36(?X) :- earlyharvest(?X).
+
+ot____nom62(?Y) :- redbordeaux(?X) AND madefromgrape(?X,?Y).
+
+hassugar(?X,?X) :- whitewine(?X) AND kaon2namedobjects(?X).
+
+wine(?X) :- italianwine(?X).
+
+zinfandel(?X) :- zinfandel(?Y) AND kaon2equal(?X,?Y).
+
+locatedin(?X,?X) :- q39(?X) AND kaon2namedobjects(?X).
+
+semillonorsauvignonblanc(?X) :- sauvignonblanc(?X).
+
+ot____nom18(?X) :- winesugar(?X).
+
+madefromgrape(?X,?X) :- chianti(?X) AND kaon2namedobjects(?X).
+
+semillon(?X) :- semillonorsauvignonblanc(?X) AND madefromgrape(?X,?Y) AND ot____nom27(?Y).
+
+wine(?X) :- q15(?X).
+
+q47(?X) :- locatedin(?X,?Y) AND q48(?Y).
+
+haswinedescriptor(?X,?Y) :- hasbody(?X,?Y).
+
+wine(?X) :- alsatianwine(?X).
+
+q68(?X) :- semillonorsauvignonblanc(?X).
+
+cabernetsauvignon(?X) :- cabernetsauvignon(?Y) AND kaon2equal(?X,?Y).
+
+q4(?X) :- cotesdor(?X).
+
+ot____nom17(?X) :- ot____nom17(?Y) AND kaon2equal(?X,?Y).
+
+drywine(?X) :- drywhitewine(?X).
+
+q70(?X) :- q70(?Y) AND kaon2equal(?X,?Y).
+
+q10(?X) :- q9(?X).
+
+wine(?X) :- q20(?X).
+
+margaux(?X) :- q19(?X) AND medoc(?X).
+
+q3(?X) :- q3(?Y) AND kaon2equal(?X,?Y).
+
+redtablewine(?X) :- q41(?X) AND tablewine(?X).
+
+q6(?X) :- q6(?Y) AND kaon2equal(?X,?Y).
+
+whitenonsweetwine(?X) :- q36(?X) AND whitewine(?X).
+
+madefromfruit(?X,?X_1) :- madefromfruit(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+californiawine(?X) :- q48(?X) AND wine(?X).
+
+americanwine(?X) :- americanwine(?Y) AND kaon2equal(?X,?Y).
+
+winetaste(?X) :- winetaste(?Y) AND kaon2equal(?X,?Y).
+
+q5(?X) :- meritage(?X).
+
+hascolor(?X,?X) :- q12(?X) AND kaon2namedobjects(?X).
+
+winecolor(?X) :- winecolor(?Y) AND kaon2equal(?X,?Y).
+
+q65(?X) :- locatedin(?X,?Y) AND ot____nom36(?Y).
+
+ot____nom1(?X) :- q70(?X) AND kaon2namedobjects(?X).
+
+q26(?X) :- q26(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom43(?X) :- q13(?X) AND kaon2namedobjects(?X).
+
+q41(?X) :- q41(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- redwine(?X).
+
+whitenonsweetwine(?X) :- whitenonsweetwine(?Y) AND kaon2equal(?X,?Y).
+
+q61(?X) :- q61(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- q24(?X).
+
+ot____nom44(?X) :- q29(?X) AND kaon2namedobjects(?X).
+
+ot____nom16(?X) :- q55(?X) AND kaon2namedobjects(?X).
+
+winecolor(?Y) :- hascolor(?X,?Y).
+
+madefromgrape(?X,?X) :- cabernetfranc(?X) AND kaon2namedobjects(?X).
+
+medoc(?X) :- margaux(?X).
+
+ot____nom11(?X) :- ot____nom11(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom57(?X) :- port(?X) AND kaon2namedobjects(?X).
+
+q3(?X) :- pauillac(?X).
+
+cabernetsauvignon(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom29(?Y).
+
+ot____nom3(?X) :- ot____nom3(?Y) AND kaon2equal(?X,?Y).
+
+riesling(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom37(?Y).
+
+madefromgrape(?X,?X) :- q24(?X) AND kaon2namedobjects(?X).
+
+fullbodiedwine(?X) :- fullbodiedwine(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom23(?X) :- ot____nom23(?Y) AND kaon2equal(?X,?Y).
+
+stemilion(?X) :- q65(?X) AND bordeaux(?X).
+
+q20(?X) :- anjou(?X).
+
+wine(?X) :- dessertwine(?X).
+
+q43(?X) :- q42(?X).
+
+wine(?X) :- riesling(?X).
+
+q72(?X) :- q72(?Y) AND kaon2equal(?X,?Y).
+
+tablewine(?X) :- tablewine(?Y) AND kaon2equal(?X,?Y).
+
+hassugar(?X_0,?X) :- hassugar(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+ot____nom27(?X) :- ot____nom27(?Y) AND kaon2equal(?X,?Y).
+
+q71(?X) :- q70(?X).
+
+wineflavor(?Y) :- hasflavor(?X,?Y).
+
+tablewine(?X) :- whitetablewine(?X).
+
+ot____nom19(?X) :- q57(?X) AND kaon2namedobjects(?X).
+
+rosewine(?X) :- q15(?X).
+
+kaon2equal(?Y1,?Y2) :- hasbody(?X,?Y1) AND hasbody(?X,?Y2).
+
+locatedin(?X,?X) :- q22(?X) AND kaon2namedobjects(?X).
+
+ot____nom49(?X) :- ot____nom49(?Y) AND kaon2equal(?X,?Y).
+
+q35(?X) :- pauillac(?X).
+
+q5(?X) :- q72(?X).
+
+q0(?X) :- petitesyrah(?X).
+
+port(?X) :- port(?Y) AND kaon2equal(?X,?Y).
+
+madefromgrape(?X,?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+whitewine(?X) :- drywhitewine(?X).
+
+tablewine(?X) :- redtablewine(?X).
+
+winery(?Y) :- wine(?X) AND hasmaker(?X,?Y).
+
+ot____nom12(?X) :- ot____nom12(?Y) AND kaon2equal(?X,?Y).
+
+q19(?X) :- q19(?Y) AND kaon2equal(?X,?Y).
+
+q24(?X) :- pinotblanc(?X).
+
+ot____nom24(?X) :- ot____nom24(?Y) AND kaon2equal(?X,?Y).
+
+q11(?X) :- port(?X).
+
+wine(?X) :- q6(?X).
+
+bordeaux(?X) :- redbordeaux(?X).
+
+q56(?X) :- q55(?X).
+
+q49(?X) :- germanwine(?X).
+
+whitewine(?X) :- whiteburgundy(?X).
+
+q31(?X) :- beaujolais(?X).
+
+ot____nom45(?X) :- q35(?X) AND kaon2namedobjects(?X).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom25(?Y).
+
+q50(?X) :- q49(?X).
+
+cheninblanc(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom34(?Y).
+
+wine(?X) :- chardonnay(?X).
+
+q3(?X) :- margaux(?X).
+
+q60(?X) :- q60(?Y) AND kaon2equal(?X,?Y).
+
+q0(?X) :- cabernetsauvignon(?X).
+
+q22(?X) :- q22(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom51(?Y) :- zinfandel(?X) AND hasbody(?X,?Y).
+
+ot____nom59(?Y) :- merlot(?X) AND hasbody(?X,?Y).
+
+q56(?X) :- locatedin(?X,?Y) AND ot____nom16(?Y).
+
+q0(?X) :- pinotnoir(?X).
+
+q12(?X) :- sauternes(?X).
+
+hasmaker(?X_0,?X) :- hasmaker(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+ot____nom2(?X) :- q33(?X) AND kaon2namedobjects(?X).
+
+q1(?X) :- locatedin(?X,?Y) AND q2(?Y).
+
+q49(?X) :- locatedin(?X,?Y) AND q50(?Y).
+
+q3(?X) :- riesling(?X).
+
+cabernetfranc(?X) :- cabernetfranc(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom4(?X) :- q9(?X) AND kaon2namedobjects(?X).
+
+q12(?X) :- q12(?Y) AND kaon2equal(?X,?Y).
+
+kaon2equal(?Y1,?Y2) :- hasvintageyear(?X,?Y1) AND hasvintageyear(?X,?Y2).
+
+whitewine(?X) :- q21(?X) AND wine(?X).
+
+q58(?X) :- q58(?Y) AND kaon2equal(?X,?Y).
+
+pinotblanc(?X) :- q24(?X).
+
+winedescriptor(?X) :- winecolor(?X).
+
+q0(?X) :- meritage(?X).
+
+haswinedescriptor(?X_0,?X) :- haswinedescriptor(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+ot____nom36(?X) :- q64(?X) AND kaon2namedobjects(?X).
+
+italianwine(?X) :- chianti(?X).
+
+q3(?X) :- cabernetfranc(?X).
+
+q31(?X) :- dryriesling(?X).
+
+alsatianwine(?X) :- alsatianwine(?Y) AND kaon2equal(?X,?Y).
+
+q24(?X) :- q24(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom61(?X) :- ot____nom61(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- fullbodiedwine(?X).
+
+ot____nom25(?X) :- ot____nom25(?Y) AND kaon2equal(?X,?Y).
+
+q35(?X) :- fullbodiedwine(?X).
+
+madefromfruit(?X_0,?X) :- madefromfruit(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+merlot(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom43(?Y).
+
+winegrape(?X) :- winegrape(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom33(?X) :- q14(?X) AND kaon2namedobjects(?X).
+
+lateharvest(?X) :- icewine(?X).
+
+wine(?X) :- californiawine(?X).
+
+whitenonsweetwine(?X) :- whitewine(?X) AND kaon2namedobjects(?X).
+
+q7(?X) :- sauternes(?X).
+
+potableliquid(?X) :- wine(?X).
+
+q74(?X) :- q74(?Y) AND kaon2equal(?X,?Y).
+
+q3(?X) :- cheninblanc(?X).
+
+q10(?X) :- locatedin(?X,?Y) AND ot____nom4(?Y).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom3(?Y).
+
+ot____nom64(?Y) :- merlot(?X) AND hasflavor(?X,?Y).
+
+pinotnoir(?X) :- pinotnoir(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom48(?X) :- q4(?X) AND kaon2namedobjects(?X).
+
+whitetablewine(?X) :- whitetablewine(?Y) AND kaon2equal(?X,?Y).
+
+gamay(?X) :- q14(?X).
+
+locatedin(?X,?X) :- q61(?X) AND kaon2namedobjects(?X).
+
+q31(?X) :- muscadet(?X).
+
+hassugar(?X,?X) :- q32(?X) AND kaon2namedobjects(?X).
+
+ot____nom50(?Y) :- chardonnay(?X) AND hasflavor(?X,?Y).
+
+medoc(?X) :- q34(?X) AND bordeaux(?X).
+
+ot____nom56(?X) :- q45(?X) AND kaon2namedobjects(?X).
+
+wine(?X) :- cabernetsauvignon(?X).
+
+whitetablewine(?X) :- q21(?X) AND tablewine(?X).
+
+redwine(?X) :- dryredwine(?X).
+
+meursault(?X) :- meursault(?Y) AND kaon2equal(?X,?Y).
+
+hasmaker(?Y,?X) :- produceswine(?X,?Y).
+
+ot____nom43(?X) :- ot____nom43(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom64(?X) :- ot____nom64(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom1(?X) :- ot____nom1(?Y) AND kaon2equal(?X,?Y).
+
+q10(?X) :- q10(?Y) AND kaon2equal(?X,?Y).
+
+redburgundy(?X) :- cotesdor(?X).
+
+q12(?X) :- riesling(?X).
+
+ot____nom29(?X) :- ot____nom29(?Y) AND kaon2equal(?X,?Y).
+
+cotesdor(?X) :- q38(?X) AND redburgundy(?X).
+
+locatedin(?X,?X) :- q57(?X) AND kaon2namedobjects(?X).
+
+wine(?X) :- q31(?X).
+
+cheninblanc(?X) :- cheninblanc(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom31(?X) :- q16(?X) AND kaon2namedobjects(?X).
+
+q20(?X) :- q20(?Y) AND kaon2equal(?X,?Y).
+
+winebody(?Y) :- hasbody(?X,?Y).
+
+hascolor(?X,?X) :- q15(?X) AND kaon2namedobjects(?X).
+
+italianwine(?X) :- italianwine(?Y) AND kaon2equal(?X,?Y).
+
+q70(?X) :- lateharvest(?X).
+
+hassugar(?X,?X_1) :- hassugar(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+q36(?X) :- cheninblanc(?X).
+
+wine(?X) :- texaswine(?X).
+
+q3(?X) :- zinfandel(?X).
+
+ot____nom42(?X) :- q37(?X) AND kaon2namedobjects(?X).
+
+wine(?X) :- whitewine(?X).
+
+q16(?X) :- q16(?Y) AND kaon2equal(?X,?Y).
+
+sauternes(?X) :- sauternes(?Y) AND kaon2equal(?X,?Y).
+
+q57(?X) :- locatedin(?X,?Y) AND q58(?Y).
+
+produceswine(?Y,?X) :- hasmaker(?X,?Y).
+
+region(?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+q12(?X) :- chardonnay(?X).
+
+ot____nom60(?X) :- chianti(?X) AND kaon2namedobjects(?X).
+
+dessertwine(?X) :- sweetriesling(?X).
+
+sauvignonblanc(?X) :- q44(?X) AND semillonorsauvignonblanc(?X).
+
+q3(?X) :- pinotnoir(?X).
+
+q26(?X) :- locatedin(?X,?Y) AND q27(?Y).
+
+q11(?X) :- stemilion(?X).
+
+q14(?X) :- q14(?Y) AND kaon2equal(?X,?Y).
+
+anjou(?X) :- q67(?X) AND loire(?X).
+
+q44(?X) :- sauvignonblanc(?X).
+
+ot____nom6(?Y) :- q68(?X) AND madefromgrape(?X,?Y).
+
+loire(?X) :- tours(?X).
+
+earlyharvest(?X) :- earlyharvest(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom15(?X) :- q47(?X) AND kaon2namedobjects(?X).
+
+ot____nom47(?X) :- ot____nom47(?Y) AND kaon2equal(?X,?Y).
+
+locatedin(?X_0,?X) :- locatedin(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+ot____nom37(?X) :- riesling(?X) AND kaon2namedobjects(?X).
+
+ot____nom9(?X) :- ot____nom9(?Y) AND kaon2equal(?X,?Y).
+
+chardonnay(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom24(?Y).
+
+winebody(?X) :- ot____nom40(?X).
+
+madefromgrape(?X,?X) :- q5(?X) AND kaon2namedobjects(?X).
+
+q32(?X) :- anjou(?X).
+
+locatedin(?X,?Z) :- locatedin(?X,?Y) AND locatedin(?Y,?Z) AND kaon2namedobjects(?Z) AND kaon2namedobjects(?Y) AND kaon2namedobjects(?X).
+
+q3(?X) :- sauvignonblanc(?X).
+
+ot____nom2(?X) :- ot____nom2(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom8(?X) :- ot____nom8(?Y) AND kaon2equal(?X,?Y).
+
+cabernetfranc(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom3(?Y).
+
+q7(?X) :- sancerre(?X).
+
+redtablewine(?X) :- redtablewine(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- pinotblanc(?X).
+
+germanwine(?X) :- germanwine(?Y) AND kaon2equal(?X,?Y).
+
+q55(?X) :- q55(?Y) AND kaon2equal(?X,?Y).
+
+q26(?X) :- americanwine(?X).
+
+q3(?X) :- pinotblanc(?X).
+
+q33(?X) :- locatedin(?X,?Y) AND q34(?Y).
+
+ot____nom22(?X) :- q18(?X) AND kaon2namedobjects(?X).
+
+pinotblanc(?X) :- pinotblanc(?Y) AND kaon2equal(?X,?Y).
+
+redwine(?X) :- redbordeaux(?X).
+
+locatedin(?X,?X) :- q47(?X) AND kaon2namedobjects(?X).
+
+locatedin(?X,?X) :- q9(?X) AND kaon2namedobjects(?X).
+
+pinotblanc(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom21(?Y).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom29(?Y).
+
+ot____nom44(?X) :- ot____nom44(?Y) AND kaon2equal(?X,?Y).
+
+drywhitewine(?X) :- drywine(?X) AND whitewine(?X).
+
+ot____nom59(?Y) :- dryriesling(?X) AND hasbody(?X,?Y).
+
+q3(?X) :- stemilion(?X).
+
+hasflavor(?X,?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+whiteloire(?X) :- whiteloire(?Y) AND kaon2equal(?X,?Y).
+
+haswinedescriptor(?X,?Y) :- hascolor(?X,?Y).
+
+q31(?X) :- cabernetsauvignon(?X).
+
+q51(?X) :- q51(?Y) AND kaon2equal(?X,?Y).
+
+madeintowine(?Y,?X) :- madefromgrape(?X,?Y).
+
+ot____nom21(?X) :- ot____nom21(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom51(?Y) :- semillonorsauvignonblanc(?X) AND hasbody(?X,?Y).
+
+redwine(?X) :- port(?X).
+
+q13(?X) :- merlot(?X).
+
+hassugar(?X,?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+stemilion(?X) :- stemilion(?Y) AND kaon2equal(?X,?Y).
+
+bordeaux(?X) :- stemilion(?X).
+
+ot____nom29(?X) :- q69(?X) AND kaon2namedobjects(?X).
+
+q41(?X) :- q0(?X).
+
+q57(?X) :- loire(?X).
+
+vintage(?X) :- hasvintageyear(?X,?Y).
+
+grape(?X) :- winegrape(?X).
+
+q5(?X) :- q69(?X).
+
+ot____nom40(?X) :- ot____nom40(?Y) AND kaon2equal(?X,?Y).
+
+q7(?X) :- q7(?Y) AND kaon2equal(?X,?Y).
+
+q41(?X) :- hascolor(?X,?Y) AND ot____nom28(?Y).
+
+q5(?X) :- q5(?Y) AND kaon2equal(?X,?Y).
+
+burgundy(?X) :- q30(?X) AND wine(?X).
+
+ot____nom50(?Y) :- sweetriesling(?X) AND hasflavor(?X,?Y).
+
+meritage(?X) :- meritage(?Y) AND kaon2equal(?X,?Y).
+
+pauillac(?X) :- pauillac(?Y) AND kaon2equal(?X,?Y).
+
+sauvignonblanc(?X) :- semillonorsauvignonblanc(?X) AND madefromgrape(?X,?Y) AND ot____nom11(?Y).
+
+ot____nom18(?X) :- ot____nom18(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom28(?X) :- ot____nom28(?Y) AND kaon2equal(?X,?Y).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom24(?Y).
+
+locatedin(?X,?X) :- q16(?X) AND kaon2namedobjects(?X).
+
+bordeaux(?X) :- whitebordeaux(?X).
+
+drywhitewine(?X) :- drywhitewine(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- q14(?X).
+
+q58(?X) :- locatedin(?X,?Y) AND ot____nom19(?Y).
+
+ot____nom50(?Y) :- zinfandel(?X) AND hasflavor(?X,?Y).
+
+wine(?X) :- earlyharvest(?X).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom43(?Y).
+
+locatedin(?X,?X) :- sauternes(?X) AND kaon2namedobjects(?X).
+
+q63(?X) :- whiteburgundy(?X).
+
+region(?Y) :- adjacentregion(?X,?Y).
+
+potableliquid(?X) :- potableliquid(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom26(?X) :- ot____nom26(?Y) AND kaon2equal(?X,?Y).
+
+q3(?X) :- whiteburgundy(?X).
+
+ot____nom45(?X) :- ot____nom45(?Y) AND kaon2equal(?X,?Y).
+
+q23(?X) :- locatedin(?X,?Y) AND ot____nom26(?Y).
+
+medoc(?X) :- pauillac(?X).
+
+ot____nom55(?X) :- ot____nom55(?Y) AND kaon2equal(?X,?Y).
+
+q40(?X) :- q39(?X).
+
+kaon2equal(?X,?Y) :- kaon2hu(?X) AND kaon2hu(?Y) AND kaon2equal(?Y,?X).
+
+madeintowine(?X,?X_1) :- madeintowine(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+q4(?X) :- chianti(?X).
+
+region(?X) :- region(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom20(?X) :- zinfandel(?X) AND kaon2namedobjects(?X).
+
+q39(?X) :- sancerre(?X).
+
+q17(?X) :- q17(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom21(?X) :- q24(?X) AND kaon2namedobjects(?X).
+
+q12(?X) :- dryriesling(?X).
+
+whiteloire(?X) :- loire(?X) AND whitewine(?X).
+
+winebody(?X) :- winebody(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom58(?X) :- ot____nom58(?Y) AND kaon2equal(?X,?Y).
+
+q32(?X) :- sancerre(?X).
+
+adjacentregion(?Y,?X) :- adjacentregion(?X,?Y).
+
+meritage(?X) :- ot____nom8(?X) AND wine(?X) AND kaon2namedobjects(?X).
+
+q22(?X) :- locatedin(?X,?Y) AND q23(?Y).
+
+winesugar(?X) :- winesugar(?Y) AND kaon2equal(?X,?Y).
+
+texaswine(?X) :- texaswine(?Y) AND kaon2equal(?X,?Y).
+
+q66(?X) :- q66(?Y) AND kaon2equal(?X,?Y).
+
+q5(?X) :- q24(?X).
+
+q9(?X) :- tours(?X).
+
+wine(?X) :- merlot(?X).
+
+madefromgrape(?X_0,?X) :- madefromgrape(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+q31(?X) :- merlot(?X).
+
+wine(?X) :- q12(?X).
+
+ot____nom23(?X) :- q1(?X) AND kaon2namedobjects(?X).
+
+sweetriesling(?X) :- q71(?X) AND riesling(?X).
+
+wine(?X) :- drywine(?X).
+
+redwine(?X) :- redburgundy(?X).
+
+q15(?X) :- anjou(?X).
+
+q9(?X) :- locatedin(?X,?Y) AND q10(?Y).
+
+ot____nom14(?X) :- q66(?X) AND kaon2namedobjects(?X).
+
+muscadet(?X) :- q56(?X) AND loire(?X).
+
+q68(?X) :- whitebordeaux(?X).
+
+q48(?X) :- q48(?Y) AND kaon2equal(?X,?Y).
+
+q4(?X) :- q4(?Y) AND kaon2equal(?X,?Y).
+
+riesling(?X) :- riesling(?Y) AND kaon2equal(?X,?Y).
+
+frenchwine(?X) :- q52(?X) AND wine(?X).
+
+madefromgrape(?X,?X) :- zinfandel(?X) AND kaon2namedobjects(?X).
+
+ot____nom35(?X) :- ot____nom35(?Y) AND kaon2equal(?X,?Y).
+
+q21(?X) :- hascolor(?X,?Y) AND ot____nom5(?Y).
+
+ot____nom22(?X) :- ot____nom22(?Y) AND kaon2equal(?X,?Y).
+
+q51(?X) :- frenchwine(?X).
+
+adjacentregion(?X_0,?X) :- adjacentregion(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+hasvintageyear(?X,?X_1) :- hasvintageyear(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+burgundy(?X) :- whiteburgundy(?X).
+
+q0(?X) :- medoc(?X).
+
+tours(?X) :- tours(?Y) AND kaon2equal(?X,?Y).
+
+q0(?X) :- merlot(?X).
+
+q32(?X) :- q32(?Y) AND kaon2equal(?X,?Y).
+
+zinfandel(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom20(?Y).
+
+wine(?X) :- q13(?X).
+
+ot____nom13(?X) :- ot____nom13(?Y) AND kaon2equal(?X,?Y).
+
+winegrape(?Y) :- madefromgrape(?X,?Y).
+
+wine(?X) :- q0(?X).
+
+ot____nom5(?X) :- ot____nom5(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom62(?X) :- ot____nom62(?Y) AND kaon2equal(?X,?Y).
+
+haswinedescriptor(?X,?X_1) :- haswinedescriptor(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+wine(?X) :- q70(?X).
+
+wine(?X) :- q45(?X).
+
+q3(?X) :- merlot(?X).
+
+q15(?X) :- q15(?Y) AND kaon2equal(?X,?Y).
+
+q20(?X) :- dryriesling(?X).
+
+hasbody(?X_0,?X) :- hasbody(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+hasbody(?X,?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+ot____nom4(?X) :- ot____nom4(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom56(?X) :- ot____nom56(?Y) AND kaon2equal(?X,?Y).
+
+q1(?X) :- q1(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom47(?X) :- q61(?X) AND kaon2namedobjects(?X).
+
+bordeaux(?X) :- q2(?X) AND wine(?X).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom20(?Y).
+
+ot____nom63(?X) :- ot____nom63(?Y) AND kaon2equal(?X,?Y).
+
+loire(?X) :- anjou(?X).
+
+dryredwine(?X) :- dryredwine(?Y) AND kaon2equal(?X,?Y).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom37(?Y).
+
+semillonorsauvignonblanc(?X) :- semillonorsauvignonblanc(?Y) AND kaon2equal(?X,?Y).
+
+cabernetsauvignon(?X) :- q69(?X).
+
+q64(?X) :- stemilion(?X).
+
+hasbody(?X,?X) :- q45(?X) AND kaon2namedobjects(?X).
+
+q12(?X) :- icewine(?X).
+
+locatedin(?X,?X) :- q1(?X) AND kaon2namedobjects(?X).
+
+ot____nom39(?X) :- q72(?X) AND kaon2namedobjects(?X).
+
+q70(?X) :- sweetwine(?X).
+
+q42(?X) :- q42(?Y) AND kaon2equal(?X,?Y).
+
+q34(?X) :- q34(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom28(?X) :- q0(?X) AND kaon2namedobjects(?X).
+
+locatedin(?X,?X) :- q55(?X) AND kaon2namedobjects(?X).
+
+locatedin(?X,?X) :- q18(?X) AND kaon2namedobjects(?X).
+
+q73(?X) :- texaswine(?X).
+
+q18(?X) :- locatedin(?X,?Y) AND q19(?Y).
+
+pinotnoir(?X) :- q72(?X).
+
+q12(?X) :- cheninblanc(?X).
+
+wine(?X) :- q7(?X).
+
+q12(?X) :- semillonorsauvignonblanc(?X).
+
+cotesdor(?X) :- cotesdor(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom30(?X) :- ot____nom30(?Y) AND kaon2equal(?X,?Y).
+
+q23(?X) :- q22(?X).
+
+q44(?X) :- sancerre(?X).
+
+locatedin(?X,?X) :- q42(?X) AND kaon2namedobjects(?X).
+
+ot____nom14(?X) :- ot____nom14(?Y) AND kaon2equal(?X,?Y).
+
+madeintowine(?X_0,?X) :- madeintowine(?X_0,?Y) AND kaon2equal(?X,?Y).
+
+q33(?X) :- q33(?Y) AND kaon2equal(?X,?Y).
+
+drywine(?X) :- dryredwine(?X).
+
+ot____nom7(?X) :- ot____nom7(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom10(?X) :- ot____nom10(?Y) AND kaon2equal(?X,?Y).
+
+madefromgrape(?X,?X) :- q69(?X) AND kaon2namedobjects(?X).
+
+dryriesling(?X) :- q46(?X) AND riesling(?X).
+
+americanwine(?X) :- q27(?X) AND wine(?X).
+
+q66(?X) :- anjou(?X).
+
+ot____nom50(?Y) :- lateharvest(?X) AND hasflavor(?X,?Y).
+
+hasflavor(?X,?X) :- q4(?X) AND kaon2namedobjects(?X).
+
+q65(?X) :- q65(?Y) AND kaon2equal(?X,?Y).
+
+hascolor(?X,?X_1) :- hascolor(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+wine(?X) :- semillonorsauvignonblanc(?X).
+
+q67(?X) :- q67(?Y) AND kaon2equal(?X,?Y).
+
+q4(?X) :- cabernetfranc(?X).
+
+hasbody(?X,?X_1) :- hasbody(?Y,?X_1) AND kaon2equal(?X,?Y).
+
+ot____nom36(?X) :- ot____nom36(?Y) AND kaon2equal(?X,?Y).
+
+q37(?X) :- q37(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- burgundy(?X).
+
+whitewine(?X) :- whitebordeaux(?X).
+
+madefromgrape(?X,?X) :- petitesyrah(?X) AND kaon2namedobjects(?X).
+
+ot____nom6(?X) :- ot____nom6(?Y) AND kaon2equal(?X,?Y).
+
+redburgundy(?X) :- burgundy(?X) AND redwine(?X).
+
+q70(?X) :- sweetriesling(?X).
+
+ot____nom40(?X) :- winebody(?X).
+
+kaon2equal(?Y1,?Y2) :- hascolor(?X,?Y1) AND hascolor(?X,?Y2).
+
+winedescriptor(?Y) :- haswinedescriptor(?X,?Y).
+
+wineflavor(?X) :- wineflavor(?Y) AND kaon2equal(?X,?Y).
+
+muscadet(?X) :- muscadet(?Y) AND kaon2equal(?X,?Y).
+
+hassugar(?X,?X) :- q70(?X) AND kaon2namedobjects(?X).
+
+locatedin(?X,?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+gamay(?X) :- gamay(?Y) AND kaon2equal(?X,?Y).
+
+q18(?X) :- q18(?Y) AND kaon2equal(?X,?Y).
+
+q36(?X) :- whitenonsweetwine(?X).
+
+q20(?X) :- muscadet(?X).
+
+redbordeaux(?X) :- redwine(?X) AND bordeaux(?X).
+
+ot____nom54(?X) :- ot____nom54(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom49(?X) :- q7(?X) AND kaon2namedobjects(?X).
+
+q3(?X) :- petitesyrah(?X).
+
+q64(?X) :- locatedin(?X,?Y) AND q65(?Y).
+
+ot____nom53(?X) :- ot____nom53(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom11(?X) :- q44(?X) AND kaon2namedobjects(?X).
+
+sweetwine(?X) :- sweetwine(?Y) AND kaon2equal(?X,?Y).
+
+q48(?X) :- locatedin(?X,?Y) AND ot____nom15(?Y).
+
+pinotnoir(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom39(?Y).
+
+riesling(?X) :- sweetriesling(?X).
+
+ot____nom7(?Y) :- q36(?X) AND hassugar(?X,?Y).
+
+grape(?X) :- grape(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom50(?Y) :- icewine(?X) AND hasflavor(?X,?Y).
+
+q6(?X) :- cheninblanc(?X).
+
+q58(?X) :- q57(?X).
+
+kaon2equal(?Y1,?Y2) :- hasflavor(?X,?Y1) AND hasflavor(?X,?Y2).
+
+q0(?X) :- redwine(?X).
+
+q16(?X) :- meursault(?X).
+
+q69(?X) :- pauillac(?X).
+
+ot____nom60(?X) :- ot____nom60(?Y) AND kaon2equal(?X,?Y).
+
+madefromfruit(?X,?Y) :- madefromgrape(?X,?Y).
+
+q30(?X) :- q29(?X).
+
+q20(?X) :- sancerre(?X).
+
+q0(?X) :- beaujolais(?X).
+
+beaujolais(?X) :- q23(?X) AND wine(?X).
+
+q38(?X) :- q38(?Y) AND kaon2equal(?X,?Y).
+
+q3(?X) :- gamay(?X).
+
+ot____nom51(?Y) :- cheninblanc(?X) AND hasbody(?X,?Y).
+
+q39(?X) :- q39(?Y) AND kaon2equal(?X,?Y).
+
+madefromgrape(?X,?X) :- q6(?X) AND kaon2namedobjects(?X).
+
+q31(?X) :- burgundy(?X).
+
+q2(?X) :- locatedin(?X,?Y) AND ot____nom23(?Y).
+
+q37(?X) :- cotesdor(?X).
+
+loire(?X) :- whiteloire(?X).
+
+q34(?X) :- locatedin(?X,?Y) AND ot____nom2(?Y).
+
+q63(?X) :- q63(?Y) AND kaon2equal(?X,?Y).
+
+vintage(?X) :- vintage(?Y) AND kaon2equal(?X,?Y).
+
+q0(?X) :- redtablewine(?X).
+
+q5(?X) :- q13(?X).
+
+q7(?X) :- cabernetfranc(?X).
+
+chardonnay(?X) :- q63(?X).
+
+ot____nom57(?X) :- ot____nom57(?Y) AND kaon2equal(?X,?Y).
+
+wine(?X) :- rosewine(?X).
+
+fullbodiedwine(?X) :- wine(?X) AND hasbody(?X,?Y) AND ot____nom45(?Y).
+
+ot____nom51(?Y) :- chardonnay(?X) AND hasbody(?X,?Y).
+
+q5(?X) :- wine(?X) AND madefromgrape(?X,?Y) AND ot____nom34(?Y).
+
+q52(?X) :- locatedin(?X,?Y) AND ot____nom41(?Y).
+
+q36(?X) :- q36(?Y) AND kaon2equal(?X,?Y).
+
+ot____nom32(?X) :- ot____nom32(?Y) AND kaon2equal(?X,?Y).
+
+hasmaker(?X,?X) :- wine(?X) AND kaon2namedobjects(?X).
+
+q55(?X) :- locatedin(?X,?Y) AND q56(?Y).
+
+redwine(?X) :- q41(?X) AND wine(?X).
+
+ot____nom30(?X) :- q39(?X) AND kaon2namedobjects(?X).
+
+q50(?X) :- locatedin(?X,?Y) AND ot____nom17(?Y).
+
+ot____nom51(?Y) :- icewine(?X) AND hasbody(?X,?Y).
+
+q6(?X) :- tours(?X).
+
+ot____nom54(?X) :- q32(?X) AND kaon2namedobjects(?X).
+
+q62(?X) :- locatedin(?X,?Y) AND ot____nom47(?Y).
+
+q47(?X) :- californiawine(?X).
+
+region(?X) :- adjacentregion(?X,?Y).
+
+ot____nom51(?Y) :- cabernetsauvignon(?X) AND hasbody(?X,?Y).
+
+q18(?X) :- margaux(?X).
+
+ot____nom41(?X) :- ot____nom41(?Y) AND kaon2equal(?X,?Y).
+
+q24(?X) :- muscadet(?X).
+
+q45(?X) :- q45(?Y) AND kaon2equal(?X,?Y).
+
+fullbodiedwine(?X) :- q35(?X).
+

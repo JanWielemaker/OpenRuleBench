@@ -1,0 +1,40 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Test the cpu time and wall time for executing Query 9 in LUBM benchmarks.
+% Queries are selected based on section 2.3 of "An Evaluation of Triple-Store Technologies for Large Data Stores" by Rohloff, et.al.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Query9
+% 
+% PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+% PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+% SELECT ?X, ?Y, ?Z
+% WHERE
+% {?X rdf:type ub:Student .
+% ?Y rdf:type ub:Faculty .
+% ?Z rdf:type ub:Course .
+% ?X ub:advisor ?Y .
+% ?Y ub:teacherOf ?Z .
+% ?X ub:takesCourse ?Z}
+% 
+% Find the <student, faculty, course> triples so that the faculty is the student's advisor, the student takes the course which is taught by the faculty.
+% 
+% Besides the aforementioned features of class Student and the wide hierarchy of class
+% Faculty, like Query 2, this query is characterized by the most classes and properties in
+% the query set and there is a triangular pattern of relationships.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+test(X,Y,Z):-
+	dlv_advisor(X,Y),
+	dlv_teacherOf(Y,Z),
+	dlv_takesCourse(X,Z),
+	dlv_Student(X),
+	dlv_Faculty(Y),
+	dlv_Course(Z).
+
+test(X,Y,Z)?
+
+%num_answer(N) :-
+%	#count{X : test(X,Y,Z)}=N.
+%
+%num_answer(N)?
+

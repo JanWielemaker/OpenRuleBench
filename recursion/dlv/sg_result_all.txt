@@ -1,0 +1,30 @@
+../data/sg_d1000_parsize10000_sibsize2000_dlv_cyc.dlv
+computing cputime: 141.445
+computing walltime: 142.456
+../data/sg_d1000_parsize10000_sibsize2000_dlv_nocyc.dlv
+computing cputime: 72.102
+computing walltime: 72.809
+../data/sg_d1000_parsize5000_sibsize1000_dlv_cyc.dlv
+computing cputime: 44.353
+computing walltime: 45.3
+../data/sg_d1000_parsize5000_sibsize1000_dlv_nocyc.dlv
+computing cputime: 10.925
+computing walltime: 11.375
+../data/sg_d500_parsize10000_sibsize2000_dlv_cyc.dlv
+computing cputime: 110.095
+computing walltime: 110.323
+../data/sg_d500_parsize10000_sibsize2000_dlv_nocyc.dlv
+computing cputime: 82.627
+computing walltime: 82.834
+../data/sg_d500_parsize20000_sibsize4000_dlv_cyc.dlv
+computing cputime: 431.196
+computing walltime: 431.449
+../data/sg_d500_parsize20000_sibsize4000_dlv_nocyc.dlv
+computing cputime: 358.966
+computing walltime: 359.196
+../data/sg_d500_parsize5000_sibsize1000_dlv_cyc.dlv
+computing cputime: 31.855
+computing walltime: 32.09
+../data/sg_d500_parsize5000_sibsize1000_dlv_nocyc.dlv
+computing cputime: 20.157
+computing walltime: 20.348

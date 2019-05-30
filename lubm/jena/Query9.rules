@@ -1,0 +1,80 @@
+//*******************************************************************
+// Rules come from LUBM ontology. 
+// The rules related to query 9 are chosen from LUBM ontology, and hand-translated to jena general rules format.
+//*******************************************************************/
+
+@prefix ub: <http://www.lehigh.edu/%7Ezhp2/2004/0401/univ-bench.owl#>
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+-> table(query9).
+-> table(rdf:type).
+-> table(ub:advisor).
+-> table(ub:teacherOf).
+-> table(ub:takesCourse).
+-> table(ub:listedCourse).
+-> table(ub:teachingAssistantOf).
+-> table(ub:tenured).
+-> table(ub:headOf).
+
+////////////////////////////////////////////////////////////////////////////////////////////
+// Query9
+// 
+// PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+// PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+// SELECT ?X, ?Y, ?Z
+// WHERE
+// {?X rdf:type ub:Student .
+// ?Y rdf:type ub:Faculty .
+// ?Z rdf:type ub:Course .
+// ?X ub:advisor ?Y .
+// ?Y ub:teacherOf ?Z .
+// ?X ub:takesCourse ?Z}
+// 
+// Find the <student, faculty, course> triples so that the faculty is the student's advisor, the student takes the course which is taught by the faculty.
+// 
+// Besides the aforementioned features of class Student and the wide hierarchy of class
+// Faculty, like Query 2, this query is characterized by the most classes and properties in
+// the query set and there is a triangular pattern of relationships.
+////////////////////////////////////////////////////////////////////////////////////////////
+
+[r0: (?X query9 ?Y)<-
+	(?X ub:advisor ?Y), 
+	(?Y ub:teacherOf ?Z), 
+	(?X ub:takesCourse ?Z), 
+	(?X rdf:type ub:Student),
+	(?Y rdf:type ub:Faculty),
+	(?Z rdf:type ub:Course)
+]
+	
+//*****
+// rules
+//*****/
+[r1: (?X rdf:type ub:Student)<-(?X rdf:type ub:ResearchAssistant)]
+[r2: (?X rdf:type ub:Student)<-(?X ub:takesCourse ?Y), (?Y rdf:type ub:Course)]
+[r3: (?X rdf:type ub:Student)<-(?X rdf:type ub:UndergraduateStudent)]
+
+
+[r4: (?X rdf:type ub:Course)<-(?X rdf:type ub:GraduateCourse)]
+[r5: (?Y rdf:type ub:Course)<-(?X ub:listedCourse ?Y)]
+[r6: (?Y rdf:type ub:Course)<-(?X ub:teacherOf ?Y)]
+[r7: (?Y rdf:type ub:Course)<-(?X ub:teachingAssistantOf ?Y)]
+
+[r8: (?X rdf:type ub:Faculty)<-(?X rdf:type ub:Lecturer)]
+[r9: (?X rdf:type ub:Faculty)<-(?X rdf:type ub:PostDoc)]
+[r10: (?X rdf:type ub:Faculty)<-(?X rdf:type ub:Professor)]
+[r11: (?X rdf:type ub:Faculty)<-(?X ub:teacherOf ?Y)]
+
+
+[r12: (?X rdf:type ub:Professor)<-(?X rdf:type ub:AssistantProfessor)]
+[r13: (?X rdf:type ub:Professor)<-(?X rdf:type ub:AssociateProfessor)]
+[r14: (?X rdf:type ub:Professor)<-(?X rdf:type ub:FullProfessor)]
+[r15: (?X rdf:type ub:Professor)<-(?X rdf:type ub:VisitingProfessor)]
+[r16: (?X rdf:type ub:Professor)<-(?X rdf:type ub:Chair)]
+[r17: (?X rdf:type ub:Professor)<-(?X rdf:type ub:Dean)]
+[r18: (?Y rdf:type ub:Professor)<-(?X ub:advisor ?Y)]
+[r19: (?X rdf:type ub:Professor)<-(?X ub:tenured ?Y)]
+
+
+[r20: (?X rdf:type ub:Chair)<-(?X ub:headOf ?Y), (?Y rdf:type ub:Department)]
+[r21: (?X rdf:type ub:Dean)<-(?X ub:headOf ?Y), (?Y rdf:type ub:College)]
+

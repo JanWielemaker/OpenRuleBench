@@ -1,0 +1,465 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath, hyperref, amsthm, amssymb, verbatim, url , alltt}
+
+\begin{document}
+
+\title{OpenRuleBench: User's Manual}
+
+\author{
+  Senlin Liang~~~Paul Fodor~~~Hui Wan~~~Michael Kifer\\
+  Department of Computer Science\\
+  State University of New York at Stony Brook\\
+  Stony Brook, NY 11794, USA\\
+  \url{{sliang,pfodor,hwan,kifer}@cs.stonybrook.edu}
+}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+OpenRuleBench is a collection of benchmarks for comparing and analyzing
+the performance of rule engines. It includes the following main types of tests:
+%% 
+\begin{itemize}
+\item \emph{Large joins}: These tests are designed to evaluate the
+  performance of rule systems in computing joins of large relations.
+\item \emph{Datalog recursion}: These tests include Datalog
+  programs that involve several typical cases of recursion.
+  Data sets of various sizes are used.
+\item \emph{LUBM}: These is a collection of rule sets, which were adapted
+  for our purposes from Lehigh University Benchmark for OWL.
+\item \emph{Stratified negation}: These tests evaluate the performance
+  using rule sets, which contain predicate-stratified or locally-stratified
+  default negation.
+\item \emph{Nonstratified negation}: These rule sets have non-stratified
+  negation (not even locally stratified). The semantics is assumed to be
+  well-founded.
+\item \emph{Compound terms and database updates}: These tests include rule
+  sets with function symbols, deep recursion, and dynamic updates to the
+  underlying database.
+\item \emph{Dynamic indexing}: This group of tests evaluates the
+  performance under massive in-memory insert and delete operations.
+\item \emph{Database updates}: This was supposed to be a benchmark to
+  test the hard cases of connecting rule systems to SQL databases.  Of
+  special interest to us were the techniques for storing function terms.
+  However, since only one system, XSB, has the ability to do so, this
+  benchmark remains underdeveloped.
+\end{itemize}
+%% 
+OpenRuleBench touches upon five different technologies:
+\emph{Prolog-based}, \emph{deductive databases}, \emph{production
+  rules},\emph{triple engines}, and \emph{general knowledge bases}. It
+currently includes twelve systems: XSB, Yap, SWI, DLV, IRIS, Ontobroker, Jena,
+OWLIM, Drools, Jess, Prova and CYC.
+
+Since many scripts used in 
+OpenRuleBench are written in Bash shell, the system requires a Unix-like
+system. The scripts were tested only under Ubuntu Linux 7.04.
+In addition, you need Python installed on the system, and at least 2G of
+memory is recommended. To download the test suite one needs a CVS client,
+which comes standard with any major Linux distribution.
+
+The user who wants to compare various of the above systems must install those
+systems ahead of time. Donation of test scripts for other rule systems will
+be greatly appreciated.
+
+\section{Download and Installation}
+OpenRuleBench and the tested rule engines are freely available. This section
+includes the instructions for downloading and installing the system. Details can be also 
+found in {\tt \$ORB/sysconf/}, where {\tt \$ORB} will denote the
+directory into which you download OpenRuleBench.
+
+\subsection{OpenRuleBench}
+OpenRuleBench is available at \url{http://rulebench.projects.semwebcentral.org}.
+It can be checked out through anonymous (pserver) CVS using
+the following instruction set. First, type:
+\begin{verbatim}
+cvs -d:pserver:anonymous@projects.semwebcentral.org:/var/cvs/rulebench login
+\end{verbatim}
+
+When prompted for a password for anonymous, simply press the {\tt Enter}  key.
+Then type the following on {\bf one line}:
+
+\begin{verbatim}
+cvs -z3 -d:pserver:anonymous@projects.semwebcentral.org:/var/cvs/rulebench
+co openrulebench
+\end{verbatim}
+
+The test suite is now installed. All the Java-based rule systems (i.e., IRIS, DROOLS, 
+OWLIM, OntoBroker, PROVA and JavaCycTiny) require a Java installation on your machine. 
+Some systems need only the Java virtual machine to run the rules, while other systems need 
+the Java compiler (for instance, Drools creates classes for
+facts and rules and then compiles them).
+We recommend
+Java SE, version 6.0,
+which is what we used for testing.
+Make sure that the environment variable
+\verb|JAVA_HOME| points to your installation 
+of JAVA (for instance, ``/usr/lib/jvm/java-6-openjdk'').
+%%
+\begin{alltt}
+export JAVA\_HOME={\rm\emph{your\_java\_installation\_dir}}
+export PATH=$PATH:$JAVA_HOME/bin
+\end{alltt}
+%%
+Replace \emph{your\_java\_installation\_dir} appropriately for your
+installation.
+
+\bigskip
+
+You can obtain the twelve systems for which test scripts are available in
+OpenRuleBench as described below.
+
+
+\subsection{XSB}
+XSB is available at \url{http://xsb.sourceforge.net}. After installation,
+change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export XSB\_HOME={\rm\emph{your\_xsb\_installation\_dir}}
+alias xsb="$XSB\_HOME/bin/xsb -c512m -m512m -o512m -u512m"
+\end{alltt}
+%%
+Here \emph{your\_xsb\_installation\_dir}  should be replaced with the
+pathname of the directory where XSB is installed.
+
+\subsection{Yap}
+Yap is available at \url{http://www.dcc.fc.up.pt/~vsc/Yap}. Yap must be installed from sources with "--enable-tabling=yes" (the current default option in Yap is "--enable-tabling=no") and "--enable-myddas" (library required for the database tests). 
+%
+% YAP's current version is yap-6.2.0. The sources can be obtained with git: \\
+% $git clone	git://yap.dcc.fc.up.pt/yap-6$ and configured with: \\
+% $./configure --enable-tabling=yes$ and \\
+% $make$ in the $yap-6$ directory.
+%
+After installation,
+change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+%%
+\begin{alltt}
+export YAP\_HOME={\rm\emph{your\_yap\_installation\_dir}}
+export PATH=$PATH:$YAP\_HOME/bin:
+\end{alltt}
+%%
+Again, \emph{your\_yap\_installation\_dir} should be replaced with the actual path
+name of the Yap installation directory.
+
+
+\subsection{SWI}
+SWI Prolog is available at \url{http://www.swi-prolog.org}. After installation,
+change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export SWI\_HOME={\rm\emph{your\_swi\_installation\_dir}}
+alias swipl="$\_HOME/bin/swipl"
+\end{alltt}
+%%
+Here \emph{your\_swi\_installation\_dir}  should be replaced with the
+pathname of the directory where SWI is installed.
+
+
+\subsection{DLV}
+DLV is available at \url{http://www.dbai.tuwien.ac.at/proj/dlv}. After
+downloading, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+%%
+\begin{alltt}
+export DLV\_HOME={\rm\emph{your\_dlv\_install\_dir}}
+export PATH=$PATH:$DLV\_HOME:
+alias dlv="$DLV\_HOME/dlv.i386-linux-elf-unixodbc.bin"
+\end{alltt}
+%%
+As before, \emph{your\_dlv\_install\_dir} must be replaced with the name of an
+appropriate directory.
+
+
+\subsection{IRIS}
+IRIS is available at \url{http://sourceforge.net/projects/iris-reasoner}.
+It requires an installation of the Java Standard Edition J2SE 5.0 or later versions.
+After installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+%%
+\begin{alltt}
+export JAVA\_HOME={\rm\emph{your\_java\_installation\_dir}}
+export PATH=$PATH:$JAVA\_HOME/bin
+export IRIS\_HOME={\rm\emph{your\_iris\_installation\_dir}}
+export PATH=$PATH:$IRIS\_HOME/bin:
+export CLASSPATH=$CLASSPATH:$IRIS\_HOME/iris-0.57.jar:
+export CLASSPATH=$CLASSPATH:$IRIS\_HOME/iris-app-0.57.jar:
+export CLASSPATH=$CLASSPATH:$IRIS\_HOME/iris-parser-0.57.jar:
+alias iris='java -Xmx512m org.deri.iris.demo.Demo'
+\end{alltt}
+%%
+Replace \emph{your\_iris\_installation\_dir} as appropriate. 
+You might also need to change the IRIS version number in the above JAR
+files.
+
+
+\subsection{Ontobroker}
+Ontobroker is available at \url{http://www.ontoprise.de/de/en/home/products.html}.
+After installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export ONTOBROKER_HOME={\rm\emph{your\_ontobroker\_installation\_dir}}
+export PATH=$PATH:$ONTOBROKER\_HOME:$ONTOBROKER\_HOME/tools:
+\end{alltt}
+Replace \emph{your\_ontobroker\_installation\_dir} as appropriate.
+
+
+\subsection{Jena}
+Jena is available at \url{http://jena.sourceforge.net}. 
+After installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export JENA\_HOME={\rm\emph{your\_jena\_installation\_dir}}
+export PATH=$PATH:$JENA\_HOME:
+export JENA\_LIBS=$JENA\_HOME/lib
+export PATH=$PATH:$JENA\_LIBS
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/antlr-2.7.5.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/arq-extra.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/arq.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/commons-logging-1.1.1.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/concurrent.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/icu4j\_3\_4.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/iri.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/jena.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/jenatest.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/json.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/junit-4.4.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/log4j-1.2.12.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/lucene-core-2.2.0.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/sdb.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/stax-api-1.0.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/wstx-asl-3.0.0.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/xercesImpl.jar:
+export CLASSPATH=$CLASSPATH:$JENA\_LIBS/xml-apis.jar:
+\end{alltt}
+
+
+\subsection{OWLIM}
+OWLIM is available at \url{http://www.ontotext.com/owlim}. 
+After installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+JAVA\_TOOLS\_JAR=$JAVA\_HOME/lib/tools.jar
+VER={\rm\emph{your\_owlim\_version}}
+OWLIM\_HOME={\rm\emph{your\_owlim\_installation\_dir}}
+TRREE\_JAR=trree-$VER.jar
+OWLIM\_JAR=owlim-$VER.jar
+SESAME\_LIB="$OWLIM\_HOME/ext"
+SESAME\_JAR=$SESAME\_LIB/rio.jar:
+SESAME\_JAR=$SESAME\_JAR:$SESAME\_LIB/openrdf-model.jar:
+SESAME\_JAR=$SESAME\_JAR:$SESAME\_LIB/openrdf-util.jar:
+SESAME\_JAR=$SESAME\_JAR:$SESAME\_LIB/sesame.jar
+OWLIM\_TESTS=$OWLIM\_HOME/lib/$TRREE\_JAR
+OWLIM\_TESTS=$OWLIM\_TESTS::$OWLIM\_HOME/lib/$OWLIM\_JAR:
+OWLIM\_TESTS=$OWLIM\_TESTS:$SESAME\_JAR:
+OWLIM\_TESTS=$OWLIM\_TESTS:$JAVA\_TOOLS\_JAR"
+\end{alltt}
+Replace \emph{your\_owlim\_version} with the your OWLIM version number 
+this version number is part of the file names for the OWLIM achives:
+the Trree rule engine and the Owlim system.
+As before, \emph{your\_owlim\_installation\_dir} should be replaced with the
+appropriate directory name.
+
+
+\subsection{Drools}
+Drools is available at \url{http://www.jboss.org/drools}.
+After installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export DROOLS\_HOME={\rm\emph{your\_drools\_installation\_dir}}
+export PATH=$PATH:$DROOLS\_HOME:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/drools-analytics-4.0.7.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/drools-ant-4.0.7.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/drools-compiler-4.0.7.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/drools-core-4.0.7.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/drools-decisiontables-4.0.7.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/drools-jsr94-4.0.7.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/ant-1.6.5.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/ant-nodeps-1.6.5.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/antlr-runtime-3.0.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/core-3.2.3.v\_686\_R32x.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/janino-2.5.10.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/jsr94-1.1.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/jxl-2.4.2.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/mvel-1.3.1-java1.4.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/xercesImpl-2.4.0.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/xml-apis-1.0.b2.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/xpp3\_min-1.1.3.4.O.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/xstream-1.2.2.jar:
+export CLASSPATH=$CLASSPATH:$DROOLS\_HOME/lib/mysql-connector-java-5.0.8-bin.jar:
+\end{alltt}
+Replace \emph{your\_drools\_installation\_dir} as appropriate.
+
+
+\subsection{Jess}
+Jess is available at \url{http://herzberg.ca.sandia.gov}.
+After installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export JESS_HOME={\rm\emph{your\_jess\_install\_dir}}
+export PATH=$PATH:$JESS\_HOME:$JESS\_HOME/bin:
+export CLASSPATH=$CLASSPATH:$JESS\_HOME/lib/jess.jar:
+export CLASSPATH=$CLASSPATH:$JESS\_HOME/lib/jsr94.jar:
+\end{alltt}
+Replace \emph{your\_jess\_install\_dir} as appropriate.
+
+
+\subsection{Prova}
+Prova is available at \url{http://www.prova.ws}. 
+Please note that a new version of Prova is expected, and it might
+not be backward compatible with the version released in 2007.
+After installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export PROVA\_HOME={\rm\emph{your\_prova\_installation\_dir}}
+export PATH=$PATH:$PROVA\_HOME:$PROVA\_HOME/bin:
+PATH=$PATH:$PROVA\_HOME/rules/prova-examples
+export PROVA\_LIBS=$PROVA\_HOME/lib
+export CLASSPATH=$CLASSPATH:$PROVA\_HOME/target/prova-2.0-SNAPSHOT.jar
+\end{alltt}
+Replace \emph{your\_prova\_installation\_dir} as appropriate.
+You might need to change {\tt prova-2.0-SNAPSHOT.jar}, if your version of
+PROVA is newer. 
+
+
+\subsection{CYC}
+All CYC versions are available at \url{http://www.cyc.com}. There are four 
+versions: the OpenCyc, the C-based ResearchCyc, the Java-based ResearchCyc, 
+and JavaCycTiny. The OpenCyc is an open-source engine, released in 
+2001. It has the same engine as the C-based ResearchCyc, but the latter
+includes a larger, proprietary knowledge base.
+CYCorp is also developing a Java-based version of 
+ResearchCyc, which is
+faster than the C-based version. JavaCycTiny uses
+the rule engine of the Java-based ResearchCyc and a small part of the CYC's
+knowledge base. JavaCycTiny is best suited for our tests, since they do not
+make use of CYC's ontology.
+JavaCycTiny is not open-source, but it can be
+obtained free of charge for research purposes at
+\url{http://researchcyc.cyc.com/apply}.
+After the installation, change the following lines in openrulebench/sysconf/system.setup relative to your system configuration (most of it should remain unchanged, only the system's home directory should be changed to the path to your installation):
+\begin{alltt}
+export CYC\_HOME=/usr/share/javaCycTiny
+export PATH=$PATH:$CYC\_HOME:
+export CLASSPATH=$CLASSPATH:$CYC\_HOME/lib/cyc.jar:
+export CLASSPATH=$CLASSPATH:$CYC\_HOME/lib/junit.jar:
+\end{alltt}
+
+\section{Shell Commands}
+The directory structure of
+OpenRuleBench is organized as follows:
+%% 
+\begin{quote}
+  {\tt \$ORB/TEST\_CATEGORY/SYSTEM/INDIVIDUAL\_TEST} 
+\end{quote}
+%% 
+As before, {\tt \$ORB} denotes the installation directory of the test
+suite.  The other parts of the above path name have the following meaning:
+%% 
+\begin{itemize}
+\item   {\tt TEST\_CATEGORY} represents the type of the test; it can be 
+  compound-terms, database-updates, indexing, large-joins, lubm,
+  nonstratified-negation, recursion, stratified-negation, and wordnet.
+\item {\tt SYSTEM} is the system being tested. It can be cyc, dlv, drools, jena,
+jess, ontoBroker, owlim, prova, xsb, and yap.
+\item {\tt INDIVIDUAL\_TEST} indicates the concrete
+  tests under each test category. These tests are different for each
+  category.
+\end{itemize}
+%% 
+Here are some examples that illustrate the above organization:
+%% 
+\begin{verbatim}
+    $ORB/large-joins/xsb/dblp_test 
+    $ORB/large-joins/yap/mondial_test 
+    $ORB/recursion/dlv/wine.dlv 
+\end{verbatim}
+%% 
+
+
+\subsection{Run Tests}
+To run the tests, go to the {\tt \$ORB} directory
+and issue this command:
+\begin{alltt}
+bash ./test.sh --systems {\rm\emph{system-list}} --tests {\rm\emph{test-list}}
+\end{alltt}
+Here 
+%% 
+\begin{itemize}
+\item   \emph{system-list} is a space-separated list of systems to be tested;
+  the default is all systems. 
+\item \emph{test-list} is a space-separated list of tests to be run;
+  the default is all tests.
+\end{itemize}
+%% 
+For example:
+\begin{verbatim}
+bash ./test.sh --systems xsb yap --tests compound-terms recursion
+\end{verbatim}
+will run the tests {\tt compound-terms}  and {\tt recursion}  for XSB and Yap.
+
+A simpler way to run all tests for all systems is to type the following in
+the {\tt \$ORB} directory:
+\begin{verbatim}
+make test
+\end{verbatim}
+or 
+\begin{verbatim}
+bash ./test.sh
+\end{verbatim}
+
+With all these commands, test data is created, if necessary.
+
+\subsection{Test Results}
+After all tests have been completed, the results will be automatically
+collected into LaTeX files, which adhere to the following naming schema:
+%% 
+\begin{quote}
+  {\tt \$ORB/TEST\_CATEGORY/result\_TEST\_CATEGORY.tex} 
+\end{quote}
+%% 
+The results and test data are displayed as in tables.
+Some observations about the results are made in static files named
+{\tt remarks.tex}. 
+In addition, PDF files are created from the above LaTeX files. These files
+use the following naming schema:
+%% 
+\begin{quote}
+  {\tt \$ORB/TEST\_CATEGORY/result\_TEST\_CATEGORY.pdf} 
+\end{quote}
+%% 
+
+
+
+\subsection{Setting a Timeout}
+
+OpenRuleBench includes a large number of tests for many systems. Some systems are not
+very zippy on some of the tests, and can run for long periods of time.
+For most purposes it is not very interesting to know whether a certain
+system
+finished after 1 hour or only after 30 minutes
+when other systems took only a few seconds.
+For this reason, OpenRuleBench kills the tests after a preset time limit,
+which is controlled by the variable {\tt TIMEOUT}.
+The default timeout is 30 minutes (1800 seconds).
+To change this default, type
+\begin{alltt}
+export TIMEOUT={\rm\emph{your\_timeout\_value}}
+\end{alltt}
+before running the test suite. The symbol \emph{your\_timeout\_value} should
+be replaced with the desired timeout value in seconds.
+
+For tests that finish within {\tt TIMEOUT} seconds, both cputime
+and walltime is recorded. For tests that do not finish before the
+timeout, the word {\tt timeout} is written. If a system reports an
+error for some test, {\tt error} is written.
+
+
+\section{Questions and Bug Reports}
+Questions about OpenRuleBench can be sent to
+%% 
+\begin{quote}
+  {\tt rulebench-development@projects.semwebcentral.org} 
+\end{quote}
+%% 
+Bugs can be reported at
+%% 
+\begin{quote}
+  \url{http://rulebench.projects.semwebcentral.org} 
+\end{quote}
+%% 
+through the bug tracking system.
+
+
+\end {document}

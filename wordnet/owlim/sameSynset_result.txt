@@ -1,0 +1,1 @@
+ontology/wn_s.rdfs

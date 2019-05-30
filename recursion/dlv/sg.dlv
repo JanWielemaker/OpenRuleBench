@@ -1,0 +1,9 @@
+sg(X,X) :- sib(X,_).
+sg(X,X) :- sib(_,X).
+sg(X,X) :- par(X,_).
+sg(X,X) :- par(_,X).
+
+sg(X,Y) :- sib(X,Y).
+sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1).
+
+sg(X,Y)?

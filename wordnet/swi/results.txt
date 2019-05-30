@@ -1,0 +1,75 @@
+allSameSynset
+loading time:
+1.9
+computing time:
+0.2
+allGlosses
+loading time:
+3.12
+computing time:
+0.15
+allDirectHypernyms
+loading time:
+2.49
+computing time:
+0.2
+testAllHypernyms
+loading time:
+N/A
+computing time:
+N/A
+allDirectHyponyms
+loading time:
+2.42
+computing time:
+203.86
+testAllHyponyms
+loading time:
+N/A
+computing time:
+N/A
+allDirectMeronyms
+loading time:
+2.02
+computing time:
+14.44
+testAllMeronyms
+loading time:
+N/A
+computing time:
+N/A
+allDirectHolonyms
+loading time:
+1.98
+computing time:
+0.09
+testAllHolonyms
+loading time:
+N/A
+computing time:
+N/A
+allDirectTroponyms
+loading time:
+1.96
+computing time:
+0.08
+testAllTroponyms
+loading time:
+N/A
+computing time:
+N/A
+allDirectAdjectiveClusters
+loading time:
+2.08
+computing time:
+0.1
+testAllAdjectiveClusters
+loading time:
+N/A
+computing time:
+N/A
+allAntonyms
+loading time:
+1.92
+computing time:
+0.1

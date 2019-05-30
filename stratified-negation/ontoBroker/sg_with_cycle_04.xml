@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>sg_with_cycle</name>
+		<arguments>-obl sg_with_cycle_04.obl</arguments>
+		<queryfile>sg_with_cycle.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

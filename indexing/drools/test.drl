@@ -1,0 +1,16 @@
+package tests;
+
+import tests.Test.ClassP;
+
+rule "selectRule"
+    when
+        p : ClassP()
+    then
+end
+
+rule "deleteRule"
+    when
+        p : ClassP()
+    then
+        retract(p);
+end

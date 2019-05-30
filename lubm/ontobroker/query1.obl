@@ -1,0 +1,1 @@
+@{options[skipSendingAnswers]} ?- pf_takesCourse(?X,"http://www.Department0.University0.edu/GraduateCourse0")@_defaultModule AND pf_GraduateStudent(?X)@_defaultModule.

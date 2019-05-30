@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>all_hyponym</name>
+		<arguments>-obl all_hyponym.obl -configFile ../../scripts/ontoBroker/config/OntoConfig_BU_BU2.prp</arguments>
+		<queryfile>hyponym.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

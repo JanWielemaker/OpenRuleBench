@@ -1,0 +1,114 @@
+:- eval(consult("utils.prova")).
+%:- eval(test('sg_prova_without_cycle_01.prova')).
+%:- eval(test('sg_prova_without_cycle_02.prova')).
+%:- eval(test('sg_prova_without_cycle_03.prova')).
+%:- eval(test('sg_prova_without_cycle_04.prova')).
+%:- eval(test('sg_prova_without_cycle_05.prova')).
+:- eval(testWithCycles('sg_prova_with_cycle_01.prova')).
+%:- eval(testWithCycles('sg_prova_with_cycle_02.prova')).
+%:- eval(testWithCycles('sg_prova_with_cycle_03.prova')).
+%:- eval(testWithCycles('sg_prova_with_cycle_04.prova')).
+%:- eval(testWithCycles('sg_prova_with_cycle_05.prova')).
+
+location(database,"scop","jdbc:mysql://localhost/test","prova","").
+
+on_db_exception() :-
+	exception(Ex),
+	println([Ex]),
+	fail().
+
+parDB(X,Y):-
+  dbid(DB),
+  sql_select(DB,"par",[f1,X],[f2,Y]).
+sibDB(X,Y):-
+  dbid(DB),
+  sql_select(DB,"sib",[f1,X],[f2,Y]).
+
+test(Filename) :- 
+  on_exception(java.sql.SQLException,on_db_exception()),	
+  dbopen("scop",DB),
+  assert(dbid(DB)),
+  println(['Connected to the database.']),
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['consult: ',Filename]),
+  %consult(Filename),% Prova is not able to load more than 1000 facts, so we use the database to query for facts
+  println(['start test for same generation: ',Filename]),
+  goAll(_,_),
+  %println(['success']),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['SGFile=',Filename,',cputime=',T,' sec']),
+  println(['SGFile=',Filename,',walltime=',WT,' milisec']).
+
+%:- eval(goAll(8,X)).
+goAll(A,B):-
+  sg(A,B),
+  println(['sg: ',A,',',B]),
+  1 = 2.
+goAll(A,B):-
+  println(['success']).
+
+% for the KB:
+%  sib(1,2).
+%  par(3,1).
+%  par(4,2).
+% we should get: sg(1,2), sg(3,4).
+%sibDB(X,X).
+sg(X,Y) :- sibDB(X,Y).
+sg(X,Y) :- parDB(X,Z), sg(Z,Z1), parDB(Y,Z1).
+
+testWithCycles(Filename) :- 
+  on_exception(java.sql.SQLException,on_db_exception()),	
+  dbopen("scop",DB),
+  retractall(sgass(X,Y)),
+  assert(dbid(DB)),
+  println(['Connected to the database.']),
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['consult: ',Filename]),
+  %consult(Filename),% Prova is not able to load more than 1000 facts, so we use the database to query for facts
+  println(['start test for same generation: ',Filename]),
+  goAllCycles(_,_),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['SGFile=',Filename,',cputime=',T,' sec']),
+  println(['SGFile=',Filename,',walltime=',WT,' milisec']).
+  
+%:- eval(goAllCycles(8,X)).
+goAllCycles(A,B):-
+  sgCycles(A,B),
+  println(['sg: ',A,',',B]),
+  1=2.
+goAllCycles(A,B):-
+  println(['success']).
+
+sgCycles(X,Y) :- sgCycles1(X,Y,[X]).
+sgCycles1(X,Y,Seen) :- sibDB(X,Y),not(sgass(X,Y)),assert(sgass(X,Y)).
+sgCycles1(X,Y,Seen) :- parDB(X,Z),not(member(Z,Seen)),sgCycles1(Z,Z1,[Z|Seen]),not(member(Z1,[Z|Seen])),parDB(Y,Z1),not(sgass(X,Y)),not(member(Y,[Z1,Z|Seen])),assert(sgass(X,Y)).
+
+not([X|Args]) :- derive([X|Args]), !, fail().
+not(X). 
+
+member(X,[X|T]):- !.
+member(X,[H|T]) :- member(X,T),!.
+
+sysTime(CT):-
+  CurrentTime=java.util.GregorianCalendar.getInstance(),
+  Y=CurrentTime.get(java.util.Calendar.YEAR),
+  M=CurrentTime.get(java.util.Calendar.MONTH),
+  D=CurrentTime.get(java.util.Calendar.DAY_OF_MONTH),
+  H=CurrentTime.get(java.util.Calendar.HOUR_OF_DAY) ,
+  Min=CurrentTime.get(java.util.Calendar.MINUTE),
+  Sec=CurrentTime.get(java.util.Calendar.SECOND),
+  CT=["datetime",Y,M,D,H,Min,Sec].
+
+interval(Intervall,Time):-
+  datetime_epoch(Time,TimeEpoch),
+  timespan_epoch(Intervall,TimeSpan),
+  math_mod(TimeEpoch,TimeSpan,SS),
+  equ(SS,0).

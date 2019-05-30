@@ -1,0 +1,1301 @@
+[sliang@silk: dlv]./script 
+====================database_updates_dlv_01.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 50000
+{}
+Time for first answer set : 0.143392
+ (including instantiation)
+Time for all answer sets  : 0.143392
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.158s
+user    0m0.148s
+sys     0m0.004s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 50000
+{}
+Time for first answer set : 0.141242
+ (including instantiation)
+Time for all answer sets  : 0.141242
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m2.033s
+user    0m0.676s
+sys     0m0.180s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 50000
+{}
+Time for first answer set : 0.207903
+ (including instantiation)
+Time for all answer sets  : 0.207903
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.221s
+user    0m0.204s
+sys     0m0.004s
+====================dropping testTable====================
+====================database_updates_dlv_02.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.301179
+ (including instantiation)
+Time for all answer sets  : 0.301179
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.325s
+user    0m0.324s
+sys     0m0.000s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.290506
+ (including instantiation)
+Time for all answer sets  : 0.290506
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m4.107s
+user    0m1.112s
+sys     0m0.488s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.286575
+ (including instantiation)
+Time for all answer sets  : 0.286575
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.313s
+user    0m0.296s
+sys     0m0.000s
+====================dropping testTable====================
+====================database_updates_dlv_03.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 250000
+{}
+Time for first answer set : 0.751469
+ (including instantiation)
+Time for all answer sets  : 0.751469
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.805s
+user    0m0.772s
+sys     0m0.036s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 250000
+{}
+Time for first answer set : 0.748209
+ (including instantiation)
+Time for all answer sets  : 0.748209
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m9.984s
+user    0m3.104s
+sys     0m1.104s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 250000
+{}
+Time for first answer set : 0.729752
+ (including instantiation)
+Time for all answer sets  : 0.729752
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.790s
+user    0m0.736s
+sys     0m0.016s
+====================dropping testTable====================
+====================database_updates_dlv_04.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 1.542000
+ (including instantiation)
+Time for all answer sets  : 1.542000
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m1.645s
+user    0m1.596s
+sys     0m0.044s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 1.629724
+ (including instantiation)
+Time for all answer sets  : 1.629724
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m20.282s
+user    0m6.228s
+sys     0m2.236s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 1.454573
+ (including instantiation)
+Time for all answer sets  : 1.454573
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m1.567s
+user    0m1.440s
+sys     0m0.048s
+====================dropping testTable====================
+====================database_updates_dlv_05.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 3.212921
+ (including instantiation)
+Time for all answer sets  : 3.212921
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m3.414s
+user    0m3.360s
+sys     0m0.052s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 3.225752
+ (including instantiation)
+Time for all answer sets  : 3.225752
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m40.839s
+user    0m12.505s
+sys     0m4.728s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 2.977976
+ (including instantiation)
+Time for all answer sets  : 2.977976
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m3.204s
+user    0m3.000s
+sys     0m0.084s
+====================dropping testTable====================
+====================database_updates_dlv_21.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 50000
+{}
+Time for first answer set : 0.188831
+ (including instantiation)
+Time for all answer sets  : 0.188831
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.208s
+user    0m0.208s
+sys     0m0.000s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 50000
+{}
+Time for first answer set : 0.187541
+ (including instantiation)
+Time for all answer sets  : 0.187541
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m2.021s
+user    0m0.672s
+sys     0m0.220s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 50000
+{}
+Time for first answer set : 0.211597
+ (including instantiation)
+Time for all answer sets  : 0.211597
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.231s
+user    0m0.220s
+sys     0m0.008s
+====================dropping testTable====================
+====================database_updates_dlv_22.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.371135
+ (including instantiation)
+Time for all answer sets  : 0.371135
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.403s
+user    0m0.388s
+sys     0m0.012s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.370223
+ (including instantiation)
+Time for all answer sets  : 0.370223
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m4.094s
+user    0m1.380s
+sys     0m0.572s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.715479
+ (including instantiation)
+Time for all answer sets  : 0.715479
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.747s
+user    0m0.700s
+sys     0m0.016s
+====================dropping testTable====================
+====================database_updates_dlv_23.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 250000
+{}
+Time for first answer set : 0.983173
+ (including instantiation)
+Time for all answer sets  : 0.983173
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m1.067s
+user    0m1.028s
+sys     0m0.016s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 250000
+{}
+Time for first answer set : 0.970336
+ (including instantiation)
+Time for all answer sets  : 0.970336
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m10.218s
+user    0m3.368s
+sys     0m1.128s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 250000
+{}
+Time for first answer set : 1.078413
+ (including instantiation)
+Time for all answer sets  : 1.078413
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m1.157s
+user    0m1.060s
+sys     0m0.040s
+====================dropping testTable====================
+====================database_updates_dlv_24.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 1.970276
+ (including instantiation)
+Time for all answer sets  : 1.970276
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m2.117s
+user    0m2.076s
+sys     0m0.040s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 2.024454
+ (including instantiation)
+Time for all answer sets  : 2.024454
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m20.637s
+user    0m6.836s
+sys     0m2.184s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 2.125235
+ (including instantiation)
+Time for all answer sets  : 2.125235
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m2.274s
+user    0m2.156s
+sys     0m0.064s
+====================dropping testTable====================
+====================database_updates_dlv_25.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 4.031745
+ (including instantiation)
+Time for all answer sets  : 4.031745
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m4.324s
+user    0m4.244s
+sys     0m0.072s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 4.043008
+ (including instantiation)
+Time for all answer sets  : 4.043008
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m40.943s
+user    0m13.649s
+sys     0m4.640s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 4.510721
+ (including instantiation)
+Time for all answer sets  : 4.510721
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m4.802s
+user    0m4.548s
+sys     0m0.112s
+====================dropping testTable====================
+====================database_updates_dlv_41.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.431474
+ (including instantiation)
+Time for all answer sets  : 0.431474
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.471s
+user    0m0.472s
+sys     0m0.000s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}ODBC error (Insert, -1)
+Error during ODBC export.
+
+Time for first answer set : 0.441762
+ (including instantiation)
+Time for all answer sets  : 0.441762
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m2.472s
+user    0m1.036s
+sys     0m0.244s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 50000
+{}
+Time for first answer set : 0.249134
+ (including instantiation)
+Time for all answer sets  : 0.249134
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.273s
+user    0m0.240s
+sys     0m0.012s
+====================dropping testTable====================
+====================database_updates_dlv_42.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 200000
+{}
+Time for first answer set : 0.908754
+ (including instantiation)
+Time for all answer sets  : 0.908754
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.988s
+user    0m0.984s
+sys     0m0.004s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 200000
+{}ODBC error (Insert, -1)
+Error during ODBC export.
+
+Time for first answer set : 0.891287
+ (including instantiation)
+Time for all answer sets  : 0.891287
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m4.952s
+user    0m2.100s
+sys     0m0.476s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 100000
+{}
+Time for first answer set : 0.732500
+ (including instantiation)
+Time for all answer sets  : 0.732500
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m0.781s
+user    0m0.708s
+sys     0m0.024s
+====================dropping testTable====================
+====================database_updates_dlv_43.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 2.310970
+ (including instantiation)
+Time for all answer sets  : 2.310970
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m2.506s
+user    0m2.480s
+sys     0m0.020s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}ODBC error (Insert, -1)
+Error during ODBC export.
+
+Time for first answer set : 2.412262
+ (including instantiation)
+Time for all answer sets  : 2.412262
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m12.197s
+user    0m5.024s
+sys     0m1.296s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 250000
+{}
+Time for first answer set : 1.238882
+ (including instantiation)
+Time for all answer sets  : 1.238882
+ (including instantiation)
+Instantiation time        : 0.000002
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m1.353s
+user    0m1.240s
+sys     0m0.032s
+====================dropping testTable====================
+====================database_updates_dlv_44.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 4.815414
+ (including instantiation)
+Time for all answer sets  : 4.815414
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m5.203s
+user    0m5.112s
+sys     0m0.080s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}ODBC error (Insert, -1)
+Error during ODBC export.
+
+Time for first answer set : 4.727010
+ (including instantiation)
+Time for all answer sets  : 4.727010
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m24.876s
+user    0m10.109s
+sys     0m2.188s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 500000
+{}
+Time for first answer set : 2.542357
+ (including instantiation)
+Time for all answer sets  : 2.542357
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m2.764s
+user    0m2.548s
+sys     0m0.060s
+====================dropping testTable====================
+====================database_updates_dlv_45.dlv====================
+====================load====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 2000000
+{}
+Time for first answer set : 9.864168
+ (including instantiation)
+Time for all answer sets  : 9.864168
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m10.608s
+user    0m10.457s
+sys     0m0.144s
+====================load and insert====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 2000000
+{}ODBC error (Insert, -1)
+Error during ODBC export.
+
+Time for first answer set : 9.845521
+ (including instantiation)
+Time for all answer sets  : 9.845521
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m50.129s
+user    0m21.369s
+sys     0m4.876s
+====================select====================
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  OMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 1
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 1000000
+{}
+Time for first answer set : 5.077618
+ (including instantiation)
+Time for all answer sets  : 5.077618
+ (including instantiation)
+Instantiation time        : 0.000001
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+
+real    0m5.511s
+user    0m5.120s
+sys     0m0.104s
+====================dropping testTable====================

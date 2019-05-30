@@ -1,0 +1,1 @@
+@{options[skipSendingAnswers]} ?- pf_advisor(?X,?Y)@_defaultModule AND pf_teacherOf(?Y,?Z)@_defaultModule AND pf_takesCourse(?X,?Z)@_defaultModule AND pf_Student(?X)@_defaultModule AND pf_Faculty(?Y)@_defaultModule AND pf_Course(?Z)@_defaultModule.

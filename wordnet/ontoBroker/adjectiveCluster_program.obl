@@ -1,0 +1,1 @@
+@{"_R_bebdee515908c2cde1fd79acc46ae328"} similar(?Word1,?Word2)@_defaultModule :- s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1)@_defaultModule AND sim(?Synsetid1,?Synsetid2)@_defaultModule AND s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2)@_defaultModule.

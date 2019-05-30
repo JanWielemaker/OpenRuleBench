@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>all_holonym</name>
+		<arguments>-obl all_holonym.obl -configFile ../../scripts/ontoBroker/config/OntoConfig_DMS_BU3.prp</arguments>
+		<queryfile>holonym.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

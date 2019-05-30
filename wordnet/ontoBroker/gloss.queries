@@ -1,0 +1,2 @@
+@{options[skipSendingAnswers]} ?- gloss(X,Y).
+

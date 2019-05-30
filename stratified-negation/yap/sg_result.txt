@@ -1,0 +1,25 @@
+../data/sg_d1000_parsize10000_sibsize2000_yap.pl
+loading cputime:  0.084
+loading wallitme: 0.081
+computing cputime:  15.52
+computing walltime: 15.614
+../data/sg_d1000_parsize5000_sibsize1000_yap.pl
+loading cputime:  0.04
+loading wallitme: 0.043
+computing cputime:  5.052
+computing walltime: 5.144
+../data/sg_d500_parsize10000_sibsize2000_yap.pl
+loading cputime:  0.08
+loading wallitme: 0.081
+computing cputime:  12.884
+computing walltime: 12.911
+../data/sg_d500_parsize20000_sibsize4000_yap.pl
+loading cputime:  0.16
+loading wallitme: 0.16
+computing cputime:  48.375
+computing walltime: 48.388
+../data/sg_d500_parsize5000_sibsize1000_yap.pl
+loading cputime:  0.036
+loading wallitme: 0.041
+computing cputime:  3.708
+computing walltime: 3.731

@@ -1,0 +1,95 @@
+ALLSYS='dlv drools jena jess ontoBroker owlim prova xsb yap swi'
+
+# flags for processing command line arguments
+sys_state=0	# 0: waiting for --systems
+		# 1: waiting for one system
+
+# collect command line arguments
+systems=''
+
+# usage
+usage()
+{
+    echo "usage:"
+    echo "./test.sh --systems <system-list>"
+    echo "a) <system-list> : the list of system to be tested. "
+    echo "   default value is:" $ALLSYS
+    echo "b) examples: "
+    echo "   bash ./test.sh --systems xsb yap"
+    exit 1
+}
+
+# collect one system from command line
+process_system()
+{
+    success=0
+    for i in $ALLSYS; do
+	if [ $i = $1 ]; then
+	    systems=$systems" "$1
+	    success=1
+	    break
+	fi
+    done
+
+    if [ $success -eq 0 ]; then
+	echo "error in parsing command: system '"$1"' is unknown"
+	#usage
+	#exit 1
+    fi
+    return
+}
+
+while test $# -gt 0
+do
+    case $1 in
+	--systems)
+	    if [ $sys_state -eq 0 ]; then
+		sys_state=1
+	    else
+		echo 'error in parsing command: duplicate specification of --systems'
+		usage
+	    fi;;
+	*)
+	    if [ $sys_state -eq 1 ]; then
+		process_system $1
+	    else
+		usage
+	    fi;;
+    esac
+    shift
+done
+
+# test whether systems and tests should use default values
+if [ ${#systems} -eq 0 ]; then
+    systems=$ALLSYS
+fi
+
+echo '--------------------------------------------------------------------------------'
+echo 'running tests for the following systems:'
+echo 'systems:' $systems
+echo '--------------------------------------------------------------------------------'
+echo ''
+
+# run the tests for the systems
+for i in $systems; do
+    echo '--------------------------------------------------------------------------------'
+    echo "running tests for system: $i ..."
+    (cd $i; make test)
+    echo '--------------------------------------------------------------------------------'
+    echo ''
+done
+
+# collect results and generate .pdf file
+echo '--------------------------------------------------------------------------------'
+echo "collecting results and generating result_indexing.pdf"
+if
+    python result_collect.py
+    latex result_indexing.tex
+    dvipdf result_indexing.dvi
+then
+    echo "please check result_indexing.pdf for results"
+else
+       echo "error encountered while collecting results"
+fi
+echo '--------------------------------------------------------------------------------'
+echo ''

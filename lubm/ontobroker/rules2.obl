@@ -1,0 +1,19 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Rules come from LUBM ontology. 
+// The rules related to query 2 are chosen from LUBM ontology, and translated to obl-format.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+pf_University(?X) :- pf_hasAlumnus(?X,?Y).
+pf_University(?Y) :- pf_mastersDegreeFrom(?X,?Y).
+pf_University(?Y) :- pf_doctoralDegreeFrom(?X,?Y).
+pf_hasAlumnus(?X,?Y) :- pf_degreeFrom(?Y,?X).
+pf_memberOf(?X,?Y) :- pf_worksFor(?X,?Y).
+pf_degreeFrom(?X,?Y) :- pf_doctoralDegreeFrom(?X,?Y).
+pf_University(?Y) :- pf_undergraduateDegreeFrom(?X,?Y).
+pf_worksFor(?X,?Y) :- pf_headOf(?X,?Y).
+pf_subOrganizationOf_0(?X,?Y) :- pf_subOrganizationOf(?X,?Y).
+pf_subOrganizationOf_0(?X,?Z) :- pf_subOrganizationOf(?X,?Y) AND pf_subOrganizationOf_0(?Y,?Z).
+pf_degreeFrom(?X,?Y) :- pf_mastersDegreeFrom(?X,?Y).
+pf_degreeFrom(?X,?Y) :- pf_undergraduateDegreeFrom(?X,?Y).
+pf_University(?Y) :- pf_degreeFrom(?X,?Y).
+

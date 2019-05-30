@@ -1,0 +1,21 @@
+Remarks: 
+\begin{enumerate}
+\item Error: error encountered during evaluation, mainly out of memory problem.
+\item Timtout: evaluation does not finish with in set timeout limit (default 30
+  minutes).
+\item Bitrev: list elements are inserted into memory as facts instead of using 
+  list representation. It is because of the fact that Jess can not handle long
+  lists, for example 2000 elements.
+\item DLV: puzzle 16 is rewritten, and the program is taken from Asparagus and 
+  it is in answer set programming syntax. Bitrev is not tested since DLV does
+  not support function symbols.
+\item JESS: CPU time is calculated from Java's method getCurrentThreadCpuTime, 
+  which takes time itself.
+\item Prova: the maximum number of facts that can be loaded is 5000 and the search
+  depth is less than 5000, so tests ended with either an out of stack, out of heap,
+  or silent exception. However, for small programs Prova computes the right result
+  (i.e., the nqueens problem).
+\item OntoBroker runs out of memory for the puzzle test for all the sizes, while
+  bitrev tests require dynamic updates in rules (i.e., the assert/1 predicate),
+  which is not supported by ontoBroker.
+\end{enumerate}

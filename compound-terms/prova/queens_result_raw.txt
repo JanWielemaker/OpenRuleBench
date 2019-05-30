@@ -1,0 +1,5 @@
+queens: 8
+queens: 10
+queens: 12
+queens: 14
+queens: 16

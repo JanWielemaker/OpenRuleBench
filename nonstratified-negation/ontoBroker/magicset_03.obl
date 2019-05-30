@@ -1,0 +1,14 @@
+// Rules ------------------------------------------------
+
+ab(?X) :- magicab(?X) AND b(?X,?Y) AND ab(?Y).
+
+magicab(?Y) :- magicfb(?X) AND d(?X) AND NOT ab(?X) AND h(?X,?Y).
+
+fb(?X) :- magicfb(?X) AND d(?X) AND NOT ab(?X) AND h(?X,?Y) AND ab(?Y).
+
+magicab(?Y) :- magicab(?X) AND b(?X,?Y).
+
+ab(?X) :- magicab(?X) AND g(?X).
+
+magicab(?X) :- magicfb(?X) AND d(?X).
+

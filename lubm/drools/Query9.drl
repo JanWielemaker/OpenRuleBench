@@ -1,0 +1,203 @@
+//*******************************************************************
+// Rules come from LUBM ontology. 
+// The rules related to query 2 are chosen from LUBM ontology, and hand-translated to drools rules format.
+//*******************************************************************/
+
+package tests;
+
+import tests.Query.DataClass;
+
+////////////////////////////////////////////////////////////////////////////////////////////
+// Query9
+// 
+// PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+// PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+// SELECT ?X, ?Y, ?Z
+// WHERE
+// {?X rdf:type ub:Student .
+// ?Y rdf:type ub:Faculty .
+// ?Z rdf:type ub:Course .
+// ?X ub:advisor ?Y .
+// ?Y ub:teacherOf ?Z .
+// ?X ub:takesCourse ?Z}
+// 
+// Find the <student, faculty, course> triples so that the faculty is the student's advisor, the student takes the course which is taught by the faculty.
+// 
+// Besides the aforementioned features of class Student and the wide hierarchy of class
+// Faculty, like Query 2, this query is characterized by the most classes and properties in
+// the query set and there is a triangular pattern of relationships.
+////////////////////////////////////////////////////////////////////////////////////////////
+rule "ruleForQuery9"
+    when
+        p1 : DataClass(name == "advisor", 		x : first, y: second)
+        p2 : DataClass(name == "teacherOf", 	first == y, z: second)
+		p3 : DataClass(name == "takesCourse", 	first == x, second == z)
+		p4 : DataClass(name == "Student",		first == x, second == "")
+		p5 : DataClass(name == "Faculty",		first == y, second == "")
+		p6 : DataClass(name == "Course", 		first == z, second == "")
+		not DataClass(name == "query9", first == x, second == y)
+    then
+		insert(new DataClass("query9", p1.getFirst(), p1.getSecond()));
+end
+
+
+query "selectQuery"
+    data : DataClass(name == "query9")
+end
+
+
+//*****
+// rules
+//*****/
+
+rule "r1"
+    when
+        p1 : DataClass(name == "ResearchAssistant", x : first, second == "")
+    then
+		insert(new DataClass("Student", p1.getFirst(), ""));
+end
+
+rule "r2"
+    when
+		p1 : DataClass(name == "takesCourse", x : first, y : second)
+        p2 : DataClass(name == "Course", first == y, second == "")
+    then
+		insert(new DataClass("Student", p1.getFirst(), ""));
+end
+
+rule "r3"
+    when
+        p1 : DataClass(name == "UndergraduateStudent", x : first, second == "")
+    then
+		insert(new DataClass("Student", p1.getFirst(), ""));
+end
+
+rule "r4"
+    when
+        p1 : DataClass(name == "GraduateCourse", x : first, second == "")
+    then
+		insert(new DataClass("Course", p1.getFirst(), ""));
+end
+
+rule "r5"
+    when
+        p1 : DataClass(name == "listedCourse", x : first, y : second )
+    then
+		insert(new DataClass("Course", p1.getSecond(), ""));
+end
+
+rule "r6"
+    when
+        p1 : DataClass(name == "teacherOf", x : first, y : second )
+    then
+		insert(new DataClass("Course", p1.getSecond(), ""));
+end
+
+rule "r7"
+    when
+        p1 : DataClass(name == "teachingAssistantOf", x : first, y : second )
+    then
+		insert(new DataClass("Course", p1.getSecond(), ""));
+end
+
+rule "r8"
+    when
+        p1 : DataClass(name == "Lecturer", x : first, second == "")
+    then
+		insert(new DataClass("Faculty", p1.getFirst(), ""));
+end
+
+rule "r9"
+    when
+        p1 : DataClass(name == "PostDoc", x : first, second == "")
+    then
+		insert(new DataClass("Faculty", p1.getFirst(), ""));
+end
+
+rule "r10"
+    when
+        p1 : DataClass(name == "Professor", x : first, second == "")
+    then
+		insert(new DataClass("Faculty", p1.getFirst(), ""));
+end
+
+rule "r11"
+    when
+        p1 : DataClass(name == "teacherOf", x : first, y : second)
+    then
+		insert(new DataClass("Faculty", p1.getFirst(), ""));
+end
+
+rule "r12"
+    when
+        p1 : DataClass(name == "AssistantProfessor", x : first, second == "")
+    then
+		insert(new DataClass("Professor", p1.getFirst(), ""));
+end
+
+rule "r13"
+    when
+        p1 : DataClass(name == "AssociateProfessor", x : first, second == "")
+    then
+		insert(new DataClass("Professor", p1.getFirst(), ""));
+end
+
+rule "r14"
+    when
+        p1 : DataClass(name == "FullProfessor", x : first, second == "")
+    then
+		insert(new DataClass("Professor", p1.getFirst(), ""));
+end
+
+rule "r15"
+    when
+        p1 : DataClass(name == "VisitingProfessor", x : first, second == "")
+    then
+		insert(new DataClass("Professor", p1.getFirst(), ""));
+end
+
+rule "r16"
+    when
+        p1 : DataClass(name == "Chair", x : first, second == "")
+    then
+		insert(new DataClass("Professor", p1.getFirst(), ""));
+end
+
+rule "r17"
+    when
+        p1 : DataClass(name == "Dean", x : first, second == "")
+    then
+		insert(new DataClass("Professor", p1.getFirst(), ""));
+end
+
+rule "r18"
+    when
+        p1 : DataClass(name == "advisor", x : first, y : second)
+    then
+		insert(new DataClass("Professor", p1.getSecond(), ""));
+end
+
+rule "r19"
+    when
+        p1 : DataClass(name == "tenured", x : first, y : second)
+    then
+		insert(new DataClass("Professor", p1.getFirst(), ""));
+end
+
+rule "r20"
+    when
+        p1 : DataClass(name == "headOf", x : first, y : second)
+        p2 : DataClass(name == "Department", first == y, second == "")
+    then
+		insert(new DataClass("Chair", p1.getFirst(), ""));
+end
+
+rule "r21"
+    when
+        p1 : DataClass(name == "headOf", x : first, y : second)
+        p2 : DataClass(name == "College", first == y, second == "")
+    then
+		insert(new DataClass("Dean", p1.getFirst(), ""));
+end
+
+

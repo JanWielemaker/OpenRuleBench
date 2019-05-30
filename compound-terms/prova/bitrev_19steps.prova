@@ -1,0 +1,115 @@
+:-eval(consult("utils.prova")).
+
+% B=the bitwise representation of N
+bw(N,[N]) :-
+  N < 2,
+  !.
+bw(N, B) :-
+  N1=N / 2,
+  mod(N2,N,2),
+  bw(N1, B1),
+  append(B1,[N2],B).
+
+% N3=N1-(N1/N2)*N2
+mod(N1,N2,N3):-
+  N30=N1/N2,
+  N31=N30*N2,
+  N3=N1-N31.
+
+pad(B,0,B).
+pad(B,N,B1) :-
+  N1=N - 1,
+  pad(B,N1,B2),
+  append([0],B2,B1).
+
+rev([],[]).
+rev([H|T],R) :-
+  rev(T,R1),
+  append(R1,[H],R).
+
+% P=the number represented by list L
+power(L,P) :-
+  rev(L,L1),
+  power1(L1,P).
+power1([],0) :- !.
+power1([H|T],P) :-
+  power1(T,P1),
+  P2=P1 * 2,
+  P=P2 + H.
+
+% R=bitrev(N,i)
+br(N,I,R) :-
+  bw(I,B),
+  length(B,L),
+  L < N,
+  !,
+  Diff=N - L,
+  pad(B,Diff,B1),
+  rev(B1,R1),
+  power(R1,R).
+br(N,I,R) :-
+  bw(I,B),
+  length(B,L),
+  B1 = B,
+  rev(B1,R1),
+  power(R1,R).
+
+makelist(N) :- makelist(N,0).
+makelist(N,I) :-
+  I < N,
+  !,
+  I1=I + 1,
+  assert(inlist(I, I1)),
+  makelist(N, I1).
+makelist(N,I) :-
+  1=1.
+
+% the first case of bitrev/2, In=a list
+bitrev(N) :-
+  twoton(N,Len),
+  makelist(Len),
+  bitrev(N,0,Len).
+
+bitrev(N,I,Len) :- 
+  I < Len,
+  !,
+  br(N,I,CurPos),
+  inlist(I,CurVal),
+  assert(outlist(CurPos,CurVal)),
+  I1=I + 1,
+  bitrev(N,I1, Len).
+bitrev(N,I,Len) :- 
+  1=1.
+
+twoton(1, 2) :- !.
+twoton(N, R) :- 
+  N1=N - 1,
+  twoton(N1, R1),
+  R=R1 * 2.
+
+done(N) :-
+  WT0=System.currentTimeMillis(),
+  bitrev(N),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['lenght=',N]),println(['computing cputime: n/a']),println(['computing walltime: ',WT]).
+
+append([],L,L).
+append([H|T],L2,[H|L3]) :- append(T,L2,L3).
+
+length([],0).
+length([_|T],X):-
+  length(T,XN),
+  X=XN+1.
+
+member(H,[H|T]).
+member(H,[H2|T]):-
+  memberList(H,T).
+
+%:-eval(done(16)).
+%:-eval(done(17)).
+%:-eval(done(18)).
+:-eval(done(19)).
+%:-eval(done(20)).
+
+:-eval(println([endProgram])).

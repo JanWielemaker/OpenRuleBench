@@ -1,0 +1,30 @@
+./ontology/sg_d1000_parsize10000_sibsize2000_owlim_cyc.owlim
+computing cputime: 134.38
+computing walltime: 134.917
+./ontology/sg_d1000_parsize10000_sibsize2000_owlim_nocyc.owlim
+computing cputime: 51.94
+computing walltime: 52.369
+./ontology/sg_d1000_parsize5000_sibsize1000_owlim_cyc.owlim
+computing cputime: 36.14
+computing walltime: 36.498
+./ontology/sg_d1000_parsize5000_sibsize1000_owlim_nocyc.owlim
+computing cputime: 4.02
+computing walltime: 4.211
+./ontology/sg_d500_parsize10000_sibsize2000_owlim_cyc.owlim
+computing cputime: 40.23
+computing walltime: 40.254
+./ontology/sg_d500_parsize10000_sibsize2000_owlim_nocyc.owlim
+computing cputime: 29.16
+computing walltime: 29.181
+./ontology/sg_d500_parsize20000_sibsize4000_owlim_cyc.owlim
+computing cputime: 156.11
+computing walltime: 156.194
+./ontology/sg_d500_parsize20000_sibsize4000_owlim_nocyc.owlim
+computing cputime: 130.27
+computing walltime: 130.378
+./ontology/sg_d500_parsize5000_sibsize1000_owlim_cyc.owlim
+computing cputime: 10.42
+computing walltime: 10.541
+./ontology/sg_d500_parsize5000_sibsize1000_owlim_nocyc.owlim
+computing cputime: 5.14
+computing walltime: 5.279

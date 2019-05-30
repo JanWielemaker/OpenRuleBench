@@ -1,0 +1,12 @@
+# configuration settings for OntoBroker server
+# see tutorial for detailed explanations
+
+OntologyLanguage = ObjectLogic
+Storage=RAM.TS
+ModuleNamesGround=on
+
+EvaluationMethod=BottomUp
+BottomUpEvaluator=BU3
+
+EliminateDuplicates = off
+WellfoundedEvaluation = on

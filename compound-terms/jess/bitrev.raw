@@ -1,0 +1,201 @@
+/*******************************************************************************
+  This problem is taken from "The Net Version of 14th Prolog Programming 
+  Contest", and the solution is provided by Senlin Liang.
+
+  The lists are simulated using predicates as List(Position, Element). The
+  reason is that some systems (like Jess) will report memory problems when 
+  constructing lists of more than 500 elements.
+
+  Write a predicate bitrev/2 which accepts as first argument a list L of length 
+  2N for some N, and which unifies the second argument with a permutation P of 
+  L such that if x is the ith element in L, then the bitrev(N, i)th element of 
+  P is this very x. We start counting positions from 0.
+  
+  For a given i, bitrev(N, i) is the number you get by reading the N bits of the
+  binary representation of i in reverse, so, bitrev(4, 12) = rev(11002) = 00112
+  = 3 and bitrev(5, 12) = rev(011002) = 001102 = 6. 
+  
+  The nature of the elements is unspecified: atoms, integers, terms or variables
+  ... There can be duplicates in the list L.
+  
+  There is a bonus for a pure Prolog program that works for any instantiation 
+  of the query. This bonus consists in the subtraction of 20 minutes from your 
+  total submission time. Be careful not to use impure built-in or library
+  predicates ! Ah, small detail: you can’t use arithmetic even if you are not 
+  going for the bonus ! In particular, your can’t use any number in your program.
+
+  Examples:
+        ?- bitrev([a,b],L).
+        L = [a,b]
+        ?- bitrev([a,b,c,d],L).
+        L = [a,c,b,d]
+        ?- bitrev(L,[1,2,3,4,5,6,7,8]).
+        L = [1,5,3,7,2,6,4,8]
+        ?- bitrev(In,Out).
+        In = []
+        Out = [] ;
+        In = [_G252]
+        Out = [_G252] ;
+        In = [_G252, _G255]
+        Out = [_G252, _G255] ;
+        In = [_G252, _G255, _G273, _G279]
+        Out = [_G252, _G273, _G255, _G279]
+  
+  Thanks to Thomas Conway for suggesting this problem for the 1996 contest.
+
+  This is almost a step by step translation of ../xsb/bitrev.P
+*******************************************************************************/
+; definition of bw
+(deffunction bw (?n)
+    (if (<= ?n 1) then
+        (return (create$ ?n))
+     else
+        (bind ?n1 (div ?n 2))
+	(bind ?n2 (mod ?n 2))
+	(bind ?b1 (bw ?n1))
+	(return (create$ ?b1 ?n2))
+    ) ;end-if
+)
+
+; definition of pad
+(deffunction pad (?b ?n)
+    (if (= ?n 0) then
+        (return ?b)
+     else
+        (bind ?n1 (- ?n 1))
+	(bind ?b2 (pad ?b ?n1))
+	(return (create$ 0 ?b2))
+    ) ;end-if
+)
+
+; definition of rev
+(deffunction rev (?l)
+    (bind ?len (length$ ?l))
+    (if (= ?len 0) then
+        (return ?l)
+     else
+        (bind ?h (nth$ 1 ?l))
+	(bind ?t (delete$ ?l 1 1))
+	(bind ?r1 (rev ?t))
+	(bind ?r (create$ ?r1 ?h))
+	(return ?r)
+    ) ;end-if
+)
+
+; tests for power1
+(deffunction power1 (?l)
+    (bind ?len (length$ ?l))
+    (if (= ?len 0) then
+        (return 0)
+     else
+        (bind ?h (nth$ 1 ?l))
+	(bind ?t (delete$ ?l 1 1))
+	(bind ?p1 (power1 ?t))
+	(bind ?two_p1 (* 2 ?p1))
+	(bind ?p (+ ?two_p1 ?h))
+	(return ?p)
+    ) ;end-if
+)
+
+; definition of power
+(deffunction power (?l)
+    (bind ?l_rev (rev ?l))
+    (return (power1 ?l_rev))
+)
+
+; definition of br
+(deffunction br (?n ?i)
+    (bind ?b (bw ?i))
+    (bind ?l (length$ ?b))
+    (if (< ?l ?n) then
+        (bind ?diff (- ?n ?l))
+	(bind ?b1 (pad ?b ?diff))
+     else
+        (bind ?b1 ?b)
+    ) ;end-if
+    (bind ?r1 (rev ?b1))
+    (bind ?r (power ?r1))
+    (return ?r)
+)
+
+; definition of makelist
+(deffunction makelist (?n)
+    (for (bind ?i 1) (<= ?i ?n) (++ ?i)
+        (bind ?cur_fact (str-cat "(" inlist " " ?i " " ?i ")"))
+	(assert-string ?cur_fact)
+    )
+)
+
+;(makelist 5)
+;(facts)
+;(reset)
+
+; definition of query-inlist query
+(defquery query-inlist
+    (declare (variables ?pos))
+    (inlist ?pos ?val)
+)
+
+/*
+(bind ?result-inlist (run-query* query-inlist 4))
+(while (?result-inlist next)
+    (printout t (?result-inlist getString val) crlf)
+)
+*/
+
+; defintion of query-facts
+(deffunction elementat (?pos)
+    (bind ?result (run-query* query-inlist ?pos))
+    (?result next) ; move cursor to the first fact
+    (return (?result getString val))
+)
+
+;(printout t "queryinlist (4) = " (elementat 4) crlf)
+
+; defintion of 2ton
+(deffunction twoton (?n)
+    (if (= ?n 0) then
+        (return 1)
+     else
+        (if (= ?n 1) then
+	    (return 2)
+	 else
+	    (bind ?n1 (- ?n 1))
+	    (bind ?temp (twoton ?n1))
+	    (bind ?r (* ?temp 2))
+	    (return ?r)
+	) ;end-if-inner
+    ) ;end-if-outer
+)
+
+; definition of query-outlist query
+(defquery query-outlist
+    (outlist ?pos ?val)
+)
+
+; definition of bitrev, create a list of length 2^n and bitrev it
+(deffunction bitrev (?n)
+    (bind ?len (twoton ?n))
+    ;(printout t "?n = " ?n ", ?len = " ?len crlf)
+    (makelist ?len)
+    (for (bind ?i 0) (< ?i ?len) (++ ?i)
+    	(bind ?curpos (+ (br ?n ?i) 1))
+	(bind ?curval (elementat (+ ?i 1)))
+	;(printout t "?i = " ?i ", ?curpos = " ?curpos ", ?curval = " ?curval crlf)
+	(assert-string (str-cat "(outlist " ?curpos " " ?curval ")"))
+    )
+    (bind ?outlist_result (run-query* query-outlist))
+    (while (?outlist_result next)
+        (printout t "")
+    )
+)
+
+; get cputime
+(bind ?tmx (call java.lang.management.ManagementFactory getThreadMXBean))
+(deffunction cputime ()
+             (return (* (?tmx getCurrentThreadCpuTime) 1E-9))
+)
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; tests

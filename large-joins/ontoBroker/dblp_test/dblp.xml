@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>dblp</name>
+		<arguments>-obl dblp.obl -configFile ../../../scripts/ontoBroker/config/OntoConfig_BU_BU3.prp</arguments>
+		<queryfile>dblp.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

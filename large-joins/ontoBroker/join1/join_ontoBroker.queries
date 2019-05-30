@@ -1,0 +1,12 @@
+# Split 1: BU/BU2, BU/BU3
+@{"ff_b2",options[skipSendingAnswers]} ?- b2(?X,?Y).
+@{"ff_b1",options[skipSendingAnswers]} ?- b1(?X,?Y).
+@{"ff_a" ,options[skipSendingAnswers]} ?-  a(?X,?Y).
+# Split 2:  DMS/BU2, DMS/BU3
+@{"bf_b2",options[skipSendingAnswers]} ?- b2(1.0,?Y).
+@{"bf_b1",options[skipSendingAnswers]} ?- b1(1.0,?Y).
+@{"bf_a" ,options[skipSendingAnswers]} ?-  a(1.0,?Y).
+
+@{"fb_b2",options[skipSendingAnswers]} ?- b2(?X,1.0).
+@{"fb_b1",options[skipSendingAnswers]} ?- b1(?X,1.0).
+@{"fb_a" ,options[skipSendingAnswers]} ?-  a(?X,1.0).

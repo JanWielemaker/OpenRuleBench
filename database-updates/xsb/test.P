@@ -1,0 +1,117 @@
+
+:- import
+     db_connect/5,
+     db_disconnect/1,
+     db_statement_close/1,
+     db_query/4
+   from db_interface.
+
+?- [dbdrivers], [odbc].
+
+?- db_connect(ha, odbc, mydb, xsb, xsb),
+   catch(db_query(ha, qa, ['drop table testTable;'], []),
+	 _,
+	 true),
+   db_statement_close(qa),
+   db_query(ha, qa, ['create table testTable(col1 text);'], []),
+   db_statement_close(qa),
+   catch(db_query(ha, qa, ['drop table testTable2;'], []),
+	 _,
+	 true),
+   db_statement_close(qa),
+   db_query(ha, qa, ['create table testTable2(col1 text, col2 text);'], []),
+   db_statement_close(qa).
+
+
+insertTerm(T) :-
+   (T = p(X),
+    db_query(ha, qa, ['insert into testTable values(', '"', X, '"', ');'], []),
+    db_statement_close(qa)
+    ;
+    T = p(X, Y),
+    db_query(ha, qa, ['insert into testTable2 values(', '"', X, '"', ',', '"', Y, '"', ');'], []),
+    db_statement_close(qa)
+    ).
+
+selectTerm(T) :-
+    (T = p(X),
+     db_query(ha, qa, ['select * from testTable where col1 = ', '"', X, '"', ';'], [_Col]),
+     db_statement_close(qa)
+    ;
+     T = p(X, Y),
+     db_query(ha, qa, ['select * from testTable2 where col1 = ', '"', X, '"', ' AND col2 = ', '"', Y, '"', ';'], [_Col1, _Col2]),
+     db_statement_close(qa)
+    ).
+
+deleteTerm(T) :- 
+    (T = p(X),
+     db_query(ha, qa, ['delete from testTable where col1 = ', '"', X, '"', ';'], []),
+     db_statement_close(qa)
+    ;
+     T = p(X, Y),
+     db_query(ha, qa, ['delete from testTable2 where col1 = ', '"', X, '"', ' AND col2 = ', '"', Y, '"', ';'], []),
+     db_statement_close(qa)
+    ).
+
+readfile(Filename) :- 
+	see(Filename),
+	recursive_read.
+recursive_read :-
+	read(T),
+	(T = end_of_file, seen;
+	 recursive_read).
+
+insert(Filename) :- 
+   see(Filename),
+   recursive_insert.
+recursive_insert :-
+   read(T),
+   (T = end_of_file, seen;
+    insertTerm(T), recursive_insert).
+
+select(Filename) :- 
+   see(Filename),
+   recursive_select.
+recursive_select :-
+   read(T),
+   (T = end_of_file, seen;
+    selectTerm(T), recursive_select).
+
+delete(Filename) :- 
+   see(Filename),
+   recursive_delete.
+recursive_delete :-
+   read(T),
+   (T = end_of_file, seen;
+    deleteTerm(T), recursive_delete).
+
+measureTime(Q, T, WT) :-
+	walltime(WT0),
+	cputime(T0),
+	call(Q),
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0.
+
+test(Filename) :- 
+   measureTime(readfile(Filename), ReadTime, WallReadTime),
+   measureTime(insert(Filename), InsertAndReadTime, WallInsertAndReadTime),
+   measureTime(select(Filename), SelectAndReadTime, WallSelectAndReadTime),
+   measureTime(delete(Filename), DeleteAndReadTime, WallDeleteAndReadTime),
+   InsertTime is InsertAndReadTime - ReadTime,
+   WallInsertTime is WallInsertAndReadTime - WallReadTime,
+   SelectTime is SelectAndReadTime - ReadTime,
+   WallSelectTime is WallSelectAndReadTime - WallReadTime,
+   DeleteTime is DeleteAndReadTime - ReadTime,
+   WallDeleteTime is WallDeleteAndReadTime - WallReadTime,
+   write('Readfile cpu time = '), write(ReadTime), writeln(' sec.'),
+   write('Readfile walltime = '), write(WallReadTime), writeln(' sec.'),
+   write('Insert cpu time = '), write(InsertTime), writeln(' sec.'),
+   write('Insert walltime = '), write(WallInsertTime), writeln(' sec.'),
+   write('Select cpu time = '), write(SelectTime), writeln(' sec.'),
+   write('Select walltime = '), write(WallSelectTime), writeln(' sec.'),
+   write('Delete cpu time = '), write(DeleteTime), writeln(' sec.'),
+   write('Delete walltime = '), write(WallDeleteTime), writeln(' sec.').
+
+   

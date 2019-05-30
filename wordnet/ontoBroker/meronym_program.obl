@@ -1,0 +1,1 @@
+@{"_R_f96ee43542e3abf3959eaabf181a7dc4"} meronym(?Word1,?Word2)@_defaultModule :- s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1)@_defaultModule AND mm(?Synsetid2,?Synsetid1)@_defaultModule AND s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2)@_defaultModule.

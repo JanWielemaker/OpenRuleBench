@@ -1,0 +1,19 @@
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p1_50000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p2_50000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X,Y <- jdbcsqlexecute("SELECT f1,f2 FROM p3_50000",[X,Y],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p1_100000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p2_100000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X,Y <- jdbcsqlexecute("SELECT f1,f2 FROM p3_100000",[X,Y],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p1_250000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p2_250000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X,Y <- jdbcsqlexecute("SELECT f1,f2 FROM p3_250000",[X,Y],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p1_500000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p2_500000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X,Y <- jdbcsqlexecute("SELECT f1,f2 FROM p3_500000",[X,Y],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p1_1000000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X <- jdbcsqlexecute("SELECT f1 FROM p2_1000000",[X],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).
+FORALL X,Y <- jdbcsqlexecute("SELECT f1,f2 FROM p3_1000000",[X,Y],"com.mysql.jdbc.Driver","jdbc:mysql://localhost/test","xsb", "", nix,1, -1).

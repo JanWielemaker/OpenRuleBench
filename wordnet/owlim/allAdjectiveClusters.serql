@@ -1,0 +1,3 @@
+[query1]
+select * from
+{X} <http://test.org/adjectiveCluster> {Y}

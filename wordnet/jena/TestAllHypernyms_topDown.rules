@@ -1,0 +1,10 @@
+// backward rules for transitive closure
+
+-> table(hypernymSynsets).
+
+[baseRule: (?X hypernymSynsets ?Y) <- (?X hyp ?Y)]
+
+[recursiveRule: (?X hypernymSynsets ?Y) <- (?X hyp ?Z), (?Z hypernymSynsets ?Y)]
+
+[ruleForhypernymSynsets: (?Word1 testAllHypernyms ?Word2) <- (?Synset_id1 s ?Word1), (?Synset_id1 hypernymSynsets ?Synset_id2), (?Synset_id2 s ?Word2)]
+

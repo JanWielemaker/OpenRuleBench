@@ -1,0 +1,161 @@
+/***********************************************************************
+Test the cpu time and wall time for executing Query 1, Query 2 and Query 9 
+in LUBM benchmarks.
+
+These queries are selected based on section 2.3 of "An Evaluation of Triple-
+Store Technologies for Large Data Stores" by Rohloff, et.al.
+***********************************************************************/
+:- import load_dync/2 from consult.
+:- table query1_1/1, query9_1/3,query2_1/3.
+:- index(query1_1/1, [1]).
+:- index(query2_1/3,[1,2,3]).
+:- index(query9_1/3,[1,2,3]).
+
+test(Filename) :- 
+	open('xsb_result_time.txt', append, Output),
+
+	writeln(Output, Filename),
+	flush_output(Output),
+	[lubmProgram],
+	measureTime(load_dync(Filename,a),Time0,Time0_wall),
+	write(Output,'loading cputime: '), write(Output,Time0), writeln(Output,' sec.'),
+	write(Output,'loading walltime: '), write(Output,Time0_wall), writeln(Output,' sec.'),
+	flush_output(Output),
+
+	measureTime(query1,Time1,Time1_wall),
+	writeln(Output,'Query1'),
+	write(Output,'computing cputime: '), write(Output,Time1), writeln(Output,' sec.'),
+	write(Output,'computing walltime: '), write(Output,Time1_wall), writeln(Output,' sec.'), writeln(Output,''),
+	flush_output(Output),
+
+	writeln(Output, Filename),
+	write(Output,'loading cputime: '), write(Output,Time0), writeln(Output,' sec.'),
+	write(Output,'loading walltime: '), write(Output,Time0_wall), writeln(Output,' sec.'),
+	flush_output(Output),
+
+	measureTime(query2,Time2,Time2_wall),
+	writeln(Output,'Query2'),
+	write(Output,'computing cputime: '), write(Output,Time2), writeln(Output,' sec.'),
+	write(Output,'computing walltime: '), write(Output,Time2_wall), writeln(Output,' sec.'), writeln(Output,''),
+	flush_output(Output),
+
+	writeln(Output, Filename),
+	write(Output,'loading cputime: '), write(Output,Time0), writeln(Output,' sec.'),
+	write(Output,'loading walltime: '), write(Output,Time0_wall), writeln(Output,' sec.'),
+	flush_output(Output),
+
+	measureTime(query9,Time9,Time9_wall),
+	writeln(Output,'Query9'),
+	write(Output,'computing cputime: '), write(Output,Time9), writeln(Output,' sec.'),
+	write(Output,'computing walltime: '), write(Output,Time9_wall), writeln(Output,' sec.'), writeln(Output,''),
+	flush_output(Output),
+
+	close(Output).
+
+
+measureTime(Q, T_cpu, T_wall) :-
+	cputime(T0),
+	walltime(T2),
+	call(Q),
+	cputime(T1),
+	walltime(T3),
+	T_cpu is T1 - T0,
+	T_wall is T3 - T2.
+	
+/*
+Query1
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:GraduateStudent .
+?X ub:takesCourse
+http://www.Department0.University0.edu/GraduateCourse0}
+
+list out the graduate students who take a particular graduate course.
+
+This query bears large input and high selectivity. It queries about just one class and one
+property and does not assume any hierarchy information or inference.
+*/
+query1_1(X):- 
+	'takesCourse'(X,'http://www.Department0.University0.edu/GraduateCourse0'),
+	'GraduateStudent'(X).
+
+query1:-
+	query1_1(X),
+	fail.
+
+query1:-
+	writeln('========query1.======').
+
+/*
+Query2
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y, ?Z
+WHERE
+{?X rdf:type ub:GraduateStudent .
+?Y rdf:type ub:University .
+?Z rdf:type ub:Department .
+?X ub:memberOf ?Z .
+?Z ub:subOrganizationOf ?Y .
+?X ub:undergraduateDegreeFrom ?Y}
+
+Find the <student, department, university> triples so that the student is a graduate student in the department, the student got his undergraduate degree from the university, the department is part of the university.
+
+This query increases in complexity: 3 classes and 3 properties are involved. Additionally,
+there is a triangular pattern of relationships between the objects involved.
+*/
+query2_1(X,Y,Z):- 
+	'GraduateStudent'(X),
+	'memberOf_static'(X,Z),
+	'undergraduateDegreeFrom'(X,Y),
+	'University_static'(Y),
+	'Department'(Z),
+	'subOrganizationOf_0'(Z,Y).
+	
+query2:-
+	query2_1(X,Y,Z),
+	fail.
+
+query2:-
+	writeln('========query2.======').
+
+/*
+Query9
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y, ?Z
+WHERE
+{?X rdf:type ub:Student .
+?Y rdf:type ub:Faculty .
+?Z rdf:type ub:Course .
+?X ub:advisor ?Y .
+?Y ub:teacherOf ?Z .
+?X ub:takesCourse ?Z}
+
+Find the <student, faculty, course> triples so that the faculty is the student's advisor, the student takes the course which is taught by the faculty.
+
+Besides the aforementioned features of class Student and the wide hierarchy of class
+Faculty, like Query 2, this query is characterized by the most classes and properties in
+the query set and there is a triangular pattern of relationships.
+*/
+query9_1(X,Y,Z):-
+	'advisor'(X,Y),
+	'teacherOf'(Y,Z),
+	'takesCourse'(X,Z),
+	'Student'(X),
+	'Faculty'(Y),
+	'Course_static'(Z).
+
+query9:-
+	query9_1(X,Y,Z),
+	fail.
+query9:-
+	writeln('========query9.======').
+
+
+

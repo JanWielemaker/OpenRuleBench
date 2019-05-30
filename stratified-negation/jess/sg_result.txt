@@ -1,0 +1,5 @@
+../data/sg_d1000_parsize10000_sibsize2000_jess.jess
+../data/sg_d1000_parsize5000_sibsize1000_jess.jess
+../data/sg_d500_parsize10000_sibsize2000_jess.jess
+../data/sg_d500_parsize20000_sibsize4000_jess.jess
+../data/sg_d500_parsize5000_sibsize1000_jess.jess

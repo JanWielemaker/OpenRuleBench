@@ -1,0 +1,23 @@
+../data/win_upper1000000_drools.drools
+loading cputime: 9.16
+loading walltime: 54.899
+../data/win_upper100000_drools.drools
+loading cputime: 1.18
+loading walltime: 1.942
+computing cputime: 0.98
+computing walltime: 2.333
+../data/win_upper250000_drools.drools
+loading cputime: 2.48
+loading walltime: 7.865
+computing cputime: 2.3000000000000003
+computing walltime: 7.466
+../data/win_upper500000_drools.drools
+loading cputime: 4.5600000000000005
+loading walltime: 21.94
+computing cputime: 4.44
+computing walltime: 14.331
+../data/win_upper50000_drools.drools
+loading cputime: 0.74
+loading walltime: 0.9420000000000001
+computing cputime: 0.7000000000000001
+computing walltime: 1.288

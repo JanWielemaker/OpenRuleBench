@@ -1,0 +1,10 @@
+// backward rules for transitive closure
+
+-> table(troponymSynsets).
+
+[baseRule: (?X troponymSynsets ?Y) <- (?X ent ?Y)]
+
+[recursiveRule: (?X troponymSynsets ?Y) <- (?X ent ?Z), (?Z troponymSynsets ?Y)]
+
+[ruleFortestAllTroponyms: (?Word1 testAllTroponyms ?Word2) <- (?Synset_id1 s ?Word1), (?Synset_id1 troponymSynsets ?Synset_id2), (?Synset_id2 s ?Word2)]
+

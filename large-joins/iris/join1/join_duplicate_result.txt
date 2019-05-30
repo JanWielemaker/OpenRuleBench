@@ -1,0 +1,30 @@
+../../data/d1000_relsize10000_iris_cyc.iris
+b2
+computing cputime: timeout
+computing walltime: timeout
+b1
+computing cputime: timeout
+computing walltime: timeout
+a
+computing cputime: timeout
+computing walltime: timeout
+../../data/d1000_relsize250000_iris_cyc.iris
+b2
+computing cputime: timeout
+computing walltime: timeout
+b1
+computing cputime: timeout
+computing walltime: timeout
+a
+computing cputime: timeout
+computing walltime: timeout
+../../data/d1000_relsize50000_iris_cyc.iris
+b2
+computing cputime: timeout
+computing walltime: timeout
+b1
+computing cputime: timeout
+computing walltime: timeout
+a
+computing cputime: timeout
+computing walltime: timeout

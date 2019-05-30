@@ -1,0 +1,9 @@
+// backward rules for transitive closure
+
+-> table(hyponymSynsets).
+
+[baseRule: (?X hyponymSynsets ?Y) <- (?X hyp ?Y)]
+
+[recursiveRule: (?X hyponymSynsets ?Y) <- (?X hyponymSynsets ?Z), (?Z hyp ?Y)]
+
+[ruleFortestAllHyponyms: (?Word1 testAllHyponyms ?Word2) <-  (?Synset_id1 s ?Word1), (?Synset_id2 hyponymSynsets ?Synset_id1), (?Synset_id2 s ?Word2)]

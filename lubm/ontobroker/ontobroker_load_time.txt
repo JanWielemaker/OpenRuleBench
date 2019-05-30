@@ -1,0 +1,4 @@
+---10 universities---
+Loading all files took 52637 ms.
+---50 universities---
+Loading all files took 282845 ms.

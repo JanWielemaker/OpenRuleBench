@@ -1,0 +1,11 @@
+p1b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p2b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p3b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p4b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p5b2(X, Y) :- c3(X, Z), c4(Z, Y).
+
+b2(X, Y) :- p1b2(X, Y).
+b2(X, Y) :- p2b2(X, Y).
+b2(X, Y) :- p3b2(X, Y).
+b2(X, Y) :- p4b2(X, Y).
+b2(X, Y) :- p5b2(X, Y).

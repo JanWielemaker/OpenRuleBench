@@ -1,0 +1,49 @@
+Download and setup the systems
+
+1. XSB
+XSB system and installation instructions are available at http://xsb.sourceforge.net. 
+Modify "XSB_HOME" in ./system.setup to the installation directory.
+
+2. YAP
+YAP system and installation instructions are available at 
+http://www.dcc.fc.up.pt/~vsc/Yap/index.html. 
+Modify "YAP_HOME" in ./system.setup to the installation directory.
+
+3. OntoBroker
+OntoBroker is available at http://www.ontoprise.de/de/en/home.html.
+Modify "ONTOBROKER_HOME" in ./system.setup to the installation directory.
+
+4. DLV
+DLV system is available at http://www.dbai.tuwien.ac.at/proj/dlv. Download the
+binary version, and change it to executable (chmod).
+Modify "DLV_HOME" in ./system.setup to the installation directory.
+
+5. DROOLS
+Drools and installation instructions are available at http://www.jboss.org/drools/.
+Modify "DROOLS_HOME" in ./system.setup to the installation directory.
+
+6. JENA
+Jena and installtion instructions are available at http://jena.sourceforge.net/.
+Modify "JENA_HOME" in ./system.setup to the installation directory.
+
+7. JESS
+JESS is available at http://www.jessrules.com/jess/download.shtml. (Each download
+expires after 30 days)
+Modify "JESS_HOME" in ./system.setup to the installation directory.
+
+8. IRIS
+IRIS is available at http://sourceforge.net/projects/iris-reasoner/.
+Modify "IRIS_HOME" in ./system.setup to the installation directory.
+
+9. CYC
+CYC is available at http://www.cyc.com/.
+Modify "CYC_HOME" in ./system.setup to the installation directory.
+
+10. PROVA
+PROVA is available at http://www.prova.ws/.
+Modify "PROVA_HOME" in ./system.setup to the installation directory.
+
+11. OWLIM
+OWLIM is available at http://www.ontotext.com/owlim. 
+Modify "OWLIM_HOME" in ./system.setup to the installation directory.
+Modify "JAVA_TOOLS_JAR" in ./system.setup according to your system.

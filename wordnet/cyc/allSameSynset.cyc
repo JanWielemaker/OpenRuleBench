@@ -1,0 +1,18 @@
+(load "wordnet_data.cyc")
+
+% coordinateWord
+(new-cyc-query
+ '(#$and (#$s-predicate ?Synsetid ?Word1) (#$s-predicate ?Synsetid ?Word2) )
+  #$BaseKB
+  `(:INFERENCE-MODE :SHALLOW
+    :ALLOW-INDETERMINATE-RESULTS? NIL
+    :DISJUNCTION-FREE-EL-VARS-POLICY :COMPUTE-INTERSECTION
+    :MAX-TIME nil
+    :PROBABLY-APPROXIMATELY-DONE 1.0
+    :ANSWER-LANGUAGE :HL
+    :CONTINUABLE? nil
+    :MAX-TRANSFORMATION-DEPTH nil
+    :metrics (:total-time  :complete-total-time :time-per-answer :time-to-first-answer :answer-count    )))
+
+(exit)
+

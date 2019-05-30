@@ -1,0 +1,24 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/wn_s.pl")).
+:-eval(consult("../data/wn_sim.pl")).
+
+testAllSimilars:-
+  WT0=System.currentTimeMillis(),
+  allSimilars(_Word1,_Similar),
+  WT1=System.currentTimeMillis(),
+  WT = WT1 - WT0,
+  print(['allAdjectiveClusters real: ']),print([WT]),println([' sec.']),
+  1=1.
+similar(Word1,Word2):-
+  s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
+  sim(Synset_id1,Synset_id2),
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  %write(Word1),write(':'),write(Word2),nl,
+  1=1.
+allSimilars(Word1,Similar):-
+  similar(Word1,Similar),
+  1=2.
+allSimilars(_Word1,_Similar):-
+  1=1.
+:- testAllSimilars.
+

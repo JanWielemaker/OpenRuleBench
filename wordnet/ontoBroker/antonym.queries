@@ -1,0 +1,2 @@
+@{options[skipSendingAnswers]} ?- antonym(X,Y).
+

@@ -1,0 +1,515 @@
+/*******************************************************************************
+*** queries hand-translated from LUBM paper ************************************************************
+*** the queryi_1 version is rewritten to get more efficiency *******************
+*** the queryi_2 version is translated directly from the owl queries ***********
+*******************************************************************************/
+
+/*
+Query1
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:GraduateStudent .
+?X ub:takesCourse
+http://www.Department0.University0.edu/GraduateCourse0}
+
+This query bears large input and high selectivity. It queries about just one class and one
+property and does not assume any hierarchy information or inference.
+*/
+
+query1_1(X):- 
+	'takesCourse'(X,'http://www.Department0.University0.edu/GraduateCourse0'),
+	'GraduateStudent'(X).
+
+query1_2(X):- 
+	'GraduateStudent'(X),
+	'takesCourse'(X,'http://www.Department0.University0.edu/GraduateCourse0').
+
+query1:-
+	query1_1(X),
+	'_name'(X,NX),
+	write('Graduate Student = '),
+	writeln(NX),
+	fail.
+
+query1:-
+	writeln('Graduate students taking graduate course 1 in university 1.').
+	
+/*
+Query2
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y, ?Z
+WHERE
+{?X rdf:type ub:GraduateStudent .
+?Y rdf:type ub:University .
+?Z rdf:type ub:Department .
+?X ub:memberOf ?Z .
+?Z ub:subOrganizationOf ?Y .
+?X ub:undergraduateDegreeFrom ?Y}
+
+This query increases in complexity: 3 classes and 3 properties are involved. Additionally,
+there is a triangular pattern of relationships between the objects involved.
+*/
+
+query2_1(X,Y,Z):- 
+	'GraduateStudent'(X),
+	'memberOf'(X,Z),
+	'undergraduateDegreeFrom'(X,Y),
+	'University'(Y),
+	'Department'(Z),
+	'subOrganizationOf'(Z,Y).
+	
+query2_2(X,Y,Z):- 
+	'GraduateStudent'(X),
+	'University'(Y),
+	'Department'(Z),
+	'memberOf'(X,Z),
+	'subOrganizationOf'(Z,Y),
+	'undergraduateDegreeFrom'(X,Y).
+
+
+query2:-
+	query2_1(X,Y,Z),
+	'_name'(X,NX),
+%	'_name'(Y,NY),
+%	'_name'(Z,NZ),
+%	write('Graduate Student = '),
+	writeln(NX),
+%	write('University = '),
+%	writeln(NY),
+%	write('Department = '),
+%	writeln(NZ),
+	fail.
+
+query2:-
+	writeln('Graduate student in the department of the university, and undergraduate degree is from the same university').
+
+/*
+Query3
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:Publication .
+?X ub:publicationAuthor
+http://www.Department0.University0.edu/AssistantProfessor0}
+
+This query is similar to Query 1 but class Publication has a wide hierarchy.
+*/
+
+query3_1(X):- 
+	'publicationAuthor'(X,'http://www.Department0.University0.edu/AssistantProfessor0'),
+	'Publication'(X).
+	
+query3_2(X):- 
+	'Publication'(X),
+	'publicationAuthor'(X,'http://www.Department0.University0.edu/AssistantProfessor0').
+
+query3:-
+	query3_1(X),
+%	'_name'(X,NX),
+%	write('publication = '),
+%	writeln(NX),
+	fail.
+
+query3:-
+	writeln('publication whose author is AssistantProfessor0 in university0').
+
+
+/*
+Query4
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y1, ?Y2, ?Y3
+WHERE
+{?X rdf:type ub:Professor .
+?X ub:worksFor <http://www.Department0.University0.edu> .
+?X ub:name ?Y1 .
+?X ub:emailAddress ?Y2 .
+?X ub:telephone ?Y3}
+
+This query has small input and high selectivity. It assumes subClassOf relationship between
+Professor and its subclasses. Class Professor has a wide hierarchy. Another feature
+is that it queries about multiple properties of a single class.
+*/
+
+query4_1(X,Y1,Y2,Y3):-
+	'worksFor'(X,'http://www.Department0.University0.edu'),
+	'Professor'(X),
+	'_name'(X,Y1),
+	'emailAddress'(X,Y2),
+	'telephone'(X,Y3).
+
+query4_2(X,Y1,Y2,Y3):-
+	'Professor'(X),
+	'worksFor'(X,'http://www.Department0.University0.edu'),
+	'_name'(X,Y1),
+	'emailAddress'(X,Y2),
+	'telephone'(X,Y3).
+
+query4:-
+	query4_1(P,X,Y,Z),
+%	write('Professor Name = '),
+%	writeln(X),
+%	write('Email address = '),
+%	writeln(Y),
+%	write('Tel = '),
+%	writeln(Z),
+	fail.
+
+query4:-
+	writeln('Graduate student in the department of the university, and undergraduate degree is from the same university').
+	
+/*
+Query5
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:Person .
+?X ub:memberOf <http://www.Department0.University0.edu>}
+
+This query assumes subClassOf relationship between Person and its subclasses and
+subPropertyOf relationship between memberOf and its subproperties. Moreover, class
+Person features a deep and wide hierarchy.
+*/
+
+query5_1(X):-
+	'Person'(X),
+	'memberOf'(X,'http://www.Department0.University0.edu').
+
+query5_2(X):-
+	'memberOf'(X,'http://www.Department0.University0.edu'),
+	'Person'(X).
+	
+query5:-
+	query5_1(X),
+%	'_name'(X,NX),
+%	write('person = '),
+%	writeln(NX),
+	fail.
+
+query5:-
+	writeln('person who is a member of department0 in university0').
+	
+	
+/*
+Query6
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X WHERE {?X rdf:type ub:Student}
+
+This query queries about only one class. But it assumes both the explicit subClassOf relationship
+between UndergraduateStudent and Student and the implicit one between
+GraduateStudent and Student. In addition, it has large input and low selectivity.
+*/
+
+query6_1(X):-
+	'Student'(X).
+
+query6_2(X):-
+	'Student'(X).
+
+query6:-
+	query6_1(X),
+%	'_name'(X,NX),
+%	write('student = '),
+%	writeln(NX),
+	fail.
+
+query6:-
+	writeln('person who is a student').
+
+/*
+Query7
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y
+WHERE
+{?X rdf:type ub:Student .
+?Y rdf:type ub:Course .
+?X ub:takesCourse ?Y .
+<http://www.Department0.University0.edu/AssociateProfessor0>,
+ub:teacherOf, ?Y}
+
+This query is similar to Query 6 in terms of class Student but it increases in the number
+of classes and properties and its selectivity is high.
+*/
+
+query7_1(X,Y):-
+	'teacherOf'('http://www.Department0.University0.edu/AssociateProfessor0',Y),
+	'takesCourse'(X,Y),
+	'Student'(X),
+	'Course'(Y).
+
+query7_2(X,Y):-
+	'Student'(X),
+	'Course'(Y),
+	'takesCourse'(X,Y),
+	'teacherOf'('http://www.Department0.University0.edu/AssociateProfessor0',Y).
+
+query7:-
+	query7_1(X,Y),
+%	'_name'(X,NX),
+%	'_name'(Y,NY),
+%	write('student = '),
+%	writeln(NX),
+%	write('course = '),
+%	writeln(NY),
+	fail.
+
+query7:-
+	writeln('students who take courses from AssociateProfessor0 in department0 of university0').
+
+
+/*
+Query8
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y, ?Z
+WHERE
+{?X rdf:type ub:Student .
+?Y rdf:type ub:Department .
+?X ub:memberOf ?Y .
+?Y ub:subOrganizationOf <http://www.University0.edu> .
+?X ub:emailAddress ?Z}
+
+This query is further more complex than Query 7 by including one more property.
+*/
+
+query8_1(X,Y,Z):-
+	'subOrganizationOf'(Y,'http://www.University0.edu'),
+	'Department'(Y),
+	'memberOf'(X,Y),
+	'Student'(X),
+	'emailAddress'(X,Z).
+
+query8_2(X,Y,Z):-
+	'Student'(X),
+	'Department'(Y),
+	'memberOf'(X,Y),
+	'subOrganizationOf'(Y,'http://www.University0.edu'),
+	'emailAddress'(X,Z).
+
+query8:-
+	query8_1(X,Y,Z),
+	fail.
+query8:-
+	writeln('query8').
+
+/*
+Query9
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y, ?Z
+WHERE
+{?X rdf:type ub:Student .
+?Y rdf:type ub:Faculty .
+?Z rdf:type ub:Course .
+?X ub:advisor ?Y .
+?Y ub:teacherOf ?Z .
+?X ub:takesCourse ?Z}
+
+Besides the aforementioned features of class Student and the wide hierarchy of class
+Faculty, like Query 2, this query is characterized by the most classes and properties in
+the query set and there is a triangular pattern of relationships.
+*/
+
+query9_1(X,Y,Z):-
+	'advisor'(X,Y),
+	'teacherOf'(Y,Z),
+	'takesCourse'(X,Z),
+	'Student'(X),
+	'Faculty'(Y),
+	'Course'(Z).
+
+query9_2(X,Y,Z):-
+	'Student'(X),
+	'Faculty'(Y),
+	'Course'(Z),
+	'advisor'(X,Y),
+	'teacherOf'(Y,Z),
+	'takesCourse'(X,Z).
+
+query9:-
+	query9_1(X,Y,Z),
+%	'_name'(X,NX),
+%	writeln(NX),
+%	'_name'(Y,NY),
+%	writeln(NY),
+%	'_name'(Z,NZ),
+%	writeln(NZ),
+	fail.
+query9:-
+	writeln('query9').
+
+/*
+Query10
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:Student .
+?X ub:takesCourse
+<http://www.Department0.University0.edu/GraduateCourse0>}
+
+This query differs from Query 6, 7, 8 and 9 in that it only requires the (implicit) sub-
+ClassOf relationship between GraduateStudent and Student, i.e., subClassOf relationship
+between UndergraduateStudent and Student does not add to the results.
+*/
+
+query10_1(X):-
+	'takesCourse'(X,'http://www.Department0.University0.edu/GraduateCourse0'),
+	'Student'(X).
+
+query10_2(X):-
+	'Student'(X),
+	'takesCourse'(X,'http://www.Department0.University0.edu/GraduateCourse0').
+
+query10:-
+	query10_1(X),
+	fail.
+query10:-
+	writeln('query10').
+	
+/*
+Query11
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:ResearchGroup .
+?X ub:subOrganizationOf <http://www.University0.edu>}
+
+Query 11, 12 and 13 are intended to verify the presence of certain OWL reasoning capabilities
+in the system. In this query, property subOrganizationOf is defined as transitive.
+Since in the benchmark data, instances of ResearchGroup are stated as a suborganization
+of a Department individual and the later suborganization of a University
+individual, inference about the subOrgnizationOf relationship between instances of ResearchGroup
+and University is required to answer this query. Additionally, its input is
+small.
+*/
+
+query11_1(X):-
+	'subOrganizationOf'(X,'http://www.University0.edu'),
+	'ResearchGroup'(X).
+
+query11_2(X):-
+	'ResearchGroup'(X),
+	'subOrganizationOf'(X,'http://www.University0.edu').
+
+query11:-
+	query11_1(X),
+	fail.
+query11:-
+	writeln('query11').
+
+/*
+Query12
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y
+WHERE
+{?X rdf:type ub:Chair .
+?Y rdf:type ub:Department .
+?X ub:worksFor ?Y .
+?Y ub:subOrganizationOf <http://www.University0.edu>}
+
+The benchmark data do not produce any instances of class Chair. Instead, each Department
+individual is linked to the chair professor of that department by property headOf.
+Hence this query requires realization, i.e., inference that that professor is an instance of
+class Chair because he or she is the head of a department. Input of this query is small as
+well.
+*/
+
+query12_1(X,Y):-
+	'subOrganizationOf'(Y,'http://www.University0.edu'),
+	'Department'(Y),
+	'worksFor'(X,Y),
+	'Chair'(X).
+
+
+query12_2(X,Y):-
+	'Chair'(X),
+	'Department'(Y),
+	'worksFor'(X,Y),
+	'subOrganizationOf'(Y,'http://www.University0.edu').
+
+query12:-
+	query12_1(X,Y),
+	fail.
+query12:-
+	writeln('query12').
+/*
+Query13
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:Person .
+<http://www.University0.edu> ub:hasAlumnus ?X}
+
+Property hasAlumnus is defined in the benchmark ontology as the inverse of property
+degreeFrom, which has three subproperties: undergraduateDegreeFrom, mastersDegree-
+From, and doctoralDegreeFrom. The benchmark data state a person as an alumnus of a
+university using one of these three subproperties instead of hasAlumnus. Therefore, this
+query assumes subPropertyOf relationships between degreeFrom and its subproperties,
+and also requires inference about inverseOf.
+*/
+
+query13_1(X):-
+	'hasAlumnus'('http://www.University0.edu',X),
+	'Person'(X).
+
+query13_2(X):-
+	'Person'(X),
+	'hasAlumnus'('http://www.University0.edu',X).
+
+query13:-
+	query13_1(X),
+	fail.
+query13:-
+	writeln('query13').
+
+/*
+Query14
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE {?X rdf:type ub:UndergraduateStudent}
+
+This query is the simplest in the test set. This query represents those with large input
+and low selectivity and does not assume any hierarchy information or inference.
+*/
+
+query14_1(X):-
+	'UndergraduateStudent'(X).
+
+query14_2(X):-
+	'UndergraduateStudent'(X).
+
+query14:-
+	query14_1(X),
+	'_name'(X,NX),
+	writeln(NX),
+	fail.
+query14:-
+	writeln('query14').
+
+

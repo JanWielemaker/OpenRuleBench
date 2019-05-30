@@ -1,0 +1,13 @@
+Remarks: 
+\begin{enumerate}
+\item Error: error encountered during evaluation, mainly out of memory problem.
+\item Timtout: evaluation does not finish with in 30 minutes.
+\item XSB uses index on both fields for SG2, and trie index on WinNowin.
+\item JESS reports error on the smallest datasets for SG2.
+\item For Prova, the maximum number of facts that can be loaded is 5000 
+  and the search depth is less than 5000, so tests ended with either an 
+  out of stack, out of heap, or silent exception. However, for small programs
+  Prova computes the right result.
+\item JENA and DROOLS does not have negation as failure. So the tests are not 
+  support in these two systems.
+\end{enumerate}

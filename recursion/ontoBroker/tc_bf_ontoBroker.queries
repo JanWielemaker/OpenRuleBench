@@ -1,0 +1,1 @@
+@{options[skipSendingAnswers]}  ?- tc(1.0,?Y).

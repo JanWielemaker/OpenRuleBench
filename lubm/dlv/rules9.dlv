@@ -1,0 +1,56 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Rules come from LUBM ontology. 
+% The rules related to query 9 are chosen from LUBM ontology, and translated to dlv-format.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+dlv_Student(X):-
+	dlv_ResearchAssistant(X).
+dlv_Student(X):-
+	dlv_takesCourse(X,Y),
+	dlv_Course(Y).
+dlv_Student(X):-
+	dlv_UndergraduateStudent(X).
+
+dlv_Course(X):-
+	dlv_GraduateCourse(X).
+dlv_Course(Y):-
+	dlv_listedCourse(_,Y).
+dlv_Course(Y):-
+	dlv_teacherOf(_,Y).
+dlv_Course(Y):-
+	dlv_teachingAssistantOf(_,Y).
+
+dlv_Faculty(X):-
+	dlv_Lecturer(X).
+dlv_Faculty(X):-
+	dlv_PostDoc(X).
+dlv_Faculty(X):-
+	dlv_Professor(X).
+dlv_Faculty(X):-
+	dlv_teacherOf(X,_).
+
+
+dlv_Professor(X):-
+	dlv_AssistantProfessor(X).
+dlv_Professor(X):-
+	dlv_AssociateProfessor(X).
+dlv_Professor(X):-
+	dlv_FullProfessor(X).
+dlv_Professor(X):-
+	dlv_VisitingProfessor(X).
+dlv_Professor(X):-
+	dlv_Chair(X).
+dlv_Professor(X):-
+	dlv_Dean(X).
+dlv_Professor(Y):-
+	dlv_advisor(_,Y).
+dlv_Professor(X):-
+	dlv_tenured(X,_).
+
+dlv_Chair(X):-
+	dlv_headOf(X,Y),
+	dlv_Department(Y).
+dlv_Dean(X):-
+	dlv_headOf(X,Y),
+	dlv_College(Y).	
+

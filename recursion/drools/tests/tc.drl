@@ -1,0 +1,21 @@
+package tests;
+
+import tests.Test.ClassTC;
+import tests.Test.ClassPar;
+
+rule "direct"
+    when
+        par : ClassPar(x : first, y : second)
+	not ClassTC(first == x, second == y)
+    then
+	insert(new ClassTC(par.getFirst(), par.getSecond()));
+end
+
+rule "indirect"
+    when
+        par : ClassPar(x : first, z : second)
+	tc  : ClassTC (first == z, y : second)
+	not ClassTC(first == x, second == y)
+    then
+        insert(new ClassTC(par.getFirst(), tc.getSecond()));
+end

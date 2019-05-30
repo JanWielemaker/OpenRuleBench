@@ -1,0 +1,15 @@
+../data/upper1000000_pattern(1,i)_owlim.owlim
+../data/upper1000000_pattern(i,1)_owlim.owlim
+../data/upper1000000_pattern(i,i)_owlim.owlim
+../data/upper100000_pattern(1,i)_owlim.owlim
+../data/upper100000_pattern(i,1)_owlim.owlim
+../data/upper100000_pattern(i,i)_owlim.owlim
+../data/upper250000_pattern(1,i)_owlim.owlim
+../data/upper250000_pattern(i,1)_owlim.owlim
+../data/upper250000_pattern(i,i)_owlim.owlim
+../data/upper500000_pattern(1,i)_owlim.owlim
+../data/upper500000_pattern(i,1)_owlim.owlim
+../data/upper500000_pattern(i,i)_owlim.owlim
+../data/upper50000_pattern(1,i)_owlim.owlim
+../data/upper50000_pattern(i,1)_owlim.owlim
+../data/upper50000_pattern(i,i)_owlim.owlim

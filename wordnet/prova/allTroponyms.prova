@@ -1,0 +1,26 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/wn_ent.pl")).
+:-eval(consult("../data/wn_s.pl")).
+
+testAllTroponyms:-
+  WT0=System.currentTimeMillis(),
+  allTroponyms(_Word1,_Troponym),
+  WT1=System.currentTimeMillis(),
+  WT = WT1 - WT0,
+  print(['allTroponyms real: ']),print([WT]),println([' sec.']),
+  1=1.
+tc(X,Y):- sim(X,Y).
+tc(X,Y):- sim(X,Z),tc(Z,Y).
+troponym(Word1,Word2):-
+  s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
+  tc(Synset_id1,Synset_id2),
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  %write(Word1),write(':'),write(Word2),nl,
+  1=1.
+allTroponyms(Word1,Troponym):-
+  troponym(Word1,Troponym),
+  1=2.
+allTroponyms(_Word1,_Troponym):-
+  1=1.
+:- testAllTroponyms.
+

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+        <suite>
+                <name>puzzle16</name>
+                <arguments>-flo puzzle16_16steps.flo</arguments>
+                <queryfile>puzzle16.queries</queryfile>
+        </suite>
+</ontobrokerBenchmark>

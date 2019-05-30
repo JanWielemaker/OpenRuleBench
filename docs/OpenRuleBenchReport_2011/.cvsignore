@@ -1,0 +1,13 @@
+*.aux
+make2.bat
+*.bbl
+*.blg
+*.dvi
+*.log
+*.pdf
+*.ps
+*.toc
+auto
+*.backup
+*.out
+

@@ -1,0 +1,33 @@
+./data_10_univs.clp
+Query1
+loading cputime: 36.9 sec.
+loading walltime: 51.0 sec.
+
+4 answer(s) for query 1
+computing cputime: 0.0 sec.
+computing walltime: 0.0 sec.
+
+./data_10_univs.clp
+Query2
+loading cputime: 37.620000000000005 sec.
+loading walltime: 52.0 sec.
+
+28 answer(s) for query 2
+computing cputime: 0.9199999999999946 sec.
+computing walltime: 1.0 sec.
+
+./data_10_univs.clp
+Query9
+loading cputime: 38.43000000000001 sec.
+loading walltime: 56.0 sec.
+
+2514 answer(s) for query 9
+computing cputime: 1.6699999999999946 sec.
+computing walltime: 2.0 sec.
+
+./data_50_univs.clp
+Query1
+./data_50_univs.clp
+Query2
+./data_50_univs.clp
+Query9

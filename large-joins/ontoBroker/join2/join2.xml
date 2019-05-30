@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>join2_test</name>
+		<arguments>-obl join2.obl -configFile ../../../scripts/ontoBroker/config/OntoConfig_DMS_BU3.prp</arguments>
+		<queryfile>join2.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

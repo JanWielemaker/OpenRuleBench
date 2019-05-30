@@ -1,0 +1,795 @@
+allSameSynset
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 206977
+Time for first answer set : 1.507419
+ (including instantiation)
+Time for all answer sets  : 1.507419
+ (including instantiation)
+Instantiation time        : 0.008699
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.54user 0.03system 0:01.62elapsed 97%CPU (0avgtext+0avgdata 227264maxresident)k
+14232inputs+0outputs (0major+14567minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12698) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 206976
+Time for first answer set : 5.360519
+ (including instantiation)
+Time for all answer sets  : 5.360519
+ (including instantiation)
+Instantiation time        : 4.011989
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+5.80user 0.14system 0:05.94elapsed 99%CPU (0avgtext+0avgdata 619280maxresident)k
+8inputs+0outputs (0major+39069minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12702) - No such process
+allGlosses
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 324636
+Time for first answer set : 2.563278
+ (including instantiation)
+Time for all answer sets  : 2.563278
+ (including instantiation)
+Instantiation time        : 0.070419
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.59user 0.07system 0:02.80elapsed 95%CPU (0avgtext+0avgdata 354816maxresident)k
+21560inputs+0outputs (0major+22796minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12714) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 324635
+Time for first answer set : 4.290236
+ (including instantiation)
+Time for all answer sets  : 4.290236
+ (including instantiation)
+Instantiation time        : 2.062203
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+4.72user 0.10system 0:04.84elapsed 99%CPU (0avgtext+0avgdata 508528maxresident)k
+8inputs+0outputs (0major+32404minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12718) - No such process
+allDirectHypernyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296066
+Time for first answer set : 2.018489
+ (including instantiation)
+Time for all answer sets  : 2.018489
+ (including instantiation)
+Instantiation time        : 0.054424
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.03user 0.02system 0:02.09elapsed 98%CPU (0avgtext+0avgdata 277456maxresident)k
+4704inputs+8outputs (0major+17704minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12722) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296065
+Time for first answer set : 5.036606
+ (including instantiation)
+Time for all answer sets  : 5.036606
+ (including instantiation)
+Instantiation time        : 3.240536
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+5.39user 0.09system 0:05.50elapsed 99%CPU (0avgtext+0avgdata 535888maxresident)k
+8inputs+0outputs (0major+34538minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12726) - No such process
+allHypernyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296066
+Time for first answer set : 1.987147
+ (including instantiation)
+Time for all answer sets  : 1.987147
+ (including instantiation)
+Instantiation time        : 0.054504
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.01user 0.05system 0:02.06elapsed 100%CPU (0avgtext+0avgdata 277456maxresident)k
+0inputs+0outputs (0major+17704minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12730) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296065
+Time for first answer set : 29.397096
+ (including instantiation)
+Time for all answer sets  : 29.397096
+ (including instantiation)
+Instantiation time        : 27.586880
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+30.78user 0.48system 0:31.28elapsed 99%CPU (0avgtext+0avgdata 2256896maxresident)k
+8inputs+8outputs (0major+142240minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12734) - No such process
+allDirectHyponyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296066
+Time for first answer set : 1.972085
+ (including instantiation)
+Time for all answer sets  : 1.972085
+ (including instantiation)
+Instantiation time        : 0.054580
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.98user 0.06system 0:02.05elapsed 100%CPU (0avgtext+0avgdata 277456maxresident)k
+0inputs+8outputs (0major+17704minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12738) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296065
+Time for first answer set : 5.073560
+ (including instantiation)
+Time for all answer sets  : 5.073560
+ (including instantiation)
+Instantiation time        : 3.288617
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+5.39user 0.12system 0:05.52elapsed 99%CPU (0avgtext+0avgdata 535904maxresident)k
+8inputs+0outputs (0major+34539minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12742) - No such process
+allHyponyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296066
+Time for first answer set : 1.970401
+ (including instantiation)
+Time for all answer sets  : 1.970401
+ (including instantiation)
+Instantiation time        : 0.054646
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.01user 0.03system 0:02.04elapsed 100%CPU (0avgtext+0avgdata 277456maxresident)k
+0inputs+0outputs (0major+17704minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12746) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 296065
+Time for first answer set : 31.256331
+ (including instantiation)
+Time for all answer sets  : 31.256331
+ (including instantiation)
+Instantiation time        : 29.432568
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+32.57user 0.57system 0:33.19elapsed 99%CPU (0avgtext+0avgdata 2256896maxresident)k
+8inputs+8outputs (0major+142239minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12750) - No such process
+allDirectMeronyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219270
+Time for first answer set : 1.686592
+ (including instantiation)
+Time for all answer sets  : 1.686592
+ (including instantiation)
+Instantiation time        : 0.040114
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.71user 0.03system 0:01.75elapsed 99%CPU (0avgtext+0avgdata 234320maxresident)k
+608inputs+8outputs (0major+15008minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12754) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219269
+Time for first answer set : 2.740942
+ (including instantiation)
+Time for all answer sets  : 2.740942
+ (including instantiation)
+Instantiation time        : 1.195034
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.81user 0.08system 0:02.90elapsed 99%CPU (0avgtext+0avgdata 296704maxresident)k
+8inputs+0outputs (0major+19603minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12758) - No such process
+allMeronyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219270
+Time for first answer set : 1.665854
+ (including instantiation)
+Time for all answer sets  : 1.665854
+ (including instantiation)
+Instantiation time        : 0.040358
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.70user 0.03system 0:01.74elapsed 100%CPU (0avgtext+0avgdata 234304maxresident)k
+0inputs+0outputs (0major+15007minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12762) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219269
+Time for first answer set : 6.942838
+ (including instantiation)
+Time for all answer sets  : 6.942838
+ (including instantiation)
+Instantiation time        : 5.404614
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+7.37user 0.15system 0:07.53elapsed 99%CPU (0avgtext+0avgdata 669056maxresident)k
+8inputs+0outputs (0major+42575minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12766) - No such process
+allDirectHolonyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219270
+Time for first answer set : 1.664148
+ (including instantiation)
+Time for all answer sets  : 1.664148
+ (including instantiation)
+Instantiation time        : 0.040376
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.69user 0.04system 0:01.73elapsed 100%CPU (0avgtext+0avgdata 234304maxresident)k
+0inputs+0outputs (0major+15007minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12770) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219269
+Time for first answer set : 2.726752
+ (including instantiation)
+Time for all answer sets  : 2.726752
+ (including instantiation)
+Instantiation time        : 1.186803
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.82user 0.05system 0:02.88elapsed 99%CPU (0avgtext+0avgdata 296704maxresident)k
+8inputs+0outputs (0major+19603minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12774) - No such process
+allHolonyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219270
+Time for first answer set : 1.675274
+ (including instantiation)
+Time for all answer sets  : 1.675274
+ (including instantiation)
+Instantiation time        : 0.040117
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.69user 0.05system 0:01.74elapsed 100%CPU (0avgtext+0avgdata 234304maxresident)k
+0inputs+0outputs (0major+15008minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12778) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 219269
+Time for first answer set : 6.718824
+ (including instantiation)
+Time for all answer sets  : 6.718824
+ (including instantiation)
+Instantiation time        : 5.175694
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+7.14user 0.12system 0:07.27elapsed 99%CPU (0avgtext+0avgdata 680576maxresident)k
+8inputs+0outputs (0major+42921minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12782) - No such process
+allDirectTroponyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 207385
+Time for first answer set : 1.541944
+ (including instantiation)
+Time for all answer sets  : 1.541944
+ (including instantiation)
+Instantiation time        : 0.013372
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.56user 0.05system 0:01.63elapsed 98%CPU (0avgtext+0avgdata 227520maxresident)k
+24inputs+0outputs (0major+14583minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12786) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 207384
+Time for first answer set : 2.303161
+ (including instantiation)
+Time for all answer sets  : 2.303161
+ (including instantiation)
+Instantiation time        : 0.787890
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.32user 0.03system 0:02.38elapsed 98%CPU (0avgtext+0avgdata 277936maxresident)k
+8inputs+8outputs (0major+18220minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12790) - No such process
+allTroponyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 207385
+Time for first answer set : 1.516154
+ (including instantiation)
+Time for all answer sets  : 1.516154
+ (including instantiation)
+Instantiation time        : 0.013411
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.55user 0.05system 0:01.61elapsed 100%CPU (0avgtext+0avgdata 227520maxresident)k
+0inputs+0outputs (0major+14583minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12794) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 207384
+Time for first answer set : 2.303843
+ (including instantiation)
+Time for all answer sets  : 2.303843
+ (including instantiation)
+Instantiation time        : 0.786086
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.33user 0.04system 0:02.40elapsed 99%CPU (0avgtext+0avgdata 278240maxresident)k
+8inputs+0outputs (0major+18235minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12798) - No such process
+allDirectAdjectiveClusters
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 228363
+Time for first answer set : 1.726284
+ (including instantiation)
+Time for all answer sets  : 1.726284
+ (including instantiation)
+Instantiation time        : 0.044058
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.74user 0.03system 0:01.79elapsed 98%CPU (0avgtext+0avgdata 239344maxresident)k
+1088inputs+8outputs (0major+15322minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12802) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 228362
+Time for first answer set : 2.709612
+ (including instantiation)
+Time for all answer sets  : 2.709612
+ (including instantiation)
+Instantiation time        : 1.128626
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.80user 0.04system 0:02.86elapsed 99%CPU (0avgtext+0avgdata 290320maxresident)k
+8inputs+8outputs (0major+19202minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12806) - No such process
+allAdjectiveClusters
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 228363
+Time for first answer set : 1.723907
+ (including instantiation)
+Time for all answer sets  : 1.723907
+ (including instantiation)
+Instantiation time        : 0.043809
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.76user 0.03system 0:01.79elapsed 99%CPU (0avgtext+0avgdata 239360maxresident)k
+0inputs+0outputs (0major+15323minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12810) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 228362
+Time for first answer set : 9.192202
+ (including instantiation)
+Time for all answer sets  : 9.192202
+ (including instantiation)
+Instantiation time        : 7.617637
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+9.76user 0.18system 0:09.96elapsed 99%CPU (0avgtext+0avgdata 880480maxresident)k
+8inputs+0outputs (0major+55790minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12814) - No such process
+allAntonyms
+loading time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 214956
+Time for first answer set : 1.639464
+ (including instantiation)
+Time for all answer sets  : 1.639464
+ (including instantiation)
+Instantiation time        : 0.015331
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+1.68user 0.05system 0:01.73elapsed 99%CPU (0avgtext+0avgdata 232880maxresident)k
+512inputs+0outputs (0major+14918minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12818) - No such process
+computing time:
+
+
+Options:   ORb = 1  ORp = 1  ORdr = 1  ODMS = 1  ODMS+ = 0  OODMS = 0  OS = 0  OGp = 1  OGo = 2  OGs = 1  OH = 1  OPf = 0
+
+
+Residual Instantiation
+ Rules                    : 0
+ Constraints              : 0
+ Weak Constraints         : 0
+Structural Size           : 214955
+Time for first answer set : 2.448322
+ (including instantiation)
+Time for all answer sets  : 2.448322
+ (including instantiation)
+Instantiation time        : 0.907535
+Model Generator time      : 0.000000
+Model Checker time        : 0.000000
+ Total Model Check time   : 0.000000
+ Partial Model Check time : 0.000000
+
+(Timers are informational only and must not be used for benchmarks.  See
+<http://www.dbai.tuwien.ac.at/proj/dlv/bench/> for further information.)
+2.51user 0.03system 0:02.55elapsed 99%CPU (0avgtext+0avgdata 296656maxresident)k
+8inputs+8outputs (0major+19389minor)pagefaults 0swaps
+../../scripts/script_dlv.sh: line 15: kill: (12822) - No such process

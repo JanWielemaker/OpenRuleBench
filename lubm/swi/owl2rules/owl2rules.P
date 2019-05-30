@@ -1,0 +1,325 @@
+% owl2rules.P by Paul Fodor
+
+% Examples:
+%?- owl2rules('univ-bench.owl','univ-bench.P').
+%?- owl2rules('University2_0.owl','University2_0.P').
+
+%:- compile(sgml).
+:- import load_xml_structure/3 from sgml.
+:- compile(format).
+:- import format/2 from format.
+%:- compile(lists).
+:- import member/2,append/3 from lists.
+
+:- consult('myString.P').
+:- consult('owl2rules_translations.P').
+
+% classes
+:- dynamic(myClasses/1).
+:- dynamic(myProperties/1).
+
+
+owl2rules(InputFilename,OutputFilename):-
+  retractall(myClasses(_)),
+  retractall(myProperties(_)),
+  catch(
+    load_xml_structure(file(InputFilename),Term,_Warn),
+    CatchTerm,
+    open_xml_structure_Handler(CatchTerm)
+  ),
+  ( (var(CatchTerm)) -> (
+    ( (nonvar(OutputFilename)) -> (
+      tell(OutputFilename)
+    ) ; true ),
+    parse(Term),
+    collectClassesAndProperties,
+    ( (not(var(OutputFilename))) -> (
+      told,
+      format('\nOutput file: ~w\n',[OutputFilename])
+    ) ; true )
+  ) ; true ),
+  retractall(myClasses(_)),
+  retractall(myProperties(_)).
+
+% open_xml_structure_Handler/1
+% open_xml_structure_Handler(+CatchTerm)
+open_xml_structure_Handler(CatchTerm):-
+  format('% [OWL2Rules] XML file reading error: ~w',[CatchTerm]).
+
+% parse/1
+% parse(+XMLElementList)
+%  parses a list of XML OWL elements
+parse([]):-
+  !.
+parse([element('rdf:RDF',_ListAttributes,ListElements)|T]):-
+  parse(ListElements),
+  parse(T),
+  !.
+parse([element('owl:Ontology',ListAttributes,ListElements)|T]):-
+  parse(ListElements),
+  getId(ListAttributes,OntologyId),
+  ( (OntologyId \= '') -> format('%  Ontology: ~w \n',[OntologyId]) ; true ),
+  parse(T),
+  !.
+parse([element('owl:Class',ListAttributes,ListElements)|T]):-
+  getId(ListAttributes,ClassName),
+  %format_owl_Class(ClassName),
+  parseClassElements(ClassName,ListElements),
+  parse(T),
+  !.
+parse([element('owl:DatatypeProperty',ListAttributes,ListElements)|T]):-
+  getId(ListAttributes,Property),
+  parseProperty(ListElements,Property,_Domain,_Range),
+  parse(T),
+  !.
+parse([element('owl:ObjectProperty',ListAttributes,ListElements)|T]):-
+  getId(ListAttributes,Property),
+  parseProperty(ListElements,Property,_Domain,_Range),
+  parse(T),
+  !.
+parse([element('rdf:Description',ListAttributes,ListElements)|T]):-
+  getId(ListAttributes,ObjectId),
+  parseObjectProperties(ListElements,ObjectId),
+  parse(T),
+  !.
+parse([element('owl:Thing',ListAttributes,ListElements)|T]):-
+  getId(ListAttributes,ObjectId),
+  parseObjectProperties(ListElements,ObjectId),
+  parse(T),
+  !.
+parse([element(Tag,ListAttributes,ListElements)|T]):- % the tag is not an RDF or OWL tag, we assume it is an instance of a class
+  atom_codes(Tag,TagString),  % e.g.: <SauvignonBlanc rdf:ID="CorbansSauvignonBlanc"/>
+  not((
+    startsWith(TagString,"rdf:",_);
+    startsWith(TagString,"rdfs:",_);
+    startsWith(TagString,"xsd:",_);
+    startsWith(TagString,"owl:",_)
+  )),
+  getId(ListAttributes,ObjectId),
+  format_instance_class(ObjectId,Tag),
+  parseObjectProperties(ListElements,ObjectId),
+  parse(T),
+  !.
+parse([_Element|T]):-
+  parse(T),
+  !.
+  
+% parseClassElements/2
+% parseClassElements(+ClassName,+ListElements) - parses class elements
+parseClassElements(_ClassName,[]):-
+  !.
+parseClassElements(ClassName,[element('rdfs:subClassOf',ListAttributes,ListElements)|T]):-
+  parse(ListElements),
+  getId(ListAttributes,SuperClassName),
+  ( (var(SuperClassName)) -> (parseReturnClass(ListElements,SuperClassName)) ; true ),
+  ( (atom(SuperClassName)) -> (format_rdfs_subClassOf(ClassName,SuperClassName)) ; true ),
+  parseSubClassElements(ClassName,ListElements), % search for restrictions
+  parseClassElements(ClassName,T),
+  !.
+parseClassElements(ClassName,[element('owl:oneOf',_ListAttributes,ListElements)|T]):-
+  parse(ListElements),
+  parseOneOfList(ListElements,ListOneOf),
+  ( (not(var(ListOneOf))) -> (format_owl_oneOf(ClassName,ListOneOf)) ; true),
+  parseSubClassElements(ClassName,ListElements), % search for restrictions
+  parseClassElements(ClassName,T),
+  !.
+parseClassElements(ClassName,[_Element|T]):-
+  parseClassElements(ClassName,T).
+
+% parseSubClassElements/2
+% parseSubClassElements(+ClassName,+ListElementsSubClassOf) - parses subClassElements
+parseSubClassElements(_ClassName,[]):-
+  !.
+parseSubClassElements(ClassName,[element('owl:Restriction',_ListAttributes,ListElements)|T]):-
+  parseRestriction(ClassName,ListElements,[]),
+  parseSubClassElements(ClassName,T),
+  !.
+parseSubClassElements(ClassName,[_Element|T]):-
+  parseSubClassElements(ClassName,T),
+  !.
+  
+% parseOneOfList/2
+% parseOneOfList(+ClassName,+ListElementsSubClassOf) - parses oneOf constraints
+parseOneOfList([],[]):-
+  !.
+parseOneOfList([element(_Tag,ListAttributes,ListElements)|T],[Id|Rest]):-
+  getId(ListAttributes,Id),
+  not(var(Id)),
+  parse(ListElements),
+  parseOneOfList(T,Rest),
+  !.
+parseOneOfList([_Element|T],List):-
+  parseOneOfList(T,List),
+  !.
+  
+% parseRestriction/3
+% parseRestriction(+ClassName,+RestrictionElements,+Elements) - parses restrictions
+parseRestriction(ClassName,[element('owl:onProperty',ListAttributes,ListElements)|T],Elements):-
+  getId(ListAttributes,Property),
+  ( (var(Property)) -> (parseProperty(ListElements,Property,_,_)) ; true),
+  parseRestriction(ClassName,T,['owl:onProperty'(Property)|Elements]),
+  !.
+parseRestriction(ClassName,[element('owl:cardinality',_ListAttributes,ListElements)|T],Elements):-
+  getNumber(ListElements,Card),
+  parseRestriction(ClassName,T,['owl:cardinality'(Card)|Elements]),
+  !.
+parseRestriction(ClassName,[element('owl:allValuesFrom',ListAttributes,_ListElements)|T],Elements):-
+  !,
+  getId(ListAttributes,Value),
+  parseRestriction(ClassName,T,['owl:allValuesFrom'(Value)|Elements]),
+  !.
+parseRestriction(ClassName,[element('owl:someValuesFrom',ListAttributes,_ListElements)|T],Elements):-
+  getId(ListAttributes,Value),
+  parseRestriction(ClassName,T,['owl:someValuesFrom'(Value)|Elements]),
+  !.
+parseRestriction(ClassName,[element('owl:hasValue',ListAttributes,_ListElements)|T],Elements):-
+  getId(ListAttributes,Value),
+  parseRestriction(ClassName,T,['owl:hasValue'(Value)|Elements]),
+  !.
+parseRestriction(ClassName,[],Elements):-
+  ( (
+    member('owl:onProperty'(Property),Elements),
+    not(var(Property)),
+    member('owl:cardinality'(Card),Elements),
+    not(var(Card))
+  ) -> (
+    format_owl_cardinality(ClassName,Property,Card)
+  ) ; true),
+  ( (
+    member('owl:onProperty'(Property),Elements),
+    not(var(Property)),
+    member('owl:allValuesFrom'(Value1),Elements),
+    not(var(Value1))
+  ) -> (
+    format_owl_allValuesFrom(ClassName,Property,Value1)
+  ) ; true),
+  ( (
+    member('owl:onProperty'(Property),Elements),
+    not(var(Property)),
+    member('owl:someValuesFrom'(Value2),Elements),
+    not(var(Value2))
+  ) -> (
+    format_owl_someValuesFrom(ClassName,Property,Value2)
+  ) ; true),
+  ( (
+    member('owl:onProperty'(Property),Elements),
+    not(var(Property)),
+    member('owl:hasValue'(Value3),Elements),
+    not(var(Value3))
+  ) -> (
+    format_owl_hasValue(ClassName,Property,Value3)
+  ) ; true),
+  !.
+parseRestriction(ClassName,[_Element|T],Elements):-
+  parseRestriction(ClassName,T,Elements),
+  !.
+
+% parseProperty/4
+% parseProperty(+ListElements,+Property,-Domain,-Range) - parses Property[Property=>Type]
+parseProperty([],Property,Domain,Range):-
+  ( (not(var(Domain))) -> ( format_property_definition(Domain,Property,Range) ) ; true),
+  !.
+parseProperty([element('rdfs:domain',ListAttributes,ListElements)|T],Property,Domain,Range):-
+  parse(ListElements),
+  getId(ListAttributes,Domain),
+  ( (var(Domain)) -> ( parseReturnClass(ListElements,Domain) ) ; true),
+  parseProperty(T,Property,Domain,Range),
+  !.
+parseProperty([element('rdfs:range',ListAttributes,ListElements)|T],Property,Domain,Range):-
+  parse(ListElements),
+  getId(ListAttributes,Range),
+  ( (var(Range)) -> ( parseReturnClass(ListElements,Range) ) ; true),
+  parseProperty(T,Property,Domain,Range),
+  !.
+parseProperty([_Element|T],Property,Domain,Range):-
+  parseProperty(T,Property,Domain,Range),
+  !.
+  
+% parseReturnClass/2
+% parseReturnClass(+ListElements,-ClassName) - parses classes
+parseReturnClass([],_ClassName):-
+  !.
+parseReturnClass([element('owl:Class',ListAttributes,ListElements)|_T],ClassName):-
+  getId(ListAttributes,ClassName),
+  parseClassElements(ClassName,ListElements),
+  !.
+parseReturnClass([element(_Tag,ListAttributes,ListElements)|_T],ClassName):-
+  getId(ListAttributes,ClassName),
+  parseClassElements(ClassName,ListElements),
+  !.
+parseReturnClass([element(_Tag,_ListAttributes,ListElements)|T],ClassName):-
+  parse(ListElements),
+  parseReturnClass(T,ClassName),
+  !.
+parseReturnClass([_Element|T],ClassName):-
+  parseReturnClass(T,ClassName),
+  !.
+  
+% parseObjectProperties/2
+% parseObjectProperties(+ListElements,-ObjectId) - parses object definitions
+parseObjectProperties([],_ObjectId):-
+  !.
+parseObjectProperties([element('rdfs:type',ListAttributes,_ListElements)|T],ObjectId):-
+  getId(ListAttributes,ClassName),
+  format_instance_class(ObjectId,ClassName),
+  parseObjectProperties(T,ObjectId),
+  !.
+parseObjectProperties([element(Property,ListAttributes,ListElements)|T],ObjectId):-
+  ( (ListElements=[Value]) 
+    -> true 
+    ; (
+        ( 
+          member(element(_Class,ListAttributes2,_ListElements),ListElements),
+          getId(ListAttributes2,Value)
+        )
+        -> true
+        ; getId(ListAttributes,Value)
+      )
+  ),
+  format_object_property_value(ObjectId,Property,Value),
+  parseObjectProperties(T,ObjectId),
+  !.
+parseObjectProperties([_Element|T],ObjectId):-
+  parseObjectProperties(T,ObjectId),
+  !.
+
+% getId/2
+% getId(+ListAttributes,-Id) - extracts rdf:ID or rdf;about
+getId(ListAttributes,Id):-
+  member('='('rdf:ID',Id),ListAttributes),
+  !.
+getId(ListAttributes,Id):-
+  member('='('rdf:about',SharpId),ListAttributes),
+  atom_codes(SharpId,[0'#|IdList]),
+  atom_codes(Id,IdList),
+  !.
+getId(ListAttributes,Id):-
+  member('='('rdf:about',Id),ListAttributes),
+  !.
+getId(ListAttributes,Id):-
+  member('='('rdf:resource',SharpId),ListAttributes),
+  atom_codes(SharpId,[0'#|IdList]),
+  atom_codes(Id,IdList),
+  !.
+getId(ListAttributes,Id):-
+  member('='('rdf:resource',Id),ListAttributes),
+  !.
+getId(_ListAttributes,_Id):-
+  !.
+  
+% getNumber/2
+% getNumber(+ListElements,-Number) - extracts a number from a list of elements
+getNumber([],_R):-
+  !.
+getNumber([H|_T],H):-
+  ( number(H) ; atom(H) ),
+  !.
+getNumber([_H|T],R):-
+  getNumber(T,R),
+  !.
+
+%?- consult('owl2rules.P').
+%?- owl2rules('univ-bench.owl','univ-bench.P').
+%?- owl2rules('University2_0.owl','University2_0.P').
+%?- consult('univ-bench.P').
+%?- consult('University2_0.P').

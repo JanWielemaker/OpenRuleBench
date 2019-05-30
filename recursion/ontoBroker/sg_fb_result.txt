@@ -1,0 +1,30 @@
+../data/sg_d1000_parsize10000_sibsize2000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 3.894
+computing walltime: 3.894
+../data/sg_d1000_parsize10000_sibsize2000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 3.262
+computing walltime: 3.262
+../data/sg_d1000_parsize5000_sibsize1000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 2.785
+computing walltime: 2.785
+../data/sg_d1000_parsize5000_sibsize1000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 1.121
+computing walltime: 1.121
+../data/sg_d500_parsize10000_sibsize2000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 1.044
+computing walltime: 1.044
+../data/sg_d500_parsize10000_sibsize2000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 1.225
+computing walltime: 1.225
+../data/sg_d500_parsize20000_sibsize4000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 1.814
+computing walltime: 1.814
+../data/sg_d500_parsize20000_sibsize4000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 2.0
+computing walltime: 2.0
+../data/sg_d500_parsize5000_sibsize1000_ontoBroker_cyc.ontoBroker_output
+computing cputime: 0.688
+computing walltime: 0.688
+../data/sg_d500_parsize5000_sibsize1000_ontoBroker_nocyc.ontoBroker_output
+computing cputime: 0.636
+computing walltime: 0.636

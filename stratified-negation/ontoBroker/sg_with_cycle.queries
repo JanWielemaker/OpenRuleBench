@@ -1,0 +1,1 @@
+@{options[skipSendingAnswers]} ?- sg2(?X,?Y).

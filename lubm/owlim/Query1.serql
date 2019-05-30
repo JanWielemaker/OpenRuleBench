@@ -1,0 +1,6 @@
+[query1]
+select * from
+{X} ub:takesCourse {<http://www.Department0.University0.edu/GraduateCourse0>};
+    rdf:type {ub:GraduateStudent}
+using namespace ub=<http://www.lehigh.edu/%7Ezhp2/2004/0401/univ-bench.owl#>,
+                rdf=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>

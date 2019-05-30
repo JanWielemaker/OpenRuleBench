@@ -1,0 +1,3 @@
+gloss(Word1,Gloss):-  s(Synsetid,Wnum1,Word1,Sstype1,Sensenumber1,Tagcount1),  g(Synsetid,Gloss).
+
+gloss(Word1,Gloss)?

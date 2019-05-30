@@ -1,0 +1,26 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/wn_mm.pl")).
+:-eval(consult("../data/wn_s.pl")).
+
+testAllMeronyms:-
+  WT0=System.currentTimeMillis(),
+  allMeronyms(_Word1,_Meronym),
+  WT1=System.currentTimeMillis(),
+  WT = WT1 - WT0,
+  print(['allMeronyms real: ']),print([WT]),println([' sec.']),
+  1=1.
+tc(X,Y):- sim(X,Y).
+tc(X,Y):- sim(X,Z),tc(Z,Y).
+meronym(Word1,Word2):-
+  s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
+  tc(Synset_id2,Synset_id1),
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  %write(Word1),write(':'),write(Word2),nl,
+  1=1.
+allMeronyms(Word1,Meronym):-
+  meronym(Word1,Meronym),
+  1=2.
+allMeronyms(_Word1,_Meronym):-
+  1=1.
+:- testAllMeronyms.
+

@@ -1,0 +1,34 @@
+../data/sg_d1000_parsize10000_sibsize2000_drools_cyc.drools
+loading cputime: 0.37
+loading walltime: 0.599
+../data/sg_d1000_parsize10000_sibsize2000_drools_nocyc.drools
+loading cputime: 0.49
+loading walltime: 0.579
+../data/sg_d1000_parsize5000_sibsize1000_drools_cyc.drools
+loading cputime: 0.27
+loading walltime: 0.423
+../data/sg_d1000_parsize5000_sibsize1000_drools_nocyc.drools
+loading cputime: 0.27
+loading walltime: 0.45
+computing cputime: 40.86
+computing walltime: 59.623
+../data/sg_d500_parsize10000_sibsize2000_drools_cyc.drools
+loading cputime: 0.37
+loading walltime: 0.562
+../data/sg_d500_parsize10000_sibsize2000_drools_nocyc.drools
+loading cputime: 0.56
+loading walltime: 0.602
+../data/sg_d500_parsize20000_sibsize4000_drools_cyc.drools
+loading cputime: 1.01
+loading walltime: 1.069
+../data/sg_d500_parsize20000_sibsize4000_drools_nocyc.drools
+loading cputime: 0.48
+loading walltime: 0.691
+../data/sg_d500_parsize5000_sibsize1000_drools_cyc.drools
+loading cputime: 0.31
+loading walltime: 0.354
+../data/sg_d500_parsize5000_sibsize1000_drools_nocyc.drools
+loading cputime: 0.26
+loading walltime: 0.385
+computing cputime: 77.88
+computing walltime: 104.884

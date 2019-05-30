@@ -1,0 +1,3 @@
+emptyQuery(1).
+
+emptyQuery(X)?

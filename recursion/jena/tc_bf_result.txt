@@ -1,0 +1,40 @@
+../data/tc_d1000_parsize250000_jena_cyc.jena
+solutions: 1000
+computing cputime: 53.94
+computing walltime: 60.17
+../data/tc_d1000_parsize250000_jena_nocyc.jena
+solutions: 994
+computing cputime: 16.87
+computing walltime: 19.694
+../data/tc_d1000_parsize500000_jena_cyc.jena
+solutions: 1000
+computing cputime: 110.91
+computing walltime: 122.466
+../data/tc_d1000_parsize500000_jena_nocyc.jena
+solutions: 999
+computing cputime: 29.07
+computing walltime: 35.383
+../data/tc_d1000_parsize50000_jena_cyc.jena
+solutions: 1000
+computing cputime: 10.51
+computing walltime: 11.593
+../data/tc_d1000_parsize50000_jena_nocyc.jena
+solutions: 968
+computing cputime: 3.300
+computing walltime: 3.884
+../data/tc_d2000_parsize1000000_jena_cyc.jena
+solutions: 2000
+computing cputime: 434.63
+computing walltime: 479.196
+../data/tc_d2000_parsize1000000_jena_nocyc.jena
+solutions: 1998
+computing cputime: 134.13
+computing walltime: 156.934
+../data/tc_d2000_parsize500000_jena_cyc.jena
+solutions: 2000
+computing cputime: 214.51
+computing walltime: 239.950
+../data/tc_d2000_parsize500000_jena_nocyc.jena
+solutions: 1995
+computing cputime: 71.04
+computing walltime: 84.581

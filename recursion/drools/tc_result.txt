@@ -1,0 +1,32 @@
+../data/tc_d1000_parsize250000_drools_cyc.drools
+loading cputime: 1.94
+loading walltime: 3.656
+../data/tc_d1000_parsize250000_drools_nocyc.drools
+loading cputime: 1.93
+loading walltime: 3.282
+../data/tc_d1000_parsize500000_drools_cyc.drools
+loading cputime: 4.25
+loading walltime: 11.399
+../data/tc_d1000_parsize500000_drools_nocyc.drools
+loading cputime: 4.350
+loading walltime: 9.192
+../data/tc_d1000_parsize50000_drools_cyc.drools
+loading cputime: 0.64
+loading walltime: 0.636
+../data/tc_d1000_parsize50000_drools_nocyc.drools
+loading cputime: 0.65
+loading walltime: 0.663
+computing cputime: 87.72
+computing walltime: 120.416
+../data/tc_d2000_parsize1000000_drools_cyc.drools
+loading cputime: 6.8
+loading walltime: 25.17
+../data/tc_d2000_parsize1000000_drools_nocyc.drools
+loading cputime: 7.600
+loading walltime: 26.148
+../data/tc_d2000_parsize500000_drools_cyc.drools
+loading cputime: 3.23
+loading walltime: 8.105
+../data/tc_d2000_parsize500000_drools_nocyc.drools
+loading cputime: 3.75
+loading walltime: 11.005

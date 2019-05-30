@@ -1,0 +1,15 @@
+../data/win_upper50000_ontoBroker.ontoBroker
+computing cputime: 0.284
+computing walltime: 0.284
+../data/win_upper100000_ontoBroker.ontoBroker
+computing cputime: 0.592
+computing walltime: 0.592
+../data/win_upper250000_ontoBroker.ontoBroker
+computing cputime: 1.715
+computing walltime: 1.715
+../data/win_upper500000_ontoBroker.ontoBroker
+computing cputime: 3.669
+computing walltime: 3.669
+../data/win_upper1000000_ontoBroker.ontoBroker
+computing cputime: 7.926
+computing walltime: 7.926

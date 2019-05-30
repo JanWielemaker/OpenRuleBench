@@ -1,0 +1,10 @@
+// backward rules for transitive closure
+
+-> table(holonymSynsets).
+
+[baseRule: (?X holonymSynsets ?Y) <- (?X mm ?Y)]
+
+[recursiveRule: (?X holonymSynsets ?Y) <- (?X mm ?Z), (?Z holonymSynsets ?Y)]
+
+[ruleFortestAllHolonyms: (?Word1 testAllHolonyms ?Word2) <- (?Synset_id1 s ?Word1), (?Synset_id1 holonymSynsets ?Synset_id2), (?Synset_id2 s ?Word2)]
+

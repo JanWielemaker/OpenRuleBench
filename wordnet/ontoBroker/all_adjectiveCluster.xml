@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>all_adjectiveCluster</name>
+		<arguments>-obl all_adjectiveCluster.obl -configFile ../../scripts/ontoBroker/config/OntoConfig_BU_BU3.prp</arguments>
+		<queryfile>adjectiveCluster.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

@@ -1,0 +1,144 @@
+package tests;
+
+import tests.JOIN.DataClass;
+
+// copy 1
+rule "ruleForC1p1"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p1", first == x, second == y)
+    then
+	insert(new DataClass("c1p1", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p1"
+    when
+        c1p1 : DataClass(name == "c1p1", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p1", first == x, second == y)
+    then
+	insert(new DataClass("b1p1", c1p1.getFirst(), c2.getSecond()));
+end
+
+// copy 2
+rule "ruleForC1p2"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p2", first == x, second == y)
+    then
+	insert(new DataClass("c1p2", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p2"
+    when
+        c1p2 : DataClass(name == "c1p2", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p2", first == x, second == y)
+    then
+	insert(new DataClass("b1p2", c1p2.getFirst(), c2.getSecond()));
+end
+
+// copy 3
+rule "ruleForC1p3"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p3", first == x, second == y)
+    then
+	insert(new DataClass("c1p3", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p3"
+    when
+        c1p3 : DataClass(name == "c1p3", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p3", first == x, second == y)
+    then
+	insert(new DataClass("b1p3", c1p3.getFirst(), c2.getSecond()));
+end
+
+// copy 4
+rule "ruleForC1p4"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p4", first == x, second == y)
+    then
+	insert(new DataClass("c1p4", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p4"
+    when
+        c1p4 : DataClass(name == "c1p4", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p4", first == x, second == y)
+    then
+	insert(new DataClass("b1p4", c1p4.getFirst(), c2.getSecond()));
+end
+
+// copy 5
+rule "ruleForC1p5"
+    when
+	d1 : DataClass(name == "d1", x : first, z : second)
+	d2 : DataClass(name == "d2", first == z, y : second)
+	not DataClass(name == "c1p5", first == x, second == y)
+    then
+	insert(new DataClass("c1p5", d1.getFirst(), d2.getSecond()));
+end
+
+rule "ruleForB1p5"
+    when
+        c1p5 : DataClass(name == "c1p5", x : first, z : second)
+	c2 : DataClass(name == "c2", first == z, y : second)
+	not DataClass(name == "b1p5", first == x, second == y)
+    then
+	insert(new DataClass("b1p5", c1p5.getFirst(), c2.getSecond()));
+end
+
+// collect results
+rule "ruleForB1pp1"
+    when
+	b1p1 : DataClass(name == "b1p1", x : first, y : second)
+	not DataClass(name == "b1", first == x, second == y)
+    then
+	insert(new DataClass("b1", b1p1.getFirst(), b1p1.getSecond()));
+end
+
+rule "ruleForB1pp2"
+    when
+	b1p2 : DataClass(name == "b1p2", x : first, y : second)
+	not DataClass(name == "b1", first == x, second == y)
+    then
+	insert(new DataClass("b1", b1p2.getFirst(), b1p2.getSecond()));
+end
+
+rule "ruleForB1pp3"
+    when
+	b1p3 : DataClass(name == "b1p3", x : first, y : second)
+	not DataClass(name == "b1", first == x, second == y)
+    then
+	insert(new DataClass("b1", b1p3.getFirst(), b1p3.getSecond()));
+end
+
+rule "ruleForB1pp4"
+    when
+	b1p4 : DataClass(name == "b1p4", x : first, y : second)
+	not DataClass(name == "b1", first == x, second == y)
+    then
+	insert(new DataClass("b1", b1p4.getFirst(), b1p4.getSecond()));
+end
+
+rule "ruleForB1pp5"
+    when
+	b1p5 : DataClass(name == "b1p5", x : first, y : second)
+	not DataClass(name == "b1", first == x, second == y)
+    then
+	insert(new DataClass("b1", b1p5.getFirst(), b1p5.getSecond()));
+end
+
+// define the query
+query "selectQuery"
+    data : DataClass(name == "b1")
+end

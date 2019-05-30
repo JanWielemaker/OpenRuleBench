@@ -1,0 +1,30 @@
+/*******************************************************************************
+  Tree structure join operation and other tests. 
+
+  Free-Bound queries.
+*******************************************************************************/
+
+a(X, Y)  :- b1(X, Z), b2(Z, Y).
+
+b1(X, Y) :- c1(X, Z), c2(Z, Y).
+b2(X, Y) :- c3(X, Z), c4(Z, Y).
+
+c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+measureTime(Q, T) :-
+        statistics(cputime, T0),
+	call(Q),
+	statistics(cputime, T1),
+	T is T1 - T0.
+
+test(Filename) :-
+	open('join_fb_result.txt', append, Output),
+	measureTime([Filename], LoadT),
+	write(Output, 'loading cputime:  '), write(Output, LoadT),nl(Output),
+	flush_output(Output),
+	measureTime((a(_,1), fail; true),AT),
+	write(Output, 'computing cputime:  '), write(Output, AT),nl(Output),
+	write(Output, 'computing walltime:  '), write(Output, AT),nl(Output),
+	flush_output(Output),
+	close(Output).
+

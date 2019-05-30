@@ -1,0 +1,171 @@
+Prefices
+{
+     rdf      :  http://www.w3.org/1999/02/22-rdf-syntax-ns#
+     rdfs     :  http://www.w3.org/2000/01/rdf-schema#
+     owl      :  http://www.w3.org/2002/07/owl#
+     xsd      :  http://www.w3.org/2001/XMLSchema#
+     j.0      :	 http://test.org/
+}
+
+Axioms
+{
+    <rdf:type> <rdfs:range> <rdfs:Class>
+    <rdfs:range> <rdfs:domain> <rdf:Property>
+}
+
+Rules
+{
+Id: ruleAp1
+    x <j.0:b1p1> z
+    z <j.0:b2p1> y
+    --------------------
+    x <j.0:ap1> y
+
+Id: ruleB1p1
+    x <j.0:c1p1> z
+    z <j.0:c2> y
+    --------------------
+    x <j.0:b1p1> y
+
+Id: ruleB2p1
+    x <j.0:c3> z
+    z <j.0:c4> y
+    --------------------
+    x <j.0:b2p1> y
+
+Id: ruleC1p1
+    x <j.0:d1> z
+    z <j.0:d2> y
+    --------------------
+    x <j.0:c1p1> y
+
+Id: ruleAp2
+    x <j.0:b1p2> z
+    z <j.0:b2p2> y
+    --------------------
+    x <j.0:ap2> y
+
+Id: ruleB1p2
+    x <j.0:c1p2> z
+    z <j.0:c2> y
+    --------------------
+    x <j.0:b1p2> y
+
+Id: ruleB2p2
+    x <j.0:c3> z
+    z <j.0:c4> y
+    --------------------
+    x <j.0:b2p2> y
+
+Id: ruleC1p2
+    x <j.0:d1> z
+    z <j.0:d2> y
+    --------------------
+    x <j.0:c1p2> y
+
+Id: ruleAp3
+    x <j.0:b1p3> z
+    z <j.0:b2p3> y
+    --------------------
+    x <j.0:ap3> y
+
+Id: ruleB1p3
+    x <j.0:c1p3> z
+    z <j.0:c2> y
+    --------------------
+    x <j.0:b1p3> y
+
+Id: ruleB2p3
+    x <j.0:c3> z
+    z <j.0:c4> y
+    --------------------
+    x <j.0:b2p3> y
+
+Id: ruleC1p3
+    x <j.0:d1> z
+    z <j.0:d2> y
+    --------------------
+    x <j.0:c1p3> y
+
+Id: ruleAp4
+    x <j.0:b1p4> z
+    z <j.0:b2p4> y
+    --------------------
+    x <j.0:ap4> y
+
+Id: ruleB1p4
+    x <j.0:c1p4> z
+    z <j.0:c2> y
+    --------------------
+    x <j.0:b1p4> y
+
+Id: ruleB2p4
+    x <j.0:c3> z
+    z <j.0:c4> y
+    --------------------
+    x <j.0:b2p4> y
+
+Id: ruleC1p4
+    x <j.0:d1> z
+    z <j.0:d2> y
+    --------------------
+    x <j.0:c1p4> y
+
+Id: ruleAp5
+    x <j.0:b1p5> z
+    z <j.0:b2p5> y
+    --------------------
+    x <j.0:ap5> y
+
+Id: ruleB1p5
+    x <j.0:c1p5> z
+    z <j.0:c2> y
+    --------------------
+    x <j.0:b1p5> y
+
+Id: ruleB2p5
+    x <j.0:c3> z
+    z <j.0:c4> y
+    --------------------
+    x <j.0:b2p5> y
+
+Id: ruleC1p5
+    x <j.0:d1> z
+    z <j.0:d2> y
+    --------------------
+    x <j.0:c1p5> y
+
+
+Id: ruleApp1
+    x <j.0:ap1> y
+    --------------------
+    x <j.0:a> y
+
+Id: ruleApp2
+    x <j.0:ap2> y
+    --------------------
+    x <j.0:a> y
+
+Id: ruleApp3
+    x <j.0:ap3> y
+    --------------------
+    x <j.0:a> y
+
+Id: ruleApp4
+    x <j.0:ap4> y
+    --------------------
+    x <j.0:a> y
+
+Id: ruleApp5
+    x <j.0:ap5> y
+    --------------------
+    x <j.0:a> y
+
+Id: fakeRule
+    "fake" <rdf:type> z
+    "fake" <rdf:type> z
+    --------------------
+    z <rdfs:subClassOf> z
+    z <rdfs:subPropertyOf> z
+    z <rdf:type> z
+}

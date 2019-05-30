@@ -1,0 +1,7 @@
+*.pyc
+*.drools
+sg_d*00_parsize*00_sibsize*0_xsb.P
+win_upper*00_xsb.P
+sg_d*0_parsize*00_sibsize*00_*.pl
+win_upper*00_*.pl
+win_upper*00_*.*

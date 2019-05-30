@@ -1,0 +1,3 @@
+coordinateTerms(Word1,Word2):- s(Synsetid,Wnum1,Word1,Sstype1,Sensenumber1,Tagcount1), s(Synsetid,Wnum2,Word2,Sstype2,Sensenumber2,Tagcount2).
+
+coordinateTerms(Word1,Word2)?

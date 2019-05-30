@@ -1,0 +1,146 @@
+:-eval(consult("utils.prova")).
+location(database,"scop","jdbc:mysql://localhost/test","prova","").
+
+:-eval(connectDB()).
+connectDB():-
+  on_exception(java.sql.SQLException,on_db_exception()),  
+  dbopen("scop",DB),
+  assert(dbid(DB)),
+  println(['Connected to the database.']).
+
+% p(i)
+%:- eval(insertTest1(50000)).
+insertTest1(N):-
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['Start insert N: ',N]),
+  insertAll1(N),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['Insert for N=',N,',cputime=',T,' sec',', walltime=',WT,' milisec']),
+  println([' ']).
+%:- eval(selectTest1(50000)).
+selectTest1(N):-
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['Start select N: ',N]),
+  selectAll1(N),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['Select for N=',N,',cputime=',T,' sec',', walltime=',WT,' milisec']),
+  println([' ']).
+
+insertAll1(0):-
+  !.
+insertAll1(N):-
+  insertP1DB(N),
+  N1=N-1,
+  insertAll1(N1).
+selectAll1(0):- !.
+selectAll1(N):-
+  p1DB(N),
+  N1=N-1,
+  selectAll1(N1).
+
+p1DB(X):-
+  dbid(DB),
+  sql_select(DB,"p1",[f1,X]).
+insertP1DB(X):-
+  dbid(DB),
+  sql_insert(DB,"p1",[f1],[X]).
+
+% p(stringi)
+%:- eval(insertTest2(2500000)).
+%:- eval(insertTest2(5000000)).
+%:- eval(insertTest2(10000000)).
+insertTest2(N):-
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['Start insert N: ',N]),
+  insertAll2(N),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['Insert for N=',N,',cputime=',T,' sec',', walltime=',WT,' milisec']),
+  println([' ']).
+%:- eval(selectTest2(5000)).
+selectTest2(N):-
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['Start select N: ',N]),
+  selectAll2(N),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['Select for N=',N,',cputime=',T,' sec',', walltime=',WT,' milisec']),
+  println([' ']).
+
+insertAll2(0):-
+  !.
+insertAll2(N):-
+  insertP2DB(N),
+  N1=N-1,
+  insertAll2(N1).
+selectAll2(0):- !.
+selectAll2(N):-
+  p2DB(N),
+  N1=N-1,
+  selectAll2(N1).
+
+p2DB(X):-
+  dbid(DB),
+  sql_select(DB,"p2",[f1,"test"]).
+insertP2DB(X):-
+  dbid(DB),
+  sql_insert(DB,"p2",[f1],["test"]).
+
+% p(i,stringi)
+:- eval(insertTest3(100000)).
+insertTest3(N):-
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['Start insert N: ',N]),
+  insertAll3(N),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['Insert for N=',N,',cputime=',T,' sec',', walltime=',WT,' milisec']),
+  println([' ']).
+%:- eval(selectTest3(5000)).
+selectTest3(N):-
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  println(['Start select N: ',N]),
+  selectAll3(N),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT=WT1 - WT0,
+  println(['Select for N=',N,',cputime=',T,' sec',', walltime=',WT,' milisec']),
+  println([' ']).
+
+insertAll3(0):-
+  !.
+insertAll3(N):-
+  insertP3DB(N),
+  N1=N-1,
+  insertAll3(N1).
+selectAll3(0):- !.
+selectAll3(N):-
+  p3DB(N),
+  N1=N-1,
+  selectAll3(N1).
+
+p3DB(X):-
+  dbid(DB),
+  sql_select(DB,"p3",[f1,X],[f2,"test"]).
+insertP3DB(X):-
+  dbid(DB),
+  sql_insert(DB,"p3",[f1,f2],[X,"test"]).

@@ -1,0 +1,8 @@
+rm -f xsb_result_answer.txt
+
+echo '==================== XSB LUBM Answer Test - 10 universities ====================' >> xsb_result_answer.txt
+xsb -e "[answer_test],test('test_10_univs.P'),halt." >> xsb_result_answer.txt
+
+echo '==================== XSB LUBM Answer Test - 50 universities ====================' >> xsb_result_answer.txt
+xsb -e "[answer_test],test('test_50_univs.P'),halt." >> xsb_result_answer.txt
+

@@ -1,0 +1,102 @@
+data file: wine_data.owlim ==> ./ontology/test.rdfs
+TIMEOUT limit is set to 1800
+test 0.1
+test 0.2
+test 0.3
+test 0.4
+
+===== Initialize and load imported ontologies =========
+
+Number of 'worker' threads: 1
+using /home/sliang/_workspace/openrulebench/recursion/owlim/./system.conf
+Compiled: 'load.pie'
+package1:com/ontotext/trree/transitivity/rules/RuntimeInferencerCompiler.class
+url2= jar:file:/usr/share/owlim-2.9.1/lib/trree-2.9.2a.jar!/com/ontotext/trree/transitivity/rules/RuntimeInferencerCompiler.class
+found TRREE jar in app's CP
+URI(jar):/usr/share/owlim-2.9.1/ext/openrdf-model.jar
+found Sesame's model jar in app's CP
+CP=/usr/share/owlim-2.9.1/lib/trree-2.9.2a.jar:/usr/share/owlim-2.9.1/lib/owlim-2.9.2a.jar:/usr/share/owlim-2.9.1/ext/rio.jar:/usr/share/owlim-2.9.1/ext/openrdf-model.jar:/usr/share/owlim-2.9.1/ext/openrdf-util.jar:/usr/share/owlim-2.9.1/ext/sesame.jar:/usr/lib/jvm/java-6-sun-1.6.0.06/lib/tools.jar:src
+Note: sun.tools.javac.Main has been deprecated.
+1 warning
+Rule set compiled.
+_addThisOntology: ./ontology/test.rdfs ... processed for 8ms
+_addThisOntology: ./kb/storage.nt ... processed for 2ms
+
+===== Load Files (from the preload folder) ==========
+
+test 2
+
+Loaded: 1 explicit statements in less than 1 sec.
+
+test 3
+
+===== Namespace List ==================================
+
+Namespaces collected in the repository:
+
+rdfs: http://www.w3.org/2000/01/rdf-schema#
+xsd: http://www.w3.org/2001/XMLSchema#
+owl: http://www.w3.org/2002/07/owl#
+j.0: http://test.org/
+rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+test 4
+
+===== Query Evaluation ======================
+
+test 5
+
+===== Shutting down ==========
+
+16 statement(s) in repository overall.
+TIMEOUT limit is set to 1800
+test 0.1
+test 0.2
+test 0.3
+test 0.4
+
+===== Initialize and load imported ontologies =========
+
+Number of 'worker' threads: 1
+using /home/sliang/_workspace/openrulebench/recursion/owlim/./system.conf
+Compiled: 'wine_test.pie'
+package1:com/ontotext/trree/transitivity/rules/RuntimeInferencerCompiler.class
+url2= jar:file:/usr/share/owlim-2.9.1/lib/trree-2.9.2a.jar!/com/ontotext/trree/transitivity/rules/RuntimeInferencerCompiler.class
+found TRREE jar in app's CP
+URI(jar):/usr/share/owlim-2.9.1/ext/openrdf-model.jar
+found Sesame's model jar in app's CP
+CP=/usr/share/owlim-2.9.1/lib/trree-2.9.2a.jar:/usr/share/owlim-2.9.1/lib/owlim-2.9.2a.jar:/usr/share/owlim-2.9.1/ext/rio.jar:/usr/share/owlim-2.9.1/ext/openrdf-model.jar:/usr/share/owlim-2.9.1/ext/openrdf-util.jar:/usr/share/owlim-2.9.1/ext/sesame.jar:/usr/lib/jvm/java-6-sun-1.6.0.06/lib/tools.jar:src
+Note: sun.tools.javac.Main has been deprecated.
+1 warning
+Rule set compiled.
+_addThisOntology: ./ontology/test.rdfs ... processed for 8ms
+_addThisOntology: ./kb/storage.nt ... processed for 19ms
+
+===== Load Files (from the preload folder) ==========
+
+test 2
+
+Loaded: 1 explicit statements in less than 1 sec.
+
+test 3
+
+===== Namespace List ==================================
+
+Namespaces collected in the repository:
+
+rdfs: http://www.w3.org/2000/01/rdf-schema#
+xsd: http://www.w3.org/2001/XMLSchema#
+owl: http://www.w3.org/2002/07/owl#
+j.0: http://test.org/
+rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+test 4
+
+===== Query Evaluation ======================
+
+[query1]
+X	Y	
+
+test 5
+
+===== Shutting down ==========
+
+16 statement(s) in repository overall.

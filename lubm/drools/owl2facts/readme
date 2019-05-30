@@ -1,0 +1,2 @@
+Original code written by Paul Fodor, to transform owl files to prolog files.
+Modified by Hui Wan to output facts in a format easier to be read by Query.java instead of prolog format.

@@ -1,0 +1,7 @@
+mondial.data
+*.swi
+*.pyc
+*.ontoBroker
+d*00_relsize*000_xsb_cyc.P
+dblp.data
+d*0_relsize*0_yap_cyc.pl

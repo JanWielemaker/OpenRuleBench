@@ -1,0 +1,3 @@
+@{"_R_f6a0d2509bbe29a5b42df8885561eb59"} holonymSynsets(?S1,?S2)@_defaultModule :- mm(?S1,?S3)@_defaultModule AND holonymSynsets(?S3,?S2)@_defaultModule.
+@{"_R_87639c4aa1edebfed99eb6f031b7bc78"} holonym(?Word1,?Word2)@_defaultModule :- s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1)@_defaultModule AND holonymSynsets(?Synsetid1,?Synsetid2)@_defaultModule AND s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2)@_defaultModule.
+@{"_R_e624235443e2fb6de08e3f6470879a14"} holonymSynsets(?S1,?S2)@_defaultModule :- mm(?S1,?S2)@_defaultModule.

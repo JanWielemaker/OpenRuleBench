@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>tc</name>
+		<arguments>-obl win_nonwin_tree_03.obl</arguments>
+		<queryfile>win_nonwin_tree.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

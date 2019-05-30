@@ -1,0 +1,2 @@
+
+#export(mydb,"xsb","xsb",p,testTable).

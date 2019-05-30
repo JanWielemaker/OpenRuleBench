@@ -1,0 +1,16 @@
+echo '==================== SWI LUBM Answer Test - 10 universities ===================='
+swipl << EOF
+[test_10_univs].
+[answer_test_swi].
+test.
+halt.
+EOF
+
+echo '==================== SWI LUBM Answer Test - 50 universities ===================='
+swipl << EOF
+[test_50_univs].
+[answer_test_swi].
+test.
+halt.
+EOF
+

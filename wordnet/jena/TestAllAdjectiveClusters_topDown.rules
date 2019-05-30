@@ -1,0 +1,9 @@
+// backward rules for transitive closure
+
+-> table(adjectiveClusterSynsets).
+
+[baseRule: (?X adjectiveClusterSynsets ?Y) <- (?X sim ?Y)]
+
+[recursiveRule: (?X adjectiveClusterSynsets ?Y) <- (?X sim ?Z), (?Z adjectiveClusterSynsets ?Y)]
+
+[ruleFortestAllAdjectiveClusters: (?Word1 testAllAdjectiveClusters ?Word2) <-  (?Synset_id1 s ?Word1), (?Synset_id1 adjectiveClusterSynsets ?Synset_id2), (?Synset_id2 s ?Word2)]

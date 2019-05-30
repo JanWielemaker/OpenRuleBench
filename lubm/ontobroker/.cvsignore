@@ -1,0 +1,5 @@
+outputDirectory_*
+log
+test_*_univs_query*.*
+*.xwam
+data_*_univs.obl

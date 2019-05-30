@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>magicset</name>
+		<arguments>-obl magicset_01.obl</arguments>
+		<queryfile>magicset.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

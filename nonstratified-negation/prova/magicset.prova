@@ -1,0 +1,28 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/ms_d1000_relsize10000_prova.prova")).
+:-eval(test(10000)).
+
+:- table(ab/1).
+:- table(magicab/1).
+
+fb(X) :- magicfb(X), d(X), not(cache(ab(X))), h(X, Y), cache(ab(Y)).
+ab(X) :- cache(magicab(X)), g(X).
+ab(X) :- cache(magicab(X)), b(X,Y), cache(ab(Y)).
+magicab(Y) :- cache(magicab(X)), b(X, Y).
+magicab(Y) :- magicfb(X), d(X), not(cache(ab(X))), h(X,Y).
+magicab(X) :- magicfb(X), d(X).
+
+test(N) :-
+  WT0=System.currentTimeMillis(),
+  println(['fb: ',N]),
+  fbAll(),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println([WT]),println([' ']).
+
+fbAll():-
+  fb(X),
+  println([X]),
+  1=2.
+fbAll():- 
+  1=1.

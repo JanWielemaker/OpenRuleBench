@@ -1,0 +1,30 @@
+../../data/d1000_relsize10000_drools_cyc.drools
+b2
+loading cputime: 1.2000000000000002
+loading walltime: 1.6593555160000002
+computing cputime: 1.26
+computing walltime: 2.4065536570000003
+b1
+loading cputime: 1.52
+loading walltime: 2.455292973
+computing cputime: 14.620000000000001
+computing walltime: 25.703157437
+a
+loading cputime: 2.0
+loading walltime: 3.292968702
+../../data/d1000_relsize250000_drools_cyc.drools
+b2
+b1
+a
+../../data/d1000_relsize50000_drools_cyc.drools
+b2
+loading cputime: 22.96
+loading walltime: 43.134645338000006
+computing cputime: 23.85
+computing walltime: 41.912622174
+b1
+loading cputime: 24.8
+loading walltime: 46.147998025
+a
+loading cputime: 46.74
+loading walltime: 110.569827316

@@ -1,0 +1,14 @@
+TESTFILES='database_updates_dlv_*.dlv'
+
+for i in $TESTFILES ; do 
+	echo '===================='$i'===================='
+	echo '====================load===================='
+	time /usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin -silent -stats -pfilter=a $i
+	echo '====================load and insert===================='
+	time /usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin -silent -stats -pfilter=a $i insert.dlv
+	echo '====================select===================='
+	time /usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin -silent -stats -pfilter=a select.dlv
+	echo '====================dropping testTable===================='
+	mysql -i < droptable.sql
+done 
+

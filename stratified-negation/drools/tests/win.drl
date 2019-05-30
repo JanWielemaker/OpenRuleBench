@@ -1,0 +1,12 @@
+package tests;
+
+import tests.Test.Win;
+import tests.Test.Move;
+
+rule "direct"
+    when
+        m : Move(x : first, y : second)
+	not Win(first == y)
+    then
+	insertLogical(new Win(m.getFirst()));
+end

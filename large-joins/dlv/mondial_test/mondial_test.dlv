@@ -1,0 +1,13 @@
+isa(Y, X, "provi") :- p(A,D,X,Y).
+att(Y, X, "number", A) :- p(A,D,X,Y).
+att(Y, X, "number2", D) :- p(A,D,X,Y).
+p(A, D, X, Y) :- 
+	province(Y,X,D,I,J,K), 
+	city(U,X,Y,A,V,W).
+
+queryrule(X,A,D) :-
+	isa(X,"cn","provi"),
+	att(X,"cn","number",A),
+	att(X,"cn","number2",D).
+
+queryrule(X1,X2,X3)?

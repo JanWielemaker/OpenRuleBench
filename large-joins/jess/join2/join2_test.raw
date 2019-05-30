@@ -1,0 +1,8 @@
+ra(A,B,C,D,E) :- p(A),p(B),p(C),p(D),p(E).
+rb(A,B,C,D,E) :- p(A),p(B),p(C),p(D),p(E).
+r(A,B,C,D,E) :- ra(A,B,C,D,E),rb(A,B,C,D,E).
+q(A) :- r(A,_B,_C,_D,_E).
+q(B) :- r(_A,B,_C,_D,_E).
+q(C) :- r(_A,_B,C,_D,_E).
+q(D) :- r(_A,_B,_C,D,_E).
+q(E) :- r(_A,_B,_C,_D,E).

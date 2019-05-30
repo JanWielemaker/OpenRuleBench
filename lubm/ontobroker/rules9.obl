@@ -1,0 +1,28 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Rules come from LUBM ontology. 
+// The rules related to query 9 are chosen from LUBM ontology, and translated to obl-format.
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+pf_Professor(?X) :- pf_VisitingProfessor(?X).
+pf_Professor(?X) :- pf_FullProfessor(?X).
+pf_Student(?X) :- pf_takesCourse(?X,?Y) AND pf_Course(?Y).
+pf_Course(?Y) :- pf_teachingAssistantOf(?X,?Y).
+pf_Professor(?X) :- pf_Dean(?X).
+pf_Faculty(?X) :- pf_PostDoc(?X).
+pf_Professor(?X) :- pf_Chair(?X).
+pf_Faculty(?X) :- pf_teacherOf(?X,?Y).
+pf_Chair(?X) :- pf_headOf(?X,?Y) AND pf_Department(?Y).
+pf_Course(?X) :- pf_GraduateCourse(?X).
+pf_Faculty(?X) :- pf_Lecturer(?X).
+pf_Professor(?Y) :- pf_advisor(?X,?Y).
+pf_Faculty(?X) :- pf_Professor(?X).
+pf_Course(?Y) :- pf_listedCourse(?X,?Y).
+pf_Dean(?X) :- pf_headOf(?X,?Y) AND pf_College(?Y).
+pf_Course(?Y) :- pf_teacherOf(?X,?Y).
+pf_Student(?X) :- pf_UndergraduateStudent(?X).
+pf_Professor(?X) :- pf_tenured(?X,?Y).
+pf_Professor(?X) :- pf_AssistantProfessor(?X).
+pf_Professor(?X) :- pf_AssociateProfessor(?X).
+pf_Student(?X) :- pf_ResearchAssistant(?X).
+
+

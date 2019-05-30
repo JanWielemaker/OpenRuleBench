@@ -1,0 +1,34 @@
+/*******************************************************************************
+  Tree structure join operation and other tests. 
+*******************************************************************************/
+:- import load_dync/2 from consult.
+:- use_subsumptive_tabling a/2.
+
+a(X, Y)  :- b1(X, Z), b2(Z, Y).
+
+b1(X, Y) :- c1(X, Z), c2(Z, Y).
+b2(X, Y) :- c3(X, Z), c4(Z, Y).
+
+c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+measureTime(Q, T, WT) :-
+        walltime(WT0),
+	cputime(T0),
+	call(Q),
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0.
+
+test(Filename) :-
+	open('join_result.txt', append, Output),
+	measureTime(load_dync(Filename,a), LoadT, LoadWT),
+	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
+	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
+	flush_output(Output),
+	measureTime((a(_,_), fail; true),AT,AWT),
+	write(Output, 'computing cputime:  '), writeln(Output, AT),
+	write(Output, 'computing walltime: '), writeln(Output, AWT),
+	flush_output(Output),
+	close(Output).
+

@@ -1,0 +1,10 @@
+loading data:
+
+real	0m18.966s
+user	0m0.012s
+sys	0m0.064s
+querying:
+
+real	1m5.868s
+user	0m0.004s
+sys	0m0.000s

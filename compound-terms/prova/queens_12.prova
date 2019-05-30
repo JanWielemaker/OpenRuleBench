@@ -1,0 +1,87 @@
+%:- eval(done(8)).
+%:- eval(done(10)).
+:- eval(done(12)).
+%:- eval(done(14)).
+%:- eval(done(16)).
+
+done(N):-
+  WT0=System.currentTimeMillis(),
+  sysTime(T0),T0=["datetime",Y0,M0,D0,H0,Min0,Sec0],
+  goAll(N,_),
+  sysTime(T1),T1=["datetime",Y1,M1,D1,H1,Min1,Sec1],
+  WT1=System.currentTimeMillis(),
+  T=Sec1 - Sec0,
+  WT = WT1 - WT0,
+  println(['computing cputime: ',T,' ']),
+  println(['computing walltime: ',WT,' ']).
+
+%:- eval(goAll(8,X)).
+goAll(A,B):-
+  go(A,B),
+  %println(['we succeded once']),
+  1=2.
+goAll(A,B):-
+  %println(['success']).
+  1=1.
+
+go(Size,Solution):-
+  possRows(Size,PossList),
+  solveQueen(PossList,0,[],Solution).
+
+solveQueen([Poss1|RestPoss],Col,Current,Final):-
+  Col1=Col+1,
+  CallPoss=[Poss1|RestPoss],
+  selectElem(CallPoss,Row,NewPossRows),
+  safe(Col1,Row,Current),
+  P2=[Col1,Row|Current],
+  %println([P2]),
+  solveQueen(NewPossRows,Col1,[Col1,Row|Current],Final).
+solveQueen([],Nothing,Final,RFinal):-
+  RFinal=Final.
+
+%:- eval(selectElem([1,2,3],X,L)).
+selectElem([Y|L],X,[Y|M]):-
+  selectElem(L,X,M).
+selectElem([X|L],X,L).
+
+not([X|Args]) :- derive([X|Args]), !, fail().
+not(X).
+
+%:- eval(threaten(2,6,1,7)).  
+threaten(X,Y,I,J):-
+  U1=X+Y,
+  U2=I+J,
+  U1=U2.
+threaten(X,Y,I,J):-
+  U1=X-Y,
+  U2=I-J,
+  U1=U2.
+
+safe(X,Y,[I,J|Rest]):-
+  not(threaten(X,Y,I,J)),
+  safe(X,Y,Rest).
+safe(A,B,[]).
+
+possRows(N,R):- possRows(N,[],R).
+
+possRows(0,L,L).
+possRows(N,K,L):- 
+  N > 0,
+  N1=N-1,
+  possRows(N1,[N|K],L).
+
+sysTime(CT):-
+  CurrentTime=java.util.GregorianCalendar.getInstance(),
+  Y=CurrentTime.get(java.util.Calendar.YEAR),
+  M=CurrentTime.get(java.util.Calendar.MONTH),
+  D=CurrentTime.get(java.util.Calendar.DAY_OF_MONTH),
+  H=CurrentTime.get(java.util.Calendar.HOUR_OF_DAY) ,
+  Min=CurrentTime.get(java.util.Calendar.MINUTE),
+  Sec=CurrentTime.get(java.util.Calendar.SECOND),
+  CT=["datetime",Y,M,D,H,Min,Sec].
+
+interval(Intervall,Time):-
+  datetime_epoch(Time,TimeEpoch),
+  timespan_epoch(Intervall,TimeSpan),
+  math_mod(TimeEpoch,TimeSpan,SS),
+  equ(SS,0).

@@ -1,0 +1,22 @@
+# Suite      : d1000_relsize250000_ontoBroker_cyc
+# LOAD_TIME  : 37803 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 13:11:58 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : [BottomUpEvaluator [BU3], EliminateDuplicates [off], EvaluationMethod [BottomUp], ModuleNamesGround [on], OntologyLanguage [ObjectLogic], Storage [RAM.TS]]
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc q1	@{"ff_b2",options[skipSendingAnswers]} ?- b2(?X,?Y).	765	ms	439	MB	0	ms	747	ms	778	ms	0
+tc q2	@{"ff_b1",options[skipSendingAnswers]} ?- b1(?X,?Y).	9797	ms	417	MB	265	ms	9535	ms	9987	ms	0
+tc q3	@{"ff_a" ,options[skipSendingAnswers]} ?-  a(?X,?Y).	59259	ms	444	MB	863	ms	57817	ms	60490	ms	0
+tc q4	@{"bf_b2",options[skipSendingAnswers]} ?- b2(1.0,?Y).	15	ms	294	MB	0	ms	3	ms	39	ms	0
+tc q5	@{"bf_b1",options[skipSendingAnswers]} ?- b1(1.0,?Y).	3	ms	328	MB	0	ms	2	ms	4	ms	0
+tc q6	@{"bf_a" ,options[skipSendingAnswers]} ?-  a(1.0,?Y).	7	ms	356	MB	0	ms	4	ms	34	ms	0
+tc q7	@{"fb_b2",options[skipSendingAnswers]} ?- b2(?X,1.0).	2	ms	386	MB	0	ms	2	ms	4	ms	0
+tc q8	@{"fb_b1",options[skipSendingAnswers]} ?- b1(?X,1.0).	3	ms	430	MB	0	ms	2	ms	12	ms	0
+tc q9	@{"fb_a" ,options[skipSendingAnswers]} ?-  a(?X,1.0).	14	ms	327	MB	9	ms	4	ms	97	ms	0

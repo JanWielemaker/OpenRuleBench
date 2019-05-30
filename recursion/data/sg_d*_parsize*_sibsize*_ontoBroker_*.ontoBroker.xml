@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ontobrokerBenchmark>
+  <suite>
+    <name>sg_with_cycle</name>
+    <arguments>-obl ../data/sg_d*_parsize*_sibsize*_ontoBroker_*.ontoBroker -configFile ../../scripts/ontoBroker/config/OntoConfig_BU_BU3.prp</arguments>
+    <queryfile>sg_fb_ontoBroker.queries</queryfile>
+  </suite>
+</ontobrokerBenchmark>

@@ -1,0 +1,14 @@
+./data_10_univs.dlv
+computing walltime: 0.001 sec.
+./data_10_univs.dlv
+Query1
+computing cputime: 0.000410 sec.
+computing walltime: 0.001 sec.
+./data_10_univs.dlv
+Query2
+computing cputime: 0.000545 sec.
+computing walltime: 0.001 sec.
+./data_10_univs.dlv
+Query9
+computing cputime: 0.000658 sec.
+computing walltime: 0.001 sec.

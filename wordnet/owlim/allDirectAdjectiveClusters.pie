@@ -1,0 +1,32 @@
+Prefices
+{
+     rdf      :  http://www.w3.org/1999/02/22-rdf-syntax-ns#
+     rdfs     :  http://www.w3.org/2000/01/rdf-schema#
+     owl      :  http://www.w3.org/2002/07/owl#
+     xsd      :  http://www.w3.org/2001/XMLSchema#
+     j.0      :	 http://test.org/
+}
+
+Axioms
+{
+    <rdf:type> <rdfs:range> <rdfs:Class>
+    <rdfs:range> <rdfs:domain> <rdf:Property>
+}
+
+Rules
+{
+Id: rule1
+    m <j.0:s> x
+    m <j.0:sim> n
+    n <j.0:s> y
+    --------------------
+    x <j.0:directAdjectiveCluster> y
+
+Id: fakeRule
+    "fake" <rdf:type> b
+    "fake" <rdf:type> b
+    --------------------
+    b <rdfs:subClassOf> b
+    b <rdfs:subPropertyOf> b
+    b <rdf:type> b
+}

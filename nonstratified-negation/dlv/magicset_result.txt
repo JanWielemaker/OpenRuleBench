@@ -1,0 +1,15 @@
+../data/ms_d1000_relsize10000_dlv.dlv
+computing cputime: 0.1
+computing walltime: 0.102
+../data/ms_d1000_relsize250000_dlv.dlv
+computing cputime: 2.034
+computing walltime: 2.143
+../data/ms_d1000_relsize50000_dlv.dlv
+computing cputime: 0.398
+computing walltime: 0.401
+../data/ms_d5000_relsize100000_dlv.dlv
+computing cputime: 0.936
+computing walltime: 0.955
+../data/ms_d5000_relsize500000_dlv.dlv
+computing cputime: 4.75
+computing walltime: 5.04

@@ -1,0 +1,30 @@
+../../data/d1000_relsize10000_dlv_cyc.dlv
+b2
+computing cputime: 0.719
+computing walltime: 0.815
+b1
+computing cputime: 6.213
+computing walltime: 6.867
+a
+computing cputime: 79.778
+computing walltime: 80.836
+../../data/d1000_relsize250000_dlv_cyc.dlv
+b2
+computing cputime: 74.153
+computing walltime: 75.198
+b1
+computing cputime: 275.04
+computing walltime: 276.232
+a
+computing cputime: 1168.608
+computing walltime: 1169.888
+../../data/d1000_relsize50000_dlv_cyc.dlv
+b2
+computing cputime: 8.482
+computing walltime: 9.367
+b1
+computing cputime: 58.171
+computing walltime: 59.237
+a
+computing cputime: 843.904
+computing walltime: 845.16

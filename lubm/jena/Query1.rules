@@ -1,0 +1,40 @@
+//*******************************************************************
+// Rules come from LUBM ontology. 
+// The rules related to query 1 are chosen from LUBM ontology, and hand-translated to jena general rules format.
+//*******************************************************************/
+
+@prefix ub: <http://www.lehigh.edu/%7Ezhp2/2004/0401/univ-bench.owl#>
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+-> table(query1).
+-> table(ub:takesCourse).
+-> table(rdf:type).
+
+////////////////////////////////////////////////////////////////////////////////////////////
+// Query1
+// 
+// PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+// PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+// SELECT ?X
+// WHERE
+// {?X rdf:type ub:GraduateStudent .
+// ?X ub:takesCourse
+// http://www.Department0.University0.edu/GraduateCourse0}
+// 
+// list out the graduate students who take a particular graduate course.
+// 
+// This query bears large input and high selectivity. It queries about just one class and one
+// property and does not assume any hierarchy information or inference.
+////////////////////////////////////////////////////////////////////////////////////////////
+
+[r1: (?X query1 ?X) <-
+	(?X ub:takesCourse http://www.Department0.University0.edu/GraduateCourse0),
+	(?X rdf:type ub:GraduateStudent)
+]
+
+//*****
+// rules
+//*****/
+
+//seems that no rule is needed
+

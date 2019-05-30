@@ -1,0 +1,25 @@
+../data/win_upper1000000_yap.pl
+loading cputime:  14.192
+loading wallitme: 14.317
+computing cputime:  3.117
+computing walltime: 3.282
+../data/win_upper100000_yap.pl
+loading cputime:  1.408
+loading wallitme: 1.419
+computing cputime:  0.24
+computing walltime: 0.257
+../data/win_upper250000_yap.pl
+loading cputime:  3.544
+loading wallitme: 3.581
+computing cputime:  0.691
+computing walltime: 0.741
+../data/win_upper500000_yap.pl
+loading cputime:  7.04
+loading wallitme: 7.098
+computing cputime:  1.516
+computing walltime: 1.588
+../data/win_upper50000_yap.pl
+loading cputime:  0.704
+loading wallitme: 0.708
+computing cputime:  0.111
+computing walltime: 0.114

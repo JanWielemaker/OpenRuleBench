@@ -1,0 +1,48 @@
+// --------------------------------------------------------------------
+//
+//  ontology: _defaultModule
+//      date: 2011-02-17 16:08:15
+//
+//  created with OntoBroker 6.0.1-B729
+// ---------------------------------------------------------------------
+
+// Misc. Facts ------------------------------------------
+
+p("abcd0").
+p("abcd1").
+p("abcd2").
+p("abcd3").
+p("abcd4").
+p("abcd5").
+p("abcd6").
+p("abcd7").
+p("abcd8").
+p("abcd9").
+p("abcd10").
+p("abcd11").
+p("abcd12").
+p("abcd13").
+p("abcd14").
+p("abcd15").
+p("abcd16").
+p("abcd17").
+p("abcd18").
+
+// Rules ------------------------------------------------
+
+q(?C) :- r(?A,?B,?C,?D,?E).
+
+r(?A,?B,?C,?D,?E) :- ra(?A,?B,?C,?D,?E) AND rb(?A,?B,?C,?D,?E).
+
+q(?A) :- r(?A,?B,?C,?D,?E).
+
+rb(?A,?B,?C,?D,?E) :- p(?A) AND p(?B) AND p(?C) AND p(?D) AND p(?E).
+
+ra(?A,?B,?C,?D,?E) :- p(?A) AND p(?B) AND p(?C) AND p(?D) AND p(?E).
+
+q(?E) :- r(?A,?B,?C,?D,?E).
+
+q(?D) :- r(?A,?B,?C,?D,?E).
+
+q(?B) :- r(?A,?B,?C,?D,?E).
+

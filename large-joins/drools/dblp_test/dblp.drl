@@ -1,0 +1,18 @@
+package tests;
+
+import tests.JOIN.DataClass;
+
+rule "ruleForQueryRule"
+    when
+	DataClass(name == "att", x : first, second == "title", t : third)
+	DataClass(name == "att", first == x, second == "year", y : third)
+	DataClass(name == "att", first == x, second == "author", a : third)
+	DataClass(name == "att", first == x, second == "month", m : third)
+	not  DataClass(name == "queryrule", first == x, second == t, third == y, fouth == a, fifth == m)
+    then
+    	insert(new DataClass("queryrule", x, t, y, a, m));
+end
+
+query "selectQuery"
+    data : DataClass(name == "queryrule")
+end

@@ -1,0 +1,282 @@
+package drools
+ 
+import drools.WordNetInterface.S;
+import drools.WordNetInterface.G;
+import drools.WordNetInterface.Hyp;
+import drools.WordNetInterface.hypernymSynsets;
+import drools.WordNetInterface.hyponymSynsets;
+import drools.WordNetInterface.Mm;
+import drools.WordNetInterface.meronymSynsets;
+import drools.WordNetInterface.holonymSynsets;
+import drools.WordNetInterface.Ent;
+import drools.WordNetInterface.troponymSynsets;
+import drools.WordNetInterface.Sim;
+import drools.WordNetInterface.adjectiveClusterSynsets;
+import drools.WordNetInterface.Ant;
+import drools.WordNetInterface.Reach;
+ 
+rule "CoordinateTerms"
+    salience 10
+    when
+        s1 : S( si : synset_id, w1 : word)
+        s2 : S( synset_id == si, word != w1, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "testAllGlosses"
+    salience 10
+    when
+        s : S( si : synset_id, w : word)
+        g : G( synset_id == si, gl : gloss)
+    then
+        insert( new Reach(w,gl) );
+        //System.out.println( "Reach " + w + "," + gl );
+end
+
+rule "testAllDirectHypernyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        h : Hyp( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "direct_hypernymSynsets"
+    when
+        obj : Hyp(x : synset_id1, y : synset_id2)
+	not hypernymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+	insert(new hypernymSynsets(obj.getSynset_id1(), obj.getSynset_id2()));
+end
+
+rule "indirect_hypernymSynsets"
+    when
+        obj : Hyp(x : synset_id1, z : synset_id2)
+	tc  : hypernymSynsets(synset_id1 == z, y : synset_id2)
+	not hypernymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+        insert(new hypernymSynsets(obj.getSynset_id1(), tc.getSynset_id2()));
+end 
+
+rule "testAllHypernyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        h : hypernymSynsets( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "testAllDirectHyponyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        h : Hyp( synset_id2 == si1, si2 : synset_id1)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "direct_hyponymSynsets"
+    when
+        obj : Hyp(x : synset_id1, y : synset_id2)
+	not hyponymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+	insert(new hyponymSynsets(obj.getSynset_id1(), obj.getSynset_id2()));
+end
+
+rule "indirect_hyponymSynsets"
+    when
+        obj : Hyp(z : synset_id1, x : synset_id2)
+	tc  : hyponymSynsets(synset_id2 == z, y : synset_id1)
+	not hyponymSynsets(synset_id1 == y, synset_id2 == x)
+    then
+        insert(new hyponymSynsets(tc.getSynset_id1(), obj.getSynset_id2()));
+end 
+
+rule "testAllHyponyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        h : hyponymSynsets( synset_id2 == si1, si2 : synset_id1)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "testAllDirectMeronyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        m : Mm( synset_id2 == si1, si2 : synset_id1)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "direct_meronymSynsets"
+    when
+        obj : Mm(x : synset_id1, y : synset_id2)
+	not meronymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+	insert(new meronymSynsets(obj.getSynset_id1(), obj.getSynset_id2()));
+end
+
+rule "indirect_meronymSynsets"
+    when
+        obj : Mm(z : synset_id1, x : synset_id2)
+	tc  : meronymSynsets(synset_id2 == z, y : synset_id1)
+	not meronymSynsets(synset_id1 == y, synset_id2 == x)
+    then
+        insert(new meronymSynsets(tc.getSynset_id1(), obj.getSynset_id2()));
+end 
+
+rule "testAllMeronyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        m : meronymSynsets( synset_id2 == si1, si2 : synset_id1)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "testAllDirectHolonyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        m : Mm( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "direct_holonymSynsets"
+    when
+        obj : Mm(x : synset_id1, y : synset_id2)
+	not holonymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+	insert(new holonymSynsets(obj.getSynset_id1(), obj.getSynset_id2()));
+end
+
+rule "indirect_holonymSynsets"
+    when
+        obj : Mm(x : synset_id1, z : synset_id2)
+	tc  : holonymSynsets(synset_id1 == z, y : synset_id2)
+	not holonymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+        insert(new holonymSynsets(obj.getSynset_id1(), tc.getSynset_id2()));
+end 
+
+rule "testAllHolonyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        m : holonymSynsets( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "testAllDirectTroponyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        en : Ent( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        // System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "direct_troponymSynsets"
+    when
+        obj : Ent(x : synset_id1, y : synset_id2)
+	not troponymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+	insert(new troponymSynsets(obj.getSynset_id1(), obj.getSynset_id2()));
+end
+
+rule "indirect_troponymSynsets"
+    when
+        obj : Ent(x : synset_id1, z : synset_id2)
+	tc  : troponymSynsets(synset_id1 == z, y : synset_id2)
+	not troponymSynsets(synset_id1 == x, synset_id2 == y)
+    then
+        insert(new troponymSynsets(obj.getSynset_id1(), tc.getSynset_id2()));
+end 
+
+rule "testAllTroponyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        en : troponymSynsets( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        // System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "testAllDirectSimilars"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        sim1 : Sim( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "direct_adjectiveClusterSynsets"
+    when
+        obj : Sim(x : synset_id1, y : synset_id2)
+	not adjectiveClusterSynsets(synset_id1 == x, synset_id2 == y)
+    then
+	insert(new adjectiveClusterSynsets(obj.getSynset_id1(), obj.getSynset_id2()));
+end
+
+rule "indirect_adjectiveClusterSynsets"
+    when
+        obj : Sim(x : synset_id1, z : synset_id2)
+	tc  : adjectiveClusterSynsets(synset_id1 == z, y : synset_id2)
+	not adjectiveClusterSynsets(synset_id1 == x, synset_id2 == y)
+    then
+        insert(new adjectiveClusterSynsets(obj.getSynset_id1(), tc.getSynset_id2()));
+end 
+
+rule "testAllSimilars"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w1 : word)
+        sim1 : Sim( synset_id1 == si1, si2 : synset_id2)
+        s2 : S( synset_id == si2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+
+rule "testAllAntonyms"
+    salience 10
+    when
+        s1 : S( si1 : synset_id, w_n1 : w_num, w1 : word)
+        a : Ant( synset_id1 == si1, w_num1 == w_n1, si2 : synset_id2, w_n2 : w_num2)
+        s2 : S( synset_id == si2, w_num == w_n2, w2 : word)
+    then
+        insert( new Reach(w1,w2) );
+        //System.out.println( "Reach " + w1 + "," + w2 );
+end
+

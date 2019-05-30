@@ -1,0 +1,28 @@
+:- index(move/2, trie).
+%:- table win/1 as subsumptive.
+:- table win/1.
+
+win(X):- move(X,Y),tnot(win(Y)).
+
+measureTime(Q, T, WT) :-
+        walltime(WT0),
+	cputime(T0),
+	call(Q),
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0.
+
+test(Filename) :-
+	open('win_result.txt', append, Output),
+	writeln(Output, Filename),
+	flush_output(Output),
+	measureTime(load_dyn(Filename), LoadT, LoadWT),
+	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
+	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
+	flush_output(Output),
+	measureTime((win(_), fail; true),T1,WT1),
+	write(Output, 'computing cputime:  '), writeln(Output, T1),
+	write(Output, 'computing walltime: '), writeln(Output, WT1),
+	flush_output(Output),
+	close(Output).

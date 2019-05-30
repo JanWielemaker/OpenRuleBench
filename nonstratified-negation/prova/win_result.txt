@@ -1,0 +1,25 @@
+../data/win_upper1000000_prova.prova
+loading cputime: 
+loading wallitme: 
+computing cputime: 
+computing walltime: 
+../data/win_upper100000_prova.prova
+loading cputime: 
+loading wallitme: 
+computing cputime: 
+computing walltime: 
+../data/win_upper250000_prova.prova
+loading cputime: 
+loading wallitme: 
+computing cputime: 
+computing walltime: 
+../data/win_upper500000_prova.prova
+loading cputime: 
+loading wallitme: 
+computing cputime: 
+computing walltime: 
+../data/win_upper50000_prova.prova
+loading cputime: 
+loading wallitme: 
+computing cputime: 
+computing walltime: 

@@ -1,0 +1,24 @@
+/.cvsignore/1.1/Mon Mar 29 00:10:44 2010//
+/jess_result_time.txt/1.1/Thu Nov 13 09:17:30 2008//
+/lubmProgram.P/1.1/Thu Nov 13 09:17:30 2008//
+/makefile/1.1/Thu Nov 13 09:17:30 2008//
+/query1.clp/1.1/Thu Nov 13 09:17:30 2008//
+/query14.clp/1.1/Thu Nov 13 09:17:30 2008//
+/query2.clp/1.1/Thu Nov 13 09:17:30 2008//
+/query9.clp/1.1/Thu Nov 13 09:17:30 2008//
+/rules1.clp/1.1/Thu Nov 13 09:17:30 2008//
+/rules14.clp/1.1/Thu Nov 13 09:17:30 2008//
+/rules2.clp/1.1/Thu Nov 13 09:17:30 2008//
+/rules9.clp/1.1/Thu Nov 13 09:17:30 2008//
+/templates.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test.sh/1.1/Thu Nov 13 09:17:30 2008//
+/test_10univs_query1.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test_10univs_query14.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test_10univs_query2.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test_10univs_query9.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test_50univs_query1.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test_50univs_query14.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test_50univs_query2.clp/1.1/Thu Nov 13 09:17:30 2008//
+/test_50univs_query9.clp/1.1/Thu Nov 13 09:17:30 2008//
+/tran.P/1.1/Thu Nov 13 09:17:30 2008//
+D/owl2jess////

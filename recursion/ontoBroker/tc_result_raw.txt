@@ -1,0 +1,150 @@
+../data/tc_d1000_parsize250000_ontoBroker_cyc.ontoBroker_output
+# Suite      : tc_d1000_parsize250000_ontoBroker_cyc.ontoBroker
+# LOAD_TIME  : 8733 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:00:26 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	9	ms	388	MB	0	ms	2	ms	28	ms	0
+../data/tc_d1000_parsize250000_ontoBroker_nocyc.ontoBroker_output
+# Suite      : tc_d1000_parsize250000_ontoBroker_nocyc.ontoBroker
+# LOAD_TIME  : 8820 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:01:23 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	9	ms	374	MB	0	ms	3	ms	39	ms	0
+../data/tc_d1000_parsize500000_ontoBroker_cyc.ontoBroker_output
+# Suite      : tc_d1000_parsize500000_ontoBroker_cyc.ontoBroker
+# LOAD_TIME  : 16272 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:02:28 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	9	ms	151	MB	0	ms	3	ms	41	ms	0
+../data/tc_d1000_parsize500000_ontoBroker_nocyc.ontoBroker_output
+# Suite      : tc_d1000_parsize500000_ontoBroker_nocyc.ontoBroker
+# LOAD_TIME  : 16146 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:03:32 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	10	ms	150	MB	0	ms	2	ms	31	ms	0
+../data/tc_d1000_parsize50000_ontoBroker_cyc.ontoBroker_output
+# Suite      : tc_d1000_parsize50000_ontoBroker_cyc.ontoBroker
+# LOAD_TIME  : 2705 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:04:23 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	9	ms	64	MB	0	ms	3	ms	27	ms	0
+../data/tc_d1000_parsize50000_ontoBroker_nocyc.ontoBroker_output
+# Suite      : tc_d1000_parsize50000_ontoBroker_nocyc.ontoBroker
+# LOAD_TIME  : 2679 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:05:15 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	20	ms	61	MB	1	ms	3	ms	43	ms	0
+../data/tc_d2000_parsize1000000_ontoBroker_cyc.ontoBroker_output
+# Suite      : tc_d2000_parsize1000000_ontoBroker_cyc.ontoBroker
+# LOAD_TIME  : 31050 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:06:35 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	16	ms	496	MB	3	ms	3	ms	68	ms	0
+../data/tc_d2000_parsize1000000_ontoBroker_nocyc.ontoBroker_output
+# Suite      : tc_d2000_parsize1000000_ontoBroker_nocyc.ontoBroker
+# LOAD_TIME  : 31315 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:07:55 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	25	ms	240	MB	4	ms	3	ms	83	ms	0
+../data/tc_d2000_parsize500000_ontoBroker_cyc.ontoBroker_output
+# Suite      : tc_d2000_parsize500000_ontoBroker_cyc.ontoBroker
+# LOAD_TIME  : 16325 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:09:00 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	9	ms	168	MB	0	ms	2	ms	28	ms	0
+../data/tc_d2000_parsize500000_ontoBroker_nocyc.ontoBroker_output
+# Suite      : tc_d2000_parsize500000_ontoBroker_nocyc.ontoBroker
+# LOAD_TIME  : 16448 ms
+# OntoBroker : 6.1.0 [286]
+# Date       : 2011-03-10 15:10:05 -0500
+# JVM        : Vendor: Sun Microsystems Inc., Version: 1.6.0_22, Java class version: 50.0
+# OS/Hardware: Operating system: Linux (2.6.32-29-generic), Hardware architecture: i386, 2 CPUs are available.
+# Host       : pfodor@silk (127.0.0.1)
+# RAM        : 3.20 GB
+# PARENT     : 
+# VM Args    : [-Xmx1536m, -XX:+DisableExplicitGC, -DisOb52Output=true, -Dbenchmark.timeout=3600, -Xcomp, -Dorg.eclipse.equinox.http.jetty.http.enabled=false, -Dosgi.configuration.area.readOnly=false]
+# Config     : []
+# Max memory : 1365 MB
+# Name |	Query |	Average time	|	Memory consumption	|	GC time	|	Min time	|	Max time	|	results
+tc_with_cycle q1	@{options[skipSendingAnswers]}  ?- tc(?X,1.0).	11	ms	117	MB	0	ms	3	ms	34	ms	0

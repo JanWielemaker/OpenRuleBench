@@ -1,0 +1,3 @@
+ontology/wn_s_sim.rdf
+computing cputime: 2.68
+computing walltime: 3.448

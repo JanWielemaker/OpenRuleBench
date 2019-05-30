@@ -1,0 +1,4 @@
+loading cputime: 0.8600000000000001
+loading walltime: 1.084912354
+computing cputime: 1.8
+computing walltime: 3.5732104170000003

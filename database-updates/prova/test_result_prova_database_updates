@@ -1,0 +1,29 @@
+  p(i)
+Insert N: 50,000
+For N=50000,cputime=12 sec,walltime=11844 milisec
+
+Insert N: 100,000
+For N=100000,cputime=26 sec,walltime=25453 milisec
+
+Select N: 50,000
+Select for N=5000,cputime=60 sec, walltime=59400 milisec
+
+Select N: 100,000
+Exception: Out of heap space
+
+  p(stringi)
+Insert N: 50,000
+Insert for N=50000,cputime=13 sec, walltime=12812 milisec
+
+Insert N: 100,000
+Insert for N=100000,cputime=27 sec, walltime=26641 milisec
+
+Select N: 100,000
+Exception: Out of heap space
+
+  p(i,stringi)
+Insert N: 50,000
+Insert for N=50,000,cputime=14 sec, walltime=13280 milisec
+
+Insert N: 100,000
+Insert for N=100,000,cputime=28 sec, walltime=27235 milisec

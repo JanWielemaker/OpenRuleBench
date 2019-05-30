@@ -1,0 +1,21 @@
+/.cvsignore/1.2/Tue Mar  8 16:28:01 2011//
+/lubmProgram.P/1.1/Thu Nov 13 09:17:32 2008//
+/lubmQueries.P/1.1/Thu Nov 13 09:17:32 2008//
+/makefile/1.3/Tue Mar  8 16:28:01 2011//
+/readme.txt/1.2/Wed May 20 20:05:12 2009//
+/remarks.tex/1.2/Thu Feb  5 22:26:31 2009//
+/result_collect.py/1.4/Wed May 20 20:05:12 2009//
+/result_lubm.tex/1.7/Tue Mar 15 22:00:45 2011//
+/test.sh/1.2/Wed May 20 20:05:12 2009//
+/univ-bench.owl/1.1/Thu Nov 13 09:17:32 2008//
+D/LUBM_Data_Generator////
+D/data_owl////
+D/dlv////
+D/drools////
+D/jena////
+D/jess////
+D/ontobroker////
+D/owlim////
+D/swi////
+D/xsb////
+D/yap////

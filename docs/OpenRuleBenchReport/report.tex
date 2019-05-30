@@ -1,0 +1,548 @@
+
+\documentclass[12pt]{article}
+
+\usepackage{alltt,amssymb,xspace,latexsym,epic,eepic,graphicx,multirow,float,verbatim}
+\usepackage{hyperref,url}
+
+
+\begin{document}
+
+\title{		% TITLE
+  OpenRuleBench: Detailed Report
+}
+\author{
+  Senlin Liang~~~Paul Fodor~~~Hui Wan~~~Michael Kifer\\
+  Department of Computer Science\\
+  State University of New York at Stony Brook\\
+  Stony Brook, NY 11794, USA\\
+  \url{{sliang,pfodor,hwan,kifer}@cs.stonybrook.edu}
+}
+
+\maketitle
+
+
+\begin{abstract}
+  The Semantic Web initiative has led to an upsurge of the interest in
+  rules as a general and powerful way of processing, combining, and
+  analyzing semantic information. Since several of the technologies
+  underlying rule-based systems are already quite mature, it is important
+  to understand how such systems might perform on the Web scale.
+  OpenRuleBench is a suite of benchmarks for analyzing the performance and
+  scalability of different rule engines.  Currently the study spans five
+  different technologies and twelve systems, but OpenRuleBench is
+  an open community resource, and contributions from the community
+  are welcome.  In this report, we describe the tested systems and
+  technologies, the methodology used in testing, and
+  analyze the results.
+\end{abstract}
+
+\thispagestyle{empty}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\section{Introduction}
+
+Rule systems have seen an upsurge of interest in the past few years, as
+many in the academia and industry started to regard the Semantic Web as a
+vast playing field for rules. In response, W3C created the Rule Interchange
+Format working group and tasked it with creation of a set of standards for
+facilitating the exchange of rules among different rule systems.\footnote{
+  %%
+  \url{http://www.w3.org/2005/rules/}
+  %%
+}
+%%
+As this group moves towards producing several candidate
+recommendations, developers and researchers can greatly benefit
+from a better understanding of the state of the art in the rule systems
+technology, the overall landscape of the available systems,
+their performance, and scalability.
+
+Prolog has long had benchmarks for comparing the performance of the
+different implementations \cite{cmu-prolog-bench,china-prolog-bench}. More
+recently, test suites have been developed for OWL
+\cite{lubm-05,DBLP:conf/esws/MaYQXPL06}. In contrast, rule engines do not
+enjoy the benefit of a carefully constructed set of performance
+benchmarks. Instead, comparative analysis of the different engines is largely
+the domain of hearsay and hastily constructed tests, often employing wrong
+syntax for competing systems \cite{Sure02ontoedit:guiding,iris-2008}.
+
+This report is a step towards filling in the void. Over the last eight months we
+have been studying and experimenting with twelve different
+systems---academic and commercial---and created \emph{OpenRuleBench}, a set of
+diverse benchmarks for comparing and analyzing the performance of these
+systems. The study touches upon five different technologies:
+\emph{Prolog-based}, \emph{deductive databases}, \emph{production rules},
+\emph{triple engines}, and \emph{general knowledge bases}.  It examines how
+the different systems scale for a number of common problem sets and, by
+interpolation, how they or their successors might perform on the Web scale.
+
+Unlike Prolog and OWL whose syntax and features have been standardized,
+our job was much harder. Not only the syntax of one system
+often does not resemble that of another, the features and the
+capabilities of the different systems are often completely different. While
+the data can usually be generated programmatically, the rule sets
+almost always had to be hand-crafted after careful study of the manuals. Given the
+differences in the capabilities of the systems, some benchmarks 
+are applicable only to some systems.
+
+To gain better insight into the workings of the
+different systems, we conducted extensive correspondence with the
+developers and users of each system, as evidenced by the
+acknowledgments. In several cases our tests
+prompted the developers to fix hitherto unknown bugs, and we accepted
+all patches that were given to us.
+We have made OpenRuleBench, including the
+various rule sets, real-world data and data generators, and scripts, freely
+available \cite{open-rule-bench}
+to provide the community with a reference point for further investigation
+into the scalability of the various systems and to ensure the verifiability
+of the results.  To the best of our knowledge, OpenRuleBench is the largest
+study of performance of rule systems.
+
+This report is organized as follows. Section~\ref{sec-systems}
+describes the systems used in this evaluation. Section~\ref{sec-methods}
+describes the methodology used in the evaluation. Section~\ref{sec-results}
+presents the results of the study, and Section~\ref{sec-conclusion}
+presents the conclusions.
+
+\section{Systems Tested}\label{sec-systems}
+
+The rule engines included in this study
+are quite different in
+their concepts, implementation, and intended use.  To introduce some order
+into this diversity and to give the reader a better understanding of the
+nature of each system, we classify the systems into five categories, based
+on their technologies, and attempt to mitigate the inevitable
+flaws of such a categorization with short descriptions of each system.
+However, this report is \emph{not} intended to be a
+survey of the different rule systems and of their underlying technologies. For
+the latter, the reader is referred to \cite{REWERSE-RP-2007-034}.
+
+
+We should remark that the snapshots of the
+systems used in this study were produced at different times.
+For instance, in case of CYC, DLV, Ontobroker, and XSB we used unreleased
+betas, which were kindly provided to us. In all other cases we used the
+versions that were the latest releases at the time of testing.
+
+%%\paragraph*{Prolog-based systems} ~\vspace{1mm}\\
+\subsection{Prolog-Based Systems}
+
+{\bf XSB}\footnote{
+    %% 
+    \url{http://xsb.sourceforge.net/}
+    %% 
+  }
+  %% 
+  is an open-source Prolog engine with a number of important enhancements.
+  Being a Prolog system, it is a top-down inference engine at heart, and it
+  provides a complete environment for building applications.  However, it
+  can also function as a deductive database through the mechanism of
+  \emph{tabling} or \emph{memoing} \cite{warren-cacm-92}, which endows XSB
+  with certain elements of bottom-up inferencing.  Memoing has the effect
+  that knowledge base programming becomes much more declarative. In great
+  many cases, where Prolog normally goes into an infinite loop, XSB will
+  terminate.  In particular, it will always terminate for \emph{Datalog},
+  i.e., in case of function-free Horn rules. Another important effect of
+  tabling is that it may reduce the computational complexity of query
+  answering---sometimes from exponential to polynomial
+  \cite{warren-xsb-book99}.
+
+  Many Prolog systems get their efficiency from the underlying highly
+  optimized virtual machine, called \emph{WAM} (Warren's Abstract Machine)
+  \cite{ait-kaci-wam91}. XSB has pioneered a modified version of this
+  abstract machine, SLG-WAM \cite{slg-ilps-94}, which provides efficient
+  support for memoing.
+  
+  One other important feature of XSB is that it supports a declarative
+  form of negation known as the \emph{well-founded negation}
+  \cite{gelder-ross-schlipf-91} (as opposed to the non-logical form of
+  negation known as \emph{negation-as-failure} \cite{clark-completion},
+  which is standard in Prolog systems). Through a plug-in, XSB also
+  supports another declarative semantics for negation, the 
+  \emph{stable-model semantics} \cite{gelfond-stable-88}, but
+  we did not include these tests in OpenRuleBench, as only one other
+  system (DLV) among the ones we tested supports that form of negation.
+
+  XSB is implemented in the C language.
+
+  \medskip
+
+\noindent
+{\bf Yap}\footnote{
+    %% 
+    \url{http://www.dcc.fc.up.pt/~vsc/Yap/}
+    %% 
+  }
+  %% 
+  is a highly optimized Prolog system, very similar to XSB. Like XSB,
+  it provides tabling and is based on SLG-WAM. Its major limitation is
+  that, unlike XSB, it supports neither the well-founded nor stable-model
+  negation. Yap has many innovative features that are not directly related
+  to our tests, but we will mention one, which does: demand-driven
+  indexing. This means that the system creates indices on-the-fly when it
+  judges that a certain index can speed up access to large amounts of
+  data. We shall see that this makes a big difference for some of our
+  tests.
+
+  Like XSB, Yap is an open-source system and it is written in the C
+  language.
+
+\noindent
+{\bf SWI}\footnote{
+    %% 
+    \url{http://www.swi-prolog.org}
+    %% 
+  }
+  %% 
+  is a popular open-source Prolog system.
+  Like XSB and Yap, it has a WAM-based implementation, but unlike these
+  systems it does not support tabling. As a result, this system cannot run
+  most of the recursive tests in the OpenRuleBench suite. However, enough
+  interesting tests can be performed using SWI, and we included it in our
+  study. SWI is written in the C language.
+
+
+%%\paragraph*{Deductive databases}~\vspace{1mm}\\
+\subsection{Deductive Databases Systems}
+
+{\bf DLV}\footnote{
+    %% 
+    \url{http://www.dbai.tuwien.ac.at/proj/dlv/}
+    %% 
+  }
+  %%
+  is a bottom-up rule system, which is unique among the tested systems in
+  that it is based on \emph{answer-set programming} \cite{gelfond02logic}.
+  Roughly this means that rules can have disjunction in the consequent and
+  the semantics for negation is based on stable models
+  \cite{gelfond-stable-88}. The well-founded
+  negation is also supported. Unlike XSB and Yap, DLV is a pure
+  query answering system: it does not provide operators for updating the
+  knowledge base, and one cannot build a complete application using DLV
+  alone. Instead, applications are to be built using a procedural
+  language, such as Java, where DLV plays the role of a knowledge base
+  component.
+
+  DLV employs important optimizations, such as Magic Sets
+  \cite{beeri-magic-91}, which endow it with certain benefits of a top-down
+  system. It also employs a heuristic that reorders rule premises in order
+  to achieve better performance.
+  DLV is implemented in C++; it is free in binary form for non-commercial
+  use, but is not distributed with an open-source license.
+
+  \medskip
+
+\noindent
+{\bf IRIS}\footnote{
+    %% 
+    \url{http://sourceforge.net/projects/iris-reasoner}
+    %% 
+  }
+  %% 
+  is an open-source, bottom-up rule inference engine. It is based on the
+  well-founded semantics for negation and provides the Magic Sets
+  optimization. Like DLV, IRIS cannot be used as a standalone system, but
+  only as a knowledge base component of an
+  application written in a host language. Since IRIS is written in Java,
+  IRIS-based applications are intended to be written in Java as well.
+
+
+  \medskip
+
+\noindent
+{\bf Ontobroker}\footnote{
+    %% 
+     \url{http://www.ontoprise.de/de/en/home/products.html}
+    %% 
+  }
+  %% 
+  is a bottom-up rule engine, which is similar in many respects
+  to DLV and IRIS. Like those systems, it supports the well-founded
+  negation, Magic Sets, and is intended to be used as a knowledge base
+  component within a host language. Like IRIS, Ontobroker is written in Java and
+  is integrated with it. In addition, Ontobroker has a number of
+  features that differentiate it from other systems.
+
+  First, in addition to the Magic Sets optimization, Ontobroker supports
+  several others, including \emph{filtering} \cite{KiL87} and 
+  cost-based optimization akin to database management systems
+  \cite{kifer-lewis-05,ullman-widom-complete-2008}. To evaluate a
+  query, it first builds a \emph{cost model}  and then decides which
+  optimizations to use, what order to choose for joining the predicates in
+  rule premises, and which methods to use for each individual join (e.g.,
+  nested loops, sort-merge). When necessary, Ontobroker builds the
+  appropriate indices to speed up query evaluation, and, when multiple CPUs
+  are available, it parallelizes the computation.
+  Finally, unlike the other tested systems, Ontobroker's knowledge base
+  language is based on F-logic \cite{flogic-new}.
+
+  Ontobroker has a commercial, non-open-source license, but binary copies
+  for research purposes can be obtained from Ontoprise, Inc.
+
+  \medskip
+
+Like XSB and Yap, IRIS and Ontoprise support the use of function symbols,
+which makes them Turing-complete. DLV provides only a limited support for
+function symbols, but it is being constantly enhanced
+\cite{leone-iclp08-funsym}.
+
+%%\paragraph*{Rule engines for triples}~\vspace{1mm}\\
+\subsection{Rule Engines for Triples}
+
+{\bf Jena}\footnote{
+    %% 
+     \url{http://jena.sourceforge.net/}
+    %% 
+  }
+  %% 
+  is a Java-based framework for building Semantic Web applications. Among
+  other things, it includes two rule engines: a bottom-up engine and a
+  top-down one. These inference modes can be used in tandem, albeit in
+  a limited way. Since the top-down engine fared much better in our
+  tests, we do not discuss the bottom-up engine any further.
+
+  The top-down engine roughly works the same way as in XSB and Yap. In
+  particular, to ensure termination, Jena employs tabling.
+  However, unlike XSB and Yap, Jena is an
+  interpreted system; it does not have an underlying virtual machine
+  optimized specifically for rule-based query processing.\footnote{
+    %% 
+     Jena programs are executed in JVM, but this is a
+     general purpose virtual machine, which is not optimized for rules.
+    %% 
+  }
+  %% 
+  Jena is distributed under an open-source license.
+
+  \medskip
+
+\noindent
+{\bf SwiftOWLIM} and {\bf BigOWLIM}\footnote{
+    %% 
+     \url{http://www.ontotext.com/owlim/index.html}
+    %% 
+  }
+  %% 
+  are bottom-up rule engines for RDF \cite{rdf-spec-99} and a certain
+  subset of OWL, called OWL-Horst \cite{horst-owl-2005}.  SwiftOWLIM
+  supports a limited repertoire of query optimizations. For
+  instance, caching of intermediate results can be selectively turned
+  off, which is analogous to selective tabling of predicates in XSB and Yap.
+
+  BigOWLIM is a commercial brother of SwiftOWLIM. The main difference
+  between the two engines is that the former has much better performance
+  when it is used to process disk-bound data. BigOWLIM can also perform
+  database-style cost-based optimization similarly to Ontobroker (but
+  Ontobroker is a much more general and sophisticated system).  We did not
+  test BigOWLIM because OpenRuleBench focuses on main memory performance.
+
+  \medskip
+
+Apart from the above differences, Jena and SwiftOWLIM have much in common.
+They are both implemented in Java, are intended to be used as knowledge
+base components of applications written in 
+Java, and they are designed to mainly process RDF triples.
+Since both systems focus on ternary relations,\footnote{
+  %%
+  Or binary relations---depending on the point of view.
+  %%
+  }
+  %%
+they can afford full
+indexing on each of the arguments and thus improve the performance of
+queries.
+Jena and OWLIM also
+share a number of limitations.  Being triple-based, they support only unary
+and ternary predicates. Neither system supports the well-founded negation
+or even its simpler forms (like predicate-stratified negation
+\cite{apt-blair-walker}), and the use of
+function symbols is not permitted. As a result, several of our tests
+(e.g., those that use predicates of higher arities)
+could not be used with these systems.
+These tests could, in principle, be encoded using triples and used with
+Jena and SwiftOWLIM. However, we decided that such a comparison would be
+questionable: encoding n-ary relations using triples saddles triple-based
+systems with an overhead that other systems do not have to deal with.
+
+Both Jena and SwiftOWLIM are distributed under open-source licenses,
+while BigOWLIM has a commercial license.
+
+%%\paragraph*{Production and reactive rule systems}~\vspace{1mm}\\
+\subsection{Production and Reactive Rule Systems}
+
+{\bf Drools}\footnote{
+    %% 
+     \url{http://www.jboss.org/drools/}
+    %% 
+  }
+  %% 
+  is a \emph{production rule} system---a bottom-up engine where rules have
+  actions in the consequent. When the actions are insertions of new facts,
+  this is analogous to other bottom-up systems for Datalog.
+  However, actions can also be deletions of facts or even calls to
+  arbitrary Java methods. In the last two cases, production rules have no
+  logical semantics and cannot be directly compared to other systems, which
+  we tested. Production rules can also have negation in the rule premises.
+  If used carefully, such negation can be given logical
+  semantics based on \emph{stratification}---a restricted form of
+  negation that lies in the intersection of the well-founded and
+  stable-model semantics.  
+
+  One other feature that is common to all production rule systems is that
+  they are all based on (a version of) the Rete algorithm
+  \cite{rete-forgy-82}---a combination of the semi-naive bottom-up
+  computation \cite{ullman-book-1} commonly used in Datalog systems with a
+  certain heuristic for common expression elimination
+  \cite{REWERSE-RP-2007-034}.
+
+  \medskip
+
+\noindent
+{\bf Jess}\footnote{
+    %% 
+     \url{http://herzberg.ca.sandia.gov/}
+    %% 
+  }
+  %% 
+  is also a production rule system. Like Drools,
+  it is mainly a bottom-up system, based on an enhanced version of the Rete
+  algorithm, but it also has certain top-down inference capabilities.
+  
+  \smallskip
+
+  To improve performance, both Drools and Jess use adaptive indexing
+  techniques, which profitably select the arguments on which to
+  build indices (full indexing can be too expensive).
+  For instance, join arguments are always indexed and so are the
+  intermediate results derived by the rules.
+
+  \medskip
+
+\noindent
+{\bf Prova}\footnote{
+    %% 
+     \url{http://www.prova.ws/}
+    %% 
+  }
+  %% 
+  Prova is a top-down \emph{reactive} rule system, which has special
+  support for event-based processing and actions. Operationally, Prova
+  works similarly to Prolog, but it is an interpreted system and is not
+  based on a WAM. However, unlike XSB and Yap, it does not have support for
+  tabling and it uses the non-logical version of negation-as-failure.
+
+  \medskip
+
+Among these systems, only Prova supports function symbols.
+Although Prova appears to be quite different from Drools and Jess, these
+three systems are classified together because their technologies revolve
+around various kinds of actions. Incidentally, they are also
+all Java-based and are intended as rule components inside Java
+applications.\footnote{
+  %%
+  Although Prova stands for Prolog+Java, it does not belong in the same category
+  as Prolog-based systems, since it is vastly different from them
+  operationally, semantically, and architecturally.
+  %% 
+}
+Drools and Prova are distributed under open-source licenses. Jess is free
+for research, but is not open-source.
+
+\subsection{Knowledge-Base Systems}
+
+{\bf CYC}\footnote{
+    %% 
+    \url{http://www.cyc.com/}
+    %% 
+  }
+  %% 
+  is an inference engine equiped with a vast body of domain
+  knowledge and heuristics for solving many complex problems in
+  classical and common-sense reasoning. Since CYC is capable of much of the
+  rule-based inferencing of the kinds we benchmarked, we 
+  included it in our study. However, we should note that
+  CYC's reasoning capabilities go well
+  beyond rules, and this puts
+  it at a disadvantage when pure rule-based reasoning is involved.  
+
+
+\input{methodology}
+
+\input{results}
+
+
+
+\section{Conclusions}\label{sec-conclusion}
+
+This report presents the results of a comprehensive study of the
+performance and scalability for several well-known engines for rule-based
+reasoning. Our objective was to compare existing technologies and evaluate
+their potential as semantic engines for the Web.  Our data, generators, and
+scripts are available as part of OpenRuleBench \cite{open-rule-bench}, a
+benchmarking suite provided as an open community resource for further
+investigation into the performance of various rule engines.
+
+Our results show that two technologies hold great promise: the tabling
+Prolog technology, such as the one used in XSB and Yap, and the deductive
+database technology used in Ontobroker and DLV. Three systems,
+XSB, Yap, and Ontobroker were clear winners in most of the tests.  DLV also did
+well in most of the tests.
+
+The significant variability in the test results among the top-performing
+systems draws attention to three issues that are critical for engine
+scalability and performance:
+indexing, memory management, and heuristic query optimization.
+Indexing seems to have been more or less adequately
+addressed in Ontobroker and Yap (and to a lesser extent in XSB), but when it
+comes to memory management all of the tested systems have met their
+challenge in one benchmark or another.
+The third problem, query planning,
+has been addressed in some bottom-up engines (DLV,
+Ontobroker), but further research is needed to improve the
+algorithms.
+
+Future work on OpenRuleBench might include additional engines and tests. For instance, we
+would like to add tests that involve function symbols in the data.
+
+
+\emph{Acknowledgments}.  This work was supported, in part, by a contract
+with Vulcan, Inc.  We would like to thank Benjamin Grosof for his
+encouragement, discussions, and many helpful suggestions during the course
+of this project. We are also grateful to Juergen Angele, Juergen Baier, and
+Ulrich Siebald for suggesting the Mondial, DBLP, and wine benchmarks, and for
+the help with setting up and running Ontobroker.
+Many thanks to: 
+David Warren and Terrance Swift---for assistance with the use of XSB;
+Vitor Santos Costa and Michel Ferreira---for the help with Yap;
+Keith Goolsbey, Douglas Miles, Douglas Lenat, Larry Lefkowitz, Vinay Chaudhri, 
+Ken Murray, and Bill Jarrold---for helping out with CYC; 
+Wolfgang Faber, Gerald Pfeifer, Nicola Leone---for many insights into the use of DLV; 
+Edson Tirelli, Geoffrey De Smet, Jaroslaw Kijanowski, Mark Proctor, Anstis
+Michael, and Ojwang Wilson --- for assistance with Drools; 
+Barry Bishop --- for assistance with Iris;
+Andy Seaborne, James Howison, Damian Steer, Dave Reynolds, and 
+Adrian Walker --- for the help with Jena; 
+Ernest Friedman-Hill, Wolfgang Laun, Dane Wyrick, and Erick Wang---for
+assistance with Jess; 
+Damyan Ognyanoff and Atanas Kiryakov --- for helping with OWLIM; 
+Adrian Paschke and Alex Kozlenkov --- for the help with Prova.
+
+
+
+
+\bibliography{Bibliography}            % BIBLIOGRAPHY FILE
+\bibliographystyle{plain}
+
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 

@@ -1,0 +1,48 @@
+../../data/d1000_relsize10000_ontoBroker_cyc.xml_results.txt
+b2
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 0.013
+computing walltime: 0.013
+b1
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 0.145
+computing walltime: 0.145
+a
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 2.173
+computing walltime: 2.173
+../../data/d1000_relsize250000_ontoBroker_cyc.xml_results.txt
+b2
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 0.765
+computing walltime: 0.765
+b1
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 9.797
+computing walltime: 9.797
+a
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 59.259
+computing walltime: 59.259
+../../data/d1000_relsize50000_ontoBroker_cyc.xml_results.txt
+b2
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 0.064
+computing walltime: 0.064
+b1
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 2.029
+computing walltime: 2.029
+a
+loading cputime: 0.000
+loading walltime: 0.000
+computing cputime: 8.807
+computing walltime: 8.807

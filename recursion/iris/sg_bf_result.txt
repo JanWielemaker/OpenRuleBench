@@ -1,0 +1,30 @@
+../data/sg_d1000_parsize10000_sibsize2000_iris_cyc.iris
+computing cputime: timeout
+computing walltime: timeout
+../data/sg_d1000_parsize10000_sibsize2000_iris_nocyc.iris
+computing cputime: timeout
+computing walltime: timeout
+../data/sg_d1000_parsize5000_sibsize1000_iris_cyc.iris
+computing cputime: 
+computing walltime: 
+../data/sg_d1000_parsize5000_sibsize1000_iris_nocyc.iris
+computing cputime: 
+computing walltime: 
+../data/sg_d500_parsize10000_sibsize2000_iris_cyc.iris
+computing cputime: timeout
+computing walltime: timeout
+../data/sg_d500_parsize10000_sibsize2000_iris_nocyc.iris
+computing cputime: timeout
+computing walltime: timeout
+../data/sg_d500_parsize20000_sibsize4000_iris_cyc.iris
+computing cputime: timeout
+computing walltime: timeout
+../data/sg_d500_parsize20000_sibsize4000_iris_nocyc.iris
+computing cputime: timeout
+computing walltime: timeout
+../data/sg_d500_parsize5000_sibsize1000_iris_cyc.iris
+computing cputime: 
+computing walltime: 
+../data/sg_d500_parsize5000_sibsize1000_iris_nocyc.iris
+computing cputime: 
+computing walltime: 

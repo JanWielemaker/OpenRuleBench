@@ -1,0 +1,6 @@
+log.txt
+*.aux
+*.dvi
+*.pdf
+University*_*.owl
+data_owl

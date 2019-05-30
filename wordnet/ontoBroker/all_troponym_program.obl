@@ -1,0 +1,3 @@
+@{"_R_fdbbc72cd8d2c0bcb05bab65b40e6a6b"} troponymSynsets(?S1,?S2)@_defaultModule :- ent(?S1,?S2)@_defaultModule.
+@{"_R_268a54280e03f6cc5794fa9f129c65dc"} troponymSynsets(?S1,?S2)@_defaultModule :- ent(?S1,?S3)@_defaultModule AND troponymSynsets(?S3,?S2)@_defaultModule.
+@{"_R_1c47662ec9cd958b578d48dff153ee34"} troponym(?Word1,?Word2)@_defaultModule :- s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1)@_defaultModule AND troponymSynsets(?Synsetid1,?Synsetid2)@_defaultModule AND s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2)@_defaultModule.

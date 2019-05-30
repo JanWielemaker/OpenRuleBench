@@ -1,0 +1,1 @@
+queryrule(?X,?T,?Y,?A,?M) :- att(?X,"title",?T) AND att(?X,"year",?Y) AND att(?X,"author",?A) AND att(?X,"month",?M).

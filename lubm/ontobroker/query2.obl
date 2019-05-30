@@ -1,0 +1,1 @@
+@{options[skipSendingAnswers]} ?- pf_GraduateStudent(?X)@_defaultModule AND pf_memberOf(?X,?Z)@_defaultModule AND pf_undergraduateDegreeFrom(?X,?Y)@_defaultModule AND pf_University(?Y)@_defaultModule AND pf_Department(?Z)@_defaultModule AND pf_subOrganizationOf_0(?Z,?Y)@_defaultModule.

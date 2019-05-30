@@ -1,0 +1,12 @@
+// backward rules
+[ruleB2p1: (?X b2p1 ?Y)	<- (?X c3 ?Z), (?Z c4 ?Y)]
+[ruleB2p2: (?X b2p2 ?Y)	<- (?X c3 ?Z), (?Z c4 ?Y)]
+[ruleB2p3: (?X b2p3 ?Y)	<- (?X c3 ?Z), (?Z c4 ?Y)]
+[ruleB2p4: (?X b2p4 ?Y)	<- (?X c3 ?Z), (?Z c4 ?Y)]
+[ruleB2p5: (?X b2p5 ?Y)	<- (?X c3 ?Z), (?Z c4 ?Y)]
+
+[ruleB21:   (?X b2 ?Y)	<- (?X b2p1 ?Y)]
+[ruleB22:   (?X b2 ?Y)	<- (?X b2p2 ?Y)]
+[ruleB23:   (?X b2 ?Y)	<- (?X b2p3 ?Y)]
+[ruleB24:   (?X b2 ?Y)	<- (?X b2p4 ?Y)]
+[ruleB25:   (?X b2 ?Y)	<- (?X b2p5 ?Y)]

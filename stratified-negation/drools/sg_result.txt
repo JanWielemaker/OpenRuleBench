@@ -1,0 +1,15 @@
+../data/sg_d1000_parsize10000_sibsize2000_drools.drools
+loading cputime: 0.48
+loading walltime: 0.602
+../data/sg_d1000_parsize5000_sibsize1000_drools.drools
+loading cputime: 0.38
+loading walltime: 0.444
+../data/sg_d500_parsize10000_sibsize2000_drools.drools
+loading cputime: 0.46
+loading walltime: 0.5670000000000001
+../data/sg_d500_parsize20000_sibsize4000_drools.drools
+loading cputime: 0.66
+loading walltime: 0.751
+../data/sg_d500_parsize5000_sibsize1000_drools.drools
+loading cputime: 0.34
+loading walltime: 0.438

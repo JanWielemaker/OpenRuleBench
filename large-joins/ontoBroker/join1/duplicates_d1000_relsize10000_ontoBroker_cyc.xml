@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?> 
+<ontobrokerBenchmark>
+	<suite>
+		<name>tc</name>
+		<arguments>-obl duplicates_d1000_relsize10000_ontoBroker_cyc.obl -configFile ../../../scripts/ontoBroker/config/OntoConfig_BU_BU3.prp</arguments>
+		<queryfile>join_ontoBroker.queries</queryfile>
+	</suite>
+</ontobrokerBenchmark>

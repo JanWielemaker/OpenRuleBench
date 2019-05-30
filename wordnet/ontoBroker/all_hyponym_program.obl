@@ -1,0 +1,3 @@
+@{"_R_7a80d84bdcd2b7422a8688863c61ba93"} hyponymSynsets(?S2,?S1)@_defaultModule :- hyp(?S3,?S1)@_defaultModule AND hyponymSynsets(?S2,?S3)@_defaultModule.
+@{"_R_fe262f453186c9326a18cccd9e305087"} hyponymSynsets(?S2,?S1)@_defaultModule :- hyp(?S2,?S1)@_defaultModule.
+@{"_R_418b527668cb955dff601efd442287a8"} hyponym(?Word1,?Word2)@_defaultModule :- s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1)@_defaultModule AND hyponymSynsets(?Synsetid2,?Synsetid1)@_defaultModule AND s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2)@_defaultModule.

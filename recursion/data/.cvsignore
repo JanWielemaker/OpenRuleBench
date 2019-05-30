@@ -1,0 +1,15 @@
+*.pyc
+*.cyc
+*.iris
+*.xml
+*.txt
+sg_d*00_parsize*00_sibsize*0_xsb_cyc.P
+sg_d*0_parsize*00_sibsize*0_xsb_nocyc.P
+tc_d*0_parsize*00_xsb_cyc.P
+tc_d*0_parsize*0_xsb_nocyc.P
+sg_d*00_parsize*00_sibsize*00_*_cyc.pl
+sg_d*0_parsize*00_sibsize*00_*_*cyc.pl
+tc_*00_parsize*00_*_*cyc.pl
+sg_d*00_parsize*00_sibsize*00_*_cyc.*
+sg_d*00_parsize*00_sibsize*00_*_nocyc.*
+tc_d*00_parsize*00_*_*cyc.*

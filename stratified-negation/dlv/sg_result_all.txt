@@ -1,0 +1,15 @@
+../data/sg_d1000_parsize10000_sibsize2000_dlv.dlv
+computing cputime: 177.281
+computing walltime: 179.298
+../data/sg_d1000_parsize5000_sibsize1000_dlv.dlv
+computing cputime: 66.47
+computing walltime: 68.458
+../data/sg_d500_parsize10000_sibsize2000_dlv.dlv
+computing cputime: 129.318
+computing walltime: 129.821
+../data/sg_d500_parsize20000_sibsize4000_dlv.dlv
+computing cputime: 459.034
+computing walltime: 459.476
+../data/sg_d500_parsize5000_sibsize1000_dlv.dlv
+computing cputime: 40.665
+computing walltime: 41.185

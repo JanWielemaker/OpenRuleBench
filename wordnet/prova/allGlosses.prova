@@ -1,0 +1,23 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/wn_g.pl")).
+:-eval(consult("../data/wn_s.pl")).
+
+testAllGlosses:-
+  WT0=System.currentTimeMillis(),
+  allGlosses(_Word1,_Gloss),
+  WT1=System.currentTimeMillis(),
+  WT = WT1 - WT0,
+  print(['allGlosses real: ']),print([WT]),println([' sec.']),
+  1=1.
+gloss(Word1,Gloss):-
+  s(Synset_id,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
+  g(Synset_id,Gloss),
+  %write(Word1),write(':'),write(Word2),nl,
+  1=1.
+allGlosses(Word1,Gloss):-
+  gloss(Word1,Gloss),
+  1=2.
+allGlosses(_Word1,_Gloss):-
+  1=1.
+:- testAllGlosses.
+

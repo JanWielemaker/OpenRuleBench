@@ -1,0 +1,15 @@
+allSameSynset
+allGlosses
+allDirectHypernyms
+allHypernyms
+allDirectHyponyms
+allHyponyms
+allDirectMeronyms
+allMeronyms
+allDirectHolonyms
+allHolonyms
+allDirectTroponyms
+allTroponyms
+allDirectAdjectiveClusters
+allAdjectiveClusters
+allAntonyms

@@ -1,0 +1,126 @@
+====================database_updates_xsb_01.P====================
+| ?- | ?- Readfile cpu time = 0.3680 sec.
+Readfile walltime = 0.3660 sec.
+Insert cpu time = 1.0960 sec.
+Insert walltime = 2.4630 sec.
+Select cpu time = 1.8880 sec.
+Select walltime = 527.8860 sec.
+Delete cpu time = 1.2200 sec.
+Delete walltime = 319.7550 sec.
+====================database_updates_xsb_02.P====================
+| ?- | ?- Readfile cpu time = 0.7280 sec.
+Readfile walltime = 0.7290 sec.
+Insert cpu time = 2.1840 sec.
+Insert walltime = 4.9620 sec.
+Select cpu time = 4.7280 sec.
+Select walltime = 2110.2620 sec.
+Delete cpu time = 3.0760 sec.
+Delete walltime = 1285.9530 sec.
+====================database_updates_xsb_03.P====================
+| ?- | ?- Readfile cpu time = 1.8730 sec.
+Readfile walltime = 1.8720 sec.
+Insert cpu time = 5.2270 sec.
+Insert walltime = 12.4880 sec.
+Select cpu time = 22.0810 sec.
+Select walltime = 13263.3320 sec.
+Delete cpu time = 14.6040 sec.
+Delete walltime = 8085.5490 sec.
+====================database_updates_xsb_11.P====================
+| ?- | ?- Readfile cpu time = 0.9360 sec.
+Readfile walltime = 0.9410 sec.
+Insert cpu time = 3.1000 sec.
+Insert walltime = 4.8410 sec.
+Select cpu time = 4.4440 sec.
+Select walltime = 655.4130 sec.
+Delete cpu time = 2.9520 sec.
+Delete walltime = 383.0560 sec.
+====================database_updates_xsb_12.P====================
+| ?- | ?- Readfile cpu time = 1.8920 sec.
+Readfile walltime = 1.8970 sec.
+Insert cpu time = 6.9560 sec.
+Insert walltime = 9.9360 sec.
+Select cpu time = 11.1090 sec.
+Select walltime = 3094.4720 sec.
+Delete cpu time = 7.2090 sec.
+Delete walltime = 1813.7930 sec.
+====================database_updates_xsb_21.P====================
+| ?- | ?- Readfile cpu time = 0.4520 sec.
+Readfile walltime = 0.4520 sec.
+Insert cpu time = 1.0280 sec.
+Insert walltime = 2.5180 sec.
+Select cpu time = 1.7680 sec.
+Select walltime = 563.1960 sec.
+Delete cpu time = 1.2400 sec.
+Delete walltime = 342.5840 sec.
+====================database_updates_xsb_22.P====================
+| ?- | ?- Readfile cpu time = 0.9080 sec.
+Readfile walltime = 0.9090 sec.
+Insert cpu time = 2.2320 sec.
+Insert walltime = 5.0760 sec.
+Select cpu time = 4.2120 sec.
+Select walltime = 2239.9690 sec.
+Delete cpu time = 3.0120 sec.
+Delete walltime = 1368.2850 sec.
+====================database_updates_xsb_23.P====================
+| ?- | ?- Readfile cpu time = 2.4330 sec.
+Readfile walltime = 2.4480 sec.
+Insert cpu time = 5.6430 sec.
+Insert walltime = 12.9050 sec.
+Select cpu time = 24.6130 sec.
+Select walltime = 14213.5630 sec.
+Delete cpu time = 16.6600 sec.
+Delete walltime = 8549.4220 sec.
+====================database_updates_xsb_31.P====================
+| ?- | ?- Readfile cpu time = 1.0200 sec.
+Readfile walltime = 1.0260 sec.
+Insert cpu time = 3.8560 sec.
+Insert walltime = 5.3120 sec.
+Select cpu time = 6.2600 sec.
+Select walltime = 681.8340 sec.
+Delete cpu time = 4.7970 sec.
+Delete walltime = 405.8500 sec.
+====================database_updates_xsb_32.P====================
+| ?- | ?- Readfile cpu time = 2.0530 sec.
+Readfile walltime = 2.0580 sec.
+Insert cpu time = 7.9830 sec.
+Insert walltime = 11.0200 sec.
+Select cpu time = 19.1490 sec.
+Select walltime = 2723.5830 sec.
+Delete cpu time = 16.0520 sec.
+Delete walltime = 1631.4050 sec.
+====================database_updates_xsb_41.P====================
+| ?- | ?- Readfile cpu time = 1.1600 sec.
+Readfile walltime = 1.1650 sec.
+Insert cpu time = 2.7720 sec.
+Insert walltime = 5.8030 sec.
+Select cpu time = 5.6960 sec.
+Select walltime = 2769.4220 sec.
+Delete cpu time = 3.5010 sec.
+Delete walltime = 1630.6510 sec.
+====================database_updates_xsb_42.P====================
+| ?- | ?- Readfile cpu time = 2.3330 sec.
+Readfile walltime = 2.3370 sec.
+Insert cpu time = 5.4870 sec.
+Insert walltime = 11.4930 sec.
+Select cpu time = 19.6250 sec.
+Select walltime = 11109.2950 sec.
+Delete cpu time = 13.4710 sec.
+Delete walltime = 6614.3330 sec.
+====================database_updates_xsb_51.P====================
+| ?- | ?- Readfile cpu time = 2.3210 sec.
+Readfile walltime = 2.3180 sec.
+Insert cpu time = 8.7190 sec.
+Insert walltime = 11.8960 sec.
+Select cpu time = 16.8930 sec.
+Select walltime = 2800.0570 sec.
+Delete cpu time = 10.7990 sec.
+Delete walltime = 1631.8900 sec.
+====================database_updates_xsb_52.P====================
+| ?- | ?- Readfile cpu time = 4.6200 sec.
+Readfile walltime = 4.6720 sec.
+Insert cpu time = 18.3810 sec.
+Insert walltime = 24.6170 sec.
+Select cpu time = 43.5470 sec.
+Select walltime = 11152.4510 sec.
+Delete cpu time = 28.3180 sec.
+Delete walltime = 6581.5080 sec.

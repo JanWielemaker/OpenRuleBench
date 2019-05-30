@@ -1,0 +1,15 @@
+// backward rules for same generation
+
+-> table(sg).
+
+[domainRule1: (?X sg ?X) <- (?X sib ?Y)]
+
+[domainRule2: (?Y sg ?Y) <- (?X sib ?Y)]
+
+[domainRule3: (?X sg ?X) <- (?X par ?Y)]
+
+[domainRule4: (?Y sg ?Y) <- (?X par ?Y)]
+
+[baseRule: (?X sg ?Y) <- (?X sib ?Y)]
+
+[recursiveRule: (?X sg ?Y) <- (?X par ?Z), (?Z sg ?Z1), (?Y par ?Z1)]

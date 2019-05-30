@@ -1,0 +1,10 @@
+while [ $# -gt 0 ]
+do
+    case $1 in
+	tc) echo 'running script_tc.sh'
+	    bash script_tc.sh;;
+	*)  echo "Error: unkown test '"$1"'"
+	    exit 1;;
+    esac
+    shift
+done

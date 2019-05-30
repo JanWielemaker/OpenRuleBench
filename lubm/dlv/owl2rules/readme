@@ -1,0 +1,2 @@
+Original code written by Paul Fodor, to transform owl files to prolog files.
+Modified by Hui Wan to output dlv format instead of prolog format.

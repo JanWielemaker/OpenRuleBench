@@ -1,0 +1,45 @@
+//*******************************************************************
+// Rules come from LUBM ontology. 
+// The rules related to query 1 are chosen from LUBM ontology, and hand-translated to drools rules format.
+//*******************************************************************/
+
+package tests;
+
+import tests.Query.DataClass;
+
+////////////////////////////////////////////////////////////////////////////////////////////
+// Query1
+// 
+// PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+// PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+// SELECT ?X
+// WHERE
+// {?X rdf:type ub:GraduateStudent .
+// ?X ub:takesCourse
+// http://www.Department0.University0.edu/GraduateCourse0}
+// 
+// list out the graduate students who take a particular graduate course.
+// 
+// This query bears large input and high selectivity. It queries about just one class and one
+// property and does not assume any hierarchy information or inference.
+////////////////////////////////////////////////////////////////////////////////////////////
+
+rule "ruleForQuery1"
+    when
+        takesCourse 	: DataClass(name == "takesCourse", x : first, second=="http://www.Department0.University0.edu/GraduateCourse0")
+		GraduateStudent : DataClass(name == "GraduateStudent", first == x, second == "")
+    then
+		insert(new DataClass("query1", takesCourse.getFirst(), ""));
+end
+
+
+query "selectQuery"
+    data : DataClass(name == "query1")
+end
+
+//*****
+// rules
+//*****/
+
+//seems that no rule is needed
+

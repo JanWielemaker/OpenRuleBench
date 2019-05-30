@@ -1,0 +1,51 @@
+(deftemplate att (slot slot0) (slot slot1) (slot slot2))
+(deftemplate queryrule (slot slot0) (slot slot1) (slot slot2) (slot slot3) (slot slot4))
+
+(defrule rule0
+	(att (slot0 ?x) (slot1 title) (slot2 ?t))
+	(att (slot0 ?x) (slot1 year ) (slot2 ?y))
+	(att (slot0 ?x) (slot1 author)(slot2 ?a))
+	(att (slot0 ?x) (slot1 month) (slot2 ?m))
+	=>
+	(assert (queryrule (slot0 ?x) (slot1 ?t) (slot2 ?y) (slot3 ?a) (slot4 ?m)))
+)
+
+(defquery query
+	(queryrule (slot0 ?x) (slot1 ?t) (slot2 ?y) (slot3 ?a) (slot4 ?m))
+)
+
+(defquery query0
+	(att (slot0 ?x) (slot1 ?t) (slot2 ?y) )
+)
+
+;(printout t crlf "loading dblp_data.clp" crlf)
+(open "result.txt" output a)
+(reset)
+(load-facts "dblp_data.clp")
+(bind ?result (run-query* query0))
+(bind ?count 0)
+(while (?result next)
+       (++ ?count)
+)
+(printout t "facts: " ?count crlf)
+;(facts)
+(bind ?tmx (call java.lang.management.ManagementFactory getThreadMXBean))
+(deffunction cputime () (return (* (?tmx getCurrentThreadCpuTime) 1E-9)))
+; get times
+(bind ?starttime_wall (time))
+(bind ?starttime_cpu (cputime))
+(run)
+(bind ?result (run-query* query))
+(bind ?count 0)
+(while (?result next)
+       (++ ?count)
+)
+(printout output "solutions: " ?count crlf)
+(bind ?endtime_cpu (cputime))
+(bind ?endtime_wall (time))
+(bind ?walltime (- ?endtime_wall ?starttime_wall))
+(bind ?cputime (- ?endtime_cpu ?starttime_cpu))
+(printout output "Cpu time = " ?cputime crlf)
+(printout output "Wall time= " ?walltime crlf crlf)
+(close output)
+;(facts)

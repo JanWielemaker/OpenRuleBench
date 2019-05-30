@@ -1,0 +1,520 @@
+% owl2rules_translations.P by Paul Fodor
+
+:- compile(format).
+:- import format/2 from format.
+
+% owl:Class
+%     OWL:
+% <owl:Class rdf:ID="WineColor"/>
+%     Prolog:
+%WineColor.
+format_owl_Class(ClassName):-
+  prologFilter(ClassName,FClassName),
+  myInsert(myClasses(FClassName)),
+  format('class(dlv_~w).\n',[FClassName]).
+
+% rdfs:subClassOf
+%     OWL:
+% <owl:Class rdf:ID="Wine">
+%   <rdfs:subClassOf rdf:resource="&food;PotableLiquid" />
+% </owl:Class>
+%     Prolog:
+% '&food;PotableLiquid'(X) :- 'Wine'(X).
+format_rdfs_subClassOf(ClassName,SuperClassName):-
+  prologFilter(SuperClassName,FSuperClassName),
+  myInsert(myClasses(FSuperClassName)),
+  prologFilter(ClassName,FClassName),
+  myInsert(myClasses(FClassName)),
+  format('dlv_~w(X):- \n    dlv_~w(X).\n',[FSuperClassName,FClassName]).
+
+% owl:equivalentClass
+%     OWL:
+% <owl:Class rdf:ID="Wine">
+%   <owl:equivalentClass rdf:resource="Vin "/>
+% </owl:Class>
+%     Prolog:
+% 'Wine'(X) :- 'Vin'(X).
+% 'Vin'(X) :- 'Wine'(X).
+format_owl_equivalentClass(C1,C2):-
+  prologFilter(C1,FC1),
+  myInsert(myClasses(FC1)),
+  prologFilter(C2,FC2),
+  myInsert(myClasses(FC2)),
+  format(':- table(dlv_~w/1.\n',[FC2]),
+  format('dlv_~w(X):- \n    dlv_~w(X).\n',[FC1,FC2]),
+  format('dlv_~w(X):- \n    dlv_~w(X).\n',[FC2,FC1]).
+
+% owl:unionOf
+%     OWL:
+% <owl:Class rdf:ID="Fruit">
+%  <owl:unionOf rdf:parseType="Collection">
+%    <owl:Class rdf:about="#SweetFruit" />
+%    <owl:Class rdf:about="#NonSweetFruit" />
+%  </owl:unionOf>
+% </owl:Class>
+%     Prolog:
+% 'Fruit'(X) :- 'SweetFruit'(X).
+% 'Fruit'(X) :- 'NonSweetFruit'(X).
+% 'SweetFruit'(X) :- 'Fruit'(X), not('NonSweetFruit'(X)).
+% 'NonSweetFruit'(X) :- 'Fruit'(X), not('SweetFruit'(X)).
+format_owl_unionOf(C1,C2,C3):-
+  prologFilter(C1,FC1),
+  myInsert(myClasses(FC1)),
+  prologFilter(C2,FC2),
+  myInsert(myClasses(FC2)),
+  prologFilter(C3,FC3),
+  myInsert(myClasses(FC3)),
+  format(':- table(dlv_~w/1.\n',[FC1]),
+  format(':- table(dlv_~w/1.\n',[FC2]),
+  format(':- table(dlv_~w/1.\n',[FC3]),
+  format('dlv_~w(X):- \n    dlv_~w(X).\n',[FC1,FC2]),
+  format('dlv_~w(X):- \n    dlv_~w(X).\n',[FC1,FC3]),
+  format('dlv_~w(X):- \n    dlv_~w(X),\n    not(dlv_~w(X)).\n',[FC2,FC1,FC3]),
+  format('dlv_~w(X):- \n    dlv_~w(X),\n    not(dlv_~w(X)).\n',[FC3,FC1,FC2]).
+
+% owl:intersectionOf
+%     OWL:
+% <owl:Class rdf:ID="WhiteBurgundy">
+%  <owl:intersectionOf rdf:parseType="Collection">
+%    <owl:Class rdf:about="#Burgundy" />
+%    <owl:Class rdf:about="#WhiteWine" />
+%  </owl:intersectionOf>
+% </owl:Class>
+%     Prolog:
+% 'WhiteBurgundy'(X) :- 'Burgundy'(X),'WhiteWine'(X).
+format_owl_intersectionOf(C1,C2,C3):-
+  prologFilter(C1,FC1),
+  myInsert(myClasses(FC1)),
+  prologFilter(C2,FC2),
+  myInsert(myClasses(FC2)),
+  prologFilter(C3,FC3),
+  myInsert(myClasses(FC3)),
+  format('dlv_~w(X):- \n    dlv_~w(X),dlv_~w(X).\n',[FC1,FC2,FC3]).
+
+% owl:complementOf
+%     OWL:
+% <owl:Class rdf:ID="NonConsumableThing">
+%  <owl:complementOf rdf:resource="#ConsumableThing" />
+% </owl:Class>
+%     Prolog:
+% 'NonConsumableThing'(X) :- not('ConsumableThing'(X)).
+% 'ConsumableThing'(X) :- not('NonConsumableThing'(X)).
+format_owl_complementOf(C1,C2):-
+  prologFilter(C1,FC1),
+  myInsert(myClasses(FC1)),
+  prologFilter(C2,FC2),
+  myInsert(myClasses(FC2)),
+  format(':- table(dlv_~w/1.\n',[FC1]),
+  format(':- table(dlv_~w/1.\n',[FC2]),
+  format('dlv_~w(X):- \n    not(dlv_~w(X)).\n',[FC1,FC2]),
+  format('dlv_~w(X):- \n    not(dlv_~w(X)).\n',[FC2,FC1]).
+
+% owl:disjointWith
+%     OWL:
+% <owl:Class rdf:ID="Female">
+%  <owl:disjointWith rdf:resource="#Male" />
+% </owl:Class>
+%     Prolog:
+% disjoint_classes('Male','Female').
+format_owl_disjointWith(C1,C2):-
+  prologFilter(C1,FC1),
+  myInsert(myClasses(FC1)),
+  prologFilter(C2,FC2),
+  myInsert(myClasses(FC2)),
+  format('disjoint_classes(dlv_~w,dlv_~w).\n',[FC1,FC2]).
+check_disjoint_constraints:-
+  disjoint_classes(C1,C2),
+  Call1 =.. [C1,X], call(Call1),
+  Call2 =.. [C2,X], call(Call2),
+  prologFilter(C1,FC1),
+  myInsert(myClasses(FC1)),
+  prologFilter(C2,FC2),
+  myInsert(myClasses(FC2)),
+  format('% [OWL2Rules] disjointWith constraint violation: dlv_~w disjoint with dlv_~w', [FC1,FC2]).
+
+% owl:oneOf
+%     OWL:
+% <owl:Class rdf:ID="WineColor">
+%  <owl:oneOf rdf:parseType="Collection">
+%    <owl:Thing rdf:about="#White"/>
+%    <owl:Thing rdf:about="#Rose"/>
+%    <owl:Thing rdf:about="#Red"/>
+%  </owl:oneOf>
+% </owl:Class>
+%     Flora2: The OWL construct was translated into a set of inference rules and a constraint.
+% WineColor(White).
+% WineColor(Rose).
+% WineColor(Red).
+% oneOf(WineColor,[White,Rose,Red]).
+format_owl_oneOf(ClassName,ListOneOf):-
+  format_owl_oneOfList(ClassName,ListOneOf),
+  prologFilter(ClassName,FClassName),
+  myInsert(myClasses(FClassName)),
+  myInsert(myClasses(FListOneOf)),
+  format('oneOf(dlv_~w,"~w").\n', [FClassName,FListOneOf]).
+format_owl_oneOfList(ClassName,[H|T]):-
+  format_instance_Class(H,ClassName),
+  format_owl_oneOfList(ClassName,T).
+format_owl_oneOfList(_ClassName,[]).
+check_oneOf_constraints:-
+  oneOf(C,List),
+  Call =.. [C,X], call(Call),
+  not(member(X,List)),
+  format('% [OWL2Rules] oneOf constraint: extraneous class member dlv_~w : "~w"', [X,C]).
+
+% owl:allValuesFrom
+%     OWL:
+% Example: For all wines, all their makers are wineries.
+% <owl:Class rdf:ID="Wine">
+%  <rdfs:subClassOf>
+%    <owl:Restriction>
+%      <owl:onProperty rdf:resource="#hasMaker" />
+%      <owl:allValuesFrom rdf:resource="#Winery" />
+%    </owl:Restriction>
+%  </rdfs:subClassOf>
+% </owl:Class>
+%     Prolog:
+%'Winery'(Y) :- 'Wine'(X), hasMaker(X,Y).
+format_owl_allValuesFrom(C,P,PC):-
+  prologFilter(PC,FPC),
+  myInsert(myClasses(FPC)),
+  prologFilter(C,FC),
+  myInsert(myClasses(FC)),
+  prologFilter(P,FP),
+  myInsert(myProperties(FP)),
+  format('dlv_~w(Y) :- \n    dlv_~w(X),\n    dlv_~w(X,Y).\n',[FPC,FC,FP]).
+
+% owl:someValuesFrom
+%     OWL:
+ % Example:: For all wines, they have at least one maker that is a winery.
+% <owl:Class rdf:ID="Wine">
+%  <rdfs:subClassOf>
+%    <owl:Restriction>
+%      <owl:onProperty rdf:resource="#hasMaker" />
+%      <owl:someValuesFrom rdf:resource="#Winery" />
+%    </owl:Restriction>
+%  </rdfs:subClassOf>
+% </owl:Class> 
+%     Prolog:
+% someValuesFrom(Wine,hasMaker,Winery).
+format_owl_someValuesFrom(C,P,PC):-
+  prologFilter(C,FC),
+  myInsert(myClasses(FC)),
+  prologFilter(P,FP),
+  myInsert(myProperties(FP)),
+  prologFilter(PC,FPC),
+  myInsert(myClasses(FPC)),
+  format('someValuesFrom(dlv_~w,dlv_~w,dlv_~w).\n',[FC,FP,FPC]).
+check_someValuesFrom_constraints:-
+  someValuesFrom(Class,Property,PropertyClass),
+  Call1 =.. [Class,O], call(Call1),
+  not((
+    Call2 =.. [Property,O,Value],
+    call(Call2),
+    Call3 = [PropertyClass,Value],
+    call(Call3)
+  )),
+  prologFilter(O,FO),
+  myInsert(myClasses(FO)),
+  prologFilter(Class,FClass),
+  myInsert(myClasses(FClass)),
+  prologFilter(Property,FProperty),
+  myInsert(myProperties(FProperty)),
+  prologFilter(PropertyClass,FPropertyClass),
+  myInsert(myClasses(FPropertyClass)),
+  format('% [OWL2Rules] someValuesFrom constraint violation: dlv_~w:dlv_~w and dlv_~w.dlv_~w disjoint from dlv_~w', [FO,FClass,FO,FProperty,FPropertyClass]).
+
+% owl:hasValue
+%     OWL:
+% <owl:Class rdf:ID="Burgundy">
+%  <rdfs:subClassOf>
+%    <owl:Restriction>
+%      <owl:onProperty rdf:resource="#hasSugar" />
+%      <owl:hasValue rdf:resource="#Dry" />
+%    </owl:Restriction>
+%  </rdfs:subClassOf>
+% </owl:Class>
+%     Prolog:
+% hasValue(Burgundy,hasSugar,Dry).
+format_owl_hasValue(C,P,PC):-
+  prologFilter(C,FC),
+  myInsert(myClasses(FC)),
+  prologFilter(P,FP),
+  myInsert(myProperties(FP)),
+  prologFilter(PC,FPC),
+  myInsert(myClasses(FPC)),
+  format('hasValue(dlv_~w,dlv_~w,"~w").\n',[FC,FP,FPC]).
+check_hasValue_constraints:-
+  hasValue(Class,Property,Value),
+  Call1 =.. [Class,O], call(Call1),
+  not((
+    Call2 =.. [Property,O,Value], call(Call2)
+  )),
+  prologFilter(O,FO),
+  myInsert(myClasses(FO)),
+  prologFilter(Class,FClass),
+  myInsert(myClasses(FClass)),
+  prologFilter(Property,FProperty),
+  myInsert(myProperties(FProperty)),
+  prologFilter(Value,FValue),
+  myInsert(myClasses(FValue)),
+  format('% [OWL2Rules] hasValue constraint violation: dlv_~w:dlv_~w and dlv_~w.dlv_~w does not contain the value "~w"', [FO,FClass,FO,FProperty,FValue]).
+
+% owl:cardinality
+%     OWL:
+% <owl:Class rdf:ID="Person">
+%  <rdfs:subClassOf>
+%    <owl:Restriction>
+%      <owl:onProperty rdf:resource="#hasParent"/> 
+%      <owl:cardinality rdf:datatype="&xsd;nonNegativeInteger">2</owl:cardinality>
+%    </owl:Restriction>
+%  </rdfs:subClassOf>
+% </owl:Class>
+%     Prolog:
+% cardinality(Person,hasParent,2).
+format_owl_cardinality(ClassName,Property,Card):-
+  prologFilter(ClassName,FClassName),
+  myInsert(myClasses(FClassName)),
+  prologFilter(Property,FProperty),
+  myInsert(myProperties(FProperty)),
+  format('cardinality(dlv_~w,dlv_~w,"~w").\n',[FClassName,FProperty,Card]).
+
+% owl:maxCardinality
+%     OWL:
+% <owl:Class rdf:ID="Person">
+%  <rdfs:subClassOf>
+%    <owl:Restriction>
+%      <owl:onProperty rdf:resource="#hasParent"/> 
+%      <owl:maxCardinality rdf:datatype="&xsd;nonNegativeInteger">2</owl:maxCardinality>
+%    </owl:Restriction>
+%  </rdfs:subClassOf>
+% </owl:Class>
+%     Prolog:
+% maxCardinality(Person,hasParent,2).
+format_owl_maxCardinality(ClassName,Property,Card):-
+  prologFilter(ClassName,FClassName),
+  myInsert(myClasses(FClassName)),
+  prologFilter(Property,FProperty),
+  myInsert(myProperties(FProperty)),
+  format('maxCardinality(dlv_~w,dlv_~w,"~w").\n',[FClassName,FProperty,Card]).
+
+% owl:minCardinality
+%     OWL:
+% <owl:Class rdf:ID="Person">
+%  <rdfs:subClassOf>
+%    <owl:Restriction>
+%      <owl:onProperty rdf:resource="#hasParent"/> 
+%      <owl:minCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:minCardinality>
+%    </owl:Restriction>
+%  </rdfs:subClassOf>
+% </owl:Class>
+%     Prolog:
+% minCardinality(Person,hasParent,2).
+format_owl_minCardinality(ClassName,Property,Card):-
+  prologFilter(ClassName,FClassName),
+  myInsert(myClasses(FClassName)),
+  prologFilter(Property,FProperty),
+  myInsert(myProperties(FProperty)),
+  format('minCardinality(dlv_~w,dlv_~w,"~w").\n',[FClassName,FProperty,Card]).
+
+% rdfs:domain, rdfs:range
+%     OWL:
+% <owl:ObjectProperty rdf:ID="locatedIn">
+%  <rdfs:domain rdf:resource=" #Country" />
+%  <rdfs:range rdf:resource="#Region" />
+% </owl:ObjectProperty>
+%     Prolog:
+% 'Country'(X) :- 'locatedIn'(X,_).
+% 'Region'(X) :- 'locatedIn'(_,X).
+format_property_definition(Domain,Property,Range):-
+  prologFilter(Domain,FDomain),
+  myInsert(myClasses(FDomain)),
+  prologFilter(Range,FRange),
+  myInsert(myClasses(FRange)),
+  prologFilter(Property,FProperty),
+  myInsert(myProperties(FProperty)),
+  ( nonvar(Range) -> format('dlv_~w(X) :- \n    dlv_~w(X,_).\n',[FDomain,FProperty]) ; true ),
+  ( nonvar(Range) -> format('dlv_~w(X) :- \n    dlv_~w(_,X).\n',[FRange,FProperty]) ; true ).
+
+% rdfs:subPropertyOf
+%     OWL:
+% <owl:ObjectProperty rdf:ID="hasColor">
+%  <rdfs:subPropertyOf rdf:resource="#hasWineDescriptor" />
+% </owl:ObjectProperty>
+%     Prolog:
+% hasWineDescriptor(X,Y) :- hasColor(X,Y).
+format_rdfs_subPropertyOf(P1,P2):-
+  prologFilter(P1,FP1),
+  myInsert(myProperties(FP1)),
+  prologFilter(P2,FP2),
+  myInsert(myProperties(FP2)),
+  format('dlv_~w(X,Y) :- \n    dlv_~w(X,Y).\n',[FP2,FP1]).
+
+% owl:equivalentProperty
+%     OWL:
+% <owl:ObjectProperty rdf:about="#hasChild">
+%  <owl:equivalentProperty rdf:resource="hasOffspring"/>
+% </owl:ObjectProperty>
+%     Prolog:
+% hasChild(X,Y) :- hasOffspring(X,Y).
+% hasOffspring(X,Y) :- hasChild(X,Y).
+format_owl_equivalentPropertyOf(P1,P2):-
+  prologFilter(P1,FP1),
+  myInsert(myProperties(FP1)),
+  prologFilter(P2,FP2),
+  myInsert(myProperties(FP2)),
+  format(':- table(dlv_~w/2.\n',[FP1]),
+  format(':- table(dlv_~w/2.\n',[FP2]),
+  format('dlv_~w(X,Y) :- \n    dlv_~w(X,Y).\n',[FP1,FP2]),
+  format('dlv_~w(X,Y) :- \n    dlv_~w(X,Y).\n',[FP2,FP1]).
+
+% owl:inverseOf
+%     OWL:
+% <owl:ObjectProperty rdf:ID="producesWine">
+%  <owl:inverseOf rdf:resource="#hasMaker" />
+% </owl:ObjectProperty>
+%     Prolog:
+% producesWine(X,Y) :- hasMaker(Y,X).
+% hasMaker(X,Y) :- producesWine(Y,X).
+format_owl_inverseOf(P1,P2):-
+  prologFilter(P1,FP1),
+  myInsert(myProperties(FP1)),
+  prologFilter(P2,FP2),
+  myInsert(myProperties(FP2)),
+  format(':- table(dlv_~w/2.\n',[FP1]),
+  format(':- table(dlv_~w/2.\n',[FP2]),
+  format('dlv_~w(X,Y) :- \n    dlv_~w(Y,X).\n',[FP1,FP2]),
+  format('dlv_~w(X,Y) :- \n    dlv_~w(Y,X).\n',[FP2,FP1]).
+
+% owl:FunctionalProperty
+%     OWL:
+% <owl:ObjectProperty rdf:ID="hasVintageYear">
+%  <rdf:type rdf:resource="&owl;FunctionalProperty" />
+% </owl:ObjectProperty>
+%     Prolog:
+% cardinality(_,hasVintageYear,1).
+format_owl_FunctionalProperty(P):-
+  format_owl_cardinality(_,P,1).
+
+% owl:InverseFunctionalProperty
+%     OWL:
+% <owl:ObjectProperty rdf:ID="producesWine">
+%  <rdf:type rdf:resource="&owl;InverseFunctionalProperty" />
+%  <owl:inverseOf rdf:resource="#hasMaker" />
+% </owl:ObjectProperty>
+%     Prolog:
+% producesWine(X,Y) :- hasMaker(Y,X).
+% hasMaker(X,Y) :- producesWine(Y,X).
+% cardinality(_,hasMaker,1).
+format_owl_InverseFunctionalProperty(P1,P2):-
+  format_owl_inverseOf(P1,P2),
+  format_owl_cardinality(_,P2,1).
+
+% owl:TransitiveProperty
+%     OWL:
+% <owl:ObjectProperty rdf:ID="locatedIn">
+%  <rdf:type rdf:resource="&owl;TransitiveProperty" />
+% </owl:ObjectProperty>
+%     Prolog:
+% 'TransitiveProperty'(locatedIn).
+format_owl_TransitiveProperty(P):-
+  prologFilter(P,FP),
+  myInsert(myProperties(FP)),
+  format('TransitiveProperty(dlv_~w).\n',[FP]).
+%P(X,Z):-
+%  'TransitiveProperty'(P),
+%  P(X,Y),
+%  P(Y,Z).
+
+% owl:SymmetricProperty
+%     OWL:
+% <owl:ObjectProperty rdf:ID="adjacentRegion">
+%  <rdf:type rdf:resource="&owl;SymmetricProperty" />
+% </owl:ObjectProperty>
+%     Prolog:
+% 'SymmetricProperty'(adjacentRegion).
+format_owl_SymmetricProperty(P):-
+  prologFilter(P,FP),
+  myInsert(myProperties(FP)),
+  format('SymmetricProperty(dlv_~w).\n',[FP]).
+%P(X,Y):-
+%  'SymmetricProperty'(P),
+%  P(Y,X).
+
+% instance : class
+%     OWL:
+% <SauvignonBlanc rdf:ID="CorbansSauvignonBlanc">
+% </SauvignonBlanc>
+%     Prolog:
+% 'SauvignonBlanc'('CorbansSauvignonBlanc').
+format_instance_class(ObjectId,Class):-
+  atom_codes(Class,ClassString),
+  startsWith(ClassString,"ub:",RestString),
+  atom_codes(Rest,RestString),
+  prologFilter(Rest,FRest),
+  prologFilter(ObjectId,FObjectId),
+  format('dlv_~w("~w").\n',[FRest,FObjectId]).
+
+% object property value
+%     OWL:
+% <WineGrape rdf:ID="CabernetSauvignonGrape" hasColor="Red"/>
+% <owl:Thing rdf:about="#PinotGrape" hasColor="White">
+%   <rdf:type rdf:resource="#WineGrape"/>
+% </owl:Thing>
+%     Prolog:
+% hasColor('CabernetSauvignonGrape','Red').
+% hasColor('PinotGrape','White').
+format_object_property_value(O,P,V):-
+  atom_codes(P,PString),
+  startsWith(PString,"ub:",RestString),
+  atom_codes(Rest,RestString),
+  prologFilter(Rest,FRest),
+  prologFilter(O,FO),
+  prologFilter(V,FV),
+  format('dlv_~w("~w","~w").\n',[FRest,FO,FV]).
+
+% owl:sameAs
+%     OWL:
+% <Wine rdf:ID="MikesFavoriteWine">
+%  <owl:sameAs rdf:resource="#StGenevieveTexasWhite" />
+% </Wine>
+%     Prolog:
+% equal('MikesFavoriteWine','StGenevieveTexasWhite').
+format_owl_sameAs(C1,C2):-
+  prologFilter(C1,FC1),
+  prologFilter(C2,FC2),
+  format('equal("~w","~w").\n',[FC1,FC2]).
+
+% prologFilter/2
+% prologFilter(+Id,-NId)
+%  some special atoms are not allowed by prolog, such as: "name"
+prologFilter(Id,NId):-
+  ( ( Id \== 'name' ) -> ( NId=Id ) ; ( NId='_name' ) ).
+
+% collectClassesAndProperties/0
+collectClassesAndProperties:-
+  findall(C,myClasses(C),L1),
+  nl,
+  formatTable(L1,1),
+  findall(P,myProperties(P),L2),
+  formatTable(L2,2).
+
+% formatTable(L1,Arity)
+formatTable([],_):-
+  !.
+formatTable([H|T],Arity):-
+  prologFilter(H,NH),
+  format(':- table(dlv_~w/~w).\n',[NH,Arity]),
+  ( (Arity == 1) -> format('dlv_~w(dummy):-fail.\n',[NH]) ; true ),
+  ( (Arity == 2) -> format('dlv_~w(dummy,dummy):-fail.\n',[NH]) ; true ),
+  formatTable(T,Arity),
+  !.
+
+% myInsert/1
+myInsert(X):-
+  call(X),
+  !.
+myInsert(X):-
+  assert(X),
+  !.
+  

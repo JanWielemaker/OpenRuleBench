@@ -1,0 +1,78 @@
+:-eval(consult("utils.prova")).
+storeN(10).
+% Prova cannot load more than 5000 facts.
+%:-eval(consult("join_prova_01.prova")).
+
+a(X, Y)  :- b1(X, Z), b2(Z, Y).
+b1(X, Y) :- c1(X, Z), c2(Z, Y).
+b2(X, Y) :- c3(X, Z), c4(Z, Y).
+c1(X, Y) :- d1(X, Z), d2(Z, Y). 
+
+%:-eval(test1()).
+test1():-
+  WT0=System.currentTimeMillis(),
+  a_tc(A,B),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['b2 transitive closure time: ']),println([WT]),println([' ']).
+a_tc(A,B):-
+  a(A,B),
+  println(['a: ',A,',',B]),
+  1=2.
+a_tc(A,B):- A=1. %println(['success']).
+
+%:-eval(test2()).
+test2():-
+  WT0=System.currentTimeMillis(),
+  b1_tc(A,B),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['c2 transitive closure time: ']),
+  println([WT]),println([' ']).
+b1_tc(A,B):-
+  b1(A,B),
+  println(['c2',A,B]),
+  1=2.
+b1_tc(A,B):- A=1. %println(['success']).
+
+%:-eval(test3()).
+test3():-
+  WT0=System.currentTimeMillis(),
+  b2_tc(A,B),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['d1 transitive closure time: ']),
+  println([WT]),println([' ']).
+b2_tc(A,B):-
+  b2(A,B),
+  println(['d1',A,B]),
+  1=2.
+b2_tc(A,B):- A=1. %println(['success']).
+
+%:-eval(test4()).
+test4():-
+  WT0=System.currentTimeMillis(),
+  b2_tcbf(A,B),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['d1bf transitive closure time: ']),
+  println([WT]),println([' ']).
+b2_tcbf(A,B):-
+  d1(1,B),
+  %println(['d1bf',1,B]),
+  1=2.
+b2_tcbf(A,B):- A=1. %println(['success']).
+
+%:-eval(test5()).
+test5():-
+  WT0=System.currentTimeMillis(),
+  b2_tcfb(A,B),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['d1fb transitive closure time: ']),
+  println([WT]),println([' ']).
+b2_tcfb(A,B):-
+  d1(A,1),
+  %println(['d1fb',A,1]),
+  1=2.
+b2_tcfb(A,B):- A=1. %println(['success']).

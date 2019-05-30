@@ -1,0 +1,31 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/sg_d500_parsize5000_sibsize1000_prova.prova")).
+:-eval(test(5000)).
+
+sib(X,X).
+sg(X,Y) :- sib(X,Y).
+sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1).
+
+ans(X,Y) :- par(X,Y).
+ans(X,Y) :- par(X,Z), ans(Z,Y).
+
+nonsg(X,Y) :- ans(X,Y).
+nonsg(X,Y) :- ans(Y,X).
+
+sg2(X,Y) :- sg(X,Y), not(nonsg(X,Y)).
+
+test(N) :-
+  WT0=System.currentTimeMillis(),
+  println(['Sg2: ',N]),
+  sg2All(),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println([WT]),println([' ']).
+
+sg2All():-
+  sg2(X,Y),
+  println([X,Y]),
+  1=2.
+sg2All():- 
+  1=1.
+

@@ -1,0 +1,18 @@
+../../data/d1000_relsize10000_drools_cyc.drools
+b2
+loading cputime: 1.76
+loading walltime: 3.537562368
+computing cputime: 5.98
+computing walltime: 14.462042682000002
+b1
+loading cputime: 2.22
+loading walltime: 4.273920263
+a
+../../data/d1000_relsize250000_drools_cyc.drools
+b2
+b1
+a
+../../data/d1000_relsize50000_drools_cyc.drools
+b2
+b1
+a

@@ -1,0 +1,38 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Rules come from LUBM ontology. 
+% The rules related to query 2 are chosen from LUBM ontology, and translated to dlv-format.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+dlv_memberOf(X,Y):-
+	dlv_worksFor(X,Y).
+
+dlv_worksFor(X,Y):-
+	dlv_headOf(X,Y).
+
+dlv_University(Y):-
+	dlv_undergraduateDegreeFrom(_,Y).	
+dlv_University(Y):-
+	dlv_degreeFrom(_,Y).
+dlv_University(X):-
+	dlv_hasAlumnus(X,_).
+dlv_University(Y):-
+	dlv_doctoralDegreeFrom(_,Y).
+dlv_University(Y):-
+	dlv_mastersDegreeFrom(_,Y).
+
+
+dlv_degreeFrom(X,Y):-
+	dlv_doctoralDegreeFrom(X,Y).
+dlv_degreeFrom(X,Y):-
+	dlv_mastersDegreeFrom(X,Y).
+dlv_degreeFrom(X,Y):-
+	dlv_undergraduateDegreeFrom(X,Y).
+
+dlv_hasAlumnus(X,Y):-
+	dlv_degreeFrom(Y,X).
+
+dlv_subOrganizationOf_0(X,Y):-
+	dlv_subOrganizationOf(X,Y).
+dlv_subOrganizationOf_0(X,Z):-
+	dlv_subOrganizationOf(X,Y),dlv_subOrganizationOf_0(Y,Z).
+

@@ -1,0 +1,2 @@
+ontology/wn_s_ant.rdfs
+real: 4.32

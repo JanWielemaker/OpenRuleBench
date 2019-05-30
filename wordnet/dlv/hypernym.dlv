@@ -1,0 +1,6 @@
+tc(X,Y) :- hyp(X,Y).
+tc(X,Y) :- tc(X,Z), hyp(Z,Y). 
+
+hypernym(Word1,Word2):-  s(Synsetid1,Wnum1,Word1,Sstype1,Sensenumber1,Tagcount1),  tc(Synsetid1,Synsetid2),  s(Synsetid2,Wnum2,Word2,Sstype2,Sensenumber2,Tagcount2).
+
+hypernym(Word1,Word2)?

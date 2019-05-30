@@ -1,0 +1,16 @@
+d(X) :- sib(X,_).
+d(X) :- sib(_,X).
+d(X) :- par(X,_).
+d(X) :- par(_,X).
+
+sib(X,X) :- d(X).
+sg(X,Y) :- sib(X,Y).
+sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1).
+
+ans(X,Y) :- par(X,Y).
+ans(X,Y) :- par(X,Z), ans(Z,Y), d(Y).
+
+nonsg(X,Y) :- ans(X,Y).
+nonsg(X,Y) :- ans(Y,X).
+
+sg2(X,Y) :- sg(X,Y), not nonsg(X,Y).

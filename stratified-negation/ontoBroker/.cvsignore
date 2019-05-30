@@ -1,0 +1,6 @@
+log
+sg_with_cycle_*_output
+win_nonwin_tree_*_output
+sg_with_cycle_*.obl
+win_nonwin_tree_*.obl
+outputDirectory_*

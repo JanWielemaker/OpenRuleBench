@@ -1,0 +1,3 @@
+@{"_R_1201c195372828c5777b792dafa2a5bd"} hypernymSynsets(?S1,?S2)@_defaultModule :- hyp(?S1,?S3)@_defaultModule AND hypernymSynsets(?S3,?S2)@_defaultModule.
+@{"_R_785aa908760cfa235eb72a8a524f6a12"} hypernymSynsets(?S1,?S2)@_defaultModule :- hyp(?S1,?S2)@_defaultModule.
+@{"_R_f9a0673e76bbe657e9d4fc8f7a6efcc7"} hypernym(?Word1,?Word2)@_defaultModule :- s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1)@_defaultModule AND hypernymSynsets(?Synsetid1,?Synsetid2)@_defaultModule AND s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2)@_defaultModule.

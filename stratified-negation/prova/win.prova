@@ -1,0 +1,20 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/win_upper50000_prova.prova")).
+:-eval(test(5000)).
+
+win(X):- move(X,Y),not(win(Y)).
+
+test(N) :-
+  WT0=System.currentTimeMillis(),
+  println(['win: ',N]),
+  winAll(),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println([WT]),println([' ']).
+
+winAll():-
+  win(X),
+  println([X]),
+  1=2.
+winAll():- 
+  1=1.

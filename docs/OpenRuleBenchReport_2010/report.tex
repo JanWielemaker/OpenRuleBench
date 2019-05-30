@@ -1,0 +1,768 @@
+\documentclass[12pt]{article}
+
+\usepackage{alltt,amssymb,xspace,latexsym,epic,eepic,graphicx,multirow,float,verbatim,hyperref,url}
+
+\begin{document}
+
+\title{OpenRuleBench: Report 2010}
+\author{
+  % alphabetical for re-test
+  Paul Fodor~~~Michael Kifer~~~Senlin Liang~~~Hui Wan\\ 
+  Department of Computer Science\\
+  State University of New York at Stony Brook\\
+  Stony Brook, NY 11794, USA\\
+  \small{\url{{pfodor,kifer,sliang,hwan}@cs.stonybrook.edu}}
+}
+
+\maketitle
+
+\section{Introduction}
+
+One year after the release of our OpenRuleBench benchmarking suite
+\cite{LiangFWK09, fullreport09} we
+re-tested three of the leading rule-based engines: Ontobroker, XSB, and
+YAP.
+The versions tested in 2009, were: OntoBroker 5.3, XSB 3.1 and 
+YAP-5.1.3. This year we tested 
+OntoBroker 6.0, XSB 3.2, and YAP-6.
+
+\section{Results}\label{sec-results}
+
+For each of the tests included in OpenRuleBench \cite{fullreport09}, we present 
+the results of the 2009 tests and the latest results, which use the latest
+versions of the systems.
+In the following tables,
+\emph{size} means the total size of all base relations;
+\emph{error} means that the system gave an error during the evaluation;
+\emph{timeout} indicates that evaluation did not finish within a set time
+limit of 30 minutes.
+The times are given in seconds; they represent the total elapsed time from
+the start of each test till its completion \emph{excluding} the loading time.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Large Join Tests}
+
+The execution times are shown in Tables \ref{j1}, \ref{j2} and \ref{j3} (Join1),
+Table \ref{j4} (5*Join1),
+Table \ref{j5} (Join2),
+%Table \ref{lubm} (LUBM-derived queries),
+Table \ref{mondial} (Mondial),
+and Table \ref{dblp} (DBLP).
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}{|c||r|r|} \hline 
+data files & domain size & base relation size \\ \hline \hline 
+% data area
+data0&    1000&   10000\\ \hline
+data1&    1000&   50000\\ \hline
+data2&    1000&  250000\\ \hline
+\end{tabular}
+\caption{Join1 and 5*Join1 test datafiles}
+\label{jd}
+\end{center}
+\end{table}
+
+%For the biggest test OB 6.0 shows an improvement of 9.02% to compute the {\tt a(X,Y)} relation.
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r || r | r | r || r | r | r | } \hline
+%header
+\multirow{2}{*}{system} & \multicolumn{3}{c||}{a} & \multicolumn{3}{c||}{b1} & \multicolumn{3}{c|}{b2} \\ \cline{2-10}
+& data0& data1& data2& data0& data1& data2& data0& data1& data2 \\ \hline \hline
+% data area
+OB 5.3& 4.089& 28.385& 155.510& 0.213& 4.806& 38.332& 0.019& 0.168& 3.479 \\ \hline
+OB 6.0& 1.861& 11.768& 143.285& 0.066& 4.890& 33.645& 0.059& 0.089& 4.424 \\ \hline \hline
+XSB 3.1& 15.906& timeout& timeout& 0.310& 20.699& timeout& 0.034& 0.860& 15.772 \\ \hline
+XSB 3.2& 16.178& timeout& timeout& 0.324& 18.428& timeout& 0.033& 0.832& 15.588 \\ \hline \hline
+YAP-5.1.3& 10.534& timeout& timeout& 0.109& 12.123& timeout& 0.013& 0.269& 8.325 \\ \hline
+YAP-6& 14.246& timeout& timeout& 0.145& 16.226& timeout& 0.017& 0.339& 8.945 \\ \hline \hline
+\end{tabular}
+\caption{Join1, no query bindings}
+\label{j1}
+\end{table}
+
+\begin{table}[h]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r || r | r | r || r | r | r | } \hline
+%header
+\multirow{2}{*}{system} & \multicolumn{3}{c||}{a} & \multicolumn{3}{c||}{b1} & \multicolumn{3}{c|}{b2} \\ \cline{2-10}
+& data0& data1& data2& data0& data1& data2& data0& data1& data2 \\ \hline \hline
+% data area
+OB 5.3& 0.035& 0.038& 0.175& 0.013& 0.051& 0.149& 0.070& 0.012& 0.034 \\ \hline
+OB 6.0& 0.003& 0.014& 0.142& 0.001& 0.006& 0.048& 0.021& 0.001& 0.022 \\ \hline \hline
+XSB 3.1& 0.015& 40.156& timeout& 0.001& 0.018& 3.073& 0.000& 0.000& 0.012 \\ \hline
+XSB 3.2& 0.014& 34.282& timeout& 0.000& 0.015& 2.822& 0.000& 0.001& 0.012 \\ \hline \hline
+YAP-5.1.3& 0.021& 30.233& timeout& 0.007& 0.050& 2.310& 0.004& 0.025& 0.189 \\ \hline
+YAP-6& 0.027& 41.178& timeout& 0.009& 0.063& 2.370& 0.006& 0.031& 0.195 \\ \hline \hline
+\end{tabular}
+\caption{Join1 with 1st argument bound}
+\label{j2}
+\end{table}
+
+\begin{table}[h]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r || r | r | r || r | r | r | } \hline
+%header
+\multirow{2}{*}{system} & \multicolumn{3}{c||}{a} & \multicolumn{3}{c||}{b1} & \multicolumn{3}{c|}{b2} \\ \cline{2-10}
+& data0& data1& data2& data0& data1& data2& data0& data1& data2 \\ \hline \hline
+% data area
+OB 5.3& 0.030& 0.036& 0.229& 0.011& 0.010& 0.045& 0.028& 0.009& 0.030 \\ \hline
+OB 6.0& 0.003& 0.013& 0.141& 0.001& 0.006& 0.042& 0.001& 0.001& 0.011 \\ \hline \hline
+XSB 3.1& 4.997& timeout& timeout& 0.049& 4.754& 1586.839& 0.005& 0.092& 6.404 \\ \hline
+XSB 3.2& 5.057& timeout& timeout& 0.060& 3.813& 1474.175& 0.005& 0.077& 5.983 \\ \hline \hline
+YAP-5.1.3& 0.814& 539.710& timeout& 0.014& 0.246& 8.557& 0.004& 0.025& 0.165 \\ \hline
+YAP-6& 0.897& 581.983& timeout& 0.016& 0.276& 8.662& 0.005& 0.029& 0.177 \\ \hline \hline
+\end{tabular}
+\caption{Join1 with 2nd argument bound}
+\label{j3}
+\end{table}
+
+\begin{table}[h]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r || r | r | r || r | r | r | } \hline
+%header
+\multirow{2}{*}{system} & \multicolumn{3}{c||}{a} & \multicolumn{3}{c||}{b1} & \multicolumn{3}{c|}{b2} \\ \cline{2-10}
+& data0& data1& data2& data0& data1& data2& data0& data1& data2 \\ \hline \hline
+% data area
+OB 5.3& 3.647& 28.497& 156.138& 0.163& 4.601& 38.556& 0.029& 0.189& 3.533 \\ \hline
+OB 6.0& 3.367& 14.915& 81.242& 0.607& 5.586& 28.156& 0.114& 1.154& 6.186 \\ \hline \hline
+XSB 3.1& 61.879& timeout& timeout& 0.601& 71.419& timeout& 0.061& 1.392& 54.956 \\ \hline
+XSB 3.2& 62.498& timeout& timeout& 0.633& 66.065& timeout& 0.063& 1.285& 53.055 \\ \hline \hline
+YAP-5.1.3& 52.202& timeout& timeout& 0.522& 61.650& timeout& 0.054& 1.246& 39.287 \\ \hline
+YAP-6& 70.587& timeout& timeout& 0.698& 80.089& timeout& 0.072& 1.601& 42.082 \\ \hline \hline
+\end{tabular}
+\caption{5*Join1, no query binding}
+\label{j4}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Join2
+
+\begin{table}
+\scriptsize
+\begin{center}
+  \begin{tabular} { | c || c | c | c | c | c | c | } \hline
+    system  & OB 5.3& OB 6.0& XSB 3.1& XSB 3.2& YAP-5.1.3& YAP-6 \\  \hline \hline
+    time    & 11.935& 0.017& 2.021& 1.860& 2.087& 2.649 \\  \hline
+% re-run OB 6.0
+  \end{tabular}
+  \caption{Times for Join2}
+  \label{j5}
+\end{center}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LUBM
+
+%\begin{table}
+%  \scriptsize
+%\begin{center}
+%  \begin{tabular}{ | c || r | r || r | r || r | r| } \hline
+%    query & \multicolumn{2}{c||}{Query1} & \multicolumn{2}{c||}{Query2} & \multicolumn{2}{c|}{Query9}\\
+%    \hline
+%    size & 10univs & 50univs & 10univs & 50univs & 10univs & 50univs \\
+%    \hline \hline
+%    OB 5.3& 0.014& 0.024& 0.333& 2.615& 1.022& 8.493 \\  \hline
+%    XSB 3.1&        0.000& 0.001& 0.142& 0.968& 0.162 & 1.124 \\  \hline
+%    YAP-5.1.3&        0.106& 0.607& 0.139& 0.938& 0.417 & 3.300 \\  \hline
+%\end{tabular}
+%\end{center}
+%  \caption{\small Times for LUBM tests}
+%  \label{lubm}
+%\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Mondial
+
+\begin{table}
+\scriptsize
+\begin{center}
+  \begin{tabular} { | c || c | c | c | c | c | c | } \hline
+    system  & OB 5.3& OB 6.0& XSB 3.1& XSB 3.2& YAP-5.1.3& YAP-6 \\  \hline \hline
+    time    & 0.042& 0.032& 0.004& 0.004& 0.037& 0.035 \\  \hline
+  \end{tabular}
+  \caption{Times for Mondial}
+  \label{mondial}
+\end{center}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DBLP
+\begin{table}
+  \scriptsize
+  \begin{center}
+  \begin{tabular} { | c || c | c | c | c | c | c | } \hline
+    system  & OB 5.3& OB 6.0& XSB 3.1& XSB 3.2& YAP-5.1.3& YAP-6 \\  \hline \hline
+    time    & 1.602& 0.031& 1.752& 1.708& 2.447& 2.818 \\  \hline
+  \end{tabular}
+  \caption{Times for DBLP}
+  \label{dblp}
+  \end{center}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Datalog Recursion}
+
+The results for the transitive closure query {\tt tc} are described in 
+Tables \ref{tc1}, \ref{tc2} and \ref{tc3}, 
+and the same generation query {\tt sg}in 
+Tables \ref{sg1}, \ref{sg2} and \ref{sg3}
+with different variable bindings: free-free, bound-free and free-bound.
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1.5cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9 \\ \hline \hline
+% data area
+OB 5.3& 6.129& 19.145& 29.172& 95.970& 49.722& 182.633& 156.202& 443.891& 277.840& 911.730 \\ \hline
+OB 6.0& 2.534& 5.897& 13.285& 31.207& 25.689& 77.370& 74.864& 145.708& 154.427& 310.682 \\ \hline \hline
+XSB 3.1& 2.725& 7.081& 15.322& 38.205& 35.036& 88.028& 61.042& 148.582& 136.213& 323.492 \\ \hline
+XSB 3.2& 2.798& 7.694& 15.541& 40.972& 35.082& 93.129& 64.491& 162.079& 141.451& 347.142 \\ \hline \hline
+YAP-5.1.3& 2.066& 13.026& 13.690& 48.934& 33.128& 82.900& 48.979& 269.419& 128.128& 428.680 \\ \hline
+YAP-6& 2.623& 13.392& 17.025& 55.169& 39.505& 96.987& 62.874& 253.773& 150.123& 465.184 \\ \hline \hline
+\end{tabular}
+\caption{Transitive closure, no query bindings}
+\label{tc1}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-.8cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9 \\ \hline \hline
+% data area
+OB 5.3& 5.708& 21.787& 25.145& 108.835& 47.804& 180.758& 224.979& 510.653& 361.114& 899.843 \\ \hline
+OB 6.0& 1.832& 5.822& 8.114& 28.216& 17.469& 53.949& 39.104& 136.208& 66.142& 340.705 \\ \hline \hline
+XSB 3.1& 1.437& 5.563& 8.922& 27.921& 18.532& 55.447& 35.473& 112.490& 73.373& 226.064 \\ \hline
+XSB 3.2& 1.433& 5.241& 8.160& 25.997& 16.826& 52.079& 32.502& 105.014& 67.881& 210.744 \\ \hline \hline
+YAP-5.1.3& 0.722& 5.666& 4.327& 19.675& 9.026& 31.454& 16.945& 106.590& 35.259& 169.589 \\ \hline
+YAP-6& 0.913& 4.933& 5.655& 17.839& 12.009& 30.331& 22.535& 87.380& 47.898& 150.156 \\ \hline \hline
+\end{tabular}
+\caption{Transitive closure, 1st argument bound.}
+\label{tc2}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9 \\ \hline \hline
+% data area
+OB 5.3& 0.015& 0.054& 0.033& 0.148& 0.042& 0.271& 0.016& 0.255& 0.017& 0.566 \\ \hline
+OB 6.0& 0.033& 0.054& 0.021& 0.081& 0.016& 0.138& 0.018& 0.132& 0.021& 0.263 \\ \hline \hline
+XSB 3.1& 0.016& 0.015& 0.088& 0.079& 0.180& 0.157& 0.186& 0.167& 0.371& 0.332 \\ \hline
+XSB 3.2& 0.014& 0.014& 0.090& 0.079& 0.183& 0.153& 0.186& 0.168& 0.374& 0.328 \\ \hline \hline
+YAP-5.1.3& 0.036& 0.048& 0.243& 0.300& 0.575& 0.689& 0.572& 0.692& 1.270& 1.800 \\ \hline
+YAP-6& 0.044& 0.046& 0.251& 0.252& 0.624& 0.593& 0.622& 0.645& 1.417& 1.421 \\ \hline \hline
+\end{tabular}
+\caption{Transitive closure, 2nd argument bound.}
+\label{tc3}
+\end{table}
+
+%% tc data files
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{ |c|| r|r|c| } \hline
+data files & domain size & par/2 size & cycles in data \\ \hline \hline
+% data area
+data0&    1000&   50000& no\\ \hline
+data1&    1000&   50000& yes\\ \hline
+data2&    1000&  250000& no\\ \hline
+data3&    1000&  250000& yes\\ \hline
+data4&    1000&  500000& no\\ \hline
+data5&    1000&  500000& yes\\ \hline
+data6&    2000&  500000& no\\ \hline
+data7&    2000&  500000& yes\\ \hline
+data8&    2000& 1000000& no\\ \hline
+data9&    2000& 1000000& yes\\ \hline
+\end{tabular}
+\caption{Transitive closure test datafiles}
+\label{tc-data}
+\end{center}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9 \\ \hline \hline
+% data area
+OB 5.3& 1.499& 1.923& 2.691& 3.274& 5.234& 5.548& 2.863& 6.943& 7.224& 10.150 \\ \hline
+OB 6.0& 0.863& 1.111& 1.592& 1.401& 3.641& 3.142& 1.653& 4.257& 4.539& 5.597 \\ \hline \hline
+XSB 3.1& 2.359& 3.408& 10.197& 11.905& 42.824& 44.487& 1.410& 4.671& 9.673& 14.342 \\ \hline
+XSB 3.2& 2.725& 3.753& 11.522& 13.326& 48.593& 49.756& 1.320& 5.109& 9.465& 15.656 \\ \hline \hline
+YAP-5.1.3& 1.875& 3.148& 8.929& 11.339& 43.510& 43.452& 0.858& 4.042& 7.292& 13.224 \\ \hline
+YAP-6& 2.057& 3.400& 10.201& 12.087& 44.286& 45.742& 1.018& 4.389& 8.467& 14.270 \\ \hline \hline
+\end{tabular}
+\caption{Same generation, no query bindings.}
+\label{sg1}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9 \\ \hline \hline
+% data area
+OB 5.3& 0.918& 1.720& 1.707& 2.772& 4.122& 5.166& 0.481& 7.197& 4.075& 10.094 \\ \hline
+OB 6.0& 0.738& 1.619& 1.917& 2.170& 3.300& 3.415& 0.235& 5.502& 4.323& 6.392 \\ \hline \hline
+XSB 3.1& 1.338& 3.245& 7.954& 11.305& 35.823& 42.297& 0.045& 4.329& 5.514& 13.727 \\ \hline
+XSB 3.2& 0.977& 3.051& 8.038& 10.658& 35.753& 39.540& 0.081& 4.261& 4.905& 12.799 \\ \hline \hline
+YAP-5.1.3& 0.619& 1.398& 3.120& 4.993& 18.238& 18.866& 0.066& 1.791& 1.186& 5.916 \\ \hline
+YAP-6& 0.552& 1.449& 3.732& 5.190& 18.561& 19.527& 0.016& 1.878& 2.140& 6.169 \\ \hline \hline
+\end{tabular}
+\caption{\small Same generation, 1st argument bound.}
+\label{sg2}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\hspace*{-1cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9 \\ \hline \hline
+% data area
+OB 5.3& 0.947& 1.748& 1.958& 2.920& 4.562& 5.380& 0.449& 6.934& 4.440& 10.167 \\ \hline
+OB 6.0& 0.888& 1.604& 1.870& 2.097& 4.078& 4.150& 0.242& 5.649& 4.163& 7.479 \\ \hline \hline
+XSB 3.1& 2.859& 3.954& 13.307& 14.488& 55.855& 51.406& 1.690& 5.673& 12.828& 18.478 \\ \hline
+XSB 3.2& 3.101& 3.911& 13.171& 13.695& 53.257& 49.956& 1.404& 5.589& 10.860& 17.165 \\ \hline \hline
+YAP-5.1.3& 0.845& 1.539& 3.779& 5.253& 19.178& 19.450& 0.380& 2.125& 3.309& 6.550 \\ \hline
+YAP-6& 0.918& 1.640& 4.611& 5.598& 19.445& 20.425& 0.475& 2.354& 3.878& 7.057 \\ \hline \hline
+\end{tabular}
+\caption{Same generation, 2nd argument bound.}
+\label{sg3}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{
+    |c|| r|r|r|c|
+} \hline
+
+data files & domain size & par/2 size & sib/2 size & cycles in data \\ \hline \hline
+% data area
+data0&     500&    5000&    1000& no\\ \hline
+data1&     500&    5000&    1000& yes\\ \hline
+data2&     500&   10000&    2000& no\\ \hline
+data3&     500&   10000&    2000& yes\\ \hline
+data4&     500&   20000&    4000& no\\ \hline
+data5&     500&   20000&    4000& yes\\ \hline
+data6&    1000&    5000&    1000& no\\ \hline
+data7&    1000&    5000&    1000& yes\\ \hline
+data8&    1000&   10000&    2000& no\\ \hline
+data9&    1000&   10000&    2000& yes\\ \hline
+\end{tabular}
+\caption{Same Generation test datafiles}
+\label{sg-data}
+\end{center}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Wordnet
+The results for the Wordnet tests are in the Tables 
+\ref{w1}, \ref{w2}, \ref{w3}, \ref{w4}, \ref{w5} and \ref{w6}.
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline
+system & allSameSynset& allGlosses & allDirectHypernyms & allHypernyms & allDirectHyponyms \\ \hline \hline
+OB 5.3& 0.283 & 0.198 & 0.543 & 6.888 & 0.605 \\ \hline
+OB 6.0& 0.022& 0.0& 0.031& 0.285& 0.0 \\ \hline \hline
+XSB 3.1& 0.2200 & 0.1600 & 0.3800 & 1.5240 & 0.3760 \\ \hline
+XSB 3.2& 0.2240& 0.1400& 0.2800& 1.2360& 0.3200 \\ \hline \hline
+YAP-5.1.3& 0.496 & 0.224 & 0.156 & 0.244 & 0.168 \\ \hline
+YAP-6& 0.376& 0.184& 0.38& 0.768& 0.38 \\ \hline \hline
+\end{tabular} 
+\label{w1}
+\caption{Computing Time for WordNet tests 1} 
+\end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline
+system & allSameSynset & allGlosses & allDirectHypernyms & allHypernyms & allDirectHyponyms \\ \hline \hline
+OB 5.3& 19.222 & 28.637 & 23.926 & 24.163 & 24.06 \\ \hline
+OB 6.0& 13.893& 23.168& 19.187& 19.813& 19.376 \\ \hline \hline
+XSB 3.1& 0.8080 & 1.4600 & 1.0400 & 1.0370 & 1.0410 \\ \hline
+XSB 3.2& 0.7080& 1.2450& 0.9210& 0.9210& 0.9130 \\ \hline \hline
+YAP-5.1.3& 1.44 & 2.46 & 1.912 & 2.02 & 2.06 \\ \hline
+YAP-6& 1.524& 2.512& 2.036& 2.04& 2.048 \\ \hline \hline
+\end{tabular} 
+\label{w2}
+\caption{Loading Time for WordNet tests 1} 
+\end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline
+system & allHyponyms & allDirectMeronyms & allMeronyms & allDirectHolonyms & allHolonyms \\ \hline \hline
+OB 5.3& 6.611 & 0.086 & 1.074 & 0.923 & 0.964 \\ \hline
+OB 6.0& 0.276& 0.0& 0.026& 0.008& 0.013 \\ \hline \hline
+XSB 3.1& 1.8680 & 0.1440 & 0.6880 & 0.1240 & 0.6120 \\ \hline
+XSB 3.2& 1.5920& 0.1240& 0.4680& 0.1160& 0.3880 \\ \hline \hline
+YAP-5.1.3& 0.236 & 0.148 & 0.216 & 0.164 & 0.224 \\ \hline
+YAP-6& 0.98& 0.348& 0.476& 0.336& 0.448 \\ \hline \hline
+\end{tabular} 
+\label{w3}
+\caption{Computing Time for WordNet tests 2} 
+\end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline
+system & allHyponyms & allDirectMeronyms & allMeronyms & allDirectHolonyms & allHolonyms \\ \hline \hline
+OB 5.3& 24.166 & 20.319 & 19.914 & 20.231 & 19.942 \\ \hline
+OB 6.0& 19.615& 16.148& 16.229& 16.188& 16.143 \\ \hline \hline
+XSB 3.1& 1.0130 & 0.8530 & 0.8320 & 0.8410 & 0.8330 \\ \hline
+XSB 3.2& 0.9210& 0.7330& 0.7330& 0.7290& 0.7290 \\ \hline \hline
+YAP-5.1.3& 2.072 & 1.516 & 1.548 & 1.54 & 1.604 \\ \hline
+YAP-6& 2.028& 1.608& 1.592& 1.62& 1.6 \\ \hline \hline
+\end{tabular} 
+\label{w4}
+\caption{Loading Time for WordNet tests 2} 
+\end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline
+system & allDirectTroponyms & allTroponyms & allDirectAdjectiveClusters & allAdjectiveClusters & allAntonyms \\ \hline \hline
+OB 5.3& 0.031 & 0.042 & 0.267 & 1.23 & 0.206 \\ \hline
+OB 6.0& 0.0& 0.0& 0.0& 0.175& 0.0 \\ \hline \hline
+XSB 3.1& 0.0680 & 0.3400 & 0.1680 & 0.7440 & 0.1240 \\ \hline
+XSB 3.2& 0.0600& 0.2040& 0.1320& 0.5640& 0.0960 \\ \hline \hline
+YAP-5.1.3& 0.152 & 0.216 & 0.128 & 0.176 & 0.356 \\ \hline
+YAP-6& 0.336& 0.372& 0.312& 0.444& 0.212 \\ \hline \hline
+\end{tabular} 
+\label{w5}
+\caption{Computing Time for WordNet tests 3} 
+\end{table}
+
+\begin{table}[H] \center \scriptsize \hspace*{-0cm} \begin{tabular}
+{ | c || r | r | r | r | r | } \hline
+system & allDirectTroponyms & allTroponyms & allDirectAdjectiveClusters & allAdjectiveClusters & allAntonyms \\ \hline \hline
+OB 5.3& 19.28 & 20.103 & 21.005 & 21.875 & 20.266 \\ \hline
+OB 6.0& 14.058& 14.215& 16.333& 16.485& 16.041 \\ \hline \hline
+XSB 3.1& 0.8040 & 0.8170 & 0.8880 & 0.8810 & 0.8130 \\ \hline
+XSB 3.2& 0.7010& 0.7130& 0.7560& 0.7530& 0.7130 \\ \hline \hline
+YAP-5.1.3& 1.516 & 1.5 & 1.604 & 1.664 & 1.564 \\ \hline
+YAP-6& 1.532& 1.5& 1.672& 1.688& 1.576 \\ \hline \hline
+\end{tabular} 
+\label{w6}
+\caption{Loading Time for WordNet tests 3} 
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% wine
+The results for Wine ontology tests are in the Table
+\ref{wine}.
+
+\begin{table}
+  \scriptsize
+  \begin{tabular} { | c || c | c | c | c | c | c | } \hline
+    system  & OB 5.3& OB 6.0& XSB 3.1& XSB 3.2& YAP-5.1.3& YAP-6 \\  \hline \hline
+    time    & 5.23& 4.536& 4.47& 4.933& 12.05& 5.531 \\  \hline
+  \end{tabular}
+  \caption{The Wine ontology test.}
+  \label{wine}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Default Negation}
+
+% stratified
+The results for stratified tests are in the Table \ref{strat}.
+
+\begin{table}[H]
+\scriptsize
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r || r | r | r | r | r | } \hline
+%header
+\multirow{2}{*}{system} & \multicolumn{5}{c||}{win-non-win} & \multicolumn{5}{c|}{same generation} \\ \cline{2-11}
+& data0& data1& data2& data3& data4& data0& data1& data2& data3& data4 \\ \hline \hline
+% data area
+OB 5.3& 1.327& 3.175& 9.988& 17.482& timeout& 14.883& 24.963& timeout& 51.957& timeout \\ \hline
+OB 6.0& 0.332& 0.766& 2.177& 4.503& 10.435& 3.069& 5.313& 9.212& 10.603& 13.995 \\ \hline \hline
+XSB 3.1& 0.231& 0.470& 1.218& 2.475& 5.081& 7.265& 24.215& 90.928& 10.947& 30.052 \\ \hline
+XSB 3.2& 0.231& 0.470& 1.218& 2.475& 5.081& 4.139& 13.683& 49.835& 7.077& 17.390 \\ \hline \hline
+YAP-5.1.3& 0.103& 0.239& 0.654& 1.401& 2.866& 3.339& 11.673& 44.605& 4.689& 13.866 \\ \hline
+YAP-6& 0.112& 0.255& 0.732& 1.594& 3.269& 3.551& 12.379& 46.455& 4.983& 14.985 \\ \hline \hline
+\end{tabular}
+\caption{Locally- and predicate-stratified negation.}
+\label{strat}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{   |c|| r |} \hline
+data files & upper bound\\ \hline \hline
+data0&   50000\\ \hline
+data1&  100000\\ \hline
+data2&  250000\\ \hline
+data3&  500000\\ \hline
+data4& 1000000\\ \hline
+\end{tabular}
+\caption{Win-non-win test datafiles}
+\label{strat-data}
+\end{center}
+\end{table}
+
+% non-stratified
+The results for stratified tests are in Table~\ref{nonstrat}.
+
+\begin{table}[H]
+\scriptsize
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r || r | r | r | r | r | } \hline
+%header
+\multirow{2}{*}{system} & \multicolumn{5}{c||}{win-non-win} & \multicolumn{5}{c|}{magic set} \\ \cline{2-11}
+& data0& data1& data2& data3& data4& data0& data1& data2& data3& data4 \\ \hline \hline
+% data area
+OB 5.3& 0.419& 1.224& 3.754& 8.226& 17.237& 0.236& 1.426& 8.409& 3.236& 21.502 \\ \hline
+OB 6.0& 0.025& 0.060& 0.129& 0.251& 0.506& 0.079& 0.248& 1.404& 0.490& 3.716 \\ \hline \hline
+XSB 3.1& 0.339& 0.698& 1.416& 2.857& 5.647& 1.381& 1.476& 1.663& error& error \\ \hline
+XSB 3.2& 0.548& 1.132& 0.928& 1.924& 3.861& 1.528& 1.660& 1.864& error& error \\ \hline \hline
+\end{tabular}
+\caption{Times for rule sets that are not locally stratified.}
+\label{nonstrat}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{   |c|| r | r|} \hline
+data files & domain size & h/2 and b/2 relation size\\ \hline \hline
+data0&    1000&   10000\\ \hline
+data1&    1000&   50000\\ \hline
+data2&    1000&  250000\\ \hline
+data3&    5000&  100000\\ \hline
+data4&    5000&  500000\\ \hline
+\end{tabular}
+\caption{Magic Sets transformation test datafiles}
+\label{nonstrat-data}
+\end{center}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% compound-terms
+\subsection{Tests Involving Function Symbols and Database Updates}
+\label{sec-funsym-tests}
+
+The results for the tests involving function symbols and database updates are in the Tables 
+\ref{puzzle}, \ref{queens} and \ref{bitrev}.
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | } \hline
+%header
+system& 14& 16& 18& 20& 22 \\ \hline \hline
+% data area
+XSB 3.1& 5.307& 9.115& 17.646& 30.498& 66.530 \\ \hline
+XSB 3.2& 4.825& 8.197& 16.043& 28.005& 65.891 \\ \hline
+YAP-5.1.3& 0.769& 1.428& 2.602& 4.513& 9.816 \\ \hline
+YAP-6& 0.754& 1.383& 2.519& 4.192& 9.511 \\ \hline
+\end{tabular}
+\caption{Times for 16 Puzzle}
+\label{puzzle}
+\end{center}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | } \hline
+%header
+system& 8& 10& 12& 14& 16 \\ \hline \hline
+% data area
+XSB 3.1& 0.005& 0.135& 3.822& 147.430& timeout \\ \hline
+XSB 3.2& 0.005& 0.113& 3.460& 135.358& timeout \\ \hline
+YAP-5.1.3& 0.002& 0.054& 1.507& 58.152& timeout \\ \hline
+YAP-6& 0.002& 0.049& 1.489& 57.915& timeout \\ \hline
+\end{tabular}
+\caption{Times for N-Queens}
+\label{queens}
+\end{center}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | } \hline
+%header
+system& 16& 17& 18& 19& 20 \\ \hline \hline
+% data area
+XSB 3.1& 6.812& 14.903& 33.949& 75.328& error \\ \hline
+XSB 3.2& 5.815& 12.736& 28.834& 63.876& error \\ \hline
+YAP-5.1.3& 1.506& 4.383& 17.032& 54.893& 141.161 \\ \hline
+YAP-6& 2.923& 7.995& 20.043& 47.259& 106.428 \\ \hline
+\end{tabular}
+\caption{Times for BitRev}
+\label{bitrev}
+\end{center}
+\end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Dynamic Indexing}
+For dynamic indexing (see Tables \ref{mm-insert}, \ref{mm-select},
+\ref{mm-delete}, and \ref{mm-data}),
+XSB is much better than before.
+
+\begin{table}[H]
+\tiny
+\hspace*{-3.3cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system
+& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9& data10& data11& data12& data13& data14\\ \hline \hline
+% data area
+OB 5.3& 1.015& 1.009& 0.998& 1.565& 1.557& 1.540& 3.837& 3.703& 3.738& 8.551& 8.929& 7.201& 18.239& 18.896& 16.760\\ \hline
+OB 6.0& 0.441& 0.343& 0.352& 0.603& 0.617& 0.611& 1.070& 1.030& 1.101& 1.890& 2.367& 2.125& 4.883& 4.811& 6.958 \\ \hline \hline
+XSB 3.1& 6.208& 0.232& 0.238& 370.058& 0.491& 0.476& 491.984& 1.222& 1.210& timeout& 2.476& 2.471& timeout& 22.253& 4.442\\ \hline
+XSB 3.2& 5.931& 0.227& 0.230& 32.791& 0.453& 0.459& 393.127& 1.148& 1.131& 1671.871& 2.245& 2.359& timeout& 4.613& 4.721\\ \hline \hline
+YAP-5.1.3& 0.044& 0.045& 0.044& 0.064& 0.059& 0.062& 0.162& 0.172& 0.164& 0.308& 0.353& 0.324& 0.733& 0.708& 0.786\\ \hline
+YAP-6& 0.795& 1.432& 1.486& 0.144& 0.141& 0.138& 0.426& 0.420& 0.415& 0.776& 0.772& 0.770& 0.064& 0.060& 0.066 \\ \hline \hline
+\end{tabular}
+\caption{Times for insertion}
+\label{mm-insert}
+\end{table}
+
+
+\begin{table}[H]
+\scriptsize\hspace*{-3.3cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system
+& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9& data10& data11& data12& data13& data14\\ \hline \hline
+% data area
+OB 5.3& 0.319& 0.326& 0.347& 0.297& 0.299& 0.329& 0.294& 0.297& 0.330& 0.323& 0.295& 0.294& 0.312& 0.296& 0.340\\ \hline
+OB 6.0& 0.003& 0.033& 0.002& 0.003& 0.041& 0.002& 0.002& 0.002& 0.003& 0.003& 0.011& 0.003& 0.003& 0.003& 0.003 \\ \hline \hline
+XSB 3.1& 0.002& 0.002& 0.002& 0.004& 0.004& 0.004& 0.010& 0.010& 0.010& timeout& 0.020& 0.019& timeout& 0.091& 0.039\\ \hline
+XSB 3.2& 0.002& 0.003& 0.003& 0.005& 0.005& 0.005& 0.012& 0.012& 0.011& 0.024& 0.024& 0.024& timeout& 0.049& 0.048 \\ \hline \hline
+YAP-5.1.3& 0.007& 0.006& 0.007& 0.017& 0.016& 0.016& 0.040& 0.039& 0.039& 0.082& 0.083& 0.082& 0.160& 0.156& 0.155\\ \hline
+YAP-6& 0.358& 0.359& 0.362& 0.058& 0.058& 0.058& 0.096& 0.096& 0.096& 0.157& 0.157& 0.156& 0.023& 0.022& 0.022 \\ \hline \hline
+\end{tabular}
+\caption{Times for querying}
+\label{mm-select}
+\end{table}
+
+
+\begin{table}[H]
+\tiny\hspace*{-3.3cm}
+\begin{tabular}
+% column definition
+{ | c || r | r | r | r | r | r | r | r | r | r | r | r | r | r | r | } \hline
+%header
+system
+& data0& data1& data2& data3& data4& data5& data6& data7& data8& data9& data10& data11& data12& data13& data14\\ \hline \hline
+% data area
+OB 5.3& 0.570& 0.558& 0.556& 1.174& 1.201& 1.149& 2.956& 3.008& 2.999& 5.198& 5.775& 5.650& 12.626& 11.863& 12.288\\ \hline
+OB 6.0& 0.803& 0.734& 0.695& 1.103& 0.959& 0.816& 2.055& 1.951& 1.796& 2.833& 2.855& 3.578& 6.897& 6.551& 6.833 \\ \hline \hline
+XSB 3.1& 1641.781& 0.196& 0.195& timeout& 0.388& 0.390& timeout& 0.977& 0.971& timeout& 2.160& 2.167& timeout& 15.418& 15.218\\ \hline
+XSB 3.2& 1563.325& 0.174& 0.175& timeout& 0.348& 0.348& timeout& 0.880& 0.872& timeout& 1.927& 1.934& timeout& 4.146& 4.187 \\ \hline \hline
+YAP-5.1.3& 0.029& 0.024& 0.024& 0.069& 0.057& 0.057& 0.162& 0.132& 0.132& 0.442& 0.360& 0.363& 0.944& 0.782& 0.784\\ \hline
+YAP-6& 1.200& 0.990& 0.975& 0.075& 0.057& 0.055& 0.210& 0.181& 0.163& 0.597& 0.479& 0.504& 0.037& 0.029& 0.032 \\ \hline \hline
+\end{tabular}
+\caption{Times for deletion}
+\label{mm-delete}
+\end{table}
+
+\begin{table}[H]
+\scriptsize
+\begin{center}
+\begin{tabular}
+{|c|| r|c|} \hline
+
+data files & upper bound & pattern \\ \hline \hline
+% data area
+data0& 50000& (1,i)\\ \hline
+data1& 50000& (i,1)\\ \hline
+data2& 50000& (i,i)\\ \hline
+data3& 100000& (1,i)\\ \hline
+data4& 100000& (i,1)\\ \hline
+data5& 100000& (i,i)\\ \hline
+data6& 250000& (1,i)\\ \hline
+data7& 250000& (i,1)\\ \hline
+data8& 250000& (i,i)\\ \hline
+data9& 500000& (1,i)\\ \hline
+data10& 500000& (i,1)\\ \hline
+data11& 500000& (i,i)\\ \hline
+data12& 1000000& (1,i)\\ \hline
+data13& 1000000& (i,1)\\ \hline
+data14& 1000000& (i,i)\\ \hline
+\end{tabular}
+\caption{Data files for testing dynamic indexing}
+\label{mm-data}
+\end{center}
+\end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusions}\label{sec-conclusion}
+
+This report presents a re-run of the OpenRuleBench
+tests for newly released versions of the three top systems
+of the 2009 match-up.
+Overall, the new results show that OntoBroker and XSB
+have both improved their performance, while Yap's performance declined on
+some of the tests.
+
+\emph{Acknowledgments}. 
+This work was supported, in part, by a contract with Vulcan, Inc.
+
+\bibliography{report}            % BIBLIOGRAPHY FILE
+\bibliographystyle{plain}
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-PDF-mode: t
+%%% TeX-master: t
+%%% End:

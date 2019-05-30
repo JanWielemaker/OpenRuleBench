@@ -1,0 +1,15 @@
+steps: 14
+computing cputime: 2.44
+computing walltime: 2.44
+steps: 16
+computing cputime: 4.12
+computing walltime: 4.12
+steps: 18
+computing cputime: 7.97
+computing walltime: 7.97
+steps: 20
+computing cputime: 13.74
+computing walltime: 13.74
+steps: 22
+computing cputime: 30.5
+computing walltime: 30.5

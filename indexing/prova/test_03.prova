@@ -1,0 +1,157 @@
+:-eval(consult("utils.prova")).
+
+% p(1,i)
+%:- eval(assertTest1(50000)).
+%:- eval(selectTest1(50000)).
+%:- eval(retractTest1(50000)).
+%:- eval(assertTest1(100000)).
+%:- eval(selectTest1(100000)).
+%:- eval(retractTest1(100000)).
+:- eval(assertTest1(250000)).
+:- eval(selectTest1(250000)).
+:- eval(retractTest1(250000)).
+%:- eval(assertTest1(500000)).
+%:- eval(selectTest1(500000)).
+%:- eval(retractTest1(500000)).
+%:- eval(assertTest1(1000000)).
+%:- eval(selectTest1(1000000)).
+%:- eval(retractTest1(1000000)).
+assertTest1(N):-
+  WT0=System.currentTimeMillis(),
+  %println(['../data/upper',N,'_pattern(1,i)_prova.prova']),
+  assert_All1(N),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['inserting walltime: ',WT]).
+selectTest1(N):-
+  WT0=System.currentTimeMillis(),
+  selectAll1(N),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['selecting walltime: ',WT]).
+retractTest1(N):-
+  WT0=System.currentTimeMillis(),
+  retract_All1(N),
+  WT1=System.currentTimeMillis(),
+  WT=WT1 - WT0,
+  println(['deleting walltime: ',WT]).
+
+assert_All1(0):- !.
+assert_All1(N):-
+  assert(p(1,N)),
+  N1=N-1,
+  assert_All1(N1).
+selectAll1(0):- !.
+selectAll1(N):-
+  p(1,N),
+  N1=N-1,
+  selectAll1(N1).
+retract_All1(0):- !.
+retract_All1(N):-
+  retract(p(1,N)),
+  N1=N-1,
+  retract_All1(N1).
+
+% p(i,1)
+%:- eval(assertTest2(50000)).
+%:- eval(selectTest2(50000)).
+%:- eval(retractTest2(50000)).
+%:- eval(assertTest2(100000)).
+%:- eval(selectTest2(100000)).
+%:- eval(retractTest2(100000)).
+%:- eval(assertTest2(250000)).
+%:- eval(selectTest2(250000)).
+%:- eval(retractTest2(250000)).
+%:- eval(assertTest2(500000)).
+%:- eval(selectTest2(500000)).
+%:- eval(retractTest2(500000)).
+%:- eval(assertTest2(1000000)).
+%:- eval(selectTest2(1000000)).
+%:- eval(retractTest2(1000000)).
+assertTest2(N):-
+  WT0=System.currentTimeMillis(),
+  %println(['../data/upper',N,'_pattern(i,1)_prova.prova']),
+  assert_All2(N),
+  WT2=System.currentTimeMillis(),
+  WT=WT2 - WT0,
+  println(['inserting walltime: ',WT]).
+selectTest2(N):-
+  WT0=System.currentTimeMillis(),
+  selectAll2(N),
+  WT2=System.currentTimeMillis(),
+  WT=WT2 - WT0,
+  println(['selecting walltime: ',WT]).
+retractTest2(N):-
+  WT0=System.currentTimeMillis(),
+  retract_All2(N),
+  WT2=System.currentTimeMillis(),
+  WT=WT2 - WT0,
+  println(['inserting walltime: ',WT]).
+
+assert_All2(0):- !.
+assert_All2(N):-
+  assert(p(N,1)),
+  N2=N-1,
+  assert_All2(N2).
+selectAll2(0):- !.
+selectAll2(N):-
+  p(N,1),
+  N2=N-1,
+  selectAll2(N2).
+retract_All2(0):- !.
+retract_All2(N):-
+  retract(p(N,1)),
+  N2=N-1,
+  retract_All2(N2).
+
+% p(i,1)
+%:- eval(assertTest3(50000)).
+%:- eval(selectTest3(50000)).
+%:- eval(retractTest3(50000)).
+%:- eval(assertTest3(100000)).
+%:- eval(selectTest3(100000)).
+%:- eval(retractTest3(100000)).
+%:- eval(assertTest3(250000)).
+%:- eval(selectTest3(250000)).
+%:- eval(retractTest3(250000)).
+%:- eval(assertTest3(500000)).
+%:- eval(selectTest3(500000)).
+%:- eval(retractTest3(500000)).
+%:- eval(assertTest3(1000000)).
+%:- eval(selectTest3(1000000)).
+%:- eval(retractTest3(1000000)).
+assertTest3(N):-
+  WT0=System.currentTimeMillis(),
+  %println(['../data/upper',N,'_pattern(i,i)_prova.prova']),
+  assert_All3(N),
+  WT3=System.currentTimeMillis(),
+  WT=WT3 - WT0,
+  println(['inserting walltime: ',WT]).
+selectTest3(N):-
+  WT0=System.currentTimeMillis(),
+  selectAll3(N),
+  WT3=System.currentTimeMillis(),
+  WT=WT3 - WT0,
+  println(['selecting walltime: ',WT]).
+retractTest3(N):-
+  WT0=System.currentTimeMillis(),
+  retract_All3(N),
+  WT3=System.currentTimeMillis(),
+  WT=WT3 - WT0,
+  println(['deleting walltime: ',WT]).
+
+assert_All3(0):- !.
+assert_All3(N):-
+  assert(p(N,N)),
+  N3=N-1,
+  assert_All3(N3).
+selectAll3(0):- !.
+selectAll3(N):-
+  p(N,N),
+  N3=N-1,
+  selectAll3(N3).
+retract_All3(0):- !.
+retract_All3(N):-
+  retract(p(N,N)),
+  N3=N-1,
+  retract_All3(N3).

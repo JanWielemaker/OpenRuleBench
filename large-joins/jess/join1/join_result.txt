@@ -1,0 +1,29 @@
+../../data/d1000_relsize10000_jess_cyc.jess
+b2
+solutions: 95775
+computing cputime: 0.9600000000000002
+computing walltime: 1.0
+b1
+solutions: 637069
+computing cputime: 7.0600000000000005
+computing walltime: 12.0
+a
+solutions: 1000000
+computing cputime: 290.46
+computing walltime: 310.0
+../../data/d1000_relsize250000_jess_cyc.jess
+b2
+b1
+a
+../../data/d1000_relsize50000_jess_cyc.jess
+b2
+solutions: 920681
+computing cputime: 15.940000000000001
+computing walltime: 26.0
+b1
+solutions: 1000000
+computing cputime: 290.96999999999997
+computing walltime: 317.0
+a
+computing cputime: timeout
+computing walltime: timeout

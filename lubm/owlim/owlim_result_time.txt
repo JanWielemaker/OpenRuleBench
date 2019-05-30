@@ -1,0 +1,38 @@
+the data loading time for data_*_univs query-1 equals the basic data loading time for data_*_univs
+data_10_univs
+Query1
+loading walltime:  0.522 sec. 
+computing cputime: 0.47000000000000003 sec. 
+computing walltime: 0.548 sec. 
+
+the data loading time for data_*_univs query-1 equals the basic data loading time for data_*_univs
+data_50_univs
+Query1
+loading walltime:  0.491 sec. 
+computing cputime: 0.48 sec. 
+computing walltime: 0.516 sec. 
+
+data_10_univs
+Query2
+loading walltime:  0.638 sec. 
+computing cputime: 0.54 sec. 
+computing walltime: 0.672 sec. 
+
+data_50_univs
+Query2
+loading walltime:  0.58 sec. 
+computing cputime: 0.53 sec. 
+computing walltime: 0.604 sec. 
+
+data_10_univs
+Query9
+loading walltime:  0.668 sec. 
+computing cputime: 0.56 sec. 
+computing walltime: 0.7030000000000001 sec. 
+
+data_50_univs
+Query9
+loading walltime:  0.668 sec. 
+computing cputime: 0.58 sec. 
+computing walltime: 0.6920000000000001 sec. 
+

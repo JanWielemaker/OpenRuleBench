@@ -1,0 +1,15 @@
+
+Jess, the Rule Engine for the Java Platform
+Copyright (C) 2006 Sandia Corporation
+Jess Version 7.0p2 10/21/2007
+
+This copy of Jess will expire in 13 day(s).
+success = FALSE
+steps = 14, walltime = 585.0 sec
+steps = 14, cpu time = 573.5400000000001 sec
+
+
+success = FALSE
+steps = 16, walltime = 5866.0 sec
+steps = 16, cpu time = 5270.53 sec
+

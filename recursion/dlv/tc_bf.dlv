@@ -1,0 +1,4 @@
+tc(X,Y) :- par(X,Y).
+tc(X,Y) :- tc(Z,Y), par(X,Z).
+
+tc(1,X)?

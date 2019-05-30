@@ -1,0 +1,36 @@
+:- index(par/2, [1,2]).
+:- index(sib/2, [1,2]).
+
+%:- table sg/2 as subsumptive.
+:- table sg/2.
+
+sg(X,X) :- par(X,_).
+sg(X,X) :- par(_,X).
+sg(X,X) :- sib(X,_).
+sg(X,X) :- sib(_,X).
+
+sg(X,Y) :- sib(X,Y).
+sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1).
+
+measureTime(Q, T, WT) :-
+        walltime(WT0),
+	cputime(T0),
+	call(Q),
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0.
+
+test(Filename) :- 
+	open('sg_fb_result.txt', append, Output),
+	writeln(Output, Filename),
+	flush_output(Output),
+	measureTime(load_dyn(Filename), LoadT, LoadWT),
+	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
+	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
+	flush_output(Output),
+	measureTime((sg(_,1), fail; true),T1,WT1),
+	write(Output, 'computing cputime:  '), writeln(Output, T1),
+	write(Output, 'computing walltime: '), writeln(Output, WT1),
+	flush_output(Output),
+	close(Output).

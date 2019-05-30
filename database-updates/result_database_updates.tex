@@ -1,0 +1,1241 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{graphics}
+\usepackage{multirow}
+\usepackage{rotating}
+
+\begin{document}
+\begin{sidewaystable}
+\tiny
+\begin{tabular}{| c | c || %header
+    r@{.}l | r@{.}l | r@{.}l || %xsb
+    r@{.}l | r@{.}l | r@{.}l || %yap
+    r@{.}l | r@{.}l || %dlv
+    r@{.}l || %Ontobroker
+    r@{.}l | r@{.}l || %Prova
+    r@{.}l | r@{.}l | r@{.}l | %jena
+}
+\hline
+\multirow{2}{*}{Test} &
+\multirow{2}{*}{Specs} &
+\multicolumn{6}{c||}{XSB} &
+\multicolumn{6}{c||}{YAP} &
+\multicolumn{4}{c||}{DLV} &
+\multicolumn{2}{c||}{OntoBroker} &
+\multicolumn{4}{c||}{Prova} &
+\multicolumn{6}{c|}{JENA}
+\\
+\cline{3-30}
+& &
+\multicolumn{2}{c|}{Insert} & %XSB
+\multicolumn{2}{c|}{Select} &
+\multicolumn{2}{c||}{Delete} &
+\multicolumn{2}{c|}{Insert} & % Yap
+\multicolumn{2}{c|}{Select} &
+\multicolumn{2}{c||}{Delete} & 
+\multicolumn{2}{c|}{Insert} & % dlv
+\multicolumn{2}{c||}{Select} & 
+\multicolumn{2}{c||}{Select} & % OntoBroker
+\multicolumn{2}{c|}{Insert} & % Prova
+\multicolumn{2}{c||}{Select} &
+\multicolumn{2}{c|}{Insert} & %jena
+\multicolumn{2}{c|}{Select} &
+\multicolumn{2}{c|}{Delete}
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(i)}$} &
+50K &
+1&096 & %xsb
+1&888 &
+1&220 &
+2&572 & %yap
+4&296 &
+0&752 &
+0&141 & %dlv
+0&208 &
+1&454 & %OntoBroker
+11&844 & %Prova
+59&400 &
+0&200 & %jena
+3&710 &
+0&750 
+\\
+\cline{3-30}
+&
+100K &
+2&184 & %xsb
+4&728 &
+3&076 & 
+5&068 & %yap
+9&456 &
+1&521 &
+0&290 & %dlv
+0&287 &
+2&266 & %OntoBroker
+25&453 & %Prova
+\multicolumn{2}{c||}{crash} &
+0&270 & %jena
+6&760 &
+1&330
+\\
+\cline{3-30}
+&
+250K &
+5&227 & %xsb
+22&081 &
+14&604 &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+0&748 & %dlv
+0&729 &
+6&109 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+0&270 & %jena
+16&140 &
+2&910
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+1&630 & %dlv
+1&455  &
+8&547 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+0&450 & %jena
+32&200 &
+5&790 
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+3&226 & %dlv
+2&978 &
+18&969 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+\multicolumn{2}{c|}{timeout} & %jena
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c|}{timeout} 
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(f^3(i))}$} &
+50K &
+3&100 & %xsb
+4&444 &
+2&952 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+100K &
+6&956 & %xsb
+11&109 &
+7&209 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp} 
+\\
+\cline{3-30}
+&
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(string_i)}$} &
+50K &
+1&028 & %xsb
+1&768 &
+1&240 &
+2&448 & %yap
+2&140 &
+0&756 &
+0&188 & %dlv
+0&216 &
+1&328 & %OntoBroker
+12&812 & %Prova
+\multicolumn{2}{c||}{crash} &
+0&080 & %jena
+3&180 &
+0&580 
+\\
+\cline{3-30}
+&
+100K &
+2&232 & %xsb
+4&212 &
+3&012 & 
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+0&370 & %dlv
+0&715 &
+1&339 & %OntoBroker
+26&641 & %Prova
+\multicolumn{2}{c||}{crash} &
+0&130 & %jena
+6&320 &
+1&200 
+\\
+\cline{3-30}
+&
+250K &
+5&643 &  %xsb
+24&613 &
+16&660 &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+0&970 & %dlv
+1&078 &
+4&812 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+0&250 & %jena
+16&000 &
+2&950 
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+2&024 & %dlv
+2&125 &
+11&344 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+0&500 & %jena
+32&420 &
+5&790 
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+4&043 & %dlv
+4&511 &
+16&824 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+\multicolumn{2}{c|}{timeout} & %jena
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c|}{timeout}
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(f^3(string_i))}$} &
+50K &
+3&856 & %xsb
+6&260 &
+4&797 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+100K &
+7&983 & %xsb
+19&149 &
+16&052 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\hline
+\hline
+
+\multirow{2}{*}{${p(i,string_i)}$} &
+50K &
+2&772 & %xsb
+5&696 &
+3&501 &
+6&575 & %yap
+11&157 &
+1&016 &
+0&441 & %dlv
+0&249 &
+1&859 & %OntoBroker
+13&280 & %Prova
+\multicolumn{2}{c||}{crash} &
+0&110 & %jena
+5&510 &
+1&240
+\\
+\cline{3-30}
+&
+100K & 
+5&487 & %xsb
+19&625 &
+13&471 &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+0&891 & %dlv
+0&732 &
+3&203 & %OntoBroker
+27&235 & %Prova
+\multicolumn{2}{c||}{crash} &
+0&210 & %jena
+13&150 &
+2&350
+\\
+\cline{3-30}
+and &
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+2&412 & %dlv
+1&239 &
+6&828 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+0&500 & %jena
+33&400 &
+5&860
+\\
+\cline{3-30}
+\multirow{2}{*}{${p(string_i,i)}$} &
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+4&727 & %dlv
+2&542 &
+15&292 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+1&050 & %jena
+67&360 &
+\multicolumn{2}{c|}{timeout}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+9&846 & %dlv
+5&078 &
+23&812 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+\multicolumn{2}{c|}{timeout} & %jena
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c|}{timeout}
+\\
+\hline
+\hline
+
+\multirow{2}{*}{${p(f^3(i,string_i))}$} &
+50K &
+8&719 & %xsb
+16&893 &
+10&799 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+100K &
+18&381 & %xsb
+43&547 &
+28&318 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+and &
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+\multirow{2}{*}{${p(f^3(string_i,i))}$} &
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\hline
+
+\end{tabular}
+\caption{CPU Time for Database Updates.}
+\end{sidewaystable}
+
+
+\begin{sidewaystable}
+\tiny
+\begin{tabular}{| c | c || %header
+    r@{.}l | r@{.}l | r@{.}l || %xsb
+    r@{.}l | r@{.}l | r@{.}l || %yap
+    r@{.}l | r@{.}l || %dlv
+    r@{.}l || %Ontobroker
+    r@{.}l | r@{.}l || %Prova
+    r@{.}l | r@{.}l | r@{.}l | %jena
+}
+\hline
+\multirow{2}{*}{Test} &
+\multirow{2}{*}{Specs} &
+\multicolumn{6}{c||}{XSB} &
+\multicolumn{6}{c||}{YAP} &
+\multicolumn{4}{c||}{DLV} &
+\multicolumn{2}{c||}{OntoBroker} &
+\multicolumn{4}{c||}{Prova} &
+\multicolumn{6}{c|}{JENA}
+\\
+\cline{3-30}
+& &
+\multicolumn{2}{c|}{Insert} & %xsb
+\multicolumn{2}{c|}{Select} &
+\multicolumn{2}{c||}{Delete} &
+\multicolumn{2}{c|}{Insert} & %yap
+\multicolumn{2}{c|}{Select} &
+\multicolumn{2}{c||}{Delete} &
+\multicolumn{2}{c|}{Insert} & %dlv
+\multicolumn{2}{c||}{Select} &
+\multicolumn{2}{c||}{Select} & %OntoBroker
+\multicolumn{2}{c|}{Insert} & %Prova
+\multicolumn{2}{c||}{Select} &
+\multicolumn{2}{c|}{Insert} & %jena
+\multicolumn{2}{c|}{Select} &
+\multicolumn{2}{c|}{Delete}
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(i)}$} &
+50K &
+2&463 & %xsb
+527&886 &
+319&755 &
+5&225 & %yap
+1414&296 &
+52&741 &
+2&033 & %dlv
+0&221 &
+1&454 & %OntoBroker
+11&844 & %Prova
+59&400 &
+6&816 & %jena
+4&540 &
+5&309 
+\\
+\cline{3-30}
+&
+100K &
+4&962 & %xsb
+2110&262 &
+1285&953 &
+12&573 & %yap
+3535&649 &
+134&735 &
+4&107 & %dlv
+0&313 &
+2&266 & %OntoBroker
+25&453 & %Prova
+\multicolumn{2}{c||}{crash} &
+26&953 & %jena
+8&333 &
+10&968
+\\
+\cline{3-30}
+&
+250K &
+12&488 & %xsb
+13263&332 &
+8085&549 &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+9&984 & %dlv
+0&790 &
+6&109 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+436&610 & %jena
+20&419 &
+26&010 
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+20&282 & %dlv
+1&567 &
+8&547 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+1857&730 & %jena
+41&599 &
+54&572
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+40&839 & %dlv
+3&204 &
+18&969 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+\multicolumn{2}{c|}{timeout} & %jena
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c|}{timeout} 
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(f^3(i))}$} &
+50K &
+4&841 & %xsb
+655&413 &
+383&056 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+100K &
+9&936 & %xsb
+3094&472 &
+1813&793 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} & 
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(string_i)}$} &
+50K &
+2&518 & %xsb
+563&196 &
+342&584 &
+4&852 & %yap
+1054&648 &
+52&106 &
+2&021 & %dlv
+0&231 &
+1&328 & %OntoBroker
+12&812 & %Prova
+\multicolumn{2}{c||}{crash} &
+6&304 & %jena
+3&972 &
+5&162 
+\\
+\cline{3-30}
+&
+100K & 
+5&076 & %xsb
+2239&969 &
+1368&285 &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+4&094 & %dlv
+0&747 &
+1&339 & %OntoBroker
+26&641 & %Prova
+\multicolumn{2}{c||}{crash} &
+26&290 & %jena
+7&793 &
+10&444
+\\
+\cline{3-30}
+&
+250K &
+12&905 & %xsb
+14213&563 &
+8549&422 &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+10&218 & %dlv
+1&157 &
+4&812 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+459&654 & %jena
+20&524 &
+26&874
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+20&637 & %dlv
+2&274 &
+11&344 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+2025&436 & %jena
+40&488 &
+53&455
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+40&943 & %dlv
+4&802 &
+16&824 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+\multicolumn{2}{c|}{timeout} & %jena
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c|}{timeout}
+\\
+\hline
+\hline
+
+\multirow{5}{*}{${p(f^3(string_i))}$} &
+50K &
+5&312 & %xsb
+681&834 &
+405&850 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+100K &
+11&020 & %xsb
+2723&583 &
+1631&405 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\hline
+\hline
+
+\multirow{2}{*}{${p(i,string_i)}$} &
+50K &
+5&803 & %xsb
+2769&422 &
+1630&651 &
+9&646 & %yap
+2690&476 &
+98&065 &
+2&472 & %dlv
+0&273 &
+1&859 & %OntoBroker
+13&280 & %Prova
+\multicolumn{2}{c||}{crash} &
+26&896 & %jena
+8&714 &
+62&310
+\\
+\cline{3-30}
+&
+100K &
+11&493 & %xsb
+11109&295 &
+6614&333 &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+4&952 & %dlv
+0&781 &
+3&203 & %OntoBroker
+27&235 & %Prova
+\multicolumn{2}{c||}{crash} &
+239&704 & %jena
+22&025 &
+243&793
+\\
+\cline{3-30}
+and &
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+12&197 & %dlv
+1&353 &
+4&828 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+2120&738 & %jena
+71&160 &
+1338&433
+\\
+\cline{3-30}
+\multirow{2}{*}{${p(string_i,i)}$} &
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+24&876 & %dlv
+2&764 &
+15&282 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+6315&094 & %jena
+139&795 &
+\multicolumn{2}{c|}{timeout}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{timeout} & %yap
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+50&129 & %dlv
+5&511 &
+23&812 & %OntoBroker
+\multicolumn{2}{c|}{timeout} & %Prova
+\multicolumn{2}{c||}{crash} &
+\multicolumn{2}{c|}{timeout} & %jena
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c|}{timeout}
+\\
+\hline
+\hline
+
+\multirow{2}{*}{${p(f^3(i,string_i))}$} &
+50K &
+11&896 & %xsb
+2800&057 &
+1631&890 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+100K &
+24&617 & %xsb
+11152&451 &
+6581&508 &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+and &
+250K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+\multirow{2}{*}{${p(f^3(string_i,i))}$} &
+500K &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+\\
+\cline{3-30}
+&
+1M &
+\multicolumn{2}{c|}{timeout} & %xsb
+\multicolumn{2}{c|}{timeout} &
+\multicolumn{2}{c||}{timeout} &
+\multicolumn{2}{c|}{unsupp} & %yap
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %dlv
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c||}{unsupp} & %OntoBroker
+\multicolumn{2}{c|}{unsupp} & %Prova
+\multicolumn{2}{c||}{unsupp} &
+\multicolumn{2}{c|}{unsupp} & %jena
+\multicolumn{2}{c|}{unsupp} &
+\multicolumn{2}{c|}{unsupp}
+
+\\
+\hline
+
+\end{tabular}
+\caption{Wall Time for Database Updates.}
+\end{sidewaystable}
+
+
+Remarks:
+\begin{enumerate}
+\item \emph{crash} indicates the system exited abnormally, and no test result is 
+  available.
+\item \emph{timeout} indicates the system runs a long time and the process is killed. 
+\item \emph{unsupp} indicates the system does not have required supports.
+\item DLV does not have delete interface. DLV automatically detects the types when
+  creating tables. DLV insert time is load and insert time.
+\item JESS and DROOLS don't have database interface, but it can be accessed in Java and 
+  JDBC (or other library) can be used. 
+\item Ontobroker can be configurated to be state-persistent (in H2 or Oracle databases) by using 
+  MainMemoryUpdate test with "Storage=H2" and the data is stored persistently.
+  We still test the connection to one classic relational database (i.e., Mysql) which has
+  connectors to many programming languages, systems, etc. Only selection is tested,
+  since insertion and deletion is not supported in the DB explicit interface. 
+\item For Prova, the maximum number of facts that can be loaded is 5000 
+  and the search depth is less than 5000, so tests ended with either an 
+  out of stack, out of heap, or silent exception. However, for small programs
+  Prova computes the right result. As a consequice, for the out Prova tests, we followed a 
+  different way than the tests for the other systems, namely, we generated the 
+  facts dynamically.
+\item For Jena, the facts are created of the format of (value, p, ``none'').
+\end{enumerate}
+
+\subsection{Queries for Database Updates and Queries}\label{db-queries}
+
+This section describes the queries used in testing the Database Updates.
+These essentially test the overhead of converting from the internal knowledge 
+base format into the database format. Most tests involved predicates, integers 
+and strings, while the only system that supported function symbols was XSB.
+
+\begin{enumerate}
+\item Insert, select all, delete ${p(i)}$, where $i$ are all integers between 1 and $maxValue$, for $maxValue$ = 50K, 100K, 250K, 500K and 1M.
+\item Insert, select all, delete ${p(f^3(i))}$, where $f^3$ is a fuctor $f$ applied 3 times (i.e., $f(f(f(i)))$ and $i$ are all integers between 1 and $maxValue$, for $maxValue$ = 50K, 100K, 250K, 500K and 1M.
+\item Insert, select all, delete ${p(string_i)}$, where $string_i$ is the string (i.e., the char array) formed by the concatenation of ${string}$ and $i$ (i.e., are all integers between 1 and $maxValue$, for $maxValue$ = 50K, 100K, 250K, 500K and 1M).
+\item Insert, select all, delete ${p(f^3(string_i))}$, where $f^3(string_i)$ are the application of the functor $f^3$ on all $string_i$ defined above (for $maxValue$ = 50K, 100K, 250K, 500K and 1M).
+\item Insert, select all, delete ${p(i,string_i)}$ and ${p(string_i,i)}$, where $p$ in a binary predicate with arguments $string_i$ and $i$ defined above (for $maxValue$ = 50K, 100K, 250K, 500K and 1M).
+\item Insert, select all, delete ${p(f^3(i,string_i))}$ and ${p(f^3(string_i,i))}$, where $p$ in a unary predicate with the argument $f^3$, a ternary application of a binary functor with arguments $string_i$ and $i$ defined above (for $maxValue$ = 50K, 100K, 250K, 500K and 1M).
+\end{enumerate}   
+
+\end{document}

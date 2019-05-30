@@ -1,0 +1,36 @@
+../data/tc_d1000_parsize250000_jess_cyc.jess
+solutions: 1000000
+computing cputime: 898.85
+computing walltime: 1102.0
+../data/tc_d1000_parsize250000_jess_nocyc.jess
+solutions: 497121
+computing cputime: 233.27
+computing walltime: 242.0
+../data/tc_d1000_parsize500000_jess_cyc.jess
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d1000_parsize500000_jess_nocyc.jess
+solutions: 499600
+computing cputime: 399.270
+computing walltime: 411.0
+../data/tc_d1000_parsize50000_jess_cyc.jess
+solutions: 1000000
+computing cputime: 171.36
+computing walltime: 184.0
+../data/tc_d1000_parsize50000_jess_nocyc.jess
+solutions: 468372
+computing cputime: 49.76
+computing walltime: 55.0
+../data/tc_d2000_parsize1000000_jess_cyc.jess
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d2000_parsize1000000_jess_nocyc.jess
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d2000_parsize500000_jess_cyc.jess
+computing cputime: timeout
+computing walltime: timeout
+../data/tc_d2000_parsize500000_jess_nocyc.jess
+solutions: 1984111
+computing cputime: 1302.480
+computing walltime: 1350.0

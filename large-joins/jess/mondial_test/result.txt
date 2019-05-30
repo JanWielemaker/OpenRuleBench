@@ -1,0 +1,4 @@
+solutions: 888
+computing cputime: 1.04
+computing walltime: 2.0
+

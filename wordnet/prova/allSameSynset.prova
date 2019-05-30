@@ -1,0 +1,23 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/wn_s.pl")).
+
+testCoordinateTerms:-
+  WT0=System.currentTimeMillis(),
+  allCoordinateTerms(_Word1,_Word2),
+  WT1=System.currentTimeMillis(),
+  WT = WT1 - WT0,
+  print(['allCoordinateTerms real: ']),print([WT]),println([' sec.']),
+  1=1.
+coordinateTerms(Word1,Word2):-
+  s(Synset_id,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
+  s(Synset_id,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  not(Word1 = Word2),
+  %write(Word1),write(':'),write(Word2),nl,
+  1=1.
+allCoordinateTerms(Word1,Word2):-
+  coordinateTerms(Word1,Word2),
+  1=2.
+allCoordinateTerms(_Word1,_Word2):-
+  1=1.
+:- testCoordinateTerms.
+

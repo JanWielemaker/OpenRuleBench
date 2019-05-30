@@ -1,0 +1,19 @@
+The reason for the SAME TIME for JOIN and duplicate join is the fact that OB UNFOLDS the rules, so both tests result in the same program after unfolding. 
+For instance, the b2/2 predicate becomes only one rule instead of 5 rules "b2(X,Y):-p1_b2(X,Y).", "b2(X,Y):-p2_b2(X,Y).", ...
+
+Using another evaluation setting in OntoBroker (EvaluationMethod="BottomUp" instead of "EvaluationMethod"="choose"(DynamicFiltering with unfolding)), we get five times increase for duplicates
+
+d1000_relsize10000_ontoBroker_cyc.flo
+b2       0.085
+b1       1.513
+a        error
+
+duplicates_d1000_relsize10000_ontoBroker_cyc.flo
+b2       0.645
+b1       7.816
+a        error
+
+
+
+
+

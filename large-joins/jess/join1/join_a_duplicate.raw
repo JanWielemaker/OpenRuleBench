@@ -1,0 +1,30 @@
+p1a(X, Y)  :- p1b1(X, Z), p1b2(Z, Y).
+p1b1(X, Y) :- p1c1(X, Z), c2(Z, Y).
+p1b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p1c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p2a(X, Y)  :- p2b1(X, Z), p2b2(Z, Y).
+p2b1(X, Y) :- p2c1(X, Z), c2(Z, Y).
+p2b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p2c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p3a(X, Y)  :- p3b1(X, Z), p3b2(Z, Y).
+p3b1(X, Y) :- p3c1(X, Z), c2(Z, Y).
+p3b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p3c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p4a(X, Y)  :- p4b1(X, Z), p4b2(Z, Y).
+p4b1(X, Y) :- p4c1(X, Z), c2(Z, Y).
+p4b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p4c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p5a(X, Y)  :- p5b1(X, Z), p5b2(Z, Y).
+p5b1(X, Y) :- p5c1(X, Z), c2(Z, Y).
+p5b2(X, Y) :- c3(X, Z), c4(Z, Y).
+p5c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+a(X, Y) :- p1a(X, Y).
+a(X, Y) :- p2a(X, Y).
+a(X, Y) :- p3a(X, Y).
+a(X, Y) :- p4a(X, Y).
+a(X, Y) :- p5a(X, Y).

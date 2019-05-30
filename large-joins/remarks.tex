@@ -1,0 +1,24 @@
+Remarks: 
+\begin{enumerate}
+\item Error: error encountered during evaluation, mainly out of memory problem.
+\item Timtout: evaluation does not finish within a timelimit (default 30 
+  minutes).
+\item Join Duplicate: the original program was duplicated for five times with 
+  the same test data. 
+\item XSB and YAP: tabling improves mondial\_test's performance around tens of 
+  times. \\
+  The number of immediate results is too large (file size around 88MB, while 
+  final result is around 888 facts).
+\item JESS: CPU time is calculated from Java's method getCurrentThreadCpuTime, 
+  which takes time itself.
+\item Prova: the maximum number of facts that can be loaded is 5000 and the 
+  search depth is less than 5000, so tests ended with either an out of stack, 
+  out of heap, or silent exception. However, for small programs (e.g., very 
+  small graphs) Prova computes the right result.
+\item Cyc: runs out of memory for both the DBLP and the Mondial tests.
+\item JENA is using backward inference rules for joins (about 10 times faster
+  than the forward inference rules in general).
+\item DBLP with Mysql: if indexing on first column, it takes 18.966 seconds to
+  load the data and 65.868 seconds to query. If no index, it takes around 5 
+  seconds to load and very long time (until killed) to query.
+\end{enumerate}

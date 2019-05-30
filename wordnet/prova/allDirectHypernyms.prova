@@ -1,0 +1,25 @@
+:-eval(consult("utils.prova")).
+:-eval(consult("../data/wn_hyp.pl")).
+:-eval(consult("../data/wn_s.pl")).
+
+testAllHypernyms:-
+  WT0=System.currentTimeMillis(),
+  allHypernyms(_Word1,_Hypernym),
+  WT1=System.currentTimeMillis(),
+  WT = WT1 - WT0,
+  print(['allHypernyms real: ']),print([WT]),println([' sec.']),
+  1=1.
+hypernym(Word1,Word2):-
+  s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
+  hyp(Synset_id1,Synset_id2),
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  %write(Word1),write(':'),write(Word2),nl,
+  1=1.
+allHypernyms(Word1,Hypernym):-
+  hypernym(Word1,Hypernym),
+  1=2.
+allHypernyms(_Word1,_Hypernym):-
+  1=1.
+:- testAllHypernyms.
+
+

@@ -1,0 +1,45 @@
+%:- table isa/2 as subsumptive.
+:- table isa/2.
+%:- table att/3 as subsumptive.
+:- table att/3.
+%:- table p/4 as subsumptive.
+:- table p/4.
+%:- table queryrule/3 as subsumptive.
+:- table queryrule/3.
+
+:- index(p/4,[1,2,3,4]).
+:- index(province/6,[1,2,3,4,5,6]).
+:- index(city/6,[1,2,3,4,5,6]).
+
+isa(prov(Y, X), provi) :- p(_, _, X, Y).
+att(prov(Y, X), number, A) :- p(A, _, X, Y).
+att(prov(Y, X), number2, D) :- p(_, D, X, Y).
+p(A, D, X, Y) :- 
+	province(Y,X,D,_,_,_), 
+	city(_,X,Y,A,_,_).
+
+queryrule(X,A,D) :-
+	isa(prov(X,'cn'),provi),
+	att(prov(X,'cn'),number,A),
+	att(prov(X,'cn'),number2,D).
+
+measureTime(Q, T, WT) :-
+        walltime(WT0),
+	cputime(T0),
+	call(Q),
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0.
+
+test :- 
+     	open('result.txt', append, Output),
+	measureTime(load_dyn('mondial_data.P'), LoadT, LoadWT),
+	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
+	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
+	flush_output(Output),
+	measureTime((queryrule(_,_,_), fail; true), T, WT),
+	write(Output, 'computing cputime:  '), writeln(Output, T),
+	write(Output, 'computing walltime: '), writeln(Output, WT),
+	flush_output(Output),
+	close(Output).

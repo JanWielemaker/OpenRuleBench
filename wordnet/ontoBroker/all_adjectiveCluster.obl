@@ -1,0 +1,3 @@
+@{"_R_80e642e3b0917191d7f1da8769478243"} adjectiveClusterSynsets(?S1,?S2)@_defaultModule :- sim(?S1,?S2)@_defaultModule.
+@{"_R_7cddf0799748d013d76dd680867512e7"} similar(?Word1,?Word2)@_defaultModule :- s(?Synsetid1,?Wnum1,?Word1,?Sstype1,?Sensenumber1,?Tagcount1)@_defaultModule AND adjectiveClusterSynsets(?Synsetid1,?Synsetid2)@_defaultModule AND s(?Synsetid2,?Wnum2,?Word2,?Sstype2,?Sensenumber2,?Tagcount2)@_defaultModule.
+@{"_R_fd47932db39bbdb53b8d3711be1f6585"} adjectiveClusterSynsets(?S1,?S2)@_defaultModule :- sim(?S1,?S3)@_defaultModule AND adjectiveClusterSynsets(?S3,?S2)@_defaultModule.

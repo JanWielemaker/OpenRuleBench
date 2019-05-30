@@ -1,0 +1,101 @@
+package tests;
+
+import tests.Test.ClassSib;
+import tests.Test.ClassPar;
+import tests.Test.ClassSG;
+import tests.Test.ClassTC;
+import tests.Test.ClassNonSG;
+import tests.Test.ClassSG2;
+
+rule "directTC"
+    when
+        par : ClassPar(x : first, y : second)
+	not ClassTC(first == x, second == y)
+    then
+	insertLogical(new ClassTC(par.getFirst(), par.getSecond()));
+end
+
+rule "indirectTC"
+    when
+        par : ClassPar(x : first, z : second)
+	tc  : ClassTC (first == z, y : second)
+	not ClassTC(first == x, second == y)
+    then
+        insertLogical(new ClassTC(par.getFirst(), tc.getSecond()));
+end
+
+rule "directSG1"
+    when
+        par : ClassPar(x : first, y : second)
+	not ClassSG(first == x, second == x)
+    then
+	insertLogical(new ClassSG(par.getFirst(), par.getFirst()));
+end
+
+rule "directSG2"
+    when
+        par : ClassPar(x : first, y : second)
+	not ClassSG(first == y, second == y)
+    then
+	insertLogical(new ClassSG(par.getSecond(), par.getSecond()));
+end
+
+rule "directSG3"
+    when
+        sib : ClassSib(x : first, y : second)
+	not ClassSG(first == x, second == x)
+    then
+	insertLogical(new ClassSG(sib.getFirst(), sib.getFirst()));
+end
+
+rule "directSG4"
+    when
+        sib : ClassSib(x : first, y : second)
+	not ClassSG(first == y, second == y)
+    then
+	insertLogical(new ClassSG(sib.getSecond(), sib.getSecond()));
+end
+
+rule "directSG5"
+    when
+        sib : ClassSib(x : first, y : second)
+	not ClassSG(first == x, second == y)
+    then
+	insertLogical(new ClassSG(sib.getFirst(), sib.getSecond()));
+end
+
+rule "indirectSG"
+    when
+        par1 : ClassPar(x : first, z : second)
+	sg   : ClassSG(first == z, z1: second)
+	par2 : ClassPar(y : first, second == z1)
+	not ClassSG(first == x, second == y)
+    then
+        insertLogical(new ClassSG(par1.getFirst(), par2.getFirst()));
+end
+
+rule "nonsg1"
+    when
+        t : ClassTC(x : first, y : second)
+	not ClassNonSG(first == x, second == y)
+    then
+        insertLogical(new ClassNonSG(t.getFirst(), t.getSecond()));
+end
+
+rule "nonsg2"
+    when
+        t : ClassTC(x : first, y : second)
+	not ClassNonSG(first == y, second == x)
+    then
+        insertLogical(new ClassNonSG(t.getSecond(), t.getFirst()));
+end
+
+rule "final"
+    when
+        s : ClassSG(x : first, y : second)
+	not ClassNonSG(first == x, second == y)
+	not ClassSG2(first == x, second == y)
+    then
+        insertLogical(new ClassSG2(s.getFirst(), s.getSecond()));
+end
+

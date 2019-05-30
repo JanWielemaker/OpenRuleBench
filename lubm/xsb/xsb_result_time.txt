@@ -1,0 +1,3 @@
+./test_10_univs.P
+loading cputime: 0.0000 sec.
+loading walltime: 0.0020 sec.

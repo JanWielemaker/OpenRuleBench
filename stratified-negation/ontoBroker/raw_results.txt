@@ -1,0 +1,40 @@
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java
+TIMEOUT limit is set to 1800
+JAVA_OPTS = -Xmx1536m -XX:+DisableExplicitGC -DisOb52Output=true -Dbenchmark.timeout=3600 -Xcomp -Dorg.eclipse.equinox.http.jetty.http.enabled=false -Dosgi.configuration.area.readOnly=false
+Error: JAVA_HOME is not defined correctly.
+  We cannot execute /usr/lib/jvm/java-6-openjdk/bin/java

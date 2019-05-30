@@ -1,0 +1,625 @@
+; province-predicate/3
+; city-predicate/3
+; p-predicate/4
+; isa-predicate/3
+; att-predicate/4
+; queryrule-predicate/3
+
+;p-predicate(A,D,X,Y) :- province-predicate(Y,X,D),city-predicate(X,Y,A).
+;isa-predicate(Y,X,provi) :- p-predicate(A,D,X,Y).
+;att-predicate(Y,X,number,A) :- p-predicate(A,D,X,Y).
+;att-predicate(Y,X,number2,D) :- p-predicate(A,D,X,Y).
+;queryrule-predicate(X,A,D) :- isa-predicate(X,'cn',provi),att-predicate(X,'cn',number,A),att-predicate(X,'cn',number2,D).
+
+;Comment: node-type/1 - every individual used by this program is a node-type
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "node-type")))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$node-type #$FirstOrderCollection) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genls #$node-type #$Individual) #$UniversalVocabularyMt)))
+
+; province-predicate/3
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "province-predicate")))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$province-predicate #$TernaryPredicate) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$province-predicate 1 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$province-predicate 2 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$province-predicate 3 #$node-type) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genlPreds #$province-predicate #$conceptuallyRelated) #$UniversalVocabularyMt)))
+
+; city-predicate/3
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "city-predicate")))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$city-predicate #$TernaryPredicate) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$city-predicate 1 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$city-predicate 2 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$city-predicate 3 #$node-type) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genlPreds #$city-predicate #$conceptuallyRelated) #$UniversalVocabularyMt)))
+
+; p-predicate/4
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "p-predicate")))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$p-predicate #$QuaternaryPredicate) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$p-predicate 1 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$p-predicate 2 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$p-predicate 3 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$p-predicate 4 #$node-type) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genlPreds #$p-predicate #$conceptuallyRelated) #$UniversalVocabularyMt)))
+
+; isa-predicate/3
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "isa-predicate")))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$isa-predicate #$TernaryPredicate) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$isa-predicate 1 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$isa-predicate 2 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$isa-predicate 3 #$node-type) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genlPreds #$isa-predicate #$conceptuallyRelated) #$UniversalVocabularyMt)))
+
+; att-predicate/4
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "att-predicate")))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$att-predicate #$QuaternaryPredicate) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$att-predicate 1 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$att-predicate 2 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$att-predicate 3 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$att-predicate 4 #$node-type) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genlPreds #$att-predicate #$conceptuallyRelated) #$UniversalVocabularyMt)))
+
+; queryrule-predicate/3
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "queryrule-predicate")))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$queryrule-predicate #$TernaryPredicate) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$queryrule-predicate 1 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$queryrule-predicate 2 #$node-type) #$UniversalVocabularyMt)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$argIsa #$queryrule-predicate 3 #$node-type) #$UniversalVocabularyMt)))
+  
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$genlPreds #$queryrule-predicate #$conceptuallyRelated) #$UniversalVocabularyMt)))
+
+;p-predicate(A,D,X,Y) :- province-predicate(Y,X,D),city-predicate(X,Y,A).
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      '(#$implies (#$and (#$province-predicate ?Y ?X ?D) (#$city-predicate ?X ?Y ?A) ) (#$p-predicate ?A ?D ?X ?Y))
+      #$BaseKB)))
+
+;isa-predicate(Y,X,provi) :- p-predicate(A,D,X,Y).
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "node-provi")))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$node-provi #$node-type) #$BaseKB)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      '(#$implies (#$p-predicate ?A ?D ?X ?Y) (#$isa-predicate ?Y ?X #$node-provi))
+      #$BaseKB)))
+
+;att-predicate(Y,X,number,A) :- p-predicate(A,D,X,Y).
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "node-number")))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$node-number #$node-type) #$BaseKB)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      '(#$implies (#$p-predicate ?A ?D ?X ?Y) (#$att-predicate ?Y ?X #$node-number ?A))
+      #$BaseKB)))
+
+;att-predicate(Y,X,number2,D) :- p-predicate(A,D,X,Y).
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "node-number2")))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$node-number2 #$node-type) #$BaseKB)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      '(#$implies (#$p-predicate ?A ?D ?X ?Y) (#$att-predicate ?Y ?X #$node-number2 ?D))
+      #$BaseKB)))
+
+;queryrule-predicate(X,A,D) :- isa-predicate(X,'cn',provi),att-predicate(X,'cn',number,A),att-predicate(X,'cn',number2,D).
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*REQUIRE-CASE-INSENSITIVE-NAME-UNIQUENESS* NIL)
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-CREATE-NOW "node-cn")))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      (LIST #$isa #$node-cn #$node-type) #$BaseKB)))
+
+(WITH-BOOKKEEPING-INFO
+  (NEW-BOOKKEEPING-INFO NIL
+    (THE-DATE) NIL
+    (THE-SECOND))
+  (CLET
+    (
+      (*THE-CYCLIST* NIL)
+      (*KE-PURPOSE* NIL))
+    (KE-ASSERT-NOW
+      '(#$implies (#$and (#$and (#$isa-predicate ?X #$node-cn #$node-provi) (#$att-predicate ?X #$node-cn #$node-number ?A) ) (#$att-predicate ?X #$node-cn #$node-number2 ?D) ) (#$queryrule-predicate ?X ?A ?D))
+      #$BaseKB)))
+
+

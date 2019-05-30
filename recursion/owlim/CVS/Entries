@@ -1,0 +1,39 @@
+/DataFormat.java/1.1/Thu Nov 13 09:17:32 2008//
+/load.conf/1.1/Mon Apr  6 16:02:09 2009/-kb/
+/load.pie/1.1/Mon Apr  6 16:02:08 2009/-kb/
+/load.serql/1.1/Mon Apr  6 16:02:08 2009/-kb/
+/makefile/1.2/Mon Apr  6 16:02:08 2009//
+/owlim.properties/1.2/Mon Apr  6 16:02:08 2009//
+/readme.txt/1.1/Thu Nov 13 09:17:32 2008//
+/result_convert.py/1.2/Tue Apr  7 14:34:28 2009/-kb/
+/script_sg.sh/1.2/Mon Apr  6 16:02:08 2009//
+/script_tc.sh/1.2/Mon Apr  6 16:02:08 2009//
+/script_wine.sh/1.2/Mon Apr  6 16:02:08 2009//
+/sg.conf/1.1/Thu Nov 13 09:17:32 2008//
+/sg.pie/1.1/Thu Nov 13 09:17:32 2008//
+/sg.serql/1.1/Thu Nov 13 09:17:32 2008//
+/sg_result.txt/1.3/Tue Apr  7 14:34:28 2009//
+/sg_result_all.txt/1.2/Tue Apr  7 14:34:28 2009//
+/sg_result_reading.txt/1.2/Tue Apr  7 14:34:28 2009//
+/tc.conf/1.1/Thu Nov 13 09:17:32 2008//
+/tc.pie/1.1/Thu Nov 13 09:17:32 2008//
+/tc.serql/1.1/Thu Nov 13 09:17:32 2008//
+/tc_result.txt/1.3/Tue Apr  7 14:34:28 2009//
+/tc_result_all.txt/1.2/Tue Apr  7 14:34:28 2009//
+/tc_result_reading.txt/1.2/Tue Apr  7 14:34:28 2009//
+/test.sh/1.1/Thu Nov 13 09:17:32 2008//
+/txt/1.1/Mon Apr  6 16:02:09 2009/-kb/
+/wine-rule-gen.py/1.1/Thu Nov 13 09:17:32 2008//
+/wine.conf/1.1/Thu Nov 13 09:17:32 2008//
+/wine.data/1.1/Mon Apr  6 16:02:09 2009/-kb/
+/wine.serql/1.1/Thu Nov 13 09:17:32 2008//
+/wine_data.owlim/1.1/Thu Nov 13 09:17:32 2008//
+/wine_result.txt/1.1/Thu Nov 13 09:17:32 2008//
+/wine_result_all.txt/1.1/Mon Apr  6 16:02:08 2009//
+/wine_result_reading.txt/1.2/Tue Apr  7 14:34:28 2009//
+/wine_rule_template.pie/1.1/Thu Nov 13 09:17:32 2008//
+/wine_test.raw/1.1/Thu Nov 13 09:17:32 2008/-kb/
+D/kb////
+D/ontology////
+D/src////
+D/wine_dlTest////

@@ -1,0 +1,30 @@
+./ontology/tc_d1000_parsize250000_owlim_cyc.owlim
+computing cputime: 190.95000000000002
+computing walltime: 191.62800000000001
+./ontology/tc_d1000_parsize250000_owlim_nocyc.owlim
+computing cputime: 43.84
+computing walltime: 44.242000000000004
+./ontology/tc_d1000_parsize500000_owlim_cyc.owlim
+computing cputime: 395.91
+computing walltime: 396.606
+./ontology/tc_d1000_parsize500000_owlim_nocyc.owlim
+computing cputime: 75.94
+computing walltime: 76.477
+./ontology/tc_d1000_parsize50000_owlim_cyc.owlim
+computing cputime: 36.42
+computing walltime: 37.132
+./ontology/tc_d1000_parsize50000_owlim_nocyc.owlim
+computing cputime: 9.48
+computing walltime: 9.847
+./ontology/tc_d2000_parsize1000000_owlim_cyc.owlim
+computing cputime: timeout
+computing walltime: timeout
+./ontology/tc_d2000_parsize1000000_owlim_nocyc.owlim
+computing cputime: 1169.1000000000001
+computing walltime: 1171.291
+./ontology/tc_d2000_parsize500000_owlim_cyc.owlim
+computing cputime: timeout
+computing walltime: timeout
+./ontology/tc_d2000_parsize500000_owlim_nocyc.owlim
+computing cputime: 605.0500000000001
+computing walltime: 606.639

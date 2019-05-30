@@ -1,0 +1,19 @@
+(load "wordnet_data.cyc")
+
+% holonym
+(new-cyc-query
+ '(#$and (#$and (#$s-predicate ?Synsetid1 ?Word1) (#$mm-predicate ?Synsetid1 ?Synsetid2) ) (#$s-predicate ?Synsetid2 ?Word2) )
+  #$BaseKB
+  `(:INFERENCE-MODE :SHALLOW
+    :ALLOW-INDETERMINATE-RESULTS? NIL
+    :DISJUNCTION-FREE-EL-VARS-POLICY :COMPUTE-INTERSECTION
+    :MAX-TIME nil
+    :PROBABLY-APPROXIMATELY-DONE 1.0
+    :ANSWER-LANGUAGE :HL
+    :CONTINUABLE? nil
+    :MAX-TRANSFORMATION-DEPTH nil
+    :metrics (:total-time  :complete-total-time :time-per-answer :time-to-first-answer :answer-count    )))
+
+(exit)
+
+

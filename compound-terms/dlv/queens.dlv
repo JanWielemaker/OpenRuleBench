@@ -1,0 +1,9 @@
+d(X) :- #int(X), X > 0.
+
+q(R,C) v nq(R,C) :- d(R), d(C).
+
+:- not #count{R: q(R,C)} = 1, d(C).
+:- not #count{C: q(R,C)} = 1, d(R).
+
+:- not #count{R,C: q(R,C), R=R1+N, N=C-C1, N > 0} < 1, q(R1,C1).
+:- not #count{R,C: q(R,C), R=R1+N, N=C1-C, N > 0} < 1, q(R1,C1).

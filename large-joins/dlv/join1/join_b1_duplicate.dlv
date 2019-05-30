@@ -1,0 +1,22 @@
+p1_b1(X, Y) :- p1_c1(X, Z), c2(Z, Y).
+p1_c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p2_b1(X, Y) :- p2_c1(X, Z), c2(Z, Y).
+p2_c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p3_b1(X, Y) :- p3_c1(X, Z), c2(Z, Y).
+p3_c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p4_b1(X, Y) :- p4_c1(X, Z), c2(Z, Y).
+p4_c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+p5_b1(X, Y) :- p5_c1(X, Z), c2(Z, Y).
+p5_c1(X, Y) :- d1(X, Z), d2(Z, Y).
+
+b1(X, Y) :- p1_b1(X, Y).
+b1(X, Y) :- p2_b1(X, Y).
+b1(X, Y) :- p3_b1(X, Y).
+b1(X, Y) :- p4_b1(X, Y).
+b1(X, Y) :- p5_b1(X, Y).
+
+b1(X,Y)?

@@ -1,0 +1,396 @@
+TIMEOUT limit is set to 1800
+OpenJDK Server VM warning: Failed to reserve shared memory (errno = 22).
+Starting Cyc.
+Internal initialization time = 25.488 secs.
+WARNING: System parameters file (init/parameters.lisp) not loaded.
+
+Initializing defn spaces... DONE (0:00)
+WARNING: No KB is loaded.  System KB initializations will not be run.
+
+
+;;; Loading KB from /usr/share/javaCycTiny/units/rcyc-tiny/ at 02/05/2009 20:53:06
+
+Loading special objects... DONE (0:00)
+WARNING: HL Store directory being set to absolute directory /usr/share/javaCycTiny/units/rcyc-tiny/.  Saved worlds will depend on this directory and may have problems running on other machines.
+Initializing HL backing store caches from /usr/share/javaCycTiny/units/rcyc-tiny/.
+
+
+;;; Loading essential KB at 02/05/2009 20:53:06
+
+Freeing clause-strucs
+ [ DONE (0:00) ]
+
+Freeing KB HL supports
+ [ DONE (0:00) ]
+
+Freeing deductions
+ [ DONE (0:00) ]
+
+Freeing assertions
+ [ DONE (0:00) ]
+
+Freeing NARTs
+ [ DONE (0:00) ]
+
+Freeing constants
+ [ DONE (0:00) ]
+
+Determining maximum unrepresented-term SUID
+ [ DONE (0:00) ]
+
+Loading constant shells
+ [ DONE (0:00) ]
+
+Loading clause-struc definitions
+ [ DONE (0:00) ]
+
+Deduction definitions will be swapped in lazily from /usr/share/javaCycTiny/units/rcyc-tiny/deduction.cfasl and /usr/share/javaCycTiny/units/rcyc-tiny/deduction-index.cfasl
+
+Initializing deduction handles only
+ [ DONE (0:00) ]
+
+Assertion definitions will be swapped in lazily from /usr/share/javaCycTiny/units/rcyc-tiny/assertion.cfasl and /usr/share/javaCycTiny/units/rcyc-tiny/assertion-index.cfasl
+
+KB HL supports will be swapped in lazily from /usr/share/javaCycTiny/units/rcyc-tiny/kb-hl-support.cfasl and /usr/share/javaCycTiny/units/rcyc-tiny/kb-hl-support-index.cfasl
+
+Loading bookkeeping assertions... DONE (0:00)
+
+Loading rule utility experience... DONE (0:00)
+
+
+;;; Loading computable KB at 02/05/2009 20:53:06
+
+Loading KB unrepresented terms
+ [ DONE (0:01) ]
+
+Constant indexing will be swapped in lazily from /usr/share/javaCycTiny/units/rcyc-tiny/indices.cfasl and /usr/share/javaCycTiny/units/rcyc-tiny/indices-index.cfasl
+
+NART indexing will be swapped in lazily from /usr/share/javaCycTiny/units/rcyc-tiny/nat-indices.cfasl and /usr/share/javaCycTiny/units/rcyc-tiny/nat-indices-index.cfasl
+
+Unrepresented term indexing will be swapped in lazily from /usr/share/javaCycTiny/units/rcyc-tiny/unrepresented-term-indices.cfasl and /usr/share/javaCycTiny/units/rcyc-tiny/unrepresented-term-indices-index.cfasl
+
+Loading assertion indices
+ [ DONE (0:00) ]
+
+Loading auxiliary indices DONE (0:00)
+
+Loading bookkeeping indices... DONE (0:00)
+
+Loading KB HL support indexing... DONE (0:00)
+
+Loading rule set... DONE (0:00)
+
+
+;;; Loading computable remaining HL at 02/05/2009 20:53:07
+
+NART HL formulas will be swapped in lazily from /usr/share/javaCycTiny/units/rcyc-tiny/nart-hl-formula.cfasl and /usr/share/javaCycTiny/units/rcyc-tiny/nart-hl-formula-index.cfasl
+
+Loading miscellaneous stuff... DONE (0:00)
+
+Loading SBHL graphs...WARNING: <The CFASL invalid constant> is not a valid sbhl-predicate-p
+WARNING: <The CFASL invalid constant> is not a valid sbhl-predicate-p
+WARNING: <The CFASL invalid constant> is not a valid sbhl-predicate-p
+WARNING: <The CFASL invalid constant> is not a valid sbhl-predicate-p
+ DONE (0:00)
+
+Loading SBHL time state... DONE (0:00)
+
+Loading SBHL cache... DONE (0:00)
+
+Loading cardinality estimates... DONE (0:00)
+
+Loading arg-type cache... DONE (0:00)
+
+Loading defns cache... DONE (0:00)
+
+Loading somewhere cache... DONE (0:00)
+
+Loading arity cache... DONE (0:00)
+
+Loading TVA cache... DONE (0:00)
+
+Loading reformulator rules... DONE (0:00)
+
+Loading lexicon cache... DONE (0:00)
+
+Loading RTP rules cache... DONE (0:00)
+
+Initializing minor paraphrase CycL structures... DONE (0:00)
+
+Loading pph-phrase shells
+ [ DONE (0:00) ]
+
+Loading pph-phrase definitions
+ [ DONE (0:00) ]
+
+Loading #$genTemplate store... DONE (0:00)
+
+Loading English units of measure... DONE (0:00)
+
+
+;;; Performing KB initializations at 02/05/2009 20:53:07
+
+Computing bogus constant names in code... DONE (0:00)
+
+Initializing some equality assertions somewhere... DONE (0:00)
+
+Initializing all arg type predicate caches...
+Initializing #$interArgIsa cache
+ [ DONE (0:00) ]
+
+Initializing #$interArgFormat cache
+ [ DONE (0:00) ]
+ DONE (0:00)
+
+Initializing old constant name table
+ [ DONE (0:00) ]
+
+Initializing KB variables... DONE (0:00)
+
+
+;;; Rebuilding computable-but-not-dumpable-yet-KB at 02/05/2009 20:53:07
+WARNING: Cannot initialize paraphrase code due to missing KB content.
+WARNING: Cannot initialize SKSI due to missing KB content.
+WARNING: Cannot initialize recursive template parser due to missing KB content.
+WARNING: Cannot initialize fact entry tool due to missing KB content.
+
+Swapping out assertion objects
+ [ DONE (0:00) ]
+
+Swapping out deduction objects
+ [ DONE (0:00) ]
+
+Swapping out constant-index objects
+ [ DONE (0:00) ]
+
+Swapping out nart-index objects
+ [ DONE (0:00) ]
+
+Swapping out nart-hl-formula objects
+ [ DONE (0:00) ]
+
+Swapping out unrepresented-term-index objects
+ [ DONE (0:00) ]
+
+Swapping out kb-hl-support objects
+ [ DONE (0:00) ]
+
+
+;;; Load of KB 2 completed (0:01) at 02/05/2009 20:53:07
+
+;;; KB 2 statistics
+FORTs                   :       719
+ Constants              :       717
+  cached indexing       :         2  (0.279%)
+ NARTs                  :         2
+  cached indexing       :         0  (0%)
+  cached HL formulas    :         0  (0%)
+Assertions              :      9807
+ KB Assertions          :      8899
+  cached                :         0  (0%)
+ Bookkeeping Assertions :       908
+ Virtual Assertions     :         0
+Deductions              :      4110
+  cached                :         0  (0%)
+KB HL supports          :       715
+  cached                :         0  (0%)
+Unrepresented terms     :       822
+  cached indexing       :         0  (0%)
+WARNING: System parameters file (init/parameters.lisp) not loaded.
+
+Initializing defn spaces... DONE (0:00)
+WARNING: HL Store directory being set to absolute directory /usr/share/javaCycTiny/units/rcyc-tiny/.  Saved worlds will depend on this directory and may have problems running on other machines.
+WARNING: 02/05/2009 20:53:07: Error while connecting to transcript server!
+:UNSET is not of type: STRING.
+
+WARNING: 02/05/2009 20:53:07: Error while connecting to transcript server!
+:UNSET is not of type: STRING.
+
+Initializing HL backing store caches from /usr/share/javaCycTiny/units/rcyc-tiny/.
+
+Enabling base TCP services to port :UNSET.
+#<Error
+    Message: Not a number: :UNSET.
+    Thread: "Initial Lisp Listener"
+    Time: Feb 5, 2009 8:53:08 PM EST
+    Description: Failed to load initialization file: "/usr/share/javaCycTiny/init/jrtl-release-init.lisp"
+    Trace:
+    com.cyc.tool.subl.jrtl.nativeCode.type.exception.SubLException: Not a number: :UNSET.
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Errors.error(Errors.java:156)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Errors.error(Errors.java:166)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLObject.add(AbstractSubLObject.java:159)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Numbers.add(Numbers.java:96)
+	at com.cyc.cycjava.cycl.html_kernel.html_port(html_kernel.java:200)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:616)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.SubLCompiledFunction.apply(SubLCompiledFunction.java:94)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.AbstractSubLFunction.evalViaApply(AbstractSubLFunction.java:170)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLList.eval(AbstractSubLList.java:80)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.AbstractSubLFunction.evalViaApply(AbstractSubLFunction.java:160)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLList.eval(AbstractSubLList.java:80)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLSpecialOperatorDeclarations.list_progn(SubLSpecialOperatorDeclarations.java:1050)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLSpecialOperatorDeclarations.progn(SubLSpecialOperatorDeclarations.java:142)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.BinaryFunction$PrognBinaryFunction.processItem(BinaryFunction.java:691)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLList.eval(AbstractSubLList.java:86)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLList.eval(AbstractSubLList.java:91)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLList.eval(AbstractSubLList.java:91)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Eval.eval(Eval.java:57)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Eval.load(Eval.java:101)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:616)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.SubLCompiledFunction.apply(SubLCompiledFunction.java:94)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.AbstractSubLFunction.evalViaApply(AbstractSubLFunction.java:170)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLList.eval(AbstractSubLList.java:80)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Eval.eval(Eval.java:57)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Eval.load(Eval.java:101)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLMain$1.safeRun(SubLMain.java:306)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.SubLProcess.run(SubLProcess.java:133)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1110)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:603)
+	at java.lang.Thread.run(Thread.java:636)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLThread.run(SubLThread.java:103)
+>
+Initialization time = 2.169 secs.
+
+Start time: Thu Feb 05 20:53:08 EST 2009
+Lisp implementation: Cycorp Java SubL Runtime Environment
+JVM: Sun Microsystems Inc.  OpenJDK Server VM 1.6.0_0-b12
+Current KB: 2
+Patch Level: 1.13167
+Running on: pfodorLab
+OS: Linux 2.6.27-11-generic (i386)
+Working directory: /home/pfodor/workspace/openrulebench/wordnet/cyc
+Total memory allocated to VM: 1510MB.
+Memory currently used: 172MB.
+Memory currently available: 1338MB.
+CYC(1): #<Error
+    Message: Read error occured at position 468 of file "wordnet_data.cyc"
+    Thread: "Initial Lisp Listener"
+    Time: Feb 5, 2009 8:53:08 PM EST
+    Description: While processing readloop statement 
+        '(load "wordnet_data.cyc")'
+    Trace:
+    com.cyc.tool.subl.jrtl.nativeCode.type.exception.SubLException: Read error occured at position 468 of file "wordnet_data.cyc"
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Errors.error(Errors.java:181)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Eval.load(Eval.java:95)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:616)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.SubLCompiledFunction.apply(SubLCompiledFunction.java:94)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.AbstractSubLFunction.evalViaApply(AbstractSubLFunction.java:170)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.AbstractSubLList.eval(AbstractSubLList.java:80)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLThread.multiple_value_list_eval(SubLThread.java:369)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Values.multiple_value_list_eval(Values.java:194)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLReader.doReadLoop(SubLReader.java:153)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLMain$1.safeRun(SubLMain.java:337)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.SubLProcess.run(SubLProcess.java:133)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1110)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:603)
+	at java.lang.Thread.run(Thread.java:636)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLThread.run(SubLThread.java:103)
+>
+CYC(2): #<Error
+    Message: % is not bound.
+    Thread: "Initial Lisp Listener"
+    Time: Feb 5, 2009 8:53:08 PM EST
+    Description: While processing readloop statement 
+        '
+% hypernym'
+    Trace:
+    com.cyc.tool.subl.jrtl.nativeCode.type.exception.SubLException: % is not bound.
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Errors.error(Errors.java:156)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Errors.error(Errors.java:166)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.symbol.SubLSymbolImpl.getGlobalValue(SubLSymbolImpl.java:205)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.SubLEnvironment.lookupBinding(SubLEnvironment.java:125)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.symbol.SubLSymbolImpl.getUndeclaredValue(SubLSymbolImpl.java:213)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.symbol.SubLSymbolImpl.getValue(SubLSymbolImpl.java:62)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.symbol.SubLSymbolImpl.eval(SubLSymbolImpl.java:102)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLThread.multiple_value_list_eval(SubLThread.java:369)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Values.multiple_value_list_eval(Values.java:194)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLReader.doReadLoop(SubLReader.java:153)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLMain$1.safeRun(SubLMain.java:337)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.SubLProcess.run(SubLProcess.java:133)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1110)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:603)
+	at java.lang.Thread.run(Thread.java:636)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLThread.run(SubLThread.java:103)
+>
+CYC(3): #<Error
+    Message: "s-predicate" is not the name of a constant.
+    Thread: "Initial Lisp Listener"
+    Time: Feb 5, 2009 8:53:08 PM EST
+    Description: While processing readloop statement 
+        '(new-cyc-query
+ '(#$and (#$and (#$s-predicate ?Synsetid1 ?Word1) (#$hyp-predicate ?Synsetid1 ?Synsetid2) ) (#$s-predicate ?Synsetid2 ?Word2) )
+  #$BaseKB
+  `(:INFERENCE-MODE :SHALLOW
+    :ALLOW-INDETERMINATE-RESULTS? NIL
+    :DISJUNCTION-FREE-EL-VARS-POLICY :COMPUTE-INTERSECTION
+    :MAX-TIME nil
+    :PROBABLY-APPROXIMATELY-DONE 1.0
+    :ANSWER-LANGUAGE :HL
+    :CONTINUABLE? nil
+    :MAX-TRANSFORMATION-DEPTH nil
+    :metrics (:total-time  :complete-total-time :time-per-answer :time-to-first-answer :answer-count    )))'
+    Trace:
+    com.cyc.tool.subl.jrtl.nativeCode.type.exception.SubLException: "s-predicate" is not the name of a constant.
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Errors.error(Errors.java:150)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:616)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.SubLCompiledFunction.apply(SubLCompiledFunction.java:94)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.AbstractSubLFunction.funcall(AbstractSubLFunction.java:99)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.BinaryFunction$1.processItem(BinaryFunction.java:55)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Functions.funcall(Functions.java:76)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Functions.apply(Functions.java:256)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.simple_reader_error(reader.java:732)
+	at com.cyc.cycjava.cycl.constant_reader.sharpsign_dollar_rmf(constant_reader.java:119)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:616)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.SubLCompiledFunction.apply(SubLCompiledFunction.java:94)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.AbstractSubLFunction.funcall(AbstractSubLFunction.java:99)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Functions.funcall(Functions.java:64)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Functions.funcall(Functions.java:87)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.dispatching_rmf(reader.java:2469)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:616)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.SubLCompiledFunction.apply(SubLCompiledFunction.java:94)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.operator.AbstractSubLFunction.funcall(AbstractSubLFunction.java:99)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.BinaryFunction$1.processItem(BinaryFunction.java:55)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.Functions.funcall(Functions.java:76)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_internal(reader.java:875)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.left_paren_rmf(reader.java:2043)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_internal(reader.java:812)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.left_paren_rmf(reader.java:2043)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_internal(reader.java:812)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.left_paren_rmf(reader.java:2043)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_internal(reader.java:812)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_preserving_whitespace(reader.java:911)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read(reader.java:950)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.single_quote_rmf(reader.java:2118)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_internal(reader.java:830)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.left_paren_rmf(reader.java:2043)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_internal(reader.java:812)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_preserving_whitespace(reader.java:911)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_preserving_whitespace(reader.java:925)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read(reader.java:950)
+	at com.cyc.tool.subl.jrtl.translatedCode.sublisp.reader.read_from_string(reader.java:1020)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLReader.doReadLoop(SubLReader.java:148)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLMain$1.safeRun(SubLMain.java:337)
+	at com.cyc.tool.subl.jrtl.nativeCode.type.core.SubLProcess.run(SubLProcess.java:133)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1110)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:603)
+	at java.lang.Thread.run(Thread.java:636)
+	at com.cyc.tool.subl.jrtl.nativeCode.subLisp.SubLThread.run(SubLThread.java:103)
+>
+CYC(4): 

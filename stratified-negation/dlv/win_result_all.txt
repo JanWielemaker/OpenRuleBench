@@ -1,0 +1,15 @@
+../data/win_upper1000000_dlv.dlv
+computing cputime: 19.045
+computing walltime: 22.127
+../data/win_upper100000_dlv.dlv
+computing cputime: 1.776
+computing walltime: 2.081
+../data/win_upper250000_dlv.dlv
+computing cputime: 4.511
+computing walltime: 5.278
+../data/win_upper500000_dlv.dlv
+computing cputime: 9.239
+computing walltime: 10.763
+../data/win_upper50000_dlv.dlv
+computing cputime: 0.842
+computing walltime: 1.016

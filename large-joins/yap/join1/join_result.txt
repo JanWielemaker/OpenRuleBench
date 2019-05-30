@@ -1,0 +1,48 @@
+../../data/d1000_relsize10000_yap_cyc.pl
+b2
+loading cputime:  0.328
+loading wallitme: 0.329
+computing cputime:  0.016
+computing walltime: 0.018
+b1
+loading cputime:  0.328
+loading wallitme: 0.332
+computing cputime:  0.164
+computing walltime: 0.163
+a
+loading cputime:  0.336
+loading wallitme: 0.338
+computing cputime:  13.972
+computing walltime: 13.974
+../../data/d1000_relsize250000_yap_cyc.pl
+b2
+loading cputime:  8.312
+loading wallitme: 8.353
+computing cputime:  10.661
+computing walltime: 10.662
+b1
+loading cputime:  8.24
+loading wallitme: 8.305
+computing cputime: timeout
+computing walltime: timeout
+a
+loading cputime:  8.208
+loading wallitme: 8.269
+computing cputime: timeout
+computing walltime: timeout
+../../data/d1000_relsize50000_yap_cyc.pl
+b2
+loading cputime:  1.648
+loading wallitme: 1.667
+computing cputime:  0.352
+computing walltime: 0.35
+b1
+loading cputime:  1.672
+loading wallitme: 1.673
+computing cputime:  16.253
+computing walltime: 16.263
+a
+loading cputime:  1.648
+loading wallitme: 1.661
+computing cputime: timeout
+computing walltime: timeout

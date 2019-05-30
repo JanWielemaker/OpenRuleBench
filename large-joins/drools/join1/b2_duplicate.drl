@@ -1,0 +1,99 @@
+package tests;
+
+import tests.JOIN.DataClass;
+
+//copy 1
+rule "ruleForB2p1"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p1", first == x, second == y)
+    then
+	insert(new DataClass("b2p1", c3.getFirst(), c4.getSecond()));
+end
+
+//copy 2
+rule "ruleForB2p2"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p2", first == x, second == y)
+    then
+	insert(new DataClass("b2p2", c3.getFirst(), c4.getSecond()));
+end
+
+//copy 3
+rule "ruleForB2p3"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p3", first == x, second == y)
+    then
+	insert(new DataClass("b2p3", c3.getFirst(), c4.getSecond()));
+end
+
+// copy 4
+rule "ruleForB2p4"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p4", first == x, second == y)
+    then
+	insert(new DataClass("b2p4", c3.getFirst(), c4.getSecond()));
+end
+
+// copy 5
+rule "ruleForB2p5"
+    when
+        c3 : DataClass(name == "c3", x : first, z : second)
+	c4 : DataClass(name == "c4", first == z, y : second)
+	not DataClass(name == "b2p5", first == x, second == y)
+    then
+	insert(new DataClass("b2p5", c3.getFirst(), c4.getSecond()));
+end
+
+// collect the results
+rule "ruleForB2pp1"
+    when
+	b2p1 : DataClass(name == "b2p1", x : first, y : second)
+	not DataClass(name == "b2", first == x, second == y)
+    then
+	insert(new DataClass("b2", b2p1.getFirst(), b2p1.getSecond()));
+end
+
+rule "ruleForB2pp2"
+    when
+	b2p2 : DataClass(name == "b2p2", x : first, y : second)
+	not DataClass(name == "b2", first == x, second == y)
+    then
+	insert(new DataClass("b2", b2p2.getFirst(), b2p2.getSecond()));
+end
+
+rule "ruleForB2pp3"
+    when
+	b2p3 : DataClass(name == "b2p3", x : first, y : second)
+	not DataClass(name == "b2", first == x, second == y)
+    then
+	insert(new DataClass("b2", b2p3.getFirst(), b2p3.getSecond()));
+end
+
+rule "ruleForB2pp4"
+    when
+	b2p4 : DataClass(name == "b2p4", x : first, y : second)
+	not DataClass(name == "b2", first == x, second == y)
+    then
+	insert(new DataClass("b2", b2p4.getFirst(), b2p4.getSecond()));
+end
+
+rule "ruleForB2pp5"
+    when
+	b2p5 : DataClass(name == "b2p5", x : first, y : second)
+	not DataClass(name == "b2", first == x, second == y)
+    then
+	insert(new DataClass("b2", b2p5.getFirst(), b2p5.getSecond()));
+end
+
+// define the query
+query "selectQuery"
+    data : DataClass(name == "b2")
+end

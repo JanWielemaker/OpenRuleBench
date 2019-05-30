@@ -1,0 +1,4 @@
+solutions: 89
+computing cputime: 108.51
+computing walltime: 142.0
+

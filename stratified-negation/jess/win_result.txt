@@ -1,0 +1,20 @@
+../data/win_upper1000000_jess.jess
+solutions: 666669
+computing cputime: 6.589999999999996
+computing walltime: 15.0
+../data/win_upper100000_jess.jess
+solutions: 66670
+computing cputime: 1.0600000000000005
+computing walltime: 1.0
+../data/win_upper250000_jess.jess
+solutions: 166669
+computing cputime: 2.0199999999999996
+computing walltime: 3.0
+../data/win_upper500000_jess.jess
+solutions: 333336
+computing cputime: 3.540000000000001
+computing walltime: 7.0
+../data/win_upper50000_jess.jess
+solutions: 33336
+computing cputime: 0.7400000000000002
+computing walltime: 1.0

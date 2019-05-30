@@ -1,0 +1,21 @@
+../data/ms_d1000_relsize10000_xsb.P
+loading cputime:  0.3760
+loading wallitme: 0.3800
+computing cputime:  1.5800
+computing walltime: 1.7400
+../data/ms_d1000_relsize250000_xsb.P
+loading cputime:  8.3040
+loading wallitme: 8.3290
+computing cputime:  1.8560
+computing walltime: 1.9560
+../data/ms_d1000_relsize50000_xsb.P
+loading cputime:  1.6800
+loading wallitme: 1.6990
+computing cputime:  1.6720
+computing walltime: 1.7760
+../data/ms_d5000_relsize100000_xsb.P
+loading cputime:  3.5520
+loading wallitme: 3.5620
+../data/ms_d5000_relsize500000_xsb.P
+loading cputime:  17.1380
+loading wallitme: 17.1970

@@ -1,0 +1,105 @@
+allSameSynset
+loading time:
+ontology/wn_s.rdfs
+real: 4.222
+computing time:
+ontology/wn_s.rdfs
+real: 5.05
+allGlosses
+loading time:
+ontology/wn_s_g.rdfs
+real: 5.753
+computing time:
+ontology/wn_s_g.rdfs
+real: 5.937
+allDirectHypernyms
+loading time:
+ontology/wn_s_hyp.rdfs
+real: 4.747
+computing time:
+ontology/wn_s_hyp.rdfs
+real: 5.44
+allHypernyms
+loading time:
+ontology/wn_s_hyp.rdfs
+real: 4.716
+computing time:
+ontology/wn_s_hyp.rdfs
+real: 10.429
+allDirectHyponyms
+loading time:
+ontology/wn_s_hyp.rdfs
+real: 4.649
+computing time:
+ontology/wn_s_hyp.rdfs
+real: 5.579
+allHyponyms
+loading time:
+ontology/wn_s_hyp.rdfs
+real: 4.823
+computing time:
+ontology/wn_s_hyp.rdfs
+real: 9.987
+allDirectMeronyms
+loading time:
+ontology/wn_s_mm.rdfs
+real: 4.335
+computing time:
+ontology/wn_s_mm.rdfs
+real: 4.343
+allMeronyms
+loading time:
+ontology/wn_s_mm.rdfs
+real: 4.215
+computing time:
+ontology/wn_s_mm.rdfs
+real: 5.373
+allDirectHolonyms
+loading time:
+ontology/wn_s_mm.rdfs
+real: 4.166
+computing time:
+ontology/wn_s_mm.rdfs
+real: 4.413
+allHolonyms
+loading time:
+ontology/wn_s_mm.rdfs
+real: 3.98
+computing time:
+ontology/wn_s_mm.rdfs
+real: 5.465
+allDirectTroponyms
+loading time:
+ontology/wn_s_ent.rdfs
+real: 4.157
+computing time:
+ontology/wn_s_ent.rdfs
+real: 4.14
+allTroponyms
+loading time:
+ontology/wn_s_ent.rdfs
+real: 3.979
+computing time:
+ontology/wn_s_ent.rdfs
+real: 4.102
+allDirectAdjectiveClusters
+loading time:
+ontology/wn_s_sim.rdfs
+real: 4.186
+computing time:
+ontology/wn_s_sim.rdfs
+real: 5.043
+allAdjectiveClusters
+loading time:
+ontology/wn_s_sim.rdfs
+real: 4.4670000000000005
+computing time:
+ontology/wn_s_sim.rdfs
+real: 5.731
+allAntonyms
+loading time:
+ontology/wn_s_ant.rdfs
+real: 4.0360000000000005
+computing time:
+ontology/wn_s_ant.rdfs
+real: 4.32

@@ -1,0 +1,131 @@
+../data/upper1000000_pattern(1,i)_xsb.P
+loading cputime: 9.0280
+loading walltime: 9.1710
+computing cputime: timeout
+computing walltime: timeout
+../data/upper1000000_pattern(i,1)_xsb.P
+loading cputime: 8.9170
+loading walltime: 9.0100
+inserting cputime: 4.7240
+inserting walltime: 4.8050
+selecting cputime: 0.0320
+selecting walltime: 0.0340
+deleting cputime: 4.2880
+deleting walltime: 4.2860
+../data/upper1000000_pattern(i,i)_xsb.P
+loading cputime: 9.1880
+loading walltime: 9.3250
+inserting cputime: 4.5050
+inserting walltime: 4.5300
+selecting cputime: 0.0360
+selecting walltime: 0.0340
+deleting cputime: 4.2920
+deleting walltime: 4.2970
+../data/upper100000_pattern(1,i)_xsb.P
+loading cputime: 0.8850
+loading walltime: 0.9130
+inserting cputime: 34.1210
+inserting walltime: 34.1240
+selecting cputime: 0.0040
+selecting walltime: 0.0030
+computing cputime: timeout
+computing walltime: timeout
+../data/upper100000_pattern(i,1)_xsb.P
+loading cputime: 0.8920
+loading walltime: 0.9110
+inserting cputime: 0.4760
+inserting walltime: 0.4820
+selecting cputime: 0.0040
+selecting walltime: 0.0030
+deleting cputime: 0.3600
+deleting walltime: 0.3610
+../data/upper100000_pattern(i,i)_xsb.P
+loading cputime: 0.9010
+loading walltime: 0.9140
+inserting cputime: 0.4790
+inserting walltime: 0.4790
+selecting cputime: 0.0040
+selecting walltime: 0.0030
+deleting cputime: 0.3640
+deleting walltime: 0.3650
+../data/upper250000_pattern(1,i)_xsb.P
+loading cputime: 2.2680
+loading walltime: 2.3060
+inserting cputime: 388.2360
+inserting walltime: 388.4740
+selecting cputime: 0.0080
+selecting walltime: 0.0090
+computing cputime: timeout
+computing walltime: timeout
+../data/upper250000_pattern(i,1)_xsb.P
+loading cputime: 2.2170
+loading walltime: 2.2520
+inserting cputime: 1.1870
+inserting walltime: 1.1740
+selecting cputime: 0.0080
+selecting walltime: 0.0090
+deleting cputime: 0.9040
+deleting walltime: 0.9010
+../data/upper250000_pattern(i,i)_xsb.P
+loading cputime: 2.2080
+loading walltime: 2.2640
+inserting cputime: 1.2280
+inserting walltime: 1.2120
+selecting cputime: 0.0080
+selecting walltime: 0.0090
+deleting cputime: 0.9120
+deleting walltime: 0.9110
+../data/upper500000_pattern(1,i)_xsb.P
+loading cputime: 4.4610
+loading walltime: 4.5070
+inserting cputime: 1663.9750
+inserting walltime: 1664.0330
+selecting cputime: 0.0160
+selecting walltime: 0.0170
+computing cputime: timeout
+computing walltime: timeout
+../data/upper500000_pattern(i,1)_xsb.P
+loading cputime: 4.4690
+loading walltime: 4.5380
+inserting cputime: 2.3950
+inserting walltime: 2.4260
+selecting cputime: 0.0160
+selecting walltime: 0.0170
+deleting cputime: 2.0200
+deleting walltime: 2.0220
+../data/upper500000_pattern(i,i)_xsb.P
+loading cputime: 4.4810
+loading walltime: 4.5480
+inserting cputime: 2.2950
+inserting walltime: 2.3270
+selecting cputime: 0.0200
+selecting walltime: 0.0170
+deleting cputime: 1.9760
+deleting walltime: 1.9980
+../data/upper50000_pattern(1,i)_xsb.P
+loading cputime: 0.4570
+loading walltime: 0.4610
+inserting cputime: 5.9350
+inserting walltime: 5.9530
+selecting cputime: 0.0000
+selecting walltime: 0.0010
+deleting cputime: 1484.5810
+deleting walltime: 1484.5910
+../data/upper50000_pattern(i,1)_xsb.P
+loading cputime: 0.4480
+loading walltime: 0.4540
+inserting cputime: 0.2280
+inserting walltime: 0.2350
+selecting cputime: 0.0000
+selecting walltime: 0.0020
+deleting cputime: 0.1840
+deleting walltime: 0.1820
+../data/upper50000_pattern(i,i)_xsb.P
+loading cputime: 0.4570
+loading walltime: 0.4690
+inserting cputime: 0.2310
+inserting walltime: 0.2290
+selecting cputime: 0.0000
+selecting walltime: 0.0020
+deleting cputime: 0.1880
+deleting walltime: 0.1840

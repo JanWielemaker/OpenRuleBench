@@ -1,0 +1,11 @@
+*.aux
+*.bat
+*.bbl
+*.blg
+*.dvi
+*.log
+*.pdf
+*.toc
+auto
+*.backup
+*.out

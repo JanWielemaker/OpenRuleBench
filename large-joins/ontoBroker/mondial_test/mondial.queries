@@ -1,0 +1,2 @@
+@{options[skipSendingAnswers]} ?- queryrule(?X,?A,?D).
+

@@ -1,0 +1,18 @@
+../../data/d1000_relsize10000_jess_cyc.jess
+b2
+solutions: 95775
+computing cputime: 4.0
+computing walltime: 6.0
+b1
+solutions: 637069
+computing cputime: 39.9
+computing walltime: 65.0
+a
+../../data/d1000_relsize250000_jess_cyc.jess
+b2
+b1
+a
+../../data/d1000_relsize50000_jess_cyc.jess
+b2
+b1
+a

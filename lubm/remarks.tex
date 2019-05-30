@@ -1,0 +1,186 @@
+\begin{table}
+  \begin{tabular}{ | c || r | r | r | r | } \hline 
+    query & top-down/bottom-up & tabling & indexing & Mem allocation\\
+    \hline \hline
+    ontobroker& bottom-up & default & default & 2G \\  \hline
+    xsb&        top-down & yes & ALL & default \\  \hline
+    yap&        top-down & yes & default & default \\  \hline
+    dlv&        bottom-up & default & default & default \\  \hline
+    jena&       top-down & yes & default & 2G \\  \hline
+    owlim&      bottom-up & default & default & 1.5G \\  \hline
+    drools&     bottom-up & default & default & 2G \\  \hline
+    jess&       bottom-up & default & default & 2G \\  \hline
+  \end{tabular} 
+  \caption{\small Some Facts about Systems and Configuration}
+  \label{lubm_config} 
+\end{table}
+
+% \begin{table}[h]
+% \scriptsize
+% \begin{tabular}{|c||c|c|c|c|c|c|c|c|}
+% \hline
+% Configuration & XSB & YAP & DLV & JESS & OntoBroker & JENA & DROOLS & OWLIM\\
+% \hline\hline
+% Top-Down/Bottom-Up & Top-Down & Top-Down & Bottom-Up & Bottom-Up & Bottom-Up & Top-Down & Bottom-Up & Bottom-Up \\
+% \hline
+% Tabling & Yes & Yes & Default & Default & Default & Yes & Default & Default \\
+% \hline
+% Indexing & All & Default & Default & Default & Default & Default & Default & Default \\
+% \hline
+% \end{tabular}
+% \caption{Configuration for LUBM.}
+% \end{table}
+% 
+
+Remarks: 
+\begin{enumerate}
+\item error: out-of-memory error encountered when loading data.
+\item timeout: evaluation does not finish with in 30 minutes.
+\item Default indicates tests run under default setting of the system.
+%\item For JESS, CPU time is calculated from Java's method getCurrentThreadCpuTime, which takes time itself.
+%\item For OntoBroker, Wall time is reported by its benchmark.sh. CPU time not available for now.
+\item For DLV and Owlim, the time given includes loading time. To better judge the performance, loading time of data without rules should be subtracted from results. The loading time can be found in DLV/DLV\_result\_time.txt and Owlim/Owlim\_result\_time.txt. For DLV, it is the computing walltime for data\_*\_univs.dlv alone. For Owlim, it is the loading walltime for data\_*\_univs and Query1 which involves no rule. \footnote{For your information, Owlim on our server loads 10 univs data in 9.297 sec, 50 univs data in 45.982 sec. DLV on our server loads 10 univs data in 9.396 sec, 50 univs data in 52.403 sec.}
+\end{enumerate}
+
+\newpage 
+
+Queries:
+\begin{description}
+ \item[Query1] List out the graduate students who take a particular graduate course. 
+
+The original query1 in LUBM benchmark is:
+	\begin{verbatim}
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X
+WHERE
+{?X rdf:type ub:GraduateStudent .
+?X ub:takesCourse
+http://www.Department0.University0.edu/GraduateCourse0}
+	\end{verbatim}
+This query bears large input and high selectivity. It queries about just one class and one
+property and does not assume any hierarchy information or inference.
+
+Translated to prolog, query1 is
+	\begin{verbatim}
+query1(X):- 
+'takesCourse'(X,'http://www.Department0.University0.edu/GraduateCourse0'),
+'GraduateStudent'(X).
+	\end{verbatim}
+
+ \item[Query2]Find the $<student, department, university>$ triples so that the student is a graduate student in the department, the student got his undergraduate degree from the university, the department is part of the university.
+
+The original query2 in LUBM benchmark is:
+	\begin{verbatim}
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y, ?Z
+WHERE
+{?X rdf:type ub:GraduateStudent .
+?Y rdf:type ub:University .
+?Z rdf:type ub:Department .
+?X ub:memberOf ?Z .
+?Z ub:subOrganizationOf ?Y .
+?X ub:undergraduateDegreeFrom ?Y}
+	\end{verbatim}
+This query increases in complexity: 3 classes and 3 properties are involved. Additionally,
+there is a triangular pattern of relationships between the objects involved.
+
+Translated to prolog, query2 is
+	\begin{verbatim}
+query2(X,Y,Z):- 
+        'GraduateStudent'(X),
+        'memberOf'(X,Z),
+        'undergraduateDegreeFrom'(X,Y),
+        'University'(Y),
+        'Department'(Z),
+        'subOrganizationOf_0'(Z,Y).
+	\end{verbatim}
+
+The rules for running query2 are translated and selected from LUBM ontology.
+	\begin{verbatim}
+'memberOf'(X,Y) :- 	'worksFor'(X,Y).
+
+'worksFor'(X,Y) :- 	'headOf'(X,Y).
+
+'University'(Y) :- 	'undergraduateDegreeFrom'(_,Y).	
+'University'(Y) :- 	'degreeFrom'(_,Y).
+'University'(X) :- 	'hasAlumnus'(X,_).
+'University'(Y) :- 	'doctoralDegreeFrom'(_,Y).
+'University'(Y) :- 	'mastersDegreeFrom'(_,Y).
+
+
+'degreeFrom'(X,Y) :- 	'doctoralDegreeFrom'(X,Y).
+'degreeFrom'(X,Y) :- 	'mastersDegreeFrom'(X,Y).
+'degreeFrom'(X,Y) :- 	'undergraduateDegreeFrom'(X,Y).
+
+'hasAlumnus'(X,Y) :- 	'degreeFrom'(Y,X).
+
+'subOrganizationOf_0'(X,Y) :- 	'subOrganizationOf'(X,Y).
+'subOrganizationOf_0'(X,Z) :- 'subOrganizationOf'(X,Y),
+                             'subOrganizationOf_0'(Y,Z). 
+	\end{verbatim}
+
+
+ \item[Query9]Find the $<student, faculty, course>$ triples so that the faculty is the student's advisor, the student takes the course which is taught by the faculty.
+
+The original query9 in LUBM benchmark is:
+	\begin{verbatim}
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ub: <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#>
+SELECT ?X, ?Y, ?Z
+WHERE
+{?X rdf:type ub:Student .
+?Y rdf:type ub:Faculty .
+?Z rdf:type ub:Course .
+?X ub:advisor ?Y .
+?Y ub:teacherOf ?Z .
+?X ub:takesCourse ?Z}
+	\end{verbatim}
+Besides the aforementioned features of class Student and the wide hierarchy of class
+Faculty, like Query 2, this query is characterized by the most classes and properties in
+the query set and there is a triangular pattern of relationships.
+
+Translated to prolog, query9 is
+	\begin{verbatim}
+query9_1(X,Y,Z):-
+        'advisor'(X,Y),
+        'teacherOf'(Y,Z),
+        'takesCourse'(X,Z),
+        'Student'(X),
+        'Faculty'(Y),
+        'Course'(Z).
+	\end{verbatim}
+
+The rules for running query9 are translated and selected from LUBM ontology.
+	\begin{verbatim}
+'Student'(X) :- 	'ResearchAssistant'(X).
+'Student'(X) :- 	'takesCourse'(X,Y),	'Course'(Y).
+'Student'(X) :- 	'UndergraduateStudent'(X).
+
+'Course'(X) :- 	'GraduateCourse'(X).
+'Course'(Y) :- 	'listedCourse'(_,Y).
+'Course'(Y) :- 	'teacherOf'(_,Y).
+'Course'(Y) :- 	'teachingAssistantOf'(_,Y).
+
+'Faculty'(X) :- 	'Lecturer'(X).
+'Faculty'(X) :- 	'PostDoc'(X).
+'Faculty'(X) :- 	'Professor'(X).
+'Faculty'(X) :- 	'teacherOf'(X,_).
+
+
+'Professor'(X) :- 	'AssistantProfessor'(X).
+'Professor'(X) :- 	'AssociateProfessor'(X).
+'Professor'(X) :- 	'FullProfessor'(X).
+'Professor'(X) :- 	'VisitingProfessor'(X).
+'Professor'(X) :- 	'Chair'(X).
+'Professor'(X) :- 	'Dean'(X).
+'Professor'(Y) :- 	'advisor'(_,Y).
+'Professor'(X) :- 	'tenured'(X,_).
+
+'Chair'(X) :- 	'headOf'(X,Y),	'Department'(Y).
+'Dean'(X) :- 	'headOf'(X,Y),	'College'(Y).	
+	\end{verbatim}
+
+
+\end{description}

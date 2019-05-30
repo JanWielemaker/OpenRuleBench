@@ -1,0 +1,105 @@
+../data/upper50000_pattern(1,i)_ontoBroker.ontoBroker
+inserting cputime: 0.517
+inserting walltime: 0.517
+selecting cputime: 0.0080
+selecting walltime: 0.0080
+deleting cputime: 0.665
+deleting walltime: 0.665
+../data/upper50000_pattern(i,1)_ontoBroker.ontoBroker
+inserting cputime: 0.484
+inserting walltime: 0.484
+selecting cputime: 0.0030
+selecting walltime: 0.0030
+deleting cputime: 0.501
+deleting walltime: 0.501
+../data/upper50000_pattern(i,i)_ontoBroker.ontoBroker
+inserting cputime: 0.502
+inserting walltime: 0.502
+selecting cputime: 0.0040
+selecting walltime: 0.0040
+deleting cputime: 0.476
+deleting walltime: 0.476
+../data/upper100000_pattern(1,i)_ontoBroker.ontoBroker
+inserting cputime: 0.649
+inserting walltime: 0.649
+selecting cputime: 0.0040
+selecting walltime: 0.0040
+deleting cputime: 1.087
+deleting walltime: 1.087
+../data/upper100000_pattern(i,1)_ontoBroker.ontoBroker
+inserting cputime: 0.669
+inserting walltime: 0.669
+selecting cputime: 0.0030
+selecting walltime: 0.0030
+deleting cputime: 0.923
+deleting walltime: 0.923
+../data/upper100000_pattern(i,i)_ontoBroker.ontoBroker
+inserting cputime: 0.648
+inserting walltime: 0.648
+selecting cputime: 0.0090
+selecting walltime: 0.0090
+deleting cputime: 1.016
+deleting walltime: 1.016
+../data/upper250000_pattern(1,i)_ontoBroker.ontoBroker
+inserting cputime: 0.982
+inserting walltime: 0.982
+selecting cputime: 0.0040
+selecting walltime: 0.0040
+deleting cputime: 1.807
+deleting walltime: 1.807
+../data/upper250000_pattern(i,1)_ontoBroker.ontoBroker
+inserting cputime: 0.977
+inserting walltime: 0.977
+selecting cputime: 0.0040
+selecting walltime: 0.0040
+deleting cputime: 1.755
+deleting walltime: 1.755
+../data/upper250000_pattern(i,i)_ontoBroker.ontoBroker
+inserting cputime: 1.561
+inserting walltime: 1.561
+selecting cputime: 0.0030
+selecting walltime: 0.0030
+deleting cputime: 1.939
+deleting walltime: 1.939
+../data/upper500000_pattern(1,i)_ontoBroker.ontoBroker
+inserting cputime: 2.111
+inserting walltime: 2.111
+selecting cputime: 0.0040
+selecting walltime: 0.0040
+deleting cputime: 3.451
+deleting walltime: 3.451
+../data/upper500000_pattern(i,1)_ontoBroker.ontoBroker
+inserting cputime: 2.146
+inserting walltime: 2.146
+selecting cputime: 0.0030
+selecting walltime: 0.0030
+deleting cputime: 3.923
+deleting walltime: 3.923
+../data/upper500000_pattern(i,i)_ontoBroker.ontoBroker
+inserting cputime: 2.486
+inserting walltime: 2.486
+selecting cputime: 0.0030
+selecting walltime: 0.0030
+deleting cputime: 3.637
+deleting walltime: 3.637
+../data/upper1000000_pattern(1,i)_ontoBroker.ontoBroker
+inserting cputime: 4.123
+inserting walltime: 4.123
+selecting cputime: 0.0080
+selecting walltime: 0.0080
+deleting cputime: 6.649
+deleting walltime: 6.649
+../data/upper1000000_pattern(i,1)_ontoBroker.ontoBroker
+inserting cputime: 4.112
+inserting walltime: 4.112
+selecting cputime: 0.0040
+selecting walltime: 0.0040
+deleting cputime: 7.048
+deleting walltime: 7.048
+../data/upper1000000_pattern(i,i)_ontoBroker.ontoBroker
+inserting cputime: 7.139
+inserting walltime: 7.139
+selecting cputime: 0.0040
+selecting walltime: 0.0040
+deleting cputime: 6.527
+deleting walltime: 6.527

@@ -1,0 +1,6 @@
+[query9]
+select distinct
+X,Y 
+from
+{X} ub:query9 {Y}
+using namespace ub=<http://www.lehigh.edu/%7Ezhp2/2004/0401/univ-bench.owl#>

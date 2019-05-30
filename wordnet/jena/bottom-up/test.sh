@@ -1,0 +1,10 @@
+javac CoordinateTerms.java
+javac TestAllGlosses.java
+javac TestAllDirectHypernyms.java
+javac TestAllDirectHyponyms.java
+javac TestAllDirectMeronyms.java
+javac TestAllDirectHolonyms.java
+javac TestAllDirectTroponyms.java
+javac TestAllDirectSimilars.java
+javac TestAllDirectAntonyms.java
+

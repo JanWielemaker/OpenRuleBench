@@ -1,0 +1,15 @@
+echo '==================== DLV LUBM Answer Test - 10 universities ===================='
+echo '==================== Query1 ===================='
+/usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin rules1.dlv data_10_univs.dlv query1.dlv -silent -filter=num_answer -FC
+echo '==================== Query9 ===================='
+/usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin rules9.dlv data_10_univs.dlv query9.dlv -silent -filter=num_answer -FC
+echo '==================== Query14 ===================='
+/usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin rules14.dlv data_10_univs.dlv query14.dlv -silent -filter=num_answer -FC
+
+echo '==================== DLV LUBM Answer Test - 50 universities ===================='
+echo '==================== Query1 ===================='
+/usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin rules1.dlv data_50_univs.dlv query1.dlv -silent -filter=num_answer -FC
+echo '==================== Query9 ===================='
+/usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin rules9.dlv data_50_univs.dlv query9.dlv -silent -filter=num_answer -FC
+echo '==================== Query14 ===================='
+/usr/share/DLV/dlv.i386-linux-elf-unixodbc.bin rules14.dlv data_50_univs.dlv query14.dlv -silent -filter=num_answer -FC

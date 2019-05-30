@@ -1,0 +1,25 @@
+../data/sg_d1000_parsize10000_sibsize2000_jess_cyc.jess
+../data/sg_d1000_parsize10000_sibsize2000_jess_nocyc.jess
+solutions: 770904
+computing cputime: 285.7
+computing walltime: 312.0
+../data/sg_d1000_parsize5000_sibsize1000_jess_cyc.jess
+../data/sg_d1000_parsize5000_sibsize1000_jess_nocyc.jess
+solutions: 481983
+computing cputime: 25.24
+computing walltime: 31.0
+../data/sg_d500_parsize10000_sibsize2000_jess_cyc.jess
+../data/sg_d500_parsize10000_sibsize2000_jess_nocyc.jess
+solutions: 231923
+computing cputime: 313.920
+computing walltime: 324.0
+../data/sg_d500_parsize20000_sibsize4000_jess_cyc.jess
+../data/sg_d500_parsize20000_sibsize4000_jess_nocyc.jess
+solutions: 242892
+computing cputime: 1482.110
+computing walltime: 1517.0
+../data/sg_d500_parsize5000_sibsize1000_jess_cyc.jess
+../data/sg_d500_parsize5000_sibsize1000_jess_nocyc.jess
+solutions: 205941
+computing cputime: 60.31
+computing walltime: 64.0

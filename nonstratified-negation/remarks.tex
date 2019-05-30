@@ -1,0 +1,12 @@
+Remarks: 
+\begin{enumerate}
+\item Error: error encountered during evaluation, mainly out of memory problem.
+\item Timeout: evaluation does not finish with in 30 minutes.
+\item YAP and JESS do not have the same semantics as XSB for nonstratified negation.
+  They return results based on order of facts (no supports for non-stratified 
+  negation).
+\item OntoBroker computes the WFM for all the tests.
+\item JENA, DROOLS and OWLIM: do not have negation as failure. So there is no 
+  stable model semantics or well founded semantics.
+\item PROVA and ResearchCyc give errors for all the tests.
+\end{enumerate}
