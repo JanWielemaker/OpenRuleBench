@@ -57,14 +57,14 @@ data_l = []
 for sys in syslist:
     data_l.append(collect_data(sys, infile))
 
-fout.write('\n\\begin{table}[H] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
+fout.write('\n\\begin{table}[ht] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
 fout.write('{ | c || r | r | r | r | r | } \hline \n')
 fout.write('system & '+data_l[0][1][0]+'& '+data_l[0][1][1]+'& '+data_l[0][1][2]+'& '+data_l[0][1][3]+'& '+data_l[0][1][4]+' \\\ \hline \hline \n')
 for i in range(len(syslist)):
     fout.write(data_l[i][0]+'& '+data_l[i][2][0]+'& '+data_l[i][2][1]+'& '+data_l[i][2][2]+'& '+data_l[i][2][3]+'& '+data_l[i][2][4]+' \\\ \hline\n')
 fout.write('\end{tabular} \caption{Computing Time for WordNet tests 1} \end{table}\n')
 
-fout.write('\n\\begin{table}[H] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
+fout.write('\n\\begin{table}[ht] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
 fout.write('{ | c || r | r | r | r | r | } \hline \n')
 fout.write('system & '+data_l[0][1][0]+'& '+data_l[0][1][1]+'& '+data_l[0][1][2]+'& '+data_l[0][1][3]+'& '+data_l[0][1][4]+' \\\ \hline \hline \n')
 for i in range(len(syslist)):
@@ -72,14 +72,14 @@ for i in range(len(syslist)):
 fout.write('\end{tabular} \caption{Loading Time for WordNet tests 1} \end{table}\n')
 
 
-fout.write('\n\\begin{table}[H] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
+fout.write('\n\\begin{table}[ht] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
 fout.write('{ | c || r | r | r | r | r | } \hline \n')
 fout.write('system & '+data_l[0][1][5]+'& '+data_l[0][1][6]+'& '+data_l[0][1][7]+'& '+data_l[0][1][8]+'& '+data_l[0][1][9]+' \\\ \hline \hline \n')
 for i in range(len(syslist)):
     fout.write(data_l[i][0]+'& '+data_l[i][2][5]+'& '+data_l[i][2][6]+'& '+data_l[i][2][7]+'& '+data_l[i][2][8]+'& '+data_l[i][2][9]+' \\\ \hline\n')
 fout.write('\end{tabular} \caption{Computing Time for WordNet tests 2} \end{table}\n')
 
-fout.write('\n\\begin{table}[H] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
+fout.write('\n\\begin{table}[ht] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
 fout.write('{ | c || r | r | r | r | r | } \hline \n')
 fout.write('system & '+data_l[0][1][5]+'& '+data_l[0][1][6]+'& '+data_l[0][1][7]+'& '+data_l[0][1][8]+'& '+data_l[0][1][9]+' \\\ \hline \hline \n')
 for i in range(len(syslist)):
@@ -87,14 +87,14 @@ for i in range(len(syslist)):
 fout.write('\end{tabular} \caption{Loading Time for WordNet tests 2} \end{table}\n')
 
 
-fout.write('\n\\begin{table}[H] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
+fout.write('\n\\begin{table}[ht] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
 fout.write('{ | c || r | r | r | r | r | } \hline \n')
 fout.write('system & '+data_l[0][1][10]+'& '+data_l[0][1][11]+'& '+data_l[0][1][12]+'& '+data_l[0][1][13]+'& '+data_l[0][1][14]+' \\\ \hline \hline \n')
 for i in range(len(syslist)):
     fout.write(data_l[i][0]+'& '+data_l[i][2][10]+'& '+data_l[i][2][11]+'& '+data_l[i][2][12]+'& '+data_l[i][2][13]+'& '+data_l[i][2][14]+' \\\ \hline\n')
 fout.write('\end{tabular} \caption{Computing Time for WordNet tests 3} \end{table}\n')
 
-fout.write('\n\\begin{table}[H] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
+fout.write('\n\\begin{table}[ht] \\center \\tiny \hspace*{-3cm} \\begin{tabular}\n')
 fout.write('{ | c || r | r | r | r | r | } \hline \n')
 fout.write('system & '+data_l[0][1][10]+'& '+data_l[0][1][11]+'& '+data_l[0][1][12]+'& '+data_l[0][1][13]+'& '+data_l[0][1][14]+' \\\ \hline \hline \n')
 for i in range(len(syslist)):
