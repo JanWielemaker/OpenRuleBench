@@ -1,4 +1,4 @@
-ALLSYS = cyc dlv drools iris jena jess ontoBroker owlim prova xsb yap
+ALLSYS = cyc dlv drools iris jena jess ontoBroker owlim prova xsb yap swi
 
 all:
 	@echo "1. make test: run all the tests."
@@ -9,9 +9,7 @@ test:
 
 pdf:
 	@python result_collect.py
-	@latex result_wordnet.tex
-	@dvipdf result_wordnet.dvi
-	@xpdf result_wordnet.pdf
+	@pdflatex result_wordnet.tex
 
 .phony: clean
 
