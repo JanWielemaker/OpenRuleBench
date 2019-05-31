@@ -1,15 +1,25 @@
 ../data/sg_d1000_parsize10000_sibsize2000_swi.pl
-loading cputime:  0.07
-loading wallitme: 0.07
+loading cputime:  0.159299727
+loading wallitme: 0.1593027114868164
+computing cputime:  61.57938034199999
+computing walltime: 61.696211099624634
 ../data/sg_d1000_parsize5000_sibsize1000_swi.pl
-loading cputime:  0.04
-loading wallitme: 0.04
+loading cputime:  0.08216248500000001
+loading wallitme: 0.08244776725769043
+computing cputime:  25.744971973000002
+computing walltime: 25.764472246170044
 ../data/sg_d500_parsize10000_sibsize2000_swi.pl
-loading cputime:  0.07
-loading wallitme: 0.07
+loading cputime:  0.173944272
+loading wallitme: 0.17484259605407715
+computing cputime:  53.502598025
+computing walltime: 53.53725719451904
 ../data/sg_d500_parsize20000_sibsize4000_swi.pl
-loading cputime:  0.14
-loading wallitme: 0.14
+loading cputime:  0.333684138
+loading wallitme: 0.3337290287017822
+computing cputime:  248.037059943
+computing walltime: 248.51576328277588
 ../data/sg_d500_parsize5000_sibsize1000_swi.pl
-loading cputime:  0.03
-loading wallitme: 0.03
+loading cputime:  0.162522031
+loading wallitme: 0.16255497932434082
+computing cputime:  18.681699803
+computing walltime: 18.75558114051819

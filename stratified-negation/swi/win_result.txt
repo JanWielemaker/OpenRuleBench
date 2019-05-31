@@ -1,25 +1,25 @@
 ../data/win_upper1000000_swi.pl
-loading cputime:  12.08
-loading wallitme: 12.08
-computing cputime:  2.58
-computing walltime: 2.58
+loading cputime:  26.123197017000003
+loading wallitme: 26.123197017000003
+computing cputime:  2.6962249269999994
+computing walltime: 2.6962249269999994
 ../data/win_upper100000_swi.pl
-loading cputime:  1.0
-loading wallitme: 1.0
-computing cputime:  0.21
-computing walltime: 0.21
+loading cputime:  2.662909698
+loading wallitme: 2.662909698
+computing cputime:  0.2345344469999997
+computing walltime: 0.2345344469999997
 ../data/win_upper250000_swi.pl
-loading cputime:  2.96
-loading wallitme: 2.96
-computing cputime:  0.63
-computing walltime: 0.63
+loading cputime:  6.546109801
+loading wallitme: 6.546109801
+computing cputime:  0.637372311
+computing walltime: 0.637372311
 ../data/win_upper500000_swi.pl
-loading cputime:  5.83
-loading wallitme: 5.83
-computing cputime:  1.4
-computing walltime: 1.4
+loading cputime:  13.142991012
+loading wallitme: 13.142991012
+computing cputime:  1.307825609
+computing walltime: 1.307825609
 ../data/win_upper50000_swi.pl
-loading cputime:  0.54
-loading wallitme: 0.54
-computing cputime:  0.08
-computing walltime: 0.08
+loading cputime:  1.333839642
+loading wallitme: 1.333839642
+computing cputime:  0.102219917
+computing walltime: 0.102219917
