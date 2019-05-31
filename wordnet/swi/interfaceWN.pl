@@ -22,6 +22,19 @@ load_facts(In) :-
       fail
   ).
 
+:- if(getenv('ORB_COUNT', _)).
+initCounter :-
+  flag(counter, _, 0).
+incrementCounter :-
+  flag(counter, N, N+1).
+writeCounter :-
+  flag(counter, Counter, Counter),
+  write('number solutions = '),write(Counter),nl.
+:- else.
+goal_expansion(initCounter,      true).
+goal_expansion(incrementCounter, true).
+goal_expansion(writeCounter,     true).
+:- endif.
 
 
 testSameSynset:-
@@ -29,18 +42,18 @@ testSameSynset:-
   load_dync('../data/wn_s.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allSameSynset(_Word1,_Word2),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allSameSynset\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 sameSynsets(Word1,Word2):-
   s(Synset_id,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
-  s(Synset_id,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  % Word1 \= Word2,
-  %incrementCounter,
+  s(Synset_id,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  % Word1 \= Word2.
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allSameSynset(Word1,Word2):-
   sameSynsets(Word1,Word2),
@@ -52,17 +65,17 @@ testAllGlosses:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_g.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allGlosses(_Word1,_Gloss),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allGlosses\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 gloss(Word1,Gloss):-
   s(Synset_id,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
-  g(Synset_id,Gloss).
-  %incrementCounter,
+  g(Synset_id,Gloss),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allGlosses(Word1,Gloss):-
   gloss(Word1,Gloss),
@@ -74,18 +87,18 @@ testAllDirectHypernyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allDirectHypernyms(_Word1,_DirectHypernym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allDirectHypernyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 directHypernym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   hyp(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allDirectHypernyms(Word1,DirectHypernym):-
   directHypernym(Word1,DirectHypernym),
@@ -97,12 +110,12 @@ testAllHypernyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allHypernyms(_Word1,_Hypernym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allHypernyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 %:- table hypernymSynsets/2 as subsumptive.
 :- table hypernymSynsets/2.
@@ -114,8 +127,8 @@ hypernymSynsets(S1,S2):-
 hypernym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   hypernymSynsets(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allHypernyms(Word1,Hypernym):-
   hypernym(Word1,Hypernym),
@@ -127,18 +140,18 @@ testAllDirectHyponyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allDirectHyponyms(_Word1,_DirectHyponym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allDirectHyponyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 directHyponym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   hyp(Synset_id2,Synset_id1),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allDirectHyponyms(Word1,DirectHyponym):-
   directHyponym(Word1,DirectHyponym),
@@ -150,12 +163,12 @@ testAllHyponyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allHyponyms(_Word1,_Hyponym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allHyponyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 %:- table hyponymSynsets/2 as subsumptive.
 :- table hyponymSynsets/2.
@@ -167,8 +180,8 @@ hyponymSynsets(S2,S1):-
 hyponym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   hyponymSynsets(Synset_id2,Synset_id1),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allHyponyms(Word1,Hyponym):-
   hyponym(Word1,Hyponym),
@@ -180,18 +193,18 @@ testAllDirectMeronyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allDirectMeronyms(_Word1,_DirectMeronym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allDirectMeronyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 directMeronym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   mm(Synset_id2,Synset_id1),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allDirectMeronyms(Word1,DirectMeronym):-
   directMeronym(Word1,DirectMeronym),
@@ -203,12 +216,12 @@ testAllMeronyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allMeronyms(_Word1,_Meronym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allMeronyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 %:- table meronymSynsets/2 as subsumptive.
 :- table meronymSynsets/2.
@@ -220,8 +233,8 @@ meronymSynsets(S2,S1):-
 meronym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   meronymSynsets(Synset_id2,Synset_id1),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allMeronyms(Word1,Meronym):-
   meronym(Word1,Meronym),
@@ -233,18 +246,18 @@ testAllDirectHolonyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allDirectHolonyms(_Word1,_DirectHolonym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allDirectHolonyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 directHolonym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   mm(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allDirectHolonyms(Word1,DirectHolonym):-
   directHolonym(Word1,DirectHolonym),
@@ -256,12 +269,12 @@ testAllHolonyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allHolonyms(_Word1,_Holonym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allHolonyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 %:- table holonymSynsets/2 as subsumptive.
 :- table holonymSynsets/2.
@@ -273,8 +286,8 @@ holonymSynsets(S1,S2):-
 holonym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   holonymSynsets(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allHolonyms(Word1,Holonym):-
   holonym(Word1,Holonym),
@@ -286,18 +299,18 @@ testAllDirectTroponyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_ent.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allDirectTroponyms(_Word1,_DirectTroponym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allDirectTroponyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 directTroponym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   ent(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allDirectTroponyms(Word1,DirectTroponym):-
   directTroponym(Word1,DirectTroponym),
@@ -309,12 +322,12 @@ testAllTroponyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_ent.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allTroponyms(_Word1,_Troponym),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allTroponyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 %:- table troponymSynsets/2 as subsumptive.
 :- table troponymSynsets/2.
@@ -326,8 +339,8 @@ troponymSynsets(S1,S2):-
 troponym(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   troponymSynsets(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allTroponyms(Word1,Troponym):-
   troponym(Word1,Troponym),
@@ -339,18 +352,18 @@ testAllDirectAdjectiveClusters:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_sim.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allDirectAdjectiveClusters(_Word1,_DirectAdjectiveClusters),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allDirectAdjectiveClusters\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 directAdjectiveClusters(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   sim(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allDirectAdjectiveClusters(Word1,DirectAdjectiveClusters):-
   directAdjectiveClusters(Word1,DirectAdjectiveClusters),
@@ -362,12 +375,12 @@ testAllAdjectiveClusters:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_sim.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allAdjectiveClusters(_Word1,_AdjectiveClusters),
   cputime(T1),
   T is T1 - T0,
-  %getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allAdjectiveClusters\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 %:- table adjectiveClusterSynsets/2 as subsumptive.
 :- table adjectiveClusterSynsets/2.
@@ -379,8 +392,8 @@ adjectiveClusterSynsets(S1,S2):-
 adjectiveClusters(Word1,Word2):-
   s(Synset_id1,_W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   adjectiveClusterSynsets(Synset_id1,Synset_id2),
-  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %incrementCounter,
+  s(Synset_id2,_W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allAdjectiveClusters(Word1,AdjectiveClusters):-
   adjectiveClusters(Word1,AdjectiveClusters),
@@ -392,18 +405,18 @@ testAllAntonyms:-
   load_dync('../data/wn_s.pl',a), load_dync('../data/wn_ant.pl',a),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
-  %initCounter,
+  initCounter,
   cputime(T0),
   allAntonyms(_Word1,_Antonym),
   cputime(T1),
   T is T1 - T0,
-  %%getCounter(Counter),write('number solutions = '),write(Counter),nl,
+  writeCounter,
   write('allAntonyms\nloading time:\n'),writet(LoadT),nl,write('computing time:\n'),writet(T),nl.
 antonym(Word1,Word2):-
   s(Synset_id1,W_num1,Word1,_Ss_type1,_Sense_number1,_Tag_count1),
   ant(Synset_id1,W_num1,Synset_id2,W_num2),
-  s(Synset_id2,W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2).
-  %%incrementCounter,
+  s(Synset_id2,W_num2,Word2,_Ss_type2,_Sense_number2,_Tag_count2),
+  incrementCounter.
   %write(Word1),write(':'),write(Word2),nl.
 allAntonyms(Word1,Antonym):-
   antonym(Word1,Antonym),
