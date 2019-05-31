@@ -1,0 +1,50 @@
+../data/tc_d1000_parsize250000_xsb_cyc.P
+loading cputime:  7.8040
+loading wallitme: 7.8520
+computing cputime:  0.0720
+computing walltime: 0.0780
+../data/tc_d1000_parsize250000_xsb_nocyc.P
+loading cputime:  9.2560
+loading wallitme: 9.2780
+computing cputime:  0.0880
+computing walltime: 0.0870
+../data/tc_d1000_parsize500000_xsb_cyc.P
+loading cputime:  25.0770
+loading wallitme: 25.1180
+computing cputime:  0.1520
+computing walltime: 0.1530
+../data/tc_d1000_parsize500000_xsb_nocyc.P
+loading cputime:  33.5390
+loading wallitme: 33.6050
+computing cputime:  0.1720
+computing walltime: 0.1730
+../data/tc_d1000_parsize50000_xsb_cyc.P
+loading cputime:  0.8800
+loading wallitme: 0.8800
+computing cputime:  0.0120
+computing walltime: 0.0130
+../data/tc_d1000_parsize50000_xsb_nocyc.P
+loading cputime:  0.8800
+loading wallitme: 0.8840
+computing cputime:  0.0120
+computing walltime: 0.0130
+../data/tc_d2000_parsize1000000_xsb_cyc.P
+loading cputime:  52.6310
+loading wallitme: 52.7460
+computing cputime:  0.3280
+computing walltime: 0.3290
+../data/tc_d2000_parsize1000000_xsb_nocyc.P
+loading cputime:  73.0400
+loading wallitme: 73.2300
+computing cputime:  0.3600
+computing walltime: 0.3590
+../data/tc_d2000_parsize500000_xsb_cyc.P
+loading cputime:  16.7250
+loading wallitme: 16.7720
+computing cputime:  0.1680
+computing walltime: 0.1700
+../data/tc_d2000_parsize500000_xsb_nocyc.P
+loading cputime:  21.1820
+loading wallitme: 21.2590
+computing cputime:  0.1720
+computing walltime: 0.1760
