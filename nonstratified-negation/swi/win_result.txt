@@ -1,25 +1,25 @@
 ../data/win_upper1000000_xsb.P
-loading cputime:  16.9530
-loading wallitme: 16.9970
-computing cputime:  3.7360
-computing walltime: 4.1830
+loading cputime:  15.072061182
+loading wallitme: 15.072078943252563
+computing cputime:  4074.291900296
+computing walltime: 4075.569018125534
 ../data/win_upper100000_xsb.P
-loading cputime:  1.7120
-loading wallitme: 1.7160
-computing cputime:  1.2360
-computing walltime: 1.3190
+loading cputime:  1.485128728
+loading wallitme: 1.4852759838104248
+computing cputime:  29.966572676000002
+computing walltime: 30.01134943962097
 ../data/win_upper250000_xsb.P
-loading cputime:  4.2050
-loading wallitme: 4.2180
-computing cputime:  0.9600
-computing walltime: 1.0370
+loading cputime:  3.766269978
+loading wallitme: 3.767871856689453
+computing cputime:  256.479938972
+computing walltime: 256.48693799972534
 ../data/win_upper500000_xsb.P
-loading cputime:  8.3400
-loading wallitme: 8.3710
-computing cputime:  1.8760
-computing walltime: 2.0720
+loading cputime:  7.432092605
+loading wallitme: 7.433243751525879
+computing cputime:  1113.472209478
+computing walltime: 1113.7060897350311
 ../data/win_upper50000_xsb.P
-loading cputime:  0.8610
-loading wallitme: 0.8610
-computing cputime:  0.5880
-computing walltime: 0.6450
+loading cputime:  0.74528603
+loading wallitme: 0.7460622787475586
+computing cputime:  5.444302426
+computing walltime: 5.444453954696655

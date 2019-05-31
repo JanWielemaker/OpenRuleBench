@@ -1,21 +1,25 @@
 ../data/ms_d1000_relsize10000_xsb.P
-loading cputime:  0.3760
-loading wallitme: 0.3800
-computing cputime:  1.5800
-computing walltime: 1.7400
+loading cputime:  0.328844145
+loading wallitme: 0.32895946502685547
+computing cputime:  3.595164227
+computing walltime: 3.614250898361206
 ../data/ms_d1000_relsize250000_xsb.P
-loading cputime:  8.3040
-loading wallitme: 8.3290
-computing cputime:  1.8560
-computing walltime: 1.9560
+loading cputime:  7.527729826
+loading wallitme: 7.545612573623657
+computing cputime:  4.733195375000001
+computing walltime: 4.756462335586548
 ../data/ms_d1000_relsize50000_xsb.P
-loading cputime:  1.6800
-loading wallitme: 1.6990
-computing cputime:  1.6720
-computing walltime: 1.7760
+loading cputime:  1.480261232
+loading wallitme: 1.481199026107788
+computing cputime:  3.823753494
+computing walltime: 3.824106454849243
 ../data/ms_d5000_relsize100000_xsb.P
-loading cputime:  3.5520
-loading wallitme: 3.5620
+loading cputime:  3.1449690180000003
+loading wallitme: 3.1468327045440674
+computing cputime:  113.80480297300001
+computing walltime: 113.82233762741089
 ../data/ms_d5000_relsize500000_xsb.P
-loading cputime:  17.1380
-loading wallitme: 17.1970
+loading cputime:  14.794543329
+loading wallitme: 14.816851139068604
+computing cputime:  114.982403582
+computing walltime: 115.01918172836304
