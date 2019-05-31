@@ -1,3 +1,11 @@
+:- index(sib/2, [1,2]).
+:- index(par/2, [1,2]).
+
+%:- table sg/2 as subsumptive.
+:- table sg/2.
+%:- table ans/2 as subsumptive.
+:- table ans/2.
+
 /* Anybody is same generation with itself */
 sg(X,X) :- par(X,_).
 sg(X,X) :- par(_,X).
@@ -17,17 +25,20 @@ nonsg(X,Y) :- ans(Y,X).
 
 sg2(X,Y) :- sg(X,Y), not(nonsg(X,Y)).
 
-measureTime(Q, T, T) :-
-	statistics(cputime,T0),
+measureTime(Q, T, WT) :-
+        walltime(WT0),
+	cputime(T0),
 	call(Q),
-	statistics(cputime,T1),
-	T is T1 - T0.
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0.
 
-test(Filename) :- 
+test(Filename) :-
 	open('sg_result.txt', append, Output),
 	writeln(Output, Filename),
 	flush_output(Output),
-	measureTime(consult(Filename), LoadT, LoadWT),
+	measureTime(load_dyn(Filename), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),
@@ -36,22 +47,3 @@ test(Filename) :-
 	write(Output, 'computing walltime: '), writeln(Output, WT1),
 	flush_output(Output),
 	close(Output).
-
-% length/2
-%length([],0).
-%length([_|T],L):-
-%  length(T,L1),
-%  L is L1 + 1.
-
-% append/3
-append([],L,L).
-append([H|T],L,[H|R]):-
-  append(T,L,R).
-
-% writeln/1
-writeln(X):-
-  write(X),nl.
-
-% writeln/2
-writeln(X,Y):-
-  write(X,Y),write(X,'\n').
