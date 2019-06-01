@@ -1,12 +1,12 @@
 /*:- table */
-:- use_subsumptive_tabling
+:- table
 	 alsatianwine/1,
-   	 americanwine/1,
+	 americanwine/1,
 	 bordeaux/1,
 	 burgundy/1,
-   	 anjou/1,
+	 anjou/1,
          beaujolais/1,
-	 cabernetfranc/1, 
+	 cabernetfranc/1,
 	 cabernetsauvignon/1,
 	 californiawine/1,
 	 chardonnay/1,
@@ -83,21 +83,21 @@
 	 hasmaker/2,
 	 hassugar/2,
 	 hasvintageyear/2,
-	 haswinedescriptor/2,	 
+	 haswinedescriptor/2,
 	 locatedin/2,
 	 madefromgrape/2,
 	 madefromfruit/2,
 	 madeintowine/2,
-	 produceswine/2,	
+	 produceswine/2,
 	 kaon2hu/1,
 	 kaon2equal/2,
 	 q0/1,
-   	 q1/1,q10/1,q11/1,q12/1,q13/1,q14/1,q15/1,q16/1,q17/1,q18/1,q19/1,
-   	 q2/1,q20/1,q21/1,q22/1,q23/1,q24/1,q26/1,q27/1,q29/1,
-   	 q3/1,q30/1,q31/1,q32/1,q33/1,q34/1,q35/1,q36/1,q37/1,q38/1,q39/1,
-   	 q4/1,q40/1,q41/1,q42/1,q43/1,q44/1,q45/1,q46/1,q47/1,q48/1,q49/1,
-   	 q5/1,q50/1,q51/1,q52/1,q55/1,q56/1,q57/1,q58/1,q59/1,
-   	 q6/1,q60/1,q61/1,q62/1,q63/1,q64/1,q65/1,q66/1,q67/1,q68/1,q69/1,
+	 q1/1,q10/1,q11/1,q12/1,q13/1,q14/1,q15/1,q16/1,q17/1,q18/1,q19/1,
+	 q2/1,q20/1,q21/1,q22/1,q23/1,q24/1,q26/1,q27/1,q29/1,
+	 q3/1,q30/1,q31/1,q32/1,q33/1,q34/1,q35/1,q36/1,q37/1,q38/1,q39/1,
+	 q4/1,q40/1,q41/1,q42/1,q43/1,q44/1,q45/1,q46/1,q47/1,q48/1,q49/1,
+	 q5/1,q50/1,q51/1,q52/1,q55/1,q56/1,q57/1,q58/1,q59/1,
+	 q6/1,q60/1,q61/1,q62/1,q63/1,q64/1,q65/1,q66/1,q67/1,q68/1,q69/1,
 	 q7/1,q70/1,q71/1,q72/1,q73/1,q74/1,
 	 q9/1,
 	 ot____nom1/1,ot____nom10/1,ot____nom11/1,ot____nom12/1,ot____nom13/1,ot____nom14/1,
@@ -650,9 +650,9 @@ redwine(X) :- dryredwine(X).
 redwine(X) :- port(X).
 redwine(X) :- q41(X),wine(X).
 redwine(X) :- redwine(Y),kaon2equal(X, Y).
-region(Y) :- adjacentregion(X, Y).
-region(Y) :- locatedin(X, Y).
-region(X) :- adjacentregion(X, Y).
+region(Y) :- adjacentregion(_X, Y).
+region(Y) :- locatedin(_X, Y).
+region(X) :- adjacentregion(X, _Y).
 region(X) :- wine(X),kaon2namedobjects(X).
 region(X) :- region(Y),kaon2equal(X, Y).
 riesling(X) :- dryriesling(X).
@@ -718,7 +718,7 @@ wine(X) :- texaswine(X).
 wine(X) :- q63(X).
 wine(X) :- q20(X).
 wine(X) :- tablewine(X).
-wine(X) :- haswinedescriptor(X, Y).
+wine(X) :- haswinedescriptor(X, _Y).
 wine(X) :- q31(X).
 wine(X) :- q11(X).
 wine(X) :- q15(X).
@@ -727,7 +727,7 @@ wine(X) :- sweetwine(X).
 wine(X) :- americanwine(X).
 wine(X) :- alsatianwine(X).
 wine(X) :- q0(X).
-wine(X) :- madefromgrape(X, Y).
+wine(X) :- madefromgrape(X, _Y).
 wine(X) :- cabernetfranc(X).
 wine(X) :- semillonorsauvignonblanc(X).
 wine(X) :- beaujolais(X).
@@ -748,7 +748,7 @@ wine(X) :- pinotblanc(X).
 wine(X) :- q44(X).
 wine(X) :- bordeaux(X).
 wine(X) :- riesling(X).
-wine(X) :- hascolor(X, Y).
+wine(X) :- hascolor(X, _Y).
 wine(X) :- redwine(X).
 wine(X) :- whitewine(X).
 wine(X) :- dessertwine(X).
@@ -772,27 +772,27 @@ wine(X) :- lateharvest(X).
 wine(X) :- merlot(X).
 wine(X) :- wine(Y),kaon2equal(X, Y).
 winebody(X) :- ot____nom40(X).
-winebody(Y) :- hasbody(X, Y).
+winebody(Y) :- hasbody(_X, Y).
 winebody(X) :- winebody(Y),kaon2equal(X, Y).
 
 winecolor(X) :- ot____nom9(X).
-winecolor(Y) :- hascolor(X, Y).
+winecolor(Y) :- hascolor(_X, Y).
 winecolor(X) :- winedescriptor(X).
 winecolor(X) :- winecolor(Y),kaon2equal(X, Y).
 winedescriptor(X) :- winecolor(X).
 winedescriptor(X) :- winetaste(X).
-winedescriptor(Y) :- haswinedescriptor(X, Y).
+winedescriptor(Y) :- haswinedescriptor(_X, Y).
 winedescriptor(X) :- winedescriptor(Y),kaon2equal(X, Y).
 
-wineflavor(Y) :- hasflavor(X, Y).
+wineflavor(Y) :- hasflavor(_X, Y).
 wineflavor(X) :- ot____nom35(X).
 wineflavor(X) :- wineflavor(Y),kaon2equal(X, Y).
 
-winegrape(Y) :- madefromgrape(X, Y).
+winegrape(Y) :- madefromgrape(_X, Y).
 winegrape(X) :- winegrape(Y),kaon2equal(X, Y).
 
 winesugar(X) :- ot____nom18(X).
-winesugar(Y) :- hassugar(X, Y).
+winesugar(Y) :- hassugar(_X, Y).
 winesugar(X) :- winesugar(Y),kaon2equal(X, Y).
 winetaste(X) :- wineflavor(X).
 winetaste(X) :- winesugar(X).

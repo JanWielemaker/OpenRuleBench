@@ -16,4 +16,4 @@ fi
 rm -f wine_result.txt
 
 # run the test
-$scriptDir/script.sh wine_result.txt xsb -e "[wine],test,halt."
+$scriptDir/script.sh wine_result.txt swipl -g "[wine],test,halt."

@@ -1,7 +1,7 @@
 /*
  Tansitive closure program. Query all results (both arguments free).
- 
- To use trie index, modify ':- index(par/2, [1,2]).' to 
+
+ To use trie index, modify ':- index(par/2, [1,2]).' to
  ':- index(par/2, trie).'
 
  Test results will be recorded in file './tc_result.txt'
@@ -10,7 +10,7 @@
 */
 
 :- index(par/2, [1,2]).
-:- use_subsumptive_tabling tc/2.
+:- table tc/2.
 
 
 tc(X,Y) :- par(X,Y).
@@ -25,7 +25,7 @@ measureTime(Q, T, WT) :-
 	T is T1 - T0,
 	WT is WT1 - WT0.
 
-test(Filename) :- 
+test(Filename) :-
 	open('tc_result.txt', append, Output),
 	writeln(Output, Filename),
 	flush_output(Output),
