@@ -1,0 +1,127 @@
+:- use_module(library(odbc)).
+
+init_db :-
+    catch(delete_file('test.sqlite'), _, true),
+    odbc_driver_connect('DRIVER=SQLite3;Database=test.sqlite',  _Connection, [alias(ha)]),
+    catch(odbc_query(ha, 'drop table testTable;', _),
+          _,
+          true),
+    odbc_query(ha, 'create table testTable(col1 text);', _Affected),
+    catch(odbc_query(ha, 'drop table testTable2;', _),
+          _,
+          true),
+    odbc_query(ha, 'create table testTable2(col1 text, col2 text);', _).
+
+deleteTerm(T) :-
+    (   T = p(X),
+        db_query(ha, qa, ['delete from testTable where col1 = ', '"', X, '"', ';'], []),
+        db_statement_close(qa)
+    ;   T = p(X, Y),
+        db_query(ha, qa, ['delete from testTable2 where col1 = ', '"', X, '"', ' AND col2 = ', '"', Y, '"', ';'], []),
+        db_statement_close(qa)
+    ).
+
+readfile(Filename) :-
+    setup_call_cleanup(
+        see(Filename),
+        recursive_read,
+        seen).
+recursive_read :-
+    read(T),
+    (   T == end_of_file
+    ->  true
+    ;   recursive_read
+    ).
+
+insert(Filename) :-
+   odbc_prepare(ha, 'insert into testTable  values(?);', [default], Stmt1),
+   odbc_prepare(ha, 'insert into testTable2 values(?, ?);', [default, default], Stmt2),
+   setup_call_cleanup(
+       see(Filename),
+       recursive_insert(Stmt1, Stmt2),
+       seen).
+
+recursive_insert(Stmt1, Stmt2) :-
+   read(T),
+   (   T == end_of_file
+   ->  true
+   ;   (   T = p(X)
+       ->  odbc_execute(Stmt1, [X], _)
+       ;   T = p(X,Y)
+       ->  odbc_execute(Stmt2, [X,Y], _)
+       ;   domain_error(db_term, T)
+       ),
+       recursive_insert(Stmt1, Stmt2)
+   ).
+
+select(Filename) :-
+   odbc_prepare(ha, 'select * from testTable  where col1 = ?;', [default], Stmt1),
+   odbc_prepare(ha, 'select * from testTable2  where col1 = ? and col2 = ?;', [default, default], Stmt2),
+   setup_call_cleanup(
+       see(Filename),
+       recursive_select(Stmt1, Stmt2),
+       seen).
+recursive_select(Stmt1, Stmt2) :-
+   read(T),
+   (   T == end_of_file
+   ->  true
+   ;   (   T = p(X)
+       ->  odbc_execute(Stmt1, [X], _)
+       ;   T = p(X,Y)
+       ->  odbc_execute(Stmt2, [X,Y], _)
+       ;   domain_error(db_term, T)
+       ),
+       recursive_select(Stmt1, Stmt2)
+   ).
+
+delete(Filename) :-
+   odbc_prepare(ha, 'delete from testTable  where col1 = ?;', [default], Stmt1),
+   odbc_prepare(ha, 'delete from testTable2  where col1 = ? and col2 = ?;', [default, default], Stmt2),
+   setup_call_cleanup(
+       see(Filename),
+       recursive_delete(Stmt1, Stmt2),
+       seen).
+recursive_delete(Stmt1, Stmt2) :-
+   read(T),
+   (   T == end_of_file
+   ->  true
+   ;   (   T = p(X)
+       ->  odbc_execute(Stmt1, [X], _)
+       ;   T = p(X,Y)
+       ->  odbc_execute(Stmt2, [X,Y], _)
+       ;   domain_error(db_term, T)
+       ),
+       recursive_delete(Stmt1, Stmt2)
+   ).
+
+measureTime(Q, T, WT) :-
+   walltime(WT0),
+   cputime(T0),
+   call(Q),
+   cputime(T1),
+   walltime(WT1),
+   T is T1 - T0,
+   WT is WT1 - WT0.
+
+test(Filename) :-
+   init_db,
+   measureTime(readfile(Filename), ReadTime, WallReadTime),
+   measureTime(insert(Filename), InsertAndReadTime, WallInsertAndReadTime),
+   measureTime(select(Filename), SelectAndReadTime, WallSelectAndReadTime),
+   measureTime(delete(Filename), DeleteAndReadTime, WallDeleteAndReadTime),
+   InsertTime is InsertAndReadTime - ReadTime,
+   WallInsertTime is WallInsertAndReadTime - WallReadTime,
+   SelectTime is SelectAndReadTime - ReadTime,
+   WallSelectTime is WallSelectAndReadTime - WallReadTime,
+   DeleteTime is DeleteAndReadTime - ReadTime,
+   WallDeleteTime is WallDeleteAndReadTime - WallReadTime,
+   write('Readfile cpu time = '), write(ReadTime), writeln(' sec.'),
+   write('Readfile walltime = '), write(WallReadTime), writeln(' sec.'),
+   write('Insert cpu time = '), write(InsertTime), writeln(' sec.'),
+   write('Insert walltime = '), write(WallInsertTime), writeln(' sec.'),
+   write('Select cpu time = '), write(SelectTime), writeln(' sec.'),
+   write('Select walltime = '), write(WallSelectTime), writeln(' sec.'),
+   write('Delete cpu time = '), write(DeleteTime), writeln(' sec.'),
+   write('Delete walltime = '), write(WallDeleteTime), writeln(' sec.').
+
+
