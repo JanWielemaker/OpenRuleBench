@@ -1,8 +1,8 @@
 /*******************************************************************************
-  Tree structure join operation and other tests. 
+  Tree structure join operation and other tests.
 *******************************************************************************/
 :- import load_dync/2 from consult.
-:- use_subsumptive_tabling a/2.
+:- table a/2.
 
 a(X, Y)  :- b1(X, Z), b2(Z, Y).
 
@@ -22,7 +22,7 @@ measureTime(Q, T, WT) :-
 
 test(Filename) :-
 	open('join_result.txt', append, Output),
-	measureTime(load_dync(Filename,a), LoadT, LoadWT),
+	measureTime(load_dync(Filename), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),

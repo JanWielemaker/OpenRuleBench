@@ -60,7 +60,6 @@ test(Filename) :-
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),
-	writeln(Output, 'b2'),
 	measureTime((b2(_,_), fail; true),B2T,B2WT),
 	write(Output, 'computing cputime:  '), writeln(Output, B2T),
 	write(Output, 'computing walltime: '), writeln(Output, B2WT),

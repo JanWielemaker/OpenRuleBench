@@ -1,4 +1,4 @@
-TESTFILES='../../data/d*_relsize*_xsb_cyc.P'
+TESTFILES='../../data/d*_relsize*_swi_cyc.swi'
 scriptDir='../../..'
 
 # generate datafiles
