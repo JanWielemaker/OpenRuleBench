@@ -6,22 +6,6 @@ if [ "$#" -lt "2" ]; then
     exit 1
 fi
 
-cleanup()
-{
-    #Kill sleep $timeout if running
-    #In this case, there is nothing to clean up
-    kill %1
-
-    #kill monitored job if running
-    #write timeout
-    if kill %2; then
-	echo 'computing cputime: timeout' >> $result_file
-	echo 'computing walltime: timeout' >> $result_file
-    fi
-
-    exit 0
-}
-
 # default timeout limit
 timeout_default=1800
 
@@ -39,8 +23,10 @@ else
     echo "TIMEOUT is not positive integer, using default value $timeout (seconds)"
 fi
 
-set -m			#enable job control
-trap "cleanup" CHLD	#cleanup after timeout or command
 result_file=$1 && shift	#result file name
-sleep $timeout&		#start the timeout
-"$@"			#start the job
+
+timeout $timeout "$@"
+if [ "$?" == 124 ]; then
+  echo 'computing cputime: timeout' >> $result_file
+  echo 'computing walltime: timeout' >> $result_file
+fi
