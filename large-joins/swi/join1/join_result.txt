@@ -1,39 +1,48 @@
-../../data/d1000_relsize10000_swi_cyc.swi
+../../data/d1000_relsize10000_xsb_cyc.P
 b2
-loading cputime:  0.16
-computing cputime:  0.01
-computing walltime:  0.01
+loading cputime:  0.0800
+loading wallitme: 0.0860
+computing cputime:  0.0280
+computing walltime: 0.0340
 b1
-loading cputime:  0.16
-computing cputime:  0.1
-computing walltime:  0.1
+loading cputime:  0.0800
+loading wallitme: 0.0840
+computing cputime:  0.2840
+computing walltime: 0.3040
 a
-loading cputime:  0.16
-computing cputime:  10.53
-computing walltime:  10.53
-../../data/d1000_relsize250000_swi_cyc.swi
+loading cputime:  0.0800
+loading wallitme: 0.0850
+computing cputime:  16.0730
+computing walltime: 16.0780
+../../data/d1000_relsize250000_xsb_cyc.P
 b2
-loading cputime:  3.88
-computing cputime:  14.89
-computing walltime:  14.89
+loading cputime:  2.0570
+loading wallitme: 2.1030
+computing cputime:  15.7450
+computing walltime: 15.7610
 b1
-loading cputime:  3.84
+loading cputime:  2.0160
+loading wallitme: 2.0680
 computing cputime: timeout
 computing walltime: timeout
 a
-loading cputime:  3.81
+loading cputime:  2.0080
+loading wallitme: 2.0740
 computing cputime: timeout
 computing walltime: timeout
-../../data/d1000_relsize50000_swi_cyc.swi
+../../data/d1000_relsize50000_xsb_cyc.P
 b2
-loading cputime:  0.76
-computing cputime:  0.18
-computing walltime:  0.18
+loading cputime:  0.4050
+loading wallitme: 0.4250
+computing cputime:  0.7800
+computing walltime: 0.7980
 b1
-loading cputime:  0.76
-computing cputime:  10.04
-computing walltime:  10.04
+loading cputime:  0.4170
+loading wallitme: 0.4200
+computing cputime:  18.1490
+computing walltime: 18.1660
 a
-loading cputime:  0.75
+loading cputime:  0.4000
+loading wallitme: 0.4180
 computing cputime: timeout
 computing walltime: timeout

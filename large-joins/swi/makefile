@@ -5,7 +5,7 @@ ifdef tests
 	@bash test.sh $(tests)
 else
 	@echo 'usage:'
-	@echo '1. make sure test datafiles are generated in ../data by (cd ../data; make syslist=swi; cd ../swi)'
+	@echo '1. make sure test datafiles are generated in ../data by (cd ../data; make syslist=xsb; cd ../xsb)'
 	@echo '2. make tests=<test-list>'
 	@echo "   <test-list>: the list of tests to be run, can be join1, join2, dblp, mondial"
 	@echo "   such as make tests='join1 dblp'"

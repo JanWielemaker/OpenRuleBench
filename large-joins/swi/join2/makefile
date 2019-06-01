@@ -9,4 +9,4 @@ test:
 	 clean
 
 clean:
-	@rm -f *~
+	@rm -rf *.xwam *~

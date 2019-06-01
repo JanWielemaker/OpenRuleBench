@@ -4,10 +4,9 @@ all:
 
 test:
 	bash ./script.sh
-	rm -f *~
 
-.phone:
-	 clean
+.phony:
+	clean
 
 clean:
-	@rm -f dblp_data.pl *~
+	@rm -f *.xwam dblp_data.P *~

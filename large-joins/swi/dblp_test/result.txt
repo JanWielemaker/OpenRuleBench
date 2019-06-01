@@ -1,3 +1,4 @@
-loading cputime:  15.46
-computing cputime:  0.66
-computing walltime:  0.66
+loading cputime:  90.3730
+loading wallitme: 90.9150
+computing cputime:  1.7480
+computing walltime: 1.7510

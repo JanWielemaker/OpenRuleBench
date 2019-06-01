@@ -1,3 +1,9 @@
+%:- table(ra/5).
+%:- table(rb/5).
+
+%:- table r/5 as subsumptive.
+:- table(r/5).
+
 p(abcd0).
 p(abcd1).
 p(abcd2).
@@ -21,25 +27,23 @@ p(abcd18).
 ra(A,B,C,D,E) :- p(A),p(B),p(C),p(D),p(E).
 rb(A,B,C,D,E) :- p(A),p(B),p(C),p(D),p(E).
 r(A,B,C,D,E) :- ra(A,B,C,D,E),rb(A,B,C,D,E).
-/*The underscores are added to avoid the annoying compiler warnings*/
+%% The underscores are added to avoid the annoying compiler warnings
 q(A) :- r(A,_B,_C,_D,_E).
 q(B) :- r(_A,B,_C,_D,_E).
 q(C) :- r(_A,_B,C,_D,_E).
 q(D) :- r(_A,_B,_C,D,_E).
 q(E) :- r(_A,_B,_C,_D,E).
 
-measureTime(Q, T) :-
-        statistics(cputime, T0),
-	call(Q),
-	statistics(cputime, T1),
-	T is T1 - T0.
-
 test :- 
 	open('result.txt', append, Output),
-	measureTime((q(_), fail; true),T),
-	write(Output, 'computing cputime:  '), write(Output, T),nl(Output),
-	write(Output, 'computing walltime:  '), write(Output, T),nl(Output),
+	walltime(WT0),
+	cputime(T0),
+	(q(_), fail; true),
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0,
+	write(Output, 'computing cputime: '),writeln(Output, T),
+	write(Output, 'computing wallimte: '),writeln(Output, WT),
 	flush_output(Output),
 	close(Output).
-
-:- test.

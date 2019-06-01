@@ -5,9 +5,8 @@ all:
 test:
 	bash ./script_join.sh
 	bash ./script_join_duplicate.sh
-	rm -f *~
 
 .phony: clean
 
 clean:
-	@rm -f *~
+	@rm -f *.xwam *~

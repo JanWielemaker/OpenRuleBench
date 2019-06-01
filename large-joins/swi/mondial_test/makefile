@@ -9,4 +9,4 @@ test:
 	 clean
 
 clean:
-	@rm -f mondial_data.pl *~
+	@rm -rf *.xwam mondial_data.P *~

@@ -7,11 +7,11 @@ rm -f result.txt
 data='../../data/dblp_data.tgz'
 if test -e $data; then
     tar -zxvf $data
-    mv dblp.data dblp_data.pl
+    mv dblp.data dblp_data.P
 else
     echo "$data does not exist, exiting ..."
     exit
 fi
 
 # run the test
-$scriptDir/scripts/script.sh result.txt swipl -g "['dblp_test.pl'],halt."
+$scriptDir/scripts/script.sh result.txt swipl -g "[dblp_test],test,halt."

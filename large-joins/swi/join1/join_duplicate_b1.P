@@ -45,21 +45,24 @@ b2(X, Y) :- p3_b2(X, Y).
 b2(X, Y) :- p4_b2(X, Y).
 b2(X, Y) :- p5_b2(X, Y).
 
-measureTime(Q, T) :-
-        statistics(cputime, T0),
+measureTime(Q, T, WT) :-
+        walltime(WT0),
+	cputime(T0),
 	call(Q),
-	statistics(cputime, T1),
-	T is T1 - T0.
+	cputime(T1),
+	walltime(WT1),
+	T is T1 - T0,
+	WT is WT1 - WT0.
 
 test(Filename) :-
 	open('join_duplicate_result.txt', append, Output),
-	measureTime([Filename], LoadT),
-	write(Output, 'loading cputime:  '), write(Output, LoadT),nl(Output),
+	measureTime(load_dyn(Filename), LoadT, LoadWT),
+	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
+	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),
-	measureTime((b2(_,_), fail; true),B2T),
-	write(Output, 'computing cputime:  '), write(Output, B2T),nl(Output),
-	write(Output, 'computing walltime:  '), write(Output, B2T),nl(Output),
+	measureTime((b1(_,_), fail; true),B1T,B1WT),
+	write(Output, 'computing cputime:  '), writeln(Output, B1T),
+	write(Output, 'computing walltime: '), writeln(Output, B1WT),
 	flush_output(Output),
 	close(Output).
-
 

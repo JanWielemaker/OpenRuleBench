@@ -1,2 +1,2 @@
-computing cputime:  5.5
-computing walltime:  5.5
+computing cputime: 1.9120
+computing wallimte: 1.9930
