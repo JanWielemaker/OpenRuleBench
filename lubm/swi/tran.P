@@ -47,74 +47,9 @@ transform_files(C,M,J) :-
 
 transform_single(C,J) :-
 	concat_atom(['../data_owl/University',C,'_',J,'.owl'],Filename_owl),
-	concat_atom(['university',C,'_',J,'.pl'],Filename_p),
+	concat_atom(['university',C,'_',J,'.P'],Filename_p),
 	owl2rules(Filename_owl,Filename_p),
 	fail
 	;
 	true.
-
-/*
-transform :-
-	owl2rules('../University0_0.owl','university0_0.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_1.owl','university0_1.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_2.owl','university0_2.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_3.owl','university0_3.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_4.owl','university0_4.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_5.owl','university0_5.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_6.owl','university0_6.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_7.owl','university0_7.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_8.owl','university0_8.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_9.owl','university0_9.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_10.owl','university0_10.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_11.owl','university0_11.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_12.owl','university0_12.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_13.owl','university0_13.pl'),
-	fail.
-
-transform :-
-	owl2rules('../University0_14.owl','university0_14.pl'),
-	fail.
-
-transform :- true.
-
-*/
 

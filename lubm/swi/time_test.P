@@ -1,58 +1,67 @@
 /***********************************************************************
-Test the cpu time and wall time for executing Query 1, Query 2 and Query 9 
+Test the cpu time and wall time for executing Query 1, Query 2 and Query 9
 in LUBM benchmarks.
 
 These queries are selected based on section 2.3 of "An Evaluation of Triple-
 Store Technologies for Large Data Stores" by Rohloff, et.al.
 ***********************************************************************/
-/*:- table query1_1/1, query9_1/3,query2_1/3.*/
+:- import load_dync/1 from consult.
+:- table query1_1/1, query9_1/3,query2_1/3.
+:- index(query1_1/1, [1]).
+:- index(query2_1/3,[1,2,3]).
+:- index(query9_1/3,[1,2,3]).
 
-measureTime(Q, T, WT) :-
-	statistics(real_time, [WT0,_]),
-	statistics(runtime, [T0,_]),
-	call(Q),
-	statistics(real_time, [WT1,_]),
-	statistics(runtime, [T1,_]),
-	Tms is T1 - T0,
-	WTi is WT1 - WT0,
-	T is Tms * 0.001,
-	(WTi<T -> WT is T; WT is WTi).
+test(Filename) :-
+	open('swi_result_time.txt', append, Output),
 
-test(Filename,Queryname) :- 
-	open('swi_result_time.txt',append, Output),
-
-	write(Output, Filename), nl(Output),
+	writeln(Output, Filename),
 	flush_output(Output),
-	measureTime([Filename], T, WT),
-	write(Output, 'loading cputime:  '), write(Output, T), write(Output,' sec.'), nl(Output),
-	write(Output, 'loading walltime: '), write(Output, WT), write(Output,' sec.'), nl(Output),
+	[lubmProgram],
+	measureTime(load_dync(Filename),Time0,Time0_wall),
+	write(Output,'loading cputime: '), write(Output,Time0), writeln(Output,' sec.'),
+	write(Output,'loading walltime: '), write(Output,Time0_wall), writeln(Output,' sec.'),
 	flush_output(Output),
 
-	(
-	Queryname=='query1'->
-		write(Output,'Query1'), nl(Output),
-		flush_output(Output),
-		measureTime(query1,T1,WT1);
-	Queryname=='query2'->
-		write(Output,'Query2'), nl(Output),
-		flush_output(Output),
-		measureTime(query2,T1,WT1);
-	Queryname=='query9'->
-		write(Output,'Query9'), nl(Output),
-		flush_output(Output),
-		measureTime(query9,T1,WT1)
-	),
-	Time1 is (integer(T1*1000) * 0.001),
-	Time1_wall is (integer(WT1*1000) * 0.001),
-	write(Output,'computing cputime: '), write(Output,Time1), write(Output,' sec.'), 
-	nl(Output),
-	write(Output,'computing walltime: '), write(Output,Time1_wall), write(Output,' sec.'), 
-	nl(Output), nl(Output),
+	measureTime(query1,Time1,Time1_wall),
+	writeln(Output,'Query1'),
+	write(Output,'computing cputime: '), write(Output,Time1), writeln(Output,' sec.'),
+	write(Output,'computing walltime: '), write(Output,Time1_wall), writeln(Output,' sec.'), writeln(Output,''),
+	flush_output(Output),
+
+	writeln(Output, Filename),
+	write(Output,'loading cputime: '), write(Output,Time0), writeln(Output,' sec.'),
+	write(Output,'loading walltime: '), write(Output,Time0_wall), writeln(Output,' sec.'),
+	flush_output(Output),
+
+	measureTime(query2,Time2,Time2_wall),
+	writeln(Output,'Query2'),
+	write(Output,'computing cputime: '), write(Output,Time2), writeln(Output,' sec.'),
+	write(Output,'computing walltime: '), write(Output,Time2_wall), writeln(Output,' sec.'), writeln(Output,''),
+	flush_output(Output),
+
+	writeln(Output, Filename),
+	write(Output,'loading cputime: '), write(Output,Time0), writeln(Output,' sec.'),
+	write(Output,'loading walltime: '), write(Output,Time0_wall), writeln(Output,' sec.'),
+	flush_output(Output),
+
+	measureTime(query9,Time9,Time9_wall),
+	writeln(Output,'Query9'),
+	write(Output,'computing cputime: '), write(Output,Time9), writeln(Output,' sec.'),
+	write(Output,'computing walltime: '), write(Output,Time9_wall), writeln(Output,' sec.'), writeln(Output,''),
 	flush_output(Output),
 
 	close(Output).
 
-	
+
+measureTime(Q, T_cpu, T_wall) :-
+	cputime(T0),
+	walltime(T2),
+	call(Q),
+	cputime(T1),
+	walltime(T3),
+	T_cpu is T1 - T0,
+	T_wall is T3 - T2.
+
 /*
 Query1
 
@@ -69,16 +78,16 @@ list out the graduate students who take a particular graduate course.
 This query bears large input and high selectivity. It queries about just one class and one
 property and does not assume any hierarchy information or inference.
 */
-query1_1(X):- 
+query1_1(X):-
 	'takesCourse'(X,'http://www.Department0.University0.edu/GraduateCourse0'),
 	'GraduateStudent'(X).
 
 query1:-
-	query1_1(X),
+	query1_1(_X),
 	fail.
 
 query1:-
-	write('========query1.======'),nl.
+	writeln('========query1.======').
 
 /*
 Query2
@@ -99,20 +108,20 @@ Find the <student, department, university> triples so that the student is a grad
 This query increases in complexity: 3 classes and 3 properties are involved. Additionally,
 there is a triangular pattern of relationships between the objects involved.
 */
-query2_1(X,Y,Z):- 
+query2_1(X,Y,Z):-
 	'GraduateStudent'(X),
-	'memberOf'(X,Z),
+	'memberOf_static'(X,Z),
 	'undergraduateDegreeFrom'(X,Y),
-	'University'(Y),
+	'University_static'(Y),
 	'Department'(Z),
 	'subOrganizationOf_0'(Z,Y).
-	
+
 query2:-
-	query2_1(X,Y,Z),
+	query2_1(_X,_Y,_Z),
 	fail.
 
 query2:-
-	write('========query2.======'),nl.
+	writeln('========query2.======').
 
 /*
 Query9
@@ -140,12 +149,13 @@ query9_1(X,Y,Z):-
 	'takesCourse'(X,Z),
 	'Student'(X),
 	'Faculty'(Y),
-	'Course'(Z).
+	'Course_static'(Z).
 
 query9:-
-	query9_1(X,Y,Z),
+	query9_1(_X,_Y,_Z),
 	fail.
 query9:-
-	write('========query9.======'),nl.
+	writeln('========query9.======').
+
 
 

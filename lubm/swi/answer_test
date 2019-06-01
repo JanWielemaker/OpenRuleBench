@@ -1,16 +1,8 @@
-echo '==================== SWI LUBM Answer Test - 10 universities ===================='
-swipl << EOF
-[test_10_univs].
-[answer_test_swi].
-test.
-halt.
-EOF
+rm -f xsb_result_answer.txt
 
-echo '==================== SWI LUBM Answer Test - 50 universities ===================='
-swipl << EOF
-[test_50_univs].
-[answer_test_swi].
-test.
-halt.
-EOF
+echo '==================== XSB LUBM Answer Test - 10 universities ====================' >> xsb_result_answer.txt
+xsb -e "[answer_test],test('test_10_univs.P'),halt." >> xsb_result_answer.txt
+
+echo '==================== XSB LUBM Answer Test - 50 universities ====================' >> xsb_result_answer.txt
+xsb -e "[answer_test],test('test_50_univs.P'),halt." >> xsb_result_answer.txt
 
