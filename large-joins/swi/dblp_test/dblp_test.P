@@ -9,9 +9,9 @@ measureTime(Q, T, WT) :-
 	T is T1 - T0,
 	WT is WT1 - WT0.
 
-test :- 
-     	open('result.txt', append, Output),
-	measureTime(load_dyn('dblp_data.P'), LoadT, LoadWT),
+test :-
+	open('result.txt', append, Output),
+	measureTime(load_files('dblp_data.P', [encoding(iso_latin_1)]), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),
