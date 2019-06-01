@@ -1,6 +1,6 @@
 
 # timeout limit
-export TIMEOUT=1800
+export TIMEOUT=${TIMEOUT-1800}
 
 # the alias to different systems
 # configure them according to your installation
