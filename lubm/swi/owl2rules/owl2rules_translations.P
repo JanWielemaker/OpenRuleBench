@@ -1,7 +1,7 @@
 % owl2rules_translations.P by Paul Fodor
 
-:- compile(format).
-:- import format/2 from format.
+%:- compile(format).
+%:- import format/2 from format.
 
 % owl:Class
 %     OWL:
@@ -194,7 +194,7 @@ format_owl_allValuesFrom(C,P,PC):-
 %      <owl:someValuesFrom rdf:resource="#Winery" />
 %    </owl:Restriction>
 %  </rdfs:subClassOf>
-% </owl:Class> 
+% </owl:Class>
 %     Prolog:
 % someValuesFrom(Wine,hasMaker,Winery).
 format_owl_someValuesFrom(C,P,PC):-
@@ -265,7 +265,7 @@ check_hasValue_constraints:-
 % <owl:Class rdf:ID="Person">
 %  <rdfs:subClassOf>
 %    <owl:Restriction>
-%      <owl:onProperty rdf:resource="#hasParent"/> 
+%      <owl:onProperty rdf:resource="#hasParent"/>
 %      <owl:cardinality rdf:datatype="&xsd;nonNegativeInteger">2</owl:cardinality>
 %    </owl:Restriction>
 %  </rdfs:subClassOf>
@@ -284,7 +284,7 @@ format_owl_cardinality(ClassName,Property,Card):-
 % <owl:Class rdf:ID="Person">
 %  <rdfs:subClassOf>
 %    <owl:Restriction>
-%      <owl:onProperty rdf:resource="#hasParent"/> 
+%      <owl:onProperty rdf:resource="#hasParent"/>
 %      <owl:maxCardinality rdf:datatype="&xsd;nonNegativeInteger">2</owl:maxCardinality>
 %    </owl:Restriction>
 %  </rdfs:subClassOf>
@@ -303,7 +303,7 @@ format_owl_maxCardinality(ClassName,Property,Card):-
 % <owl:Class rdf:ID="Person">
 %  <rdfs:subClassOf>
 %    <owl:Restriction>
-%      <owl:onProperty rdf:resource="#hasParent"/> 
+%      <owl:onProperty rdf:resource="#hasParent"/>
 %      <owl:minCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:minCardinality>
 %    </owl:Restriction>
 %  </rdfs:subClassOf>
@@ -517,4 +517,4 @@ myInsert(X):-
 myInsert(X):-
   assert(X),
   !.
-  
+

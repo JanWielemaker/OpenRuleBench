@@ -5,9 +5,9 @@
 %?- owl2rules('University2_0.owl','University2_0.P').
 
 %:- compile(sgml).
-:- import load_xml_structure/3 from sgml.
-:- compile(format).
-:- import format/2 from format.
+%:- import load_xml_structure/3 from sgml.
+%:- compile(format).
+%:- import format/2 from format.
 %:- compile(lists).
 :- import member/2,append/3 from lists.
 
@@ -23,7 +23,7 @@ owl2rules(InputFilename,OutputFilename):-
   retractall(myClasses(_)),
   retractall(myProperties(_)),
   catch(
-    load_xml_structure(file(InputFilename),Term,_Warn),
+    load_xml(InputFilename,Term,[]),
     CatchTerm,
     open_xml_structure_Handler(CatchTerm)
   ),
@@ -103,7 +103,7 @@ parse([element(Tag,ListAttributes,ListElements)|T]):- % the tag is not an RDF or
 parse([_Element|T]):-
   parse(T),
   !.
-  
+
 % parseClassElements/2
 % parseClassElements(+ClassName,+ListElements) - parses class elements
 parseClassElements(_ClassName,[]):-
@@ -137,7 +137,7 @@ parseSubClassElements(ClassName,[element('owl:Restriction',_ListAttributes,ListE
 parseSubClassElements(ClassName,[_Element|T]):-
   parseSubClassElements(ClassName,T),
   !.
-  
+
 % parseOneOfList/2
 % parseOneOfList(+ClassName,+ListElementsSubClassOf) - parses oneOf constraints
 parseOneOfList([],[]):-
@@ -151,7 +151,7 @@ parseOneOfList([element(_Tag,ListAttributes,ListElements)|T],[Id|Rest]):-
 parseOneOfList([_Element|T],List):-
   parseOneOfList(T,List),
   !.
-  
+
 % parseRestriction/3
 % parseRestriction(+ClassName,+RestrictionElements,+Elements) - parses restrictions
 parseRestriction(ClassName,[element('owl:onProperty',ListAttributes,ListElements)|T],Elements):-
@@ -234,7 +234,7 @@ parseProperty([element('rdfs:range',ListAttributes,ListElements)|T],Property,Dom
 parseProperty([_Element|T],Property,Domain,Range):-
   parseProperty(T,Property,Domain,Range),
   !.
-  
+
 % parseReturnClass/2
 % parseReturnClass(+ListElements,-ClassName) - parses classes
 parseReturnClass([],_ClassName):-
@@ -254,7 +254,7 @@ parseReturnClass([element(_Tag,_ListAttributes,ListElements)|T],ClassName):-
 parseReturnClass([_Element|T],ClassName):-
   parseReturnClass(T,ClassName),
   !.
-  
+
 % parseObjectProperties/2
 % parseObjectProperties(+ListElements,-ObjectId) - parses object definitions
 parseObjectProperties([],_ObjectId):-
@@ -265,10 +265,10 @@ parseObjectProperties([element('rdfs:type',ListAttributes,_ListElements)|T],Obje
   parseObjectProperties(T,ObjectId),
   !.
 parseObjectProperties([element(Property,ListAttributes,ListElements)|T],ObjectId):-
-  ( (ListElements=[Value]) 
-    -> true 
+  ( (ListElements=[Value])
+    -> true
     ; (
-        ( 
+        (
           member(element(_Class,ListAttributes2,_ListElements),ListElements),
           getId(ListAttributes2,Value)
         )
@@ -306,7 +306,7 @@ getId(ListAttributes,Id):-
   !.
 getId(_ListAttributes,_Id):-
   !.
-  
+
 % getNumber/2
 % getNumber(+ListElements,-Number) - extracts a number from a list of elements
 getNumber([],_R):-
