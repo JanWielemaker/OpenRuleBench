@@ -1,6 +1,6 @@
 /*:- table */
 :- table
-	 alsatianwine/1,
+       ( alsatianwine/1,
 	 americanwine/1,
 	 bordeaux/1,
 	 burgundy/1,
@@ -111,7 +111,8 @@
 	 ot____nom5/1,ot____nom50/1,ot____nom51/1,ot____nom52/1,ot____nom53/1,ot____nom54/1,
 	 ot____nom55/1,ot____nom56/1,ot____nom57/1,ot____nom58/1,ot____nom59/1,
 	 ot____nom6/1,ot____nom60/1,ot____nom61/1,ot____nom62/1,ot____nom63/1,ot____nom64/1,
-	 ot____nom7/1,ot____nom8/1,ot____nom9/1.
+	 ot____nom7/1,ot____nom8/1,ot____nom9/1
+       ) as subsumptive.
 
 
 :- index(madefromgrape_aux/2,[1,2]).
@@ -1136,7 +1137,10 @@ measureTime(Q, T, WT) :-
 	WT is WT1 - WT0.
 
 test :-
-    open('wine_result.txt', append, Output),
+    test('wine_result.txt').
+
+test(File) :-
+    open(File, append, Output),
     measureTime(load_dyn(wine_data), LoadT, LoadWT),
     write(Output, 'loading cputime:  '), writeln(Output, LoadT),
     write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
