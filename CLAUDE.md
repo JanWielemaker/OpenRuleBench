@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-OpenRuleBench: a benchmark suite comparing rule engines (XSB, YAP, SWI-Prolog, DLV, Jena, Jess, Drools, OWLIM, ...). It was imported from CVS (the `CVS/` directories are leftovers). Recent work is the SWI-Prolog port, which lives in the `swi/` subdirectories and is mostly a light adaptation of the neighbouring `xsb/` programs. There is nothing to build and there are no unit tests; "tests" are benchmark runs that write timings to result files.
+OpenRuleBench: a benchmark suite comparing rule engines (XSB, YAP, SWI-Prolog, DLV, Jena, Jess, Drools, OWLIM, ...). It was imported from CVS; see `README.md` for its origin and the differences. Recent work is the SWI-Prolog port, which lives in the `swi/` subdirectories and is mostly a light adaptation of the neighbouring `xsb/` programs. There is nothing to build and there are no unit tests; "tests" are benchmark runs that write timings to result files.
 
 ## Layout
 
