@@ -167,10 +167,24 @@ def convert(opts, case, name, mode):
     if proc.returncode != 0:
         raise RuntimeError('%s %s: %s' % (name, case.name, proc.stderr))
     if engine.prepare:
-        subprocess.run(['bash', '-c', engine.prepare.format(exe=engine.exe)],
-                       cwd=cwd, check=True, stdin=subprocess.DEVNULL,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with open(os.path.join(cwd, 'orb_prepare.txt'), 'w') as log:
+            subprocess.run(['bash', '-c',
+                            engine.prepare.format(exe=engine.exe)],
+                           cwd=cwd, check=True, stdin=subprocess.DEVNULL,
+                           stdout=log, stderr=log, timeout=900)
     return cwd
+
+
+def try_convert(opts, case, name, mode):
+    """As convert(), but returns a status: a problem with one program must
+    not stop the others."""
+    try:
+        cwd = convert(opts, case, name, mode)
+    except (RuntimeError, OSError, subprocess.SubprocessError) as ex:
+        print('Cannot prepare %s %s: %s' % (name, case.name, ex),
+              file=sys.stderr, flush=True)
+        return 'error'
+    return 'unsupported' if cwd is None else 'ok'
 
 
 def execute(opts, case, name, mode, cpu, timeout):
@@ -195,9 +209,8 @@ def execute(opts, case, name, mode, cpu, timeout):
 def time_case(opts, case, names, cpus):
     """Run all engines on one core.  Total time is that of the process"""
     foreign = [n for n in names if n not in NATIVE]
-    unsupported = [n for n in foreign
-                   if convert(opts, case, n, 'time') is None]
-    names = [n for n in names if n not in unsupported]
+    prepared = {n: try_convert(opts, case, n, 'time') for n in foreign}
+    names = [n for n in names if prepared.get(n, 'ok') == 'ok']
     cpu = cpus.get()
     runs = {n: [] for n in names}
     try:
@@ -212,7 +225,8 @@ def time_case(opts, case, names, cpus):
                 runs[name].append(res)
     finally:
         cpus.put(cpu)
-    res = {n: {'status': 'unsupported', 'runs': 0} for n in unsupported}
+    res = {n: {'status': status, 'runs': 0}
+           for n, status in prepared.items() if status != 'ok'}
     for name, rs in runs.items():
         res[name] = dict(rs[-1], runs=len(rs))
         if res[name]['status'] == 'ok':
@@ -232,7 +246,11 @@ def check_case(opts, case, names):
     for name in names:
         if name in NATIVE:
             continue
-        cwd = convert(opts, case, name, 'check')
+        status = try_convert(opts, case, name, 'check')
+        if status != 'ok':
+            res[name] = {'status': status}
+            continue
+        cwd = rundir(opts, case, name, 'check')
         r = execute(opts, case, name, 'check', None, opts.check_timeout)
         if r['status'] == 'ok':
             r.update(base.digest(cwd))
@@ -328,6 +346,9 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--output', default=os.path.join(HERE, 'engines-'
                                                          'results'))
+    parser.add_argument('--resume', action='store_true',
+                        help='continue an interrupted run from '
+                             'OUTPUT.partial.json')
     parser.add_argument('--list', action='store_true')
     opts = parser.parse_args()
     opts.rundir = os.path.join(base.WORK, 'run',
@@ -355,6 +376,29 @@ def main():
         parser.error('no benchmark matches')
 
     results = {c.name: {} for c in cases}
+    settings = {k: getattr(opts, k) for k in (
+        'xsb', 'swipl', 'timeout', 'check_timeout', 'memory', 'repeat',
+        'seed')}
+    settings['engines'] = names
+    partial = opts.output + '.partial.json'
+    finished = {'time': [], 'check': []}
+    if opts.resume:
+        with open(partial) as fd:
+            state = json.load(fd)
+        if state['settings'] != settings:
+            sys.exit('%s was made using other settings' % partial)
+        results.update((k, v) for k, v in state['results'].items()
+                       if k in results)
+        finished = state['finished']
+
+    def save(phase, name):
+        """Record progress, so an interrupted run can be resumed"""
+        finished[phase].append(name)
+        with open(partial + '.new', 'w') as fd:
+            json.dump({'settings': settings, 'finished': finished,
+                       'results': results}, fd, indent=1)
+        os.replace(partial + '.new', partial)
+
     claimed = base.claim_cpus(opts.jobs)
     load = os.getloadavg()[0]
     cpus = queue.Queue()
@@ -368,19 +412,23 @@ def main():
 
     with cf.ThreadPoolExecutor(opts.jobs) as pool:
         tasks = {pool.submit(time_case, opts, c, names, cpus): c.name
-                 for c in cases}
+                 for c in cases if c.name not in finished['time']}
         for n, task in enumerate(cf.as_completed(tasks), 1):
             results[tasks[task]].update(task.result())
-            progress('time', n, len(cases), tasks[task])
+            save('time', tasks[task])
+            progress('time', n, len(tasks), tasks[task])
     if opts.check:
         with cf.ThreadPoolExecutor(opts.check_jobs) as pool:
             tasks = {}
             for c in cases:
+                if c.name in finished['check']:
+                    continue
                 ok = [n for n in names if results[c.name][n]['status'] == 'ok']
                 tasks[pool.submit(check_case, opts, c, ok)] = c.name
             for n, task in enumerate(cf.as_completed(tasks), 1):
                 results[tasks[task]]['check'] = task.result()
-                progress('check', n, len(cases), tasks[task])
+                save('check', tasks[task])
+                progress('check', n, len(tasks), tasks[task])
 
     info = {'XSB': base.version([opts.xsb, '--version']),
             'SWI-Prolog': base.version([
@@ -400,6 +448,8 @@ def main():
     text = report(info, names, results)
     with open(opts.output + '.md', 'w') as fd:
         fd.write(text)
+    if os.path.exists(partial):
+        os.remove(partial)
     print('\n' + text[text.index('## Summary'):].split('\n\n## ')[0])
     print('\nDetails: %s.md' % opts.output)
 

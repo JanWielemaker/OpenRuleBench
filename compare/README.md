@@ -57,6 +57,34 @@ generator.
 `database-updates` is not included: it needs an ODBC database server and its
 scripts were never finished.
 
+## Charts
+
+`chart.pl` turns the JSON files of `compare.py` and `engines.py` into an SVG
+chart. It uses `compare.pl` of the
+[SWI-Prolog benchmarks](https://github.com/SWI-Prolog/bench.git) to draw it. This
+is found in `~/src/swipl-devel/bench`, `$SWIPL_BENCH` or using `--bench=DIR`.
+
+    cd compare
+    swipl chart.pl --metric=total -o results.svg results.json
+    swipl chart.pl --metric=total -o results-variant.svg \
+        --systems=swi,swi-variant,xsb,xsb-variant results.json results-variant.json
+    swipl chart.pl -o engines-prolog.svg --max=32 \
+        --systems=swi,xsb,yap,ciao,picat engines-results.json
+    swipl chart.pl -o engines-rules.svg --max=32 \
+        --systems=swi,xsb,clingo,souffle,souffle-c,nemo,flowlog,jena,drools \
+        engines-results.json
+
+- The first system is the base. There is place for eight others.
+- Only cases that all these systems tried are shown. If the base did not complete
+  a case there is no ratio. Other failures are shown as text and are not in the
+  geometric mean, so a system that fails on the hard cases looks better there.
+- Answers that differ from those of SWI-Prolog are shown as *different answers*
+  and not as a time.
+- Times below 0.02 s are not compared, as in the report of `compare.py`. This
+  does not apply to the time of the whole run (`--metric=process`).
+- `--table=FILE` writes the numbers as a Markdown table, `--tests=REGEX` selects
+  cases and `--metric=query` compares the query time of XSB and SWI-Prolog.
+
 ## More engines
 
     python3 compare/engines.py                         # XSB, SWI-Prolog and all others
@@ -64,7 +92,8 @@ scripts were never finished.
 
 This runs `recursion`, `large-joins` and `stratified-negation` on engines that
 cannot run the XSB programs and writes `compare/engines-results.{md,json}`.
-Engines that are not found are skipped.
+Engines that are not found are skipped. An interrupted run can be continued using
+the same options and `--resume`.
 
 - `engines/convert.pl` translates the rules of the XSB program and the data. It
   only uses the rules the query needs. Facts are indexed for the ways they are
