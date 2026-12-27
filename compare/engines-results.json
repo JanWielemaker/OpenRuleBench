@@ -1,0 +1,4301 @@
+{
+ "info": {
+  "XSB": "XSB Version 5.1.0 (Green Tea) of October 3, 2026 [x86_64-pc-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]",
+  "SWI-Prolog": "11.1.2-113-g611293f6b",
+  "clingo": "clingo version 5.8.3",
+  "picat": "Picat version 4.0#5",
+  "ciao": "Ciao 1.25.0 (2025-06-21 10:37:14 +0200) [LINUXx86_64]",
+  "yap": "YAP 8.0.2-d116999c (compiled  2026-12-04T16:33:55@owly)",
+  "souffle": "Version: 2.5 (2.5)",
+  "souffle-c": "Version: 2.5 (2.5)",
+  "nemo": "nemo-cli 0.10.1",
+  "Runs": "1 per engine, 4 case(s) at a time, one core each",
+  "Limits": "90 s, 12 GB",
+  "Load at start": "6.1",
+  "Data seed": 1
+ },
+ "results": {
+  "recursion/tc/tc_d1000_parsize50000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 4.979,
+    "process_cpu": 4.969,
+    "rss_mb": 139.9,
+    "load_cpu": 0.374,
+    "load_wall": 0.388,
+    "query_cpu": 4.501,
+    "query_wall": 4.525,
+    "total_cpu": 4.875,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 3.594,
+    "process_cpu": 3.587,
+    "rss_mb": 142.6,
+    "load_cpu": 0.150353,
+    "load_wall": 0.150676,
+    "query_cpu": 3.390218,
+    "query_wall": 3.395488,
+    "total_cpu": 3.540571,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 11.298,
+    "process_cpu": 11.277,
+    "rss_mb": 140.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 10.258,
+    "process_cpu": 10.233,
+    "rss_mb": 313.1,
+    "query_cpu": 9.106,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 18.589,
+    "process_cpu": 18.538,
+    "rss_mb": 191.7,
+    "query_cpu": 13.512626000000001,
+    "runs": 1
+   },
+   "yap": {
+    "status": "timeout",
+    "process_wall": 90.03,
+    "process_cpu": 89.856,
+    "rss_mb": 376.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 1.704,
+    "process_cpu": 1.698,
+    "rss_mb": 35.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.899,
+    "process_cpu": 0.895,
+    "rss_mb": 30.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 32.977,
+    "process_cpu": 32.857,
+    "rss_mb": 1197.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 8.03,
+     "process_cpu": 7.889,
+     "rss_mb": 142.3,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "653f0e50081b53c35c7a4a73b8a4fa8a"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 18.361,
+     "process_cpu": 18.32,
+     "rss_mb": 298.9,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "653f0e50081b53c35c7a4a73b8a4fa8a"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 14.201,
+     "process_cpu": 14.158,
+     "rss_mb": 351.8,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "653f0e50081b53c35c7a4a73b8a4fa8a"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 20.191,
+     "process_cpu": 20.143,
+     "rss_mb": 190.7,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "653f0e50081b53c35c7a4a73b8a4fa8a"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 1.808,
+     "process_cpu": 1.802,
+     "rss_mb": 35.6,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "653f0e50081b53c35c7a4a73b8a4fa8a"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.072,
+     "process_cpu": 1.068,
+     "rss_mb": 29.8,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "653f0e50081b53c35c7a4a73b8a4fa8a"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 29.408,
+     "process_cpu": 29.339,
+     "rss_mb": 1196.8,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "653f0e50081b53c35c7a4a73b8a4fa8a"
+    }
+   }
+  },
+  "recursion/tc_bf/tc_d1000_parsize50000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 2.514,
+    "process_cpu": 2.508,
+    "rss_mb": 86.0,
+    "load_cpu": 0.376,
+    "load_wall": 0.398,
+    "query_cpu": 2.045,
+    "query_wall": 2.064,
+    "total_cpu": 2.421,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 1.549,
+    "process_cpu": 1.544,
+    "rss_mb": 127.3,
+    "load_cpu": 0.151946,
+    "load_wall": 0.152332,
+    "query_cpu": 1.344899,
+    "query_wall": 1.347332,
+    "total_cpu": 1.496845,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 11.242,
+    "process_cpu": 11.219,
+    "rss_mb": 140.4,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 3.498,
+    "process_cpu": 3.491,
+    "rss_mb": 240.1,
+    "query_cpu": 2.348,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 10.048,
+    "process_cpu": 10.023,
+    "rss_mb": 119.8,
+    "query_cpu": 6.53213,
+    "runs": 1
+   },
+   "yap": {
+    "status": "timeout",
+    "process_wall": 90.023,
+    "process_cpu": 89.871,
+    "rss_mb": 373.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 1.584,
+    "process_cpu": 1.58,
+    "rss_mb": 35.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.897,
+    "process_cpu": 0.894,
+    "rss_mb": 30.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 29.389,
+    "process_cpu": 29.326,
+    "rss_mb": 1197.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 3.869,
+     "process_cpu": 3.744,
+     "rss_mb": 127.4,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "52d87ec2675303d9ebba24ef863a119f"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 17.885,
+     "process_cpu": 17.715,
+     "rss_mb": 138.7,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "52d87ec2675303d9ebba24ef863a119f"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 5.657,
+     "process_cpu": 5.638,
+     "rss_mb": 279.3,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "52d87ec2675303d9ebba24ef863a119f"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 12.581,
+     "process_cpu": 12.542,
+     "rss_mb": 118.7,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "52d87ec2675303d9ebba24ef863a119f"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 2.058,
+     "process_cpu": 2.052,
+     "rss_mb": 35.9,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "52d87ec2675303d9ebba24ef863a119f"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.035,
+     "process_cpu": 1.031,
+     "rss_mb": 29.5,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "52d87ec2675303d9ebba24ef863a119f"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 31.055,
+     "process_cpu": 30.975,
+     "rss_mb": 1197.0,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "52d87ec2675303d9ebba24ef863a119f"
+    }
+   }
+  },
+  "recursion/tc_fb/tc_d1000_parsize50000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.446,
+    "process_cpu": 0.443,
+    "rss_mb": 22.7,
+    "load_cpu": 0.374,
+    "load_wall": 0.392,
+    "query_cpu": 0.005,
+    "query_wall": 0.005,
+    "total_cpu": 0.379,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.218,
+    "process_cpu": 0.216,
+    "rss_mb": 32.9,
+    "load_cpu": 0.152847,
+    "load_wall": 0.153207,
+    "query_cpu": 0.025459,
+    "query_wall": 0.025508,
+    "total_cpu": 0.178306,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 11.01,
+    "process_cpu": 10.989,
+    "rss_mb": 140.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 2.459,
+    "process_cpu": 2.452,
+    "rss_mb": 397.7,
+    "query_cpu": 0.007,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 16.412,
+    "process_cpu": 16.37,
+    "rss_mb": 108.8,
+    "query_cpu": 3.2085,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.408,
+    "process_cpu": 0.404,
+    "rss_mb": 326.3,
+    "query_cpu": 0.035,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 4.84,
+    "process_cpu": 4.82,
+    "rss_mb": 36.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 4.554,
+    "process_cpu": 4.531,
+    "rss_mb": 30.4,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 27.854,
+    "process_cpu": 27.808,
+    "rss_mb": 1197.5,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.598,
+     "process_cpu": 0.55,
+     "rss_mb": 32.7,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 18.983,
+     "process_cpu": 18.77,
+     "rss_mb": 139.5,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 3.23,
+     "process_cpu": 3.218,
+     "rss_mb": 397.7,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 18.879,
+     "process_cpu": 18.822,
+     "rss_mb": 107.0,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.263,
+     "process_cpu": 0.261,
+     "rss_mb": 325.8,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 3.809,
+     "process_cpu": 3.797,
+     "rss_mb": 36.3,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 3.153,
+     "process_cpu": 3.144,
+     "rss_mb": 30.2,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 31.104,
+     "process_cpu": 31.025,
+     "rss_mb": 1196.5,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "a36a9e0781d7e4c178bcd698eeba5a7e"
+    }
+   }
+  },
+  "recursion/sg/sg_d500_parsize5000_sibsize1000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.412,
+    "process_cpu": 1.407,
+    "rss_mb": 43.9,
+    "load_cpu": 0.043,
+    "load_wall": 0.044,
+    "query_cpu": 1.306,
+    "query_wall": 1.317,
+    "total_cpu": 1.349,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 1.211,
+    "process_cpu": 1.206,
+    "rss_mb": 48.4,
+    "load_cpu": 0.018601,
+    "load_wall": 0.018739,
+    "query_cpu": 1.147907,
+    "query_wall": 1.151381,
+    "total_cpu": 1.166508,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 6.047,
+    "process_cpu": 6.028,
+    "rss_mb": 41.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.795,
+    "process_cpu": 1.789,
+    "rss_mb": 108.7,
+    "query_cpu": 1.668,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 8.689,
+    "process_cpu": 8.66,
+    "rss_mb": 58.7,
+    "query_cpu": 7.512118999999999,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 2.068,
+    "process_cpu": 2.06,
+    "rss_mb": 71.3,
+    "query_cpu": 2.021,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 1.656,
+    "process_cpu": 1.651,
+    "rss_mb": 18.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 1.37,
+    "process_cpu": 1.366,
+    "rss_mb": 16.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 18.775,
+    "process_cpu": 18.693,
+    "rss_mb": 449.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 3.365,
+     "process_cpu": 3.219,
+     "rss_mb": 48.2,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 11.857,
+     "process_cpu": 11.694,
+     "rss_mb": 82.7,
+     "query_cpu": null,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 3.399,
+     "process_cpu": 3.389,
+     "rss_mb": 108.3,
+     "query_cpu": null,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 12.208,
+     "process_cpu": 12.172,
+     "rss_mb": 58.0,
+     "query_cpu": null,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 2.982,
+     "process_cpu": 2.971,
+     "rss_mb": 177.0,
+     "query_cpu": null,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 2.139,
+     "process_cpu": 2.133,
+     "rss_mb": 17.6,
+     "query_cpu": null,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.701,
+     "process_cpu": 1.696,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 18.449,
+     "process_cpu": 18.401,
+     "rss_mb": 449.4,
+     "query_cpu": null,
+     "answers": 250000,
+     "distinct": 250000,
+     "digest": "e15a3391494aab1a43c5934fcc396d8b"
+    }
+   }
+  },
+  "recursion/sg_bf/sg_d500_parsize5000_sibsize1000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.134,
+    "process_cpu": 1.13,
+    "rss_mb": 30.7,
+    "load_cpu": 0.041,
+    "load_wall": 0.043,
+    "query_cpu": 1.038,
+    "query_wall": 1.045,
+    "total_cpu": 1.079,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.982,
+    "process_cpu": 0.979,
+    "rss_mb": 43.4,
+    "load_cpu": 0.018767,
+    "load_wall": 0.018829,
+    "query_cpu": 0.918574,
+    "query_wall": 0.920839,
+    "total_cpu": 0.937341,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 5.981,
+    "process_cpu": 5.966,
+    "rss_mb": 41.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.158,
+    "process_cpu": 1.154,
+    "rss_mb": 84.2,
+    "query_cpu": 1.043,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 4.704,
+    "process_cpu": 4.693,
+    "rss_mb": 40.8,
+    "query_cpu": 3.511308,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.785,
+    "process_cpu": 0.782,
+    "rss_mb": 59.5,
+    "query_cpu": 0.744,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 1.57,
+    "process_cpu": 1.566,
+    "rss_mb": 18.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 1.37,
+    "process_cpu": 1.366,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 13.498,
+    "process_cpu": 13.464,
+    "rss_mb": 449.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 1.133,
+     "process_cpu": 1.13,
+     "rss_mb": 42.6,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 7.726,
+     "process_cpu": 7.707,
+     "rss_mb": 41.6,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 1.236,
+     "process_cpu": 1.232,
+     "rss_mb": 83.1,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 4.773,
+     "process_cpu": 4.759,
+     "rss_mb": 39.7,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.826,
+     "process_cpu": 0.823,
+     "rss_mb": 59.0,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 1.59,
+     "process_cpu": 1.585,
+     "rss_mb": 17.6,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.349,
+     "process_cpu": 1.345,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 14.726,
+     "process_cpu": 14.685,
+     "rss_mb": 448.6,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "4a35d12ad55ee7d85dff4ed2b7ccb755"
+    }
+   }
+  },
+  "recursion/sg_fb/sg_d500_parsize5000_sibsize1000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.582,
+    "process_cpu": 1.579,
+    "rss_mb": 30.5,
+    "load_cpu": 0.04,
+    "load_wall": 0.044,
+    "query_cpu": 1.489,
+    "query_wall": 1.491,
+    "total_cpu": 1.529,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 1.027,
+    "process_cpu": 1.024,
+    "rss_mb": 50.1,
+    "load_cpu": 0.01836,
+    "load_wall": 0.018507,
+    "query_cpu": 0.965728,
+    "query_wall": 0.967013,
+    "total_cpu": 0.984088,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 4.458,
+    "process_cpu": 4.45,
+    "rss_mb": 41.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.289,
+    "process_cpu": 1.286,
+    "rss_mb": 90.7,
+    "query_cpu": 1.149,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 6.571,
+    "process_cpu": 6.559,
+    "rss_mb": 42.7,
+    "query_cpu": 5.1443140000000005,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.895,
+    "process_cpu": 0.892,
+    "rss_mb": 59.8,
+    "query_cpu": 0.857,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 2.255,
+    "process_cpu": 2.25,
+    "rss_mb": 17.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 2.137,
+    "process_cpu": 2.133,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 13.872,
+    "process_cpu": 13.845,
+    "rss_mb": 450.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 1.025,
+     "process_cpu": 1.023,
+     "rss_mb": 49.5,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 7.394,
+     "process_cpu": 7.376,
+     "rss_mb": 41.1,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 1.306,
+     "process_cpu": 1.302,
+     "rss_mb": 90.3,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 6.622,
+     "process_cpu": 6.606,
+     "rss_mb": 41.8,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 1.025,
+     "process_cpu": 1.022,
+     "rss_mb": 58.7,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 2.418,
+     "process_cpu": 2.41,
+     "rss_mb": 17.3,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 2.176,
+     "process_cpu": 2.17,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 14.802,
+     "process_cpu": 14.763,
+     "rss_mb": 450.0,
+     "query_cpu": null,
+     "answers": 500,
+     "distinct": 500,
+     "digest": "344d99cbe068926ff6483633b0b94922"
+    }
+   }
+  },
+  "recursion/tc/tc_d1000_parsize50000_nocyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.768,
+    "process_cpu": 1.762,
+    "rss_mb": 82.0,
+    "load_cpu": 0.381,
+    "load_wall": 0.396,
+    "query_cpu": 1.312,
+    "query_wall": 1.321,
+    "total_cpu": 1.693,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 1.399,
+    "process_cpu": 1.394,
+    "rss_mb": 89.3,
+    "load_cpu": 0.155843,
+    "load_wall": 0.15616,
+    "query_cpu": 1.195648,
+    "query_wall": 1.198648,
+    "total_cpu": 1.351491,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 3.183,
+    "process_cpu": 3.174,
+    "rss_mb": 76.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 3.383,
+    "process_cpu": 3.375,
+    "rss_mb": 247.6,
+    "query_cpu": 2.081,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 5.787,
+    "process_cpu": 5.775,
+    "rss_mb": 98.7,
+    "query_cpu": 2.9816860000000003,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 2.689,
+    "process_cpu": 2.681,
+    "rss_mb": 362.5,
+    "query_cpu": 2.471,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.542,
+    "process_cpu": 0.54,
+    "rss_mb": 22.3,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.367,
+    "process_cpu": 0.365,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 5.749,
+    "process_cpu": 5.734,
+    "rss_mb": 273.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 2.882,
+     "process_cpu": 2.876,
+     "rss_mb": 88.8,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 5.155,
+     "process_cpu": 5.151,
+     "rss_mb": 156.3,
+     "query_cpu": null,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 4.113,
+     "process_cpu": 4.104,
+     "rss_mb": 285.9,
+     "query_cpu": null,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 7.002,
+     "process_cpu": 6.985,
+     "rss_mb": 97.5,
+     "query_cpu": null,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 4.338,
+     "process_cpu": 4.328,
+     "rss_mb": 562.7,
+     "query_cpu": null,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.642,
+     "process_cpu": 0.639,
+     "rss_mb": 22.2,
+     "query_cpu": null,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.441,
+     "process_cpu": 0.438,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 6.377,
+     "process_cpu": 6.359,
+     "rss_mb": 273.4,
+     "query_cpu": null,
+     "answers": 469825,
+     "distinct": 469825,
+     "digest": "d6b2600ca7092184569640af2e0a7440"
+    }
+   }
+  },
+  "recursion/tc_bf/tc_d1000_parsize50000_nocyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.994,
+    "process_cpu": 0.99,
+    "rss_mb": 40.7,
+    "load_cpu": 0.498,
+    "load_wall": 0.515,
+    "query_cpu": 0.42,
+    "query_wall": 0.427,
+    "total_cpu": 0.918,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.533,
+    "process_cpu": 0.531,
+    "rss_mb": 47.8,
+    "load_cpu": 0.161266,
+    "load_wall": 0.161703,
+    "query_cpu": 0.331402,
+    "query_wall": 0.332094,
+    "total_cpu": 0.492668,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 4.702,
+    "process_cpu": 4.693,
+    "rss_mb": 80.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.512,
+    "process_cpu": 1.508,
+    "rss_mb": 217.1,
+    "query_cpu": 0.251,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 3.917,
+    "process_cpu": 3.905,
+    "rss_mb": 62.7,
+    "query_cpu": 0.836514,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 1.209,
+    "process_cpu": 1.205,
+    "rss_mb": 337.3,
+    "query_cpu": 0.978,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.702,
+    "process_cpu": 0.698,
+    "rss_mb": 22.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.526,
+    "process_cpu": 0.523,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 6.225,
+    "process_cpu": 6.208,
+    "rss_mb": 274.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.521,
+     "process_cpu": 0.521,
+     "rss_mb": 46.4,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 5.182,
+     "process_cpu": 5.17,
+     "rss_mb": 80.4,
+     "query_cpu": null,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 1.179,
+     "process_cpu": 1.175,
+     "rss_mb": 255.1,
+     "query_cpu": null,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 3.497,
+     "process_cpu": 3.488,
+     "rss_mb": 62.5,
+     "query_cpu": null,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 1.156,
+     "process_cpu": 1.152,
+     "rss_mb": 336.8,
+     "query_cpu": null,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.565,
+     "process_cpu": 0.563,
+     "rss_mb": 21.3,
+     "query_cpu": null,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.394,
+     "process_cpu": 0.391,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 6.213,
+     "process_cpu": 6.194,
+     "rss_mb": 273.9,
+     "query_cpu": null,
+     "answers": 972,
+     "distinct": 972,
+     "digest": "90755dc83a494aebd58d7b4cbc668100"
+    }
+   }
+  },
+  "recursion/tc_fb/tc_d1000_parsize50000_nocyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.526,
+    "process_cpu": 0.523,
+    "rss_mb": 22.7,
+    "load_cpu": 0.45,
+    "load_wall": 0.468,
+    "query_cpu": 0.011,
+    "query_wall": 0.012,
+    "total_cpu": 0.461,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.218,
+    "process_cpu": 0.216,
+    "rss_mb": 33.1,
+    "load_cpu": 0.149463,
+    "load_wall": 0.149766,
+    "query_cpu": 0.028173,
+    "query_wall": 0.028216,
+    "total_cpu": 0.177636,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 5.863,
+    "process_cpu": 5.845,
+    "rss_mb": 77.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 3.26,
+    "process_cpu": 3.248,
+    "rss_mb": 397.6,
+    "query_cpu": 0.003,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 12.287,
+    "process_cpu": 12.25,
+    "rss_mb": 108.8,
+    "query_cpu": 0.042766,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.216,
+    "process_cpu": 0.214,
+    "rss_mb": 326.1,
+    "query_cpu": 0.016,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.957,
+    "process_cpu": 0.953,
+    "rss_mb": 22.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.875,
+    "process_cpu": 0.872,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 6.713,
+    "process_cpu": 6.69,
+    "rss_mb": 273.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.223,
+     "process_cpu": 0.221,
+     "rss_mb": 32.6,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 4.132,
+     "process_cpu": 4.121,
+     "rss_mb": 80.0,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 2.805,
+     "process_cpu": 2.796,
+     "rss_mb": 397.2,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 12.07,
+     "process_cpu": 12.04,
+     "rss_mb": 107.0,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.249,
+     "process_cpu": 0.246,
+     "rss_mb": 325.1,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.965,
+     "process_cpu": 0.962,
+     "rss_mb": 22.2,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.888,
+     "process_cpu": 0.884,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 5.535,
+     "process_cpu": 5.519,
+     "rss_mb": 274.2,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+   }
+  },
+  "recursion/sg/sg_d500_parsize5000_sibsize1000_nocyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.138,
+    "process_cpu": 1.134,
+    "rss_mb": 38.2,
+    "load_cpu": 0.043,
+    "load_wall": 0.046,
+    "query_cpu": 1.037,
+    "query_wall": 1.043,
+    "total_cpu": 1.08,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 1.136,
+    "process_cpu": 1.133,
+    "rss_mb": 40.8,
+    "load_cpu": 0.018414,
+    "load_wall": 0.018575,
+    "query_cpu": 1.074629,
+    "query_wall": 1.076695,
+    "total_cpu": 1.093043,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 4.404,
+    "process_cpu": 4.39,
+    "rss_mb": 32.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.142,
+    "process_cpu": 1.137,
+    "rss_mb": 91.2,
+    "query_cpu": 0.979,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 9.955,
+    "process_cpu": 9.913,
+    "rss_mb": 48.5,
+    "query_cpu": 8.185558,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 1.938,
+    "process_cpu": 1.929,
+    "rss_mb": 65.0,
+    "query_cpu": 1.851,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.878,
+    "process_cpu": 0.876,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.725,
+    "process_cpu": 0.722,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 7.026,
+    "process_cpu": 7.01,
+    "rss_mb": 231.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 1.127,
+     "process_cpu": 1.124,
+     "rss_mb": 40.5,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 3.146,
+     "process_cpu": 3.141,
+     "rss_mb": 66.9,
+     "query_cpu": null,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 1.388,
+     "process_cpu": 1.383,
+     "rss_mb": 90.4,
+     "query_cpu": null,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 6.072,
+     "process_cpu": 6.054,
+     "rss_mb": 47.7,
+     "query_cpu": null,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 1.467,
+     "process_cpu": 1.462,
+     "rss_mb": 148.8,
+     "query_cpu": null,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.923,
+     "process_cpu": 0.92,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.789,
+     "process_cpu": 0.786,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 6.942,
+     "process_cpu": 6.926,
+     "rss_mb": 231.0,
+     "query_cpu": null,
+     "answers": 198760,
+     "distinct": 198760,
+     "digest": "a7c78151f91ca96e7be0a01f9c3fdb52"
+    }
+   }
+  },
+  "recursion/sg_bf/sg_d500_parsize5000_sibsize1000_nocyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.953,
+    "process_cpu": 0.947,
+    "rss_mb": 22.5,
+    "load_cpu": 0.075,
+    "load_wall": 0.079,
+    "query_cpu": 0.783,
+    "query_wall": 0.792,
+    "total_cpu": 0.858,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.442,
+    "process_cpu": 0.44,
+    "rss_mb": 27.7,
+    "load_cpu": 0.02969,
+    "load_wall": 0.029954,
+    "query_cpu": 0.345851,
+    "query_wall": 0.346946,
+    "total_cpu": 0.375541,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 5.104,
+    "process_cpu": 5.082,
+    "rss_mb": 32.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 0.295,
+    "process_cpu": 0.292,
+    "rss_mb": 78.8,
+    "query_cpu": 0.178,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 2.617,
+    "process_cpu": 2.611,
+    "rss_mb": 32.5,
+    "query_cpu": 1.4726920000000001,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.351,
+    "process_cpu": 0.349,
+    "rss_mb": 54.1,
+    "query_cpu": 0.316,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.856,
+    "process_cpu": 0.853,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.713,
+    "process_cpu": 0.711,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 8.049,
+    "process_cpu": 8.027,
+    "rss_mb": 232.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.326,
+     "process_cpu": 0.326,
+     "rss_mb": 26.6,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 3.031,
+     "process_cpu": 3.022,
+     "rss_mb": 32.0,
+     "query_cpu": null,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 0.312,
+     "process_cpu": 0.31,
+     "rss_mb": 78.6,
+     "query_cpu": null,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 2.69,
+     "process_cpu": 2.683,
+     "rss_mb": 31.7,
+     "query_cpu": null,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.351,
+     "process_cpu": 0.349,
+     "rss_mb": 54.0,
+     "query_cpu": null,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.887,
+     "process_cpu": 0.884,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.72,
+     "process_cpu": 0.718,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 6.68,
+     "process_cpu": 6.665,
+     "rss_mb": 232.0,
+     "query_cpu": null,
+     "answers": 455,
+     "distinct": 455,
+     "digest": "5a1835fb62111ee3fc6eb187007ad13f"
+    }
+   }
+  },
+  "recursion/sg_fb/sg_d500_parsize5000_sibsize1000_nocyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.33,
+    "process_cpu": 1.323,
+    "rss_mb": 23.7,
+    "load_cpu": 0.092,
+    "load_wall": 0.097,
+    "query_cpu": 1.127,
+    "query_wall": 1.134,
+    "total_cpu": 1.219,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.441,
+    "process_cpu": 0.439,
+    "rss_mb": 30.0,
+    "load_cpu": 0.018774,
+    "load_wall": 0.018887,
+    "query_cpu": 0.382371,
+    "query_wall": 0.382929,
+    "total_cpu": 0.401145,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 3.235,
+    "process_cpu": 3.226,
+    "rss_mb": 32.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 0.516,
+    "process_cpu": 0.514,
+    "rss_mb": 87.2,
+    "query_cpu": 0.363,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 5.402,
+    "process_cpu": 5.384,
+    "rss_mb": 36.2,
+    "query_cpu": 3.9459560000000002,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.956,
+    "process_cpu": 0.95,
+    "rss_mb": 55.0,
+    "query_cpu": 0.882,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 2.376,
+    "process_cpu": 2.357,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 1.941,
+    "process_cpu": 1.93,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 12.538,
+    "process_cpu": 12.209,
+    "rss_mb": 231.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.465,
+     "process_cpu": 0.465,
+     "rss_mb": 28.8,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 2.806,
+     "process_cpu": 2.799,
+     "rss_mb": 32.2,
+     "query_cpu": null,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 0.513,
+     "process_cpu": 0.511,
+     "rss_mb": 86.8,
+     "query_cpu": null,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 4.532,
+     "process_cpu": 4.519,
+     "rss_mb": 35.3,
+     "query_cpu": null,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.521,
+     "process_cpu": 0.518,
+     "rss_mb": 54.1,
+     "query_cpu": null,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 1.266,
+     "process_cpu": 1.262,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.182,
+     "process_cpu": 1.177,
+     "rss_mb": 17.1,
+     "query_cpu": null,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 6.992,
+     "process_cpu": 6.971,
+     "rss_mb": 231.1,
+     "query_cpu": null,
+     "answers": 448,
+     "distinct": 448,
+     "digest": "355bf5c363f38313aacb066510a40c4d"
+    }
+   }
+  },
+  "recursion/wine": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.456,
+    "process_cpu": 1.451,
+    "rss_mb": 319.9,
+    "load_cpu": 0.006,
+    "load_wall": 0.006,
+    "query_cpu": 1.26,
+    "query_wall": 1.329,
+    "total_cpu": 1.266,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 3.532,
+    "process_cpu": 3.526,
+    "rss_mb": 463.0,
+    "load_cpu": 0.002685,
+    "load_wall": 0.002762,
+    "query_cpu": 3.444418,
+    "query_wall": 3.450029,
+    "total_cpu": 3.447103,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 2.31,
+    "process_cpu": 2.305,
+    "rss_mb": 29.4,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 26.587,
+    "process_cpu": 26.537,
+    "rss_mb": 97.2,
+    "query_cpu": 26.479,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "error",
+    "process_wall": 1.467,
+    "process_cpu": 0.465,
+    "rss_mb": 154.0,
+    "query_cpu": null,
+    "log": "/home/jan/3rdparty/openrulebench/compare/work/run/engines-engines-results/recursion_wine/ciao-time",
+    "runs": 1
+   },
+   "yap": {
+    "status": "error",
+    "process_wall": 6.326,
+    "process_cpu": 6.252,
+    "rss_mb": 234.4,
+    "query_cpu": null,
+    "log": "/home/jan/3rdparty/openrulebench/compare/work/run/engines-engines-results/recursion_wine/yap-time",
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 1.884,
+    "process_cpu": 1.824,
+    "rss_mb": 21.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 1.171,
+    "process_cpu": 1.168,
+    "rss_mb": 16.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 3.871,
+    "process_cpu": 3.863,
+    "rss_mb": 40.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 3.588,
+     "process_cpu": 3.58,
+     "rss_mb": 462.2,
+     "answers": 89,
+     "distinct": 89,
+     "digest": "72eba23ba1e4655152949d2d0f3a2b9e"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 2.38,
+     "process_cpu": 2.374,
+     "rss_mb": 28.8,
+     "query_cpu": null,
+     "answers": 89,
+     "distinct": 89,
+     "digest": "72eba23ba1e4655152949d2d0f3a2b9e"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 23.553,
+     "process_cpu": 23.494,
+     "rss_mb": 95.5,
+     "query_cpu": null,
+     "answers": 89,
+     "distinct": 89,
+     "digest": "72eba23ba1e4655152949d2d0f3a2b9e"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 1.7,
+     "process_cpu": 1.695,
+     "rss_mb": 21.6,
+     "query_cpu": null,
+     "answers": 89,
+     "distinct": 89,
+     "digest": "72eba23ba1e4655152949d2d0f3a2b9e"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.203,
+     "process_cpu": 1.199,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 89,
+     "distinct": 89,
+     "digest": "72eba23ba1e4655152949d2d0f3a2b9e"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 3.968,
+     "process_cpu": 3.956,
+     "rss_mb": 39.8,
+     "query_cpu": null,
+     "answers": 89,
+     "distinct": 89,
+     "digest": "72eba23ba1e4655152949d2d0f3a2b9e"
+    }
+   }
+  },
+  "large-joins/join_a/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 11.764,
+    "process_cpu": 10.41,
+    "rss_mb": 84.2,
+    "load_cpu": 0.039,
+    "load_wall": 0.043,
+    "query_cpu": 10.259,
+    "query_wall": 11.628,
+    "total_cpu": 10.298,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 6.935,
+    "process_cpu": 6.812,
+    "rss_mb": 98.2,
+    "load_cpu": 0.064397,
+    "load_wall": 0.064929,
+    "query_cpu": 6.665205,
+    "query_wall": 6.686337,
+    "total_cpu": 6.729602,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 9.3,
+    "process_cpu": 9.266,
+    "rss_mb": 273.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 3.938,
+    "process_cpu": 3.925,
+    "rss_mb": 245.0,
+    "query_cpu": 2.939,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 8.815,
+    "process_cpu": 8.791,
+    "rss_mb": 102.2,
+    "query_cpu": 5.91502,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 4.787,
+    "process_cpu": 4.775,
+    "rss_mb": 367.0,
+    "query_cpu": 4.551,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 3.332,
+    "process_cpu": 3.321,
+    "rss_mb": 34.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 2.908,
+    "process_cpu": 2.899,
+    "rss_mb": 28.4,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 39.982,
+    "process_cpu": 39.795,
+    "rss_mb": 1688.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 4.64,
+     "process_cpu": 4.53,
+     "rss_mb": 97.5,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 9.655,
+     "process_cpu": 9.653,
+     "rss_mb": 400.0,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 6.804,
+     "process_cpu": 6.787,
+     "rss_mb": 244.2,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 11.502,
+     "process_cpu": 11.475,
+     "rss_mb": 102.2,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 5.523,
+     "process_cpu": 5.509,
+     "rss_mb": 793.8,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 3.423,
+     "process_cpu": 3.415,
+     "rss_mb": 33.6,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 2.973,
+     "process_cpu": 2.966,
+     "rss_mb": 27.6,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 38.738,
+     "process_cpu": 38.634,
+     "rss_mb": 1687.3,
+     "query_cpu": null,
+     "answers": 1000000,
+     "distinct": 1000000,
+     "digest": "9da3cd8265d9e57b912b112d976de843"
+    }
+   }
+  },
+  "large-joins/join_b1/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.474,
+    "process_cpu": 0.834,
+    "rss_mb": 62.2,
+    "load_cpu": 0.075,
+    "load_wall": 0.186,
+    "query_cpu": 0.588,
+    "query_wall": 1.04,
+    "total_cpu": 0.663,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.842,
+    "process_cpu": 0.681,
+    "rss_mb": 92.0,
+    "load_cpu": 0.133607,
+    "load_wall": 0.134574,
+    "query_cpu": 0.435394,
+    "query_wall": 0.437064,
+    "total_cpu": 0.569001,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 1.227,
+    "process_cpu": 1.221,
+    "rss_mb": 89.3,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.087,
+    "process_cpu": 1.081,
+    "rss_mb": 151.2,
+    "query_cpu": 0.294,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 3.173,
+    "process_cpu": 3.157,
+    "rss_mb": 71.2,
+    "query_cpu": 0.420524,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.469,
+    "process_cpu": 0.463,
+    "rss_mb": 227.1,
+    "query_cpu": 0.249,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.143,
+    "process_cpu": 0.141,
+    "rss_mb": 25.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.166,
+    "process_cpu": 0.164,
+    "rss_mb": 19.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 0.654,
+    "process_cpu": 0.649,
+    "rss_mb": 47.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.63,
+     "process_cpu": 0.53,
+     "rss_mb": 92.1,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 1.186,
+     "process_cpu": 1.197,
+     "rss_mb": 196.8,
+     "query_cpu": null,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 2.149,
+     "process_cpu": 2.142,
+     "rss_mb": 150.2,
+     "query_cpu": null,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 3.591,
+     "process_cpu": 3.583,
+     "rss_mb": 70.5,
+     "query_cpu": null,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.548,
+     "process_cpu": 0.546,
+     "rss_mb": 500.0,
+     "query_cpu": null,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.213,
+     "process_cpu": 0.211,
+     "rss_mb": 25.1,
+     "query_cpu": null,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.189,
+     "process_cpu": 0.187,
+     "rss_mb": 19.9,
+     "query_cpu": null,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 0.658,
+     "process_cpu": 0.655,
+     "rss_mb": 47.5,
+     "query_cpu": null,
+     "answers": 639740,
+     "distinct": 639740,
+     "digest": "6d719a3027adf9d947f0d79a08b3aab7"
+    }
+   }
+  },
+  "large-joins/join_b2/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.105,
+    "process_cpu": 0.1,
+    "rss_mb": 27.9,
+    "load_cpu": 0.026,
+    "load_wall": 0.031,
+    "query_cpu": 0.015,
+    "query_wall": 0.015,
+    "total_cpu": 0.041,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.224,
+    "process_cpu": 0.123,
+    "rss_mb": 36.3,
+    "load_cpu": 0.057969,
+    "load_wall": 0.05822,
+    "query_cpu": 0.017432,
+    "query_wall": 0.01749,
+    "total_cpu": 0.075401,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 0.088,
+    "process_cpu": 0.084,
+    "rss_mb": 20.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 0.248,
+    "process_cpu": 0.246,
+    "rss_mb": 89.2,
+    "query_cpu": 0.016,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 1.297,
+    "process_cpu": 1.293,
+    "rss_mb": 28.0,
+    "query_cpu": 0.022510000000000002,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.108,
+    "process_cpu": 0.106,
+    "rss_mb": 138.5,
+    "query_cpu": 0.013,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.027,
+    "process_cpu": 0.026,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.018,
+    "process_cpu": 0.017,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 0.072,
+    "process_cpu": 0.071,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.344,
+     "process_cpu": 0.244,
+     "rss_mb": 35.4,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 0.157,
+     "process_cpu": 0.16,
+     "rss_mb": 36.6,
+     "query_cpu": null,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 0.473,
+     "process_cpu": 0.471,
+     "rss_mb": 88.9,
+     "query_cpu": null,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 1.483,
+     "process_cpu": 1.479,
+     "rss_mb": 27.5,
+     "query_cpu": null,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.134,
+     "process_cpu": 0.133,
+     "rss_mb": 178.0,
+     "query_cpu": null,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.043,
+     "process_cpu": 0.042,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.032,
+     "process_cpu": 0.031,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 0.094,
+     "process_cpu": 0.092,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 95899,
+     "distinct": 95899,
+     "digest": "be2c2b3fa477e264141dbf205791c5d3"
+    }
+   }
+  },
+  "large-joins/join_bf_a/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.088,
+    "process_cpu": 0.086,
+    "rss_mb": 20.9,
+    "load_cpu": 0.022,
+    "load_wall": 0.029,
+    "query_cpu": 0.006,
+    "query_wall": 0.005,
+    "total_cpu": 0.028,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.249,
+    "process_cpu": 0.146,
+    "rss_mb": 27.4,
+    "load_cpu": 0.085351,
+    "load_wall": 0.085941,
+    "query_cpu": 0.017216,
+    "query_wall": 0.017296,
+    "total_cpu": 0.102567,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 9.019,
+    "process_cpu": 8.99,
+    "rss_mb": 274.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.08,
+    "process_cpu": 1.076,
+    "rss_mb": 197.3,
+    "query_cpu": 0.002,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 2.928,
+    "process_cpu": 2.919,
+    "rss_mb": 35.2,
+    "query_cpu": 0.007953,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.221,
+    "process_cpu": 0.219,
+    "rss_mb": 322.6,
+    "query_cpu": 0.009,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 3.271,
+    "process_cpu": 3.262,
+    "rss_mb": 33.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 2.912,
+    "process_cpu": 2.904,
+    "rss_mb": 27.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 36.097,
+    "process_cpu": 36.006,
+    "rss_mb": 1688.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.317,
+     "process_cpu": 0.217,
+     "rss_mb": 27.1,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 8.574,
+     "process_cpu": 8.554,
+     "rss_mb": 273.0,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 1.07,
+     "process_cpu": 1.065,
+     "rss_mb": 196.4,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 2.904,
+     "process_cpu": 2.895,
+     "rss_mb": 34.5,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.208,
+     "process_cpu": 0.206,
+     "rss_mb": 322.8,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 3.295,
+     "process_cpu": 3.288,
+     "rss_mb": 32.9,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 2.862,
+     "process_cpu": 2.854,
+     "rss_mb": 27.4,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 37.67,
+     "process_cpu": 37.562,
+     "rss_mb": 1688.2,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "c958b878d8cd535b43f57bd0ef4d458f"
+    }
+   }
+  },
+  "large-joins/join_bf_b1/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.081,
+    "process_cpu": 0.079,
+    "rss_mb": 21.0,
+    "load_cpu": 0.026,
+    "load_wall": 0.028,
+    "query_cpu": 0.0,
+    "query_wall": 0.0,
+    "total_cpu": 0.026,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.202,
+    "process_cpu": 0.1,
+    "rss_mb": 26.5,
+    "load_cpu": 0.055036,
+    "load_wall": 0.055292,
+    "query_cpu": 0.004202,
+    "query_wall": 0.004215,
+    "total_cpu": 0.059238,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 0.654,
+    "process_cpu": 0.651,
+    "rss_mb": 90.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 0.495,
+    "process_cpu": 0.492,
+    "rss_mb": 131.4,
+    "query_cpu": 0.0,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 1.749,
+    "process_cpu": 1.744,
+    "rss_mb": 27.8,
+    "query_cpu": 0.000191,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.132,
+    "process_cpu": 0.13,
+    "rss_mb": 197.5,
+    "query_cpu": 0.003,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.105,
+    "process_cpu": 0.104,
+    "rss_mb": 20.5,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.091,
+    "process_cpu": 0.09,
+    "rss_mb": 16.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 0.41,
+    "process_cpu": 0.407,
+    "rss_mb": 46.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.31,
+     "process_cpu": 0.209,
+     "rss_mb": 25.4,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 0.614,
+     "process_cpu": 0.613,
+     "rss_mb": 88.2,
+     "query_cpu": null,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 0.473,
+     "process_cpu": 0.471,
+     "rss_mb": 131.0,
+     "query_cpu": null,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 1.78,
+     "process_cpu": 1.775,
+     "rss_mb": 27.0,
+     "query_cpu": null,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.132,
+     "process_cpu": 0.13,
+     "rss_mb": 197.1,
+     "query_cpu": null,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.113,
+     "process_cpu": 0.111,
+     "rss_mb": 20.4,
+     "query_cpu": null,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.096,
+     "process_cpu": 0.094,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 0.416,
+     "process_cpu": 0.413,
+     "rss_mb": 45.7,
+     "query_cpu": null,
+     "answers": 660,
+     "distinct": 660,
+     "digest": "28f074400edbe9b442e0af8cd9ffe830"
+    }
+   }
+  },
+  "large-joins/join_bf_b2/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.076,
+    "process_cpu": 0.074,
+    "rss_mb": 21.0,
+    "load_cpu": 0.027,
+    "load_wall": 0.028,
+    "query_cpu": 0.0,
+    "query_wall": 0.0,
+    "total_cpu": 0.027,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.197,
+    "process_cpu": 0.096,
+    "rss_mb": 26.2,
+    "load_cpu": 0.054458,
+    "load_wall": 0.054685,
+    "query_cpu": 0.002682,
+    "query_wall": 0.002686,
+    "total_cpu": 0.05714,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 0.072,
+    "process_cpu": 0.071,
+    "rss_mb": 20.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 0.267,
+    "process_cpu": 0.265,
+    "rss_mb": 94.3,
+    "query_cpu": 0.0,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 1.205,
+    "process_cpu": 1.202,
+    "rss_mb": 24.3,
+    "query_cpu": 3.7e-05,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.089,
+    "process_cpu": 0.088,
+    "rss_mb": 134.8,
+    "query_cpu": 0.002,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.021,
+    "process_cpu": 0.019,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.012,
+    "process_cpu": 0.012,
+    "rss_mb": 16.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 0.048,
+    "process_cpu": 0.047,
+    "rss_mb": 16.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.307,
+     "process_cpu": 0.207,
+     "rss_mb": 26.1,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 0.078,
+     "process_cpu": 0.077,
+     "rss_mb": 19.7,
+     "query_cpu": null,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 0.29,
+     "process_cpu": 0.287,
+     "rss_mb": 93.9,
+     "query_cpu": null,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 1.161,
+     "process_cpu": 1.157,
+     "rss_mb": 23.5,
+     "query_cpu": null,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.093,
+     "process_cpu": 0.091,
+     "rss_mb": 134.8,
+     "query_cpu": null,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.031,
+     "process_cpu": 0.029,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.018,
+     "process_cpu": 0.017,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 0.056,
+     "process_cpu": 0.054,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 103,
+     "distinct": 103,
+     "digest": "6d236da93aa72d5f49346ac5ec708d97"
+    }
+   }
+  },
+  "large-joins/join_fb_a/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 2.091,
+    "process_cpu": 2.085,
+    "rss_mb": 21.2,
+    "load_cpu": 0.025,
+    "load_wall": 0.028,
+    "query_cpu": 2.01,
+    "query_wall": 2.013,
+    "total_cpu": 2.035,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.763,
+    "process_cpu": 0.661,
+    "rss_mb": 27.7,
+    "load_cpu": 0.057159,
+    "load_wall": 0.05742,
+    "query_cpu": 0.560577,
+    "query_wall": 0.561631,
+    "total_cpu": 0.617736,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 9.097,
+    "process_cpu": 9.079,
+    "rss_mb": 274.7,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.5,
+    "process_cpu": 1.496,
+    "rss_mb": 205.5,
+    "query_cpu": 0.463,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 4.171,
+    "process_cpu": 4.161,
+    "rss_mb": 35.2,
+    "query_cpu": 1.3309680000000002,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.502,
+    "process_cpu": 0.499,
+    "rss_mb": 322.3,
+    "query_cpu": 0.301,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 3.813,
+    "process_cpu": 3.802,
+    "rss_mb": 30.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 3.856,
+    "process_cpu": 3.844,
+    "rss_mb": 25.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 34.294,
+    "process_cpu": 34.126,
+    "rss_mb": 1688.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.777,
+     "process_cpu": 0.676,
+     "rss_mb": 27.3,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 8.796,
+     "process_cpu": 8.774,
+     "rss_mb": 273.5,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 1.481,
+     "process_cpu": 1.477,
+     "rss_mb": 205.4,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 4.221,
+     "process_cpu": 4.21,
+     "rss_mb": 34.2,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.5,
+     "process_cpu": 0.498,
+     "rss_mb": 322.0,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 3.831,
+     "process_cpu": 3.817,
+     "rss_mb": 29.8,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 3.648,
+     "process_cpu": 3.637,
+     "rss_mb": 23.9,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 31.451,
+     "process_cpu": 31.382,
+     "rss_mb": 1687.8,
+     "query_cpu": null,
+     "answers": 1000,
+     "distinct": 1000,
+     "digest": "3562960f740e74eded5aa5d1d5b6070e"
+    }
+   }
+  },
+  "large-joins/join_fb_b1/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.178,
+    "process_cpu": 0.175,
+    "rss_mb": 21.2,
+    "load_cpu": 0.038,
+    "load_wall": 0.05,
+    "query_cpu": 0.043,
+    "query_wall": 0.044,
+    "total_cpu": 0.081,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.224,
+    "process_cpu": 0.121,
+    "rss_mb": 27.1,
+    "load_cpu": 0.055514,
+    "load_wall": 0.055846,
+    "query_cpu": 0.013822,
+    "query_wall": 0.013861,
+    "total_cpu": 0.069336,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 0.676,
+    "process_cpu": 0.673,
+    "rss_mb": 89.5,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 0.428,
+    "process_cpu": 0.425,
+    "rss_mb": 114.8,
+    "query_cpu": 0.005,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 1.755,
+    "process_cpu": 1.748,
+    "rss_mb": 27.7,
+    "query_cpu": 0.022637,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.127,
+    "process_cpu": 0.126,
+    "rss_mb": 197.3,
+    "query_cpu": 0.005,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.129,
+    "process_cpu": 0.127,
+    "rss_mb": 19.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.115,
+    "process_cpu": 0.113,
+    "rss_mb": 17.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 0.416,
+    "process_cpu": 0.414,
+    "rss_mb": 46.5,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.31,
+     "process_cpu": 0.209,
+     "rss_mb": 26.2,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 0.68,
+     "process_cpu": 0.679,
+     "rss_mb": 88.2,
+     "query_cpu": null,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 0.439,
+     "process_cpu": 0.437,
+     "rss_mb": 114.2,
+     "query_cpu": null,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 1.737,
+     "process_cpu": 1.732,
+     "rss_mb": 27.2,
+     "query_cpu": null,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.138,
+     "process_cpu": 0.137,
+     "rss_mb": 197.5,
+     "query_cpu": null,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.137,
+     "process_cpu": 0.135,
+     "rss_mb": 19.0,
+     "query_cpu": null,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.132,
+     "process_cpu": 0.13,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 0.425,
+     "process_cpu": 0.423,
+     "rss_mb": 45.5,
+     "query_cpu": null,
+     "answers": 607,
+     "distinct": 607,
+     "digest": "21dafd9224fc3c2dc9e235a52c442a0d"
+    }
+   }
+  },
+  "large-joins/join_fb_b2/d1000_relsize10000_cyc": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.078,
+    "process_cpu": 0.076,
+    "rss_mb": 21.2,
+    "load_cpu": 0.022,
+    "load_wall": 0.028,
+    "query_cpu": 0.002,
+    "query_wall": 0.002,
+    "total_cpu": 0.024,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.199,
+    "process_cpu": 0.098,
+    "rss_mb": 26.9,
+    "load_cpu": 0.05297,
+    "load_wall": 0.053219,
+    "query_cpu": 0.004439,
+    "query_wall": 0.004448,
+    "total_cpu": 0.057409,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 0.075,
+    "process_cpu": 0.074,
+    "rss_mb": 20.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 0.212,
+    "process_cpu": 0.21,
+    "rss_mb": 80.9,
+    "query_cpu": 0.001,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 1.178,
+    "process_cpu": 1.175,
+    "rss_mb": 24.3,
+    "query_cpu": 0.004383,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.089,
+    "process_cpu": 0.087,
+    "rss_mb": 134.6,
+    "query_cpu": 0.002,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.025,
+    "process_cpu": 0.024,
+    "rss_mb": 17.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.018,
+    "process_cpu": 0.017,
+    "rss_mb": 17.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 0.05,
+    "process_cpu": 0.048,
+    "rss_mb": 17.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.307,
+     "process_cpu": 0.207,
+     "rss_mb": 25.8,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 0.082,
+     "process_cpu": 0.081,
+     "rss_mb": 19.6,
+     "query_cpu": null,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 0.219,
+     "process_cpu": 0.217,
+     "rss_mb": 80.4,
+     "query_cpu": null,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 1.184,
+     "process_cpu": 1.179,
+     "rss_mb": 23.5,
+     "query_cpu": null,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.088,
+     "process_cpu": 0.087,
+     "rss_mb": 133.8,
+     "query_cpu": null,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.028,
+     "process_cpu": 0.028,
+     "rss_mb": 17.3,
+     "query_cpu": null,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.022,
+     "process_cpu": 0.021,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 0.061,
+     "process_cpu": 0.059,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 92,
+     "distinct": 92,
+     "digest": "2ec4195fbbdcdc4f90d38efbd527b8a2"
+    }
+   }
+  },
+  "large-joins/join2": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 0.75,
+    "process_cpu": 0.747,
+    "rss_mb": 227.9,
+    "load_cpu": null,
+    "load_wall": null,
+    "query_cpu": 0.642,
+    "query_wall": 0.691,
+    "total_cpu": 0.642,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.711,
+    "process_cpu": 0.708,
+    "rss_mb": 335.8,
+    "load_cpu": null,
+    "load_wall": null,
+    "query_cpu": 0.654126,
+    "query_wall": 0.655505,
+    "total_cpu": 0.654126,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 7.159,
+    "process_cpu": 7.143,
+    "rss_mb": 1109.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 1.246,
+    "process_cpu": 1.242,
+    "rss_mb": 274.5,
+    "query_cpu": 1.164,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 1.142,
+    "process_cpu": 1.138,
+    "rss_mb": 262.0,
+    "query_cpu": 1.021712,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 1.081,
+    "process_cpu": 1.077,
+    "rss_mb": 206.8,
+    "query_cpu": 1.03,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.304,
+    "process_cpu": 0.302,
+    "rss_mb": 68.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.242,
+    "process_cpu": 0.241,
+    "rss_mb": 61.5,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 4.364,
+    "process_cpu": 4.35,
+    "rss_mb": 202.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 2.591,
+     "process_cpu": 2.584,
+     "rss_mb": 334.6,
+     "answers": 12380495,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 7.389,
+     "process_cpu": 7.367,
+     "rss_mb": 1111.6,
+     "query_cpu": null,
+     "answers": 19,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 30.875,
+     "process_cpu": 30.809,
+     "rss_mb": 274.2,
+     "query_cpu": null,
+     "answers": 12380495,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 25.926,
+     "process_cpu": 25.874,
+     "rss_mb": 261.4,
+     "query_cpu": null,
+     "answers": 12380495,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 5.004,
+     "process_cpu": 4.99,
+     "rss_mb": 5435.7,
+     "query_cpu": null,
+     "answers": 12380495,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.291,
+     "process_cpu": 0.289,
+     "rss_mb": 67.4,
+     "query_cpu": null,
+     "answers": 19,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.239,
+     "process_cpu": 0.237,
+     "rss_mb": 61.6,
+     "query_cpu": null,
+     "answers": 19,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 3.667,
+     "process_cpu": 3.658,
+     "rss_mb": 185.1,
+     "query_cpu": null,
+     "answers": 19,
+     "distinct": 19,
+     "digest": "88382a757fd3870f8f418119e2820860"
+    }
+   }
+  },
+  "large-joins/dblp": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 39.253,
+    "process_cpu": 39.167,
+    "rss_mb": 409.1,
+    "load_cpu": 36.869,
+    "load_wall": 38.362,
+    "query_cpu": 0.798,
+    "query_wall": 0.799,
+    "total_cpu": 37.667,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 11.67,
+    "process_cpu": 11.649,
+    "rss_mb": 777.3,
+    "load_cpu": 9.250643,
+    "load_wall": 9.264493,
+    "query_cpu": 2.313294,
+    "query_wall": 2.318151,
+    "total_cpu": 11.563937,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 8.233,
+    "process_cpu": 8.22,
+    "rss_mb": 430.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "timeout",
+    "process_wall": 90.082,
+    "process_cpu": 89.827,
+    "rss_mb": 2018.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "timeout",
+    "process_wall": 90.005,
+    "process_cpu": 0.003,
+    "rss_mb": 17.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "yap": {
+    "status": "error",
+    "process_wall": 15.53,
+    "process_cpu": 15.34,
+    "rss_mb": 15123.5,
+    "query_cpu": null,
+    "log": "/home/jan/3rdparty/openrulebench/compare/work/run/engines-engines-results/large-joins_dblp/yap-time",
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 2.646,
+    "process_cpu": 2.631,
+    "rss_mb": 180.4,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 2.997,
+    "process_cpu": 2.983,
+    "rss_mb": 174.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 3.715,
+    "process_cpu": 3.696,
+    "rss_mb": 195.2,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 11.652,
+     "process_cpu": 11.626,
+     "rss_mb": 776.3,
+     "answers": 4035,
+     "distinct": 4035,
+     "digest": "409940116c0f8589a3dac79550c127a1"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 8.592,
+     "process_cpu": 8.576,
+     "rss_mb": 428.0,
+     "query_cpu": null,
+     "answers": 4035,
+     "distinct": 4035,
+     "digest": "409940116c0f8589a3dac79550c127a1"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 1.318,
+     "process_cpu": 1.314,
+     "rss_mb": 179.8,
+     "query_cpu": null,
+     "answers": 4035,
+     "distinct": 4035,
+     "digest": "409940116c0f8589a3dac79550c127a1"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.368,
+     "process_cpu": 1.363,
+     "rss_mb": 173.6,
+     "query_cpu": null,
+     "answers": 4035,
+     "distinct": 4035,
+     "digest": "409940116c0f8589a3dac79550c127a1"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 1.645,
+     "process_cpu": 1.641,
+     "rss_mb": 194.9,
+     "query_cpu": null,
+     "answers": 4035,
+     "distinct": 4035,
+     "digest": "409940116c0f8589a3dac79550c127a1"
+    }
+   }
+  },
+  "large-joins/mondial": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.171,
+    "process_cpu": 1.167,
+    "rss_mb": 48.4,
+    "load_cpu": 1.07,
+    "load_wall": 1.12,
+    "query_cpu": 0.001,
+    "query_wall": 0.002,
+    "total_cpu": 1.071,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.406,
+    "process_cpu": 0.403,
+    "rss_mb": 43.7,
+    "load_cpu": 0.255583,
+    "load_wall": 0.256143,
+    "query_cpu": 0.102827,
+    "query_wall": 0.103749,
+    "total_cpu": 0.35841,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 0.431,
+    "process_cpu": 0.43,
+    "rss_mb": 49.9,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 4.627,
+    "process_cpu": 4.61,
+    "rss_mb": 839.5,
+    "query_cpu": 0.001,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 11.041,
+    "process_cpu": 10.989,
+    "rss_mb": 103.2,
+    "query_cpu": 0.002557,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.387,
+    "process_cpu": 0.385,
+    "rss_mb": 440.3,
+    "query_cpu": 0.025,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 0.068,
+    "process_cpu": 0.067,
+    "rss_mb": 24.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 0.059,
+    "process_cpu": 0.057,
+    "rss_mb": 18.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 0.154,
+    "process_cpu": 0.153,
+    "rss_mb": 21.3,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.411,
+     "process_cpu": 0.409,
+     "rss_mb": 43.1,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 0.421,
+     "process_cpu": 0.42,
+     "rss_mb": 49.4,
+     "query_cpu": null,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 4.475,
+     "process_cpu": 4.465,
+     "rss_mb": 838.7,
+     "query_cpu": null,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 9.298,
+     "process_cpu": 9.277,
+     "rss_mb": 102.5,
+     "query_cpu": null,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.36,
+     "process_cpu": 0.358,
+     "rss_mb": 440.0,
+     "query_cpu": null,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 0.087,
+     "process_cpu": 0.086,
+     "rss_mb": 24.2,
+     "query_cpu": null,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 0.062,
+     "process_cpu": 0.061,
+     "rss_mb": 18.5,
+     "query_cpu": null,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 0.159,
+     "process_cpu": 0.157,
+     "rss_mb": 20.9,
+     "query_cpu": null,
+     "answers": 888,
+     "distinct": 888,
+     "digest": "9ea8eff2d5a5a766565f7a45e573485b"
+    }
+   }
+  },
+  "stratified-negation/sg/sg_d500_parsize5000_sibsize1000": {
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.856,
+    "process_cpu": 1.85,
+    "rss_mb": 107.2,
+    "load_cpu": 0.047,
+    "load_wall": 0.051,
+    "query_cpu": 1.718,
+    "query_wall": 1.746,
+    "total_cpu": 1.765,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 1.808,
+    "process_cpu": 1.803,
+    "rss_mb": 158.2,
+    "load_cpu": 0.019724,
+    "load_wall": 0.019866,
+    "query_cpu": 1.738227,
+    "query_wall": 1.741859,
+    "total_cpu": 1.757951,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 6.926,
+    "process_cpu": 6.909,
+    "rss_mb": 89.6,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 2.233,
+    "process_cpu": 2.227,
+    "rss_mb": 166.0,
+    "query_cpu": 2.08,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 67.287,
+    "process_cpu": 66.877,
+    "rss_mb": 520.0,
+    "query_cpu": 57.61957,
+    "runs": 1
+   },
+   "yap": {
+    "status": "timeout",
+    "process_wall": 90.01,
+    "process_cpu": 89.796,
+    "rss_mb": 74.3,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle": {
+    "status": "ok",
+    "process_wall": 2.515,
+    "process_cpu": 2.501,
+    "rss_mb": 21.0,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "souffle-c": {
+    "status": "ok",
+    "process_wall": 2.26,
+    "process_cpu": 2.249,
+    "rss_mb": 17.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "nemo": {
+    "status": "ok",
+    "process_wall": 20.657,
+    "process_cpu": 20.572,
+    "rss_mb": 449.8,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 1.663,
+     "process_cpu": 1.66,
+     "rss_mb": 157.1,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 5.071,
+     "process_cpu": 5.061,
+     "rss_mb": 90.1,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 2.449,
+     "process_cpu": 2.442,
+     "rss_mb": 164.8,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 65.312,
+     "process_cpu": 65.158,
+     "rss_mb": 518.2,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "souffle": {
+     "status": "ok",
+     "process_wall": 1.637,
+     "process_cpu": 1.633,
+     "rss_mb": 20.4,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "souffle-c": {
+     "status": "ok",
+     "process_wall": 1.339,
+     "process_cpu": 1.336,
+     "rss_mb": 17.2,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "nemo": {
+     "status": "ok",
+     "process_wall": 13.116,
+     "process_cpu": 13.079,
+     "rss_mb": 449.9,
+     "query_cpu": null,
+     "answers": 0,
+     "distinct": 0,
+     "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+   }
+  },
+  "stratified-negation/win/win_upper50000": {
+   "souffle": {
+    "status": "unsupported",
+    "runs": 0
+   },
+   "souffle-c": {
+    "status": "unsupported",
+    "runs": 0
+   },
+   "nemo": {
+    "status": "unsupported",
+    "runs": 0
+   },
+   "xsb": {
+    "status": "ok",
+    "process_wall": 1.041,
+    "process_cpu": 1.037,
+    "rss_mb": 41.9,
+    "load_cpu": 0.864,
+    "load_wall": 0.905,
+    "query_cpu": 0.074,
+    "query_wall": 0.081,
+    "total_cpu": 0.938,
+    "runs": 1
+   },
+   "swi": {
+    "status": "ok",
+    "process_wall": 0.648,
+    "process_cpu": 0.645,
+    "rss_mb": 94.1,
+    "load_cpu": 0.386689,
+    "load_wall": 0.387779,
+    "query_cpu": 0.211953,
+    "query_wall": 0.212473,
+    "total_cpu": 0.598642,
+    "runs": 1
+   },
+   "clingo": {
+    "status": "ok",
+    "process_wall": 0.364,
+    "process_cpu": 0.362,
+    "rss_mb": 55.1,
+    "query_cpu": null,
+    "runs": 1
+   },
+   "picat": {
+    "status": "ok",
+    "process_wall": 2.689,
+    "process_cpu": 2.682,
+    "rss_mb": 422.1,
+    "query_cpu": 0.01,
+    "runs": 1
+   },
+   "ciao": {
+    "status": "ok",
+    "process_wall": 6.373,
+    "process_cpu": 6.355,
+    "rss_mb": 89.3,
+    "query_cpu": 0.103659,
+    "runs": 1
+   },
+   "yap": {
+    "status": "ok",
+    "process_wall": 0.425,
+    "process_cpu": 0.423,
+    "rss_mb": 651.3,
+    "query_cpu": 0.05,
+    "runs": 1
+   },
+   "check": {
+    "swi": {
+     "status": "ok",
+     "process_wall": 0.539,
+     "process_cpu": 0.537,
+     "rss_mb": 93.3,
+     "answers": 33336,
+     "distinct": 33336,
+     "digest": "55116918dcb2f740567be6657bc0f478"
+    },
+    "clingo": {
+     "status": "ok",
+     "process_wall": 0.355,
+     "process_cpu": 0.354,
+     "rss_mb": 62.6,
+     "query_cpu": null,
+     "answers": 33336,
+     "distinct": 33336,
+     "digest": "55116918dcb2f740567be6657bc0f478"
+    },
+    "picat": {
+     "status": "ok",
+     "process_wall": 2.534,
+     "process_cpu": 2.526,
+     "rss_mb": 421.4,
+     "query_cpu": null,
+     "answers": 33336,
+     "distinct": 33336,
+     "digest": "55116918dcb2f740567be6657bc0f478"
+    },
+    "ciao": {
+     "status": "ok",
+     "process_wall": 6.38,
+     "process_cpu": 6.364,
+     "rss_mb": 89.0,
+     "query_cpu": null,
+     "answers": 33336,
+     "distinct": 33336,
+     "digest": "55116918dcb2f740567be6657bc0f478"
+    },
+    "yap": {
+     "status": "ok",
+     "process_wall": 0.467,
+     "process_cpu": 0.464,
+     "rss_mb": 664.5,
+     "query_cpu": null,
+     "answers": 33336,
+     "distinct": 33336,
+     "digest": "55116918dcb2f740567be6657bc0f478"
+    }
+   }
+  }
+ }
+}
