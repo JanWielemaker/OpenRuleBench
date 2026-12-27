@@ -11,7 +11,7 @@ measureTime(Q, T, WT) :-
 
 test :-
 	open('result.txt', append, Output),
-	measureTime(load_files('dblp_data.P', [encoding(iso_latin_1)]), LoadT, LoadWT),
+	measureTime(load_files('dblp_data.P', [format(data), encoding(iso_latin_1)]), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),

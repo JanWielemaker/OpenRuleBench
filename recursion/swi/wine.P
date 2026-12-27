@@ -1141,7 +1141,7 @@ test :-
 
 test(File) :-
     open(File, append, Output),
-    measureTime(load_dyn(wine_data), LoadT, LoadWT),
+    measureTime(load_dync(wine_data), LoadT, LoadWT),
     write(Output, 'loading cputime:  '), writeln(Output, LoadT),
     write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
     flush_output(Output),

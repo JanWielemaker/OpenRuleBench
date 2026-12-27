@@ -57,7 +57,7 @@ measureTime(Q, T, WT) :-
 
 test(Filename) :-
 	open('join_duplicate_result.txt', append, Output),
-	measureTime(load_dyn(Filename), LoadT, LoadWT),
+	measureTime(load_dync(Filename), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),

@@ -10,7 +10,7 @@ test(Filename) :-
 	open('win_result.txt', append, Output),
 	writeln(Output, Filename),
 	flush_output(Output),
-	measureTime(consult(Filename), LoadT, LoadWT),
+	measureTime(load_files(Filename, [format(data)]), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),

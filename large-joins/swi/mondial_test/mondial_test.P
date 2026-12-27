@@ -34,7 +34,7 @@ measureTime(Q, T, WT) :-
 
 test :- 
      	open('result.txt', append, Output),
-	measureTime(load_dyn('mondial_data.P'), LoadT, LoadWT),
+	measureTime(load_dync('mondial_data.P'), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),
