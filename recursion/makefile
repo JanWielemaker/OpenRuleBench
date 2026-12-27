@@ -1,4 +1,4 @@
-ALLSYS = cyc dlv drools jena jess ontoBroker owlim prova xsb yap
+ALLSYS = cyc dlv drools jena jess ontoBroker owlim prova swi xsb yap
 ALLTEST = tc sg wine
 
 all:

@@ -1,4 +1,4 @@
-ALLSYS = dlv ontoBroker prova xsb yap
+ALLSYS = dlv ontoBroker prova swi xsb yap
 
 all:
 	@echo "1. make test: run all the tests."

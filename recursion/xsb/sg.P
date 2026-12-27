@@ -13,7 +13,7 @@
 :- index(par/2, [1,2]).
 :- index(sib/2, [1,2]).
 
-:- use_subsumptive_tabling sg/2.
+:- table sg/2 as subsumptive.
 
 
 sg(X,X) :- par(X,_).

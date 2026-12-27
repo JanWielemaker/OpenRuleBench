@@ -1,4 +1,4 @@
-ALLSYS = dlv drools jess ontoBroker prova xsb yap
+ALLSYS = dlv drools jess ontoBroker prova swi xsb yap
 ALLTEST = sg win
 
 all:

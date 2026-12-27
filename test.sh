@@ -1,7 +1,7 @@
 # all the tested systems
-#ALLSYS='cyc dlv drools iris jena jess ontoBroker owlim prova swi xsb yap'
-#ALLSYS='dlv ontoBroker xsb yap'
-ALLSYS='swi'
+ALLSYS='cyc dlv drools iris jena jess ontoBroker owlim prova swi xsb yap'
+# systems to run if there is no --systems
+DEFSYS='swi xsb'
 
 # all the tests
 #ALLTEST='compound-terms database-updates indexing large-joins lubm
@@ -27,8 +27,8 @@ usage()
     echo "usage:"
     echo "bash ./test.sh --systems <system-list> --tests <test-list>"
     echo "a) <system-list> : the list of system to be tested. "
-    echo "   default value is:" $ALLSYS"."
-    echo "   systems must be in this list."
+    echo "   default value is:" $DEFSYS"."
+    echo "   systems must be in this list:" $ALLSYS"."
     echo "b) <test-list>: the list of tests to be run."
     echo "   default values is:" $ALLTEST"."
     echo "   tests must be in this list."
@@ -113,7 +113,7 @@ done
 
 # test whether systems and tests should use default values
 if [ ${#systems} -eq 0 ]; then
-    systems=$ALLSYS
+    systems=$DEFSYS
 fi
 if [ ${#tests} -eq 0 ]; then
     tests=$ALLTEST

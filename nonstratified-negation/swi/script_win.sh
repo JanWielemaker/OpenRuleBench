@@ -6,7 +6,7 @@ for i in $TESTFILES; do
     if [ -e $i ]; then
 	break
     else
-	(cd ../data; make syslist=swi; cd ../swi)
+	(cd ../data; make syslist=xsb; cd ../swi)
     fi
 done
 

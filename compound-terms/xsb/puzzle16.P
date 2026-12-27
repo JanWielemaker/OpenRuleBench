@@ -36,7 +36,7 @@
   A legal move is to change tile_0 to its neighboring titles, and no move and
   proceed beyond the borders.
 *******************************************************************************/
-:- import term_to_atom/3 from string.
+:- import term_to_atom/2 from string.
 :- dynamic state/1.
 
 initial([3,3, 3,1, 3,4, 2,3, 1,2, 4,2, 4,4, 3,2,
@@ -105,7 +105,7 @@ move(L,N) :- down(L,N).
 compact([],'').
 compact([H|T],S) :- 
 	compact(T,TS),
-	term_to_atom(H,HS,[]),
+	term_to_atom(H,HS),
 	atom_concat(HS,TS,S).
 
 done(C) :-

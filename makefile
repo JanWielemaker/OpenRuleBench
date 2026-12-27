@@ -24,14 +24,19 @@ ALLTEST = compound-terms\
 	wordnet
 
 all:
-	@echo "1. make test: run all the tests."
-	@echo "2. make clean: clean generated files."
-	@echo "3. check http://rulebench.projects.semwebcentral.org for documentations."
+	@echo "1. make test: run the tests for the default systems of test.sh."
+	@echo "2. make compare: compare XSB and SWI-Prolog, see compare/README.md."
+	@echo "3. make clean: clean generated files."
+	@echo "4. check http://rulebench.projects.semwebcentral.org for documentations."
 
 test:
-	bash ./test.sh --systems $(ALLSYS) --tests $(ALLTEST)
+	bash ./test.sh
 
-.phony: clean cleanpdf
+# Compare XSB and SWI-Prolog; see compare/README.md
+compare:
+	python3 compare/compare.py
+
+.PHONY: all test compare clean
 
 clean:
 	@echo "==== cleaning generated files (except result files) ===="

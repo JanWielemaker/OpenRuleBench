@@ -37,7 +37,7 @@ class TestFile:
                     fout.write(self.predicateName+"("+str(i+1)+","+str(2*i+2)+").\n")
                     fout.write(self.predicateName+"("+str(i+1)+","+str(2*i+3)+").\n")
                 fout.close()
-                print '    generated: ' + file
+                print('    generated: ' + file)
             elif sys == 'jess':
                 file = self.filename + '_' + sys + '.jess'
                 fout = open(file, 'w')
@@ -45,7 +45,7 @@ class TestFile:
                     fout.write("(" + self.predicateName+" (cur "+str(i+1)+") (next "+str(2*i+2)+"))\n")
                     fout.write("(" + self.predicateName+" (cur "+str(i+1)+") (next "+str(2*i+3)+"))\n")
                 fout.close()
-                print '    generated: ' + file
+                print('    generated: ' + file)
             elif sys == 'drools':
                 file = self.filename + '_' + sys + '.drools'
                 fout = open(file, 'w')
@@ -53,7 +53,7 @@ class TestFile:
                     fout.write(self.predicateName+"\n"+str(i+1)+"\n"+str(2*i+2)+"\n")
                     fout.write(self.predicateName+"\n"+str(i+1)+"\n"+str(2*i+3)+"\n")
                 fout.close()
-                print '    generated: ' + file
+                print('    generated: ' + file)
             elif sys in ['ontoBroker']:
                 file = self.filename + '_' + sys + '.ontoBroker'
                 fout = open(file, 'w')
@@ -61,7 +61,7 @@ class TestFile:
                     fout.write(self.predicateName+"("+str(i+1)+","+str(2*i+2)+").\n")
                     fout.write(self.predicateName+"("+str(i+1)+","+str(2*i+3)+").\n")
                 fout.close()
-                print '    generated: ' + file
+                print('    generated: ' + file)
             elif sys in ['prova']:
                 file = self.filename + '_' + sys + '.prova'
                 fout = open(file, 'w')
@@ -69,7 +69,7 @@ class TestFile:
                     fout.write(self.predicateName+"("+str(i+1)+","+str(2*i+2)+").\n")
                     fout.write(self.predicateName+"("+str(i+1)+","+str(2*i+3)+").\n")
                 fout.close()
-                print '    generated: ' + file
+                print('    generated: ' + file)
 
 filenamePrefix = 'win_upper'
 sizes = [50000, 100000, 250000, 500000, 1000000]

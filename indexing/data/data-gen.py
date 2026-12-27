@@ -26,7 +26,7 @@ class TestFile:
         elif sys == 'owlim':
             filename_suffix = '.owlim'
         else:
-            print 'system: ', sys, ' is not known'
+            print('system: ', sys, ' is not known')
         _filename1 = _filename + '(1,i)_' + self.sys + filename_suffix
         _filename2 = _filename + '(i,1)_' + self.sys + filename_suffix
         _filename3 = _filename + '(i,i)_' + self.sys + filename_suffix
@@ -47,14 +47,14 @@ class TestFile:
                 f2.write(self.predicateName + '\n' + str(i+1) + '\n' + '1\n')
                 f3.write(self.predicateName + '\n' + str(i+1) + '\n' + str(i+1) + '\n')
             else:
-                print 'system: ', sys, ' is not known'
+                print('system: ', sys, ' is not known')
                 sys.exit()
         f1.close()
         f2.close()
         f3.close()
-        print 'generated: ', _filename1
-        print 'generated: ', _filename2
-        print 'generated: ', _filename3
+        print('generated: ', _filename1)
+        print('generated: ', _filename2)
+        print('generated: ', _filename3)
 
 ################################################################################
 

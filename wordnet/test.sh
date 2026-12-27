@@ -67,6 +67,10 @@ cd ..
 
 # test whether systems should use default values
 if [ ${#systems} -eq 0 ]; then
+    if [ $sys_state -ne 0 ]; then
+	echo "none of the given systems is available for this test"
+	exit 1
+    fi
     systems=$ALLSYS
 fi
 

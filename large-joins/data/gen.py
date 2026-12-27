@@ -4,9 +4,10 @@
 # 3rd - rel.attr size	   number of elements for "attr" of "rel"
 # 4th - rel.attr2/attr1 size	number of elements for "attr2" per "attr1" of "rel"
 
-import random, sys, copy, time, pickle
+import os, random, sys, copy, time, pickle
 from isprime import *
-random.seed()
+# Fixed seed, such that all systems and runs see the same data
+random.seed(int(os.environ.get('ORB_SEED', '1')))
 
 # --------------------------------------------------------------------------------------------
 
@@ -16,7 +17,7 @@ class Database:
 	def __init__(self, _name):
 		self.lRelations = []	# Container to store relations
 		self.name = _name
-    	
+	
 # ======================================================================================== #			
 # ------------ saves generated tuples to a file in PrologGraph format
 # ------------ systemList is a list of systems to generate data
@@ -39,7 +40,7 @@ class Database:
 						fout1.write(_relation.name + "(")
 						fout1.write(str(_tuple[0]) + "," + str(_tuple[1]) + ").\n")
 				fout1.close()
-				print 'generated: ' + file1
+				print('generated: ' + file1)
 			elif sys in ['jena', 'drools', 'owlim']:
 				file1 = _fileName + '_' + sys
 				file1 = file1 + '_cyc.' + sys
@@ -50,7 +51,7 @@ class Database:
 						fout1.write(_relation.name + "\n")
 						fout1.write(str(_tuple[0]) + "\n" + str(_tuple[1]) + "\n")
 				fout1.close()
-				print 'generated: ' + file1
+				print('generated: ' + file1)
 			elif sys == 'jess':
 				file1 = _fileName + '_' + sys + '_cyc.jess'
 				fout1 = open(file1, 'w')
@@ -61,9 +62,9 @@ class Database:
 						fout1.write("(slot0 "  + str(_tuple[0]) + ") ")
 						fout1.write("(slot1 " + str(_tuple[1]) + "))\n")
 				fout1.close()
-				print 'generated: ' + file1
+				print('generated: ' + file1)
 			else:
-				print 'unknown system: ' + sys
+				print('unknown system: ' + sys)
 
 
 # ======================================================================================== #			
@@ -132,28 +133,28 @@ class Relation:
 	def CreateDomainContent(self):
 		self.doms_content = []
 		for _dom in self.doms_def:
-			self.doms_content += [range(_dom.domainStart, _dom.domainStart + _dom.size)] # create domains
+			self.doms_content += [list(range(_dom.domainStart, _dom.domainStart + _dom.size))] # create domains
 
 # ======================================================================================== #			
 # ------------ Set 2nd constraint - rel size	   number of tuples in "rel"
-     	def Set_Rel_Size(self, _size):
-     		self.size = _size
+	def Set_Rel_Size(self, _size):
+		self.size = _size
 #		print self.name, "- 2nd constraint (Relation Size) has been set to:", self.size 
 
 # ======================================================================================== #			
 # ------------ Set 3rd constraint to the attribute at _pos - if size is 0, restore the default
 # 3rd - rel.attr size	   number of elements for "attr" of "rel"
-     	def Set_Attr_Size(self, _pos, _size):
+	def Set_Attr_Size(self, _pos, _size):
 	# Check parameters
 		if _pos < 1 or _pos > self.attr_num:
-			print "Error-Set_Attr_Size():", self.name, "- Invalid attribute number is specified!"
+			print("Error-Set_Attr_Size():", self.name, "- Invalid attribute number is specified!")
 			sys.exit()
 
 		_pos -= 1
 
 	# check 3rd vs. 1st constraints here because 1st constraint is constant
-	 	if _size > self.doms_def[_pos].size:
-				print "Error-Set_Attr_Size():", self.name, "- Size of an attribute cannot exceed the domain size!"
+		if _size > self.doms_def[_pos].size:
+				print("Error-Set_Attr_Size():", self.name, "- Size of an attribute cannot exceed the domain size!")
 				sys.exit()
 
 		if _size == 0: # resore the default
@@ -161,20 +162,20 @@ class Relation:
 
 	# set 3rd constraint
 		self.attr_sizes[_pos] = _size
-		print self.name, "- 3rd constraint (attr sizes) has been set to: ", self.attr_sizes 
+		print(self.name, "- 3rd constraint (attr sizes) has been set to: ", self.attr_sizes)
 
 # ======================================================================================== #			
 # ------------ Set 3rd constraints to all - if any size is 0, leave it unchanged
-     	def Set_Attr_Sizes(self, *_sizes):
+	def Set_Attr_Sizes(self, *_sizes):
 	# Check parameters
 		if len(_sizes) != self.attr_num:
-			print "Error-Set_Attr_Sizes():", self.name, "\nNumber of arguments has to be equal to the number of attributes in the Relation!"
+			print("Error-Set_Attr_Sizes():", self.name, "\nNumber of arguments has to be equal to the number of attributes in the Relation!")
 			sys.exit()
 
 	# check 3rd vs. 1st constraints here because 1st constraint is constant
 		for _size, _dom in zip(_sizes, self.doms_def):
-		 	if _size > _dom.size:
-				print "Error-Set_Attr_Sizes():", self.name, "- Size of an attribute exceeds the domain size!"
+			if _size > _dom.size:
+				print("Error-Set_Attr_Sizes():", self.name, "- Size of an attribute exceeds the domain size!")
 				sys.exit()
 
 	# set 3rd constraint
@@ -182,7 +183,7 @@ class Relation:
 			if _sizes[i] != 0: # if any size is 0, leave it unchanged
 				self.attr_sizes[i] = _sizes[i]
 			
-		print self.name, "- 3rd constraint (attr sizes) has been set to: ", self.attr_sizes 
+		print(self.name, "- 3rd constraint (attr sizes) has been set to: ", self.attr_sizes)
 
 # ======================================================================================== #			
 # ------------ Restores default attribute sizes (Domain sizes)
@@ -192,30 +193,30 @@ class Relation:
 
 # ======================================================================================== #			
 # ------------ Set 4th constraint - rel.attr2/attr1 size	number of elements for "attr2" per "attr1" of "rel"
-     	def Set_Max_Constr4(self, _pos1, _pos2, _num):
+	def Set_Max_Constr4(self, _pos1, _pos2, _num):
 	# Check parameters
 		if _pos1 == _pos2:
-			print "Error: Set_Max_Constr4():", self.name, "- attr1 has to be different from attr2!"
+			print("Error: Set_Max_Constr4():", self.name, "- attr1 has to be different from attr2!")
 			sys.exit()
 		if _pos1 < 1 or _pos1 > self.attr_num or _pos2 < 1 or _pos2 > self.attr_num:
-			print "Set_Max_Constr4():", self.name, "- Invalid attribute number is specified!"
+			print("Set_Max_Constr4():", self.name, "- Invalid attribute number is specified!")
 			sys.exit()
 		if _num > self.doms_def[_pos2-1].size:
-			print "Set_Max_Constr4():", self.name, "- The number of unique elements in an attribute cannot exceed the domain size for that attribute!"
+			print("Set_Max_Constr4():", self.name, "- The number of unique elements in an attribute cannot exceed the domain size for that attribute!")
 			sys.exit()
 
-		print self.name, "- Adding 4th constraint:"
-		print "	For an element in attr", _pos1, "produce a max of:", _num, "unique elements in attr", _pos2
+		print(self.name, "- Adding 4th constraint:")
+		print("	For an element in attr", _pos1, "produce a max of:", _num, "unique elements in attr", _pos2)
 
 		if [_pos1-1, _pos2-1, _num] in self.def_4constr:
-			print "FYI: Set_Max_Constr4() in", self.name, "- This constraint has already been set"
+			print("FYI: Set_Max_Constr4() in", self.name, "- This constraint has already been set")
 			return
 
 		for i in self.range_len_4constr: # override constraint if exists
 			if self.def_4constr[i][0] == _pos1 - 1 and self.def_4constr[i][1] == _pos2 - 1:
 				self.def_4constr.pop(i)
 				self.data_4constr.pop(i)
-				print "FYI: Set_Max_Constr4() in", self.name, "- Overriding constraint"
+				print("FYI: Set_Max_Constr4() in", self.name, "- Overriding constraint")
 				break
 
 		self.def_4constr += [[_pos1-1, _pos2-1, _num]]
@@ -227,11 +228,11 @@ class Relation:
 	def Remove_Constr4(self, _pos1, _pos2, _num):
 		if [_pos1-1, _pos2-1, _num] in self.def_4constr:
 			self.def_4constr.remove([_pos1-1, _pos2-1, _num])
-			print self.name, "- An instance of 4th constraint has been successfully removed:"
-			print "	For an element in attr", _pos1, "produce a max of:", _num, "unique elements in attr", _pos2
+			print(self.name, "- An instance of 4th constraint has been successfully removed:")
+			print("	For an element in attr", _pos1, "produce a max of:", _num, "unique elements in attr", _pos2)
 			self.range_len_4constr.pop()
 		else:
-			print "FYI: Remove_Constr4() in", self.name, "- Can't remove specified 4th constraint - it has not been set..."
+			print("FYI: Remove_Constr4() in", self.name, "- Can't remove specified 4th constraint - it has not been set...")
 
 # ======================================================================================== #			
 # ------------- removes all instances of 4th constraint
@@ -240,51 +241,48 @@ class Relation:
 			self.def_4constr.pop(i)
 			self.data_4constr.pop(i)
 		self.range_len_4constr = []
-		print self.name, "- All instances of the 4th constraint have been removed..."
+		print(self.name, "- All instances of the 4th constraint have been removed...")
 
 
 # ======================================================================================== #			
 # ------------- finds maximums for all instances of 4th constraint
 	def Max_Constr4(self):
 		for i in self.range_len_4constr:
-			print self.name, "- Maximum for the 4th constraint:"
-			print "For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", \
-				self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1
+			print(self.name, "- Maximum for the 4th constraint:")
+			print("For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1)
 			_Max = 0
 			for _attr1, _lattr2 in self.data_4constr[i].iteritems():
 				if _Max < len(_lattr2):
 					_Max = len(_lattr2)
-			print "Maximum of len(Attr2) per N Attr1 is:", _Max
+			print("Maximum of len(Attr2) per N Attr1 is:", _Max)
 
 # ======================================================================================== #			
 # ------------- finds minimums for all instances of 4th constraint
 	def Min_Constr4(self):
 		for i in self.range_len_4constr:
-			print self.name, "- Minimum for the 4th constraint:"
-			print "For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", \
-				self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1
+			print(self.name, "- Minimum for the 4th constraint:")
+			print("For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1)
 			_Min = self.def_4constr[i][2]
 			for _attr1, _lattr2 in self.data_4constr[i].iteritems():
 				if _Min > len(_lattr2):
 					_Min = len(_lattr2)
-			print "Minimum of len(Attr2) per N Attr1 is:", _Min
+			print("Minimum of len(Attr2) per N Attr1 is:", _Min)
 
 
 # ======================================================================================== #			
 # ------------- prints out distribution for all instances of 4th constraint
 	def Distr_Constr4(self):
 		for i in self.range_len_4constr:
-			print self.name, "- Distribution for the 4th constraint:"
-			print "For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", \
-				self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1
+			print(self.name, "- Distribution for the 4th constraint:")
+			print("For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1)
 			dDistr = {}
-			for j in xrange(1, self.def_4constr[i][2] + 1): # initialize all values in distribution to 0
+			for j in range(1, self.def_4constr[i][2] + 1): # initialize all values in distribution to 0
 				dDistr[j] = 0
 			for _attr1, _lattr2 in self.data_4constr[i].iteritems():
 				dDistr[len(_lattr2)] += 1
-			print "len(Attr2) per N Attr1"
+			print("len(Attr2) per N Attr1")
 			for _attr2, _attr1 in dDistr.iteritems():
-				print _attr2,"	", _attr1
+				print(_attr2,"	", _attr1)
 
 # ======================================================================================== #			
 # ------------- prints out average for all instances of 4th constraint
@@ -292,11 +290,10 @@ class Relation:
 		for i in self.range_len_4constr:
 			numerator = 0.0
 			denominator = 0.0
-			print self.name, "- Average for the 4th constraint:"
-			print "For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", \
-				self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1
+			print(self.name, "- Average for the 4th constraint:")
+			print("For an element in attr1 =", self.def_4constr[i][0] + 1, "produce a max of:", self.def_4constr[i][2], "unique elements in attr2 =", self.def_4constr[i][1] + 1)
 			dDistr = {}
-			for j in xrange(1, self.def_4constr[i][2] + 1): # initialize all values in distribution to 0
+			for j in range(1, self.def_4constr[i][2] + 1): # initialize all values in distribution to 0
 				dDistr[j] = 0
 			for _attr1, _lattr2 in self.data_4constr[i].iteritems():
 				dDistr[len(_lattr2)] += 1
@@ -304,11 +301,11 @@ class Relation:
 				numerator += _attr1 * _attr2
 				denominator += _attr1
 
-			print "On average there are", numerator/denominator, "Attr2 per Attr1"
+			print("On average there are", numerator/denominator, "Attr2 per Attr1")
 		
 # ======================================================================================== #			
 # ------------ check constraints before generation
-     	def Check_Constraints(self):
+	def Check_Constraints(self):
 
 	# estimating number of tuples - calculating adjustment of 3rd constraint by the 4th constraint
 		_costr_attr_sizes = copy.copy(self.attr_sizes)
@@ -329,7 +326,7 @@ class Relation:
 		self.maxSize = self.size
 		if self.maxSize >= max_poss_rel: 
 			self.maxSize = max_poss_rel
-			print "FYI-Check_Constraints(): in", self.name, "- relation will have all possible tuples!"
+			print("FYI-Check_Constraints(): in", self.name, "- relation will have all possible tuples!")
 
 			
 # ======================================================================================== #			
@@ -337,12 +334,11 @@ class Relation:
 	def Preprocess(self):
 	# shorten domains according to 3rd constraint by picking the specified number of random integers from domain
 		dPrimeDoms = {}
-		random.jumpahead(1) 
 		for i in self.RANGE_ATTR_NUM:
 			if self.attr_sizes[i] != self.doms_def[i].size:
 				self.doms_content[i] = random.sample(self.doms_content[i], self.attr_sizes[i])
 		# create a dictionary linking attribute sizes and domains
-			while(dPrimeDoms.has_key(self.primed_attr_sizes[i])):
+			while((self.primed_attr_sizes[i] in dPrimeDoms)):
 				self.primed_attr_sizes[i] += 1 # avoid similar keys, the new size will never exceed the primed size
 			dPrimeDoms[self.primed_attr_sizes[i]] = self.doms_content[i]
 
@@ -375,7 +371,7 @@ class Relation:
 			_pos2 = self.def_4constr[i][1]
 			_num  = self.def_4constr[i][2]
 			_dict = self.data_4constr[i]
-			if _dict.has_key(_tuple[_pos1]):
+			if (_tuple[_pos1] in _dict):
 				if len(_dict[_tuple[_pos1]]) == _num and (_tuple[_pos2] not in _dict[_tuple[_pos1]]):
 #					print "discard", _tuple
 					return 0
@@ -386,7 +382,7 @@ class Relation:
 			_pos2 = self.def_4constr[i][1]
 			_num  = self.def_4constr[i][2]
 			_dict = self.data_4constr[i]
-			if _dict.has_key(_tuple[_pos1]):
+			if (_tuple[_pos1] in _dict):
 				if _tuple[_pos2] not in _dict[_tuple[_pos1]]:
 					_dict[_tuple[_pos1]] += [_tuple[_pos2]]
 			else:
@@ -395,17 +391,17 @@ class Relation:
 			
 # ======================================================================================== #			
 # ------------ finds a larger or equal prime number 
-     	def FindPrime(self, x):
-     		while(not isPrime(x)):
-     			x += 1
+	def FindPrime(self, x):
+		while(not isPrime(x)):
+			x += 1
 		return x
 
 # ======================================================================================== #			
 # ------------ generates random tuples
-     	def Generate(self):
+	def Generate(self):
 
 		self.CreateDomainContent() # do this before preprocess
-	     	self.Check_Constraints() # do this before preprocessing because some structures change in preprocessing
+		self.Check_Constraints() # do this before preprocessing because some structures change in preprocessing
 		self.Preprocess()
 		self.rel_content = []
 		discardReflexive = 0
@@ -451,9 +447,9 @@ class Relation:
 		"""
 		
 		for i in self.range_len_4constr:
-			print
-			print self.def_4constr[i]
-			print self.data_4constr[i]
+			print()
+			print(self.def_4constr[i])
+			print(self.data_4constr[i])
 		"""
 # ======================================================================================== #			
 # --------------------------------------------------------------------------------------------
@@ -464,10 +460,10 @@ class Domain:
 # ------------ Domain Initialization
 	def __init__(self, _domainStart, _size):
 		if _domainStart < 1:
-			print "Error-Domain Definition: Domains are restricted to integers > 0!"
+			print("Error-Domain Definition: Domains are restricted to integers > 0!")
 			sys.exit()
 		if _size < 1:
-			print "Error-Domain Definition: Domains have to include at least one integer!"
+			print("Error-Domain Definition: Domains have to include at least one integer!")
 			sys.exit()
 		self.size = _size
 		self.domainStart = _domainStart

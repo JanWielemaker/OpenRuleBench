@@ -5,7 +5,7 @@ in LUBM benchmarks.
 These queries are selected based on section 2.3 of "An Evaluation of Triple-
 Store Technologies for Large Data Stores" by Rohloff, et.al.
 ***********************************************************************/
-:- import load_dync/2 from consult.
+:- import load_dync/1 from consult.
 :- table query1_1/1, query9_1/3,query2_1/3.
 :- index(query1_1/1, [1]).
 :- index(query2_1/3,[1,2,3]).
@@ -17,7 +17,7 @@ test(Filename) :-
 	writeln(Output, Filename),
 	flush_output(Output),
 	[lubmProgram],
-	measureTime(load_dync(Filename,a),Time0,Time0_wall),
+	measureTime(load_dync(Filename),Time0,Time0_wall),
 	write(Output,'loading cputime: '), write(Output,Time0), writeln(Output,' sec.'),
 	write(Output,'loading walltime: '), write(Output,Time0_wall), writeln(Output,' sec.'),
 	flush_output(Output),

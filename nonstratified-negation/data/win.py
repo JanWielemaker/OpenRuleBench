@@ -28,7 +28,7 @@ class TestFile:
                     fout.write(self.predicateName+"("+str(i+1)+","+str(i+2)+").\n")
                 fout.write(self.predicateName+"("+str(self.upperBound)+","+str(1)+").\n")
                 fout.close()
-                print "    generated: ", file
+                print("    generated: ", file)
             elif sys in ['dlv', 'ontoBroker', 'prova']:
                 file = self.filename + '_' + sys + '.' + sys
                 fout = open(file, 'w')
@@ -36,9 +36,9 @@ class TestFile:
                     fout.write(self.predicateName+"("+str(i+1)+","+str(i+2)+").\n")
                 fout.write(self.predicateName+"("+str(self.upperBound)+","+str(1)+").\n")
                 fout.close()
-                print "    generated: ", file
+                print("    generated: ", file)
             else:
-                print 'system: ', sys, ' is unknown'
+                print('system: ', sys, ' is unknown')
 
 filenamePrefix = 'win_upper'
 sizes = [50000, 100000, 250000, 500000, 1000000]

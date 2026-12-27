@@ -18,7 +18,7 @@ class TestFile:
         for i in range(self.upperBound):
             fout.write(self.predicateName+"("+ str(i+1) + ").\n")
         fout.close()
-        print _filename, " is generated\n"
+        print(_filename, " is generated\n")
 
     def GenerateProlog11(self):
         _filename = self.filename
@@ -26,7 +26,7 @@ class TestFile:
         for i in range(self.upperBound):
             fout.write(self.predicateName+"(f(f(f("+ str(i+1) + ")))).\n")
         fout.close()
-        print _filename, " is generated\n"
+        print(_filename, " is generated\n")
 
     def GenerateProlog2(self):
         _filename = self.filename
@@ -34,7 +34,7 @@ class TestFile:
         for i in range(self.upperBound):
             fout.write(self.predicateName+"(string"+ str(i+1) + ").\n")
         fout.close()
-        print _filename, " is generated\n"
+        print(_filename, " is generated\n")
 
     def GenerateProlog12(self):
         _filename = self.filename
@@ -42,7 +42,7 @@ class TestFile:
         for i in range(self.upperBound):
             fout.write(self.predicateName+"(f(f(f(string"+ str(i+1) + ")))).\n")
         fout.close()
-        print _filename, " is generated\n"
+        print(_filename, " is generated\n")
 
     def GenerateProlog3(self):
         _filename = self.filename
@@ -51,7 +51,7 @@ class TestFile:
             fout.write(self.predicateName+"("+ str(i+1) + ",string" + str(i+1) + ").\n")
             fout.write(self.predicateName+"(string"+ str(i+1) + "," + str(i+1) + ").\n")
         fout.close()
-        print _filename, " is generated\n"
+        print(_filename, " is generated\n")
 
     def GenerateProlog13(self):
         _filename = self.filename
@@ -60,7 +60,7 @@ class TestFile:
             fout.write(self.predicateName+"(f(f(f("+ str(i+1) + ",string" + str(i+1) + ")))).\n")
             fout.write(self.predicateName+"(f(f(f(string"+ str(i+1) + "," + str(i+1) + ")))).\n")
         fout.close()
-        print _filename, " is generated\n"
+        print(_filename, " is generated\n")
 
 
 testFile1 = TestFile(50000, "database_updates_xsb_01.P", "p")

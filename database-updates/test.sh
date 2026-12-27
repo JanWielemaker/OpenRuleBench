@@ -1,4 +1,4 @@
-ALLSYS='dlv ontoBroker prova xsb yap'
+ALLSYS='dlv ontoBroker prova swi xsb yap'
 
 # flags for processing command line arguments
 sys_state=0	# 0: waiting for --systems
@@ -62,6 +62,10 @@ done
 
 # test whether systems and tests should use default values
 if [ ${#systems} -eq 0 ]; then
+    if [ $sys_state -ne 0 ]; then
+	echo "none of the given systems is available for this test"
+	exit 1
+    fi
     systems=$ALLSYS
 fi
 

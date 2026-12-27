@@ -1,5 +1,5 @@
 %  Interface to Wordnet in Prolog: synonyms,ordered by estimated frequency, hypernyms (Input is a kind of Output), hyponyms (Output is a kind of Input), holonyms (Input is a part of Output) regular and inherited, meronyms (Output is a part of Input) regular and inherited, related forms, troponyms for verbs (Input is a part of Output)  regular and inherited, sentence frames lexical chains
-:- import load_dync/2 from consult.
+:- import load_dync/1 from consult.
 :-index(ant/4,[1,3]).
 :-index(ent/2,[1,2]).
 :-index(hyp/2,[1,2]).
@@ -8,7 +8,7 @@
 
 testSameSynset:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a),
+  load_dync('../data/wn_s.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -31,7 +31,7 @@ allSameSynset(_Word1,_Word2).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllGlosses:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_g.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_g.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -53,7 +53,7 @@ allGlosses(_Word1,_Gloss).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllDirectHypernyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_hyp.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -76,7 +76,7 @@ allDirectHypernyms(_Word1,_DirectHypernym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllHypernyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_hyp.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -106,7 +106,7 @@ allHypernyms(_Word1,_Hypernym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllDirectHyponyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_hyp.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -129,7 +129,7 @@ allDirectHyponyms(_Word1,_DirectHyponym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllHyponyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_hyp.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_hyp.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -159,7 +159,7 @@ allHyponyms(_Word1,_Hyponym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllDirectMeronyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_mm.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -182,7 +182,7 @@ allDirectMeronyms(_Word1,_DirectMeronym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllMeronyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_mm.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -212,7 +212,7 @@ allMeronyms(_Word1,_Meronym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllDirectHolonyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_mm.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -235,7 +235,7 @@ allDirectHolonyms(_Word1,_DirectHolonym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllHolonyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_mm.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_mm.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -265,7 +265,7 @@ allHolonyms(_Word1,_Holonym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllDirectTroponyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_ent.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_ent.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -288,7 +288,7 @@ allDirectTroponyms(_Word1,_DirectTroponym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllTroponyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_ent.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_ent.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -318,7 +318,7 @@ allTroponyms(_Word1,_Troponym).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllDirectAdjectiveClusters:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_sim.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_sim.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -341,7 +341,7 @@ allDirectAdjectiveClusters(_Word1,_DirectAdjectiveClusters).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllAdjectiveClusters:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_sim.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_sim.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,
@@ -371,7 +371,7 @@ allAdjectiveClusters(_Word1,_AdjectiveClusters).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 testAllAntonyms:-
   cputime(LoadT0),
-  load_dync('../data/wn_s.pl',a), load_dync('../data/wn_ant.pl',a),
+  load_dync('../data/wn_s.pl'), load_dync('../data/wn_ant.pl'),
   cputime(LoadT1),
   LoadT is LoadT1 - LoadT0,
   %initCounter,

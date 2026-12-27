@@ -1,4 +1,4 @@
-ALLSYS = dlv ontoBroker prova xsb
+ALLSYS = dlv ontoBroker prova swi xsb
 ALLTEST = ms win
 
 all:

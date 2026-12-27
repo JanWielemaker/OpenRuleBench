@@ -10,7 +10,7 @@
 */
 
 :- index(par/2, [1,2]).
-:- use_subsumptive_tabling tc/2.
+:- table tc/2 as subsumptive.
 
 
 tc(X,Y) :- par(X,Y).

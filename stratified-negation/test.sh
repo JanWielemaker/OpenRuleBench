@@ -1,4 +1,4 @@
-ALLSYS='dlv drools jess ontoBroker prova xsb yap'
+ALLSYS='dlv drools jess ontoBroker prova swi xsb yap'
 ALLTEST='sg win'
 
 # flags for processing command line arguments
@@ -103,9 +103,17 @@ done
 
 # test whether systems and tests should use default values
 if [ ${#systems} -eq 0 ]; then
+    if [ $sys_state -ne 0 ]; then
+	echo "none of the given systems is available for this test"
+	exit 1
+    fi
     systems=$ALLSYS
 fi
 if [ ${#tests} -eq 0 ]; then
+    if [ $test_state -ne 0 ]; then
+	echo "none of the given tests is available for this test"
+	exit 1
+    fi
     tests=$ALLTEST
 fi
 
