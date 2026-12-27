@@ -261,16 +261,24 @@ def variant(text):
                   lambda m: ').' if m.group(0).startswith(')') else '.', text)
 
 
-def engine_command(opts, engine, program, goal):
+def engine_command(opts, engine, program, goal, index=None):
+    """Index is None or a tuple (action, file) for index.pl"""
     goal = '%s,orb_done' % goal
     if engine == 'xsb':
         return [opts.xsb, '--nobanner', '--quietload', '--noprompt',
                 '-e', "['%s'],%s,halt." % (program, goal)]
     gb = '%dg' % opts.memory
+    prepare = []
+    if index:
+        prepare = ['-g', "use_module('%s')" % os.path.join(HERE, 'index.pl')]
+        if index[0] == 'warm':
+            prepare += ['-g', "orb_warm_indexes('%s')" % index[1]]
+        else:
+            goal += ",orb_save_indexes('%s')" % index[1]
     return [opts.swipl, '-f', 'none', '-O', '--stack_limit=' + gb,
             '--table_space=' + gb, '--shared_table_space=' + gb,
             '-g', 'set_prolog_flag(encoding,iso_latin_1)',
-            '-g', 'use_module(library(dialect/xsb/source))',
+            '-g', 'use_module(library(dialect/xsb/source))'] + prepare + [
             '-g', "['%s'],%s" % (program, goal), '-t', 'halt']
 
 
@@ -386,13 +394,16 @@ def read(path):
         return ''
 
 
-def timed_run(opts, case, engine, n, cpu):
+def timed_run(opts, case, engine, n, cpu, index=None):
     cwd = sandbox(opts, case, engine, 'time')
-    cmd = engine_command(opts, engine, case.program, case.goal)
+    cmd = engine_command(opts, engine, case.program, case.goal, index)
     res = execute(opts, cmd, cwd, cpu, opts.timeout)
     text = ''.join(read(f) for f in
                    sorted(glob.glob(os.path.join(cwd, '*result*.txt'))))
     res.update(parse_times(text or read(os.path.join(cwd, 'orb_output.txt'))))
+    if index and index[0] == 'warm':
+        res['index_cpu'] = number(read(os.path.join(cwd, 'orb_index.txt'))
+                                  .strip() or None)
     if res['query_cpu'] is not None:
         res['total_cpu'] = round((res['load_cpu'] or 0) + res['query_cpu'], 6)
     elif res['status'] == 'ok':
@@ -485,12 +496,23 @@ def time_case(opts, case, cpus, repeat, engines=ENGINES):
     """Run all repeats of one case on one core, alternating the engines."""
     cpu = cpus.get()
     runs = {e: [] for e in engines}
+    index = {}
     try:
+        if opts.warm and 'swi' in engines:
+            os.makedirs(opts.rundir, exist_ok=True)
+            path = os.path.join(opts.rundir, re.sub(r'[^\w.-]', '_', case.name)
+                                + '.indexes')
+            res = timed_run(opts, case, 'swi', 0, cpu, ('save', path))
+            if res['status'] == 'ok':
+                index['swi'] = ('warm', path)
+            else:
+                runs['swi'].append(res)     # do not repeat failures
         for n in range(repeat):
             for engine in engines if n % 2 == 0 else reversed(engines):
                 if runs[engine] and runs[engine][-1]['status'] != 'ok':
                     continue            # do not repeat failures
-                runs[engine].append(timed_run(opts, case, engine, n, cpu))
+                runs[engine].append(timed_run(opts, case, engine, n, cpu,
+                                              index.get(engine)))
     finally:
         cpus.put(cpu)
     return {e: summarise(r) for e, r in runs.items()}
@@ -501,7 +523,7 @@ def summarise(runs):
     if len(ok) < len(runs):
         return dict(runs[-1], runs=len(runs))
     res = {'status': 'ok', 'runs': len(ok)}
-    for key in ('load_cpu', 'load_wall', 'query_cpu', 'query_wall', 'total_cpu',
+    for key in ('load_cpu', 'load_wall', 'index_cpu', 'query_cpu', 'query_wall', 'total_cpu',
                 'process_cpu', 'process_wall', 'rss_mb'):
         values = [r[key] for r in ok if r.get(key) is not None]
         res[key] = statistics.median(values) if values else None
@@ -554,9 +576,14 @@ def report(opts, info, results):
     lines += ['- %s: %s' % kv for kv in info.items()]
     lines += ['', 'Times are CPU seconds (median). SWI/XSB is a ratio of '
               'times: below 1, SWI-Prolog is faster. The total is load + '
-              'query. It is the fairest number, as XSB creates indexes while '
-              'loading and SWI-Prolog when they are first used by a query. '
-              'No ratio is given if a time is below %g s.' % opts.floor, '']
+              'query. ' +
+              ('XSB creates indexes while loading. SWI-Prolog normally does '
+               'so when a query first needs them. Here, it creates the '
+               'indexes the query needs at the end of loading: "index SWI" is '
+               'the part of "load SWI" this takes. ' if opts.warm else
+               'It is the fairest number, as XSB creates indexes while '
+               'loading and SWI-Prolog when they are first used by a query. ')
+              + 'No ratio is given if a time is below %g s.' % opts.floor, '']
     groups = {}
     for name, res in results.items():
         groups.setdefault(name.split('/')[0], []).append((name, res))
@@ -568,9 +595,9 @@ def report(opts, info, results):
     every = []
     for test, rows in groups.items():
         body += ['', '## ' + test, '',
-                 '| case | load XSB | load SWI | query XSB | query SWI '
+                 '| case | load XSB | load SWI | index SWI | query XSB | query SWI '
                  '| SWI/XSB total | SWI/XSB query | MB XSB | MB SWI | answers |',
-                 '|---|--:|--:|--:|--:|--:|--:|--:|--:|---|']
+                 '|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|---|']
         query, total = [], []
         for name, res in rows:
             x, s = res['xsb'], res['swi']
@@ -579,7 +606,8 @@ def report(opts, info, results):
             query += [r] if r else []
             total += [t] if t else []
             cells = [name[len(test) + 1:], seconds(x.get('load_cpu')),
-                     seconds(s.get('load_cpu'))]
+                     seconds(s.get('load_cpu')),
+                     seconds(s.get('index_cpu'))]
             cells += [seconds(e['query_cpu']) if e['status'] == 'ok'
                       else e['status'] for e in (x, s)]
             cells += ['%.2f' % t if t else '-', '%.2f' % r if r else '-',
@@ -637,6 +665,9 @@ def main():
     parser.add_argument('--tabling', choices=('declared', 'variant'),
                         default='declared',
                         help='variant: replace all subsumptive tables')
+    parser.add_argument('--no-warm', dest='warm', action='store_false',
+                        help='let SWI-Prolog create indexes in the query '
+                             'instead of at the end of loading')
     parser.add_argument('--floor', type=float, default=0.02)
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--output', default=os.path.join(HERE, 'results'),
@@ -664,7 +695,7 @@ def main():
     results = {c.name: {} for c in cases}
     settings = {k: getattr(opts, k) for k in (
         'xsb', 'swipl', 'timeout', 'check_timeout', 'memory', 'repeat',
-        'tabling', 'seed')}
+        'tabling', 'seed', 'warm')}
     partial = opts.output + '.partial.json'
     finished = {'screen': [], 'time': [], 'check': []}
     if opts.resume:

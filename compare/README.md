@@ -38,9 +38,14 @@ generator.
 
 ## Reading the results
 
-- Use the *total* (load + query). XSB creates indexes while loading and
-  SWI-Prolog on the first call that needs them, so the query time alone favours
-  XSB and the load time alone favours SWI-Prolog.
+- Indexes: XSB creates them while loading. SWI-Prolog creates them when a
+  query first needs them. To make the load and query columns comparable, each
+  program first runs once on SWI-Prolog, untimed, to find the indexes its query
+  creates. The timed runs create these at the end of `load_dyn/1` and
+  `load_dync/1` (`index.pl`). This is part of the load time and also shown as
+  *index SWI*. Programs that hold their own facts, such as `wine`, are not
+  affected. Use `--no-warm` to leave creating indexes to the query.
+- The *total* (load + query) includes creating the indexes either way.
 - Cases that do not complete on both engines are not in the means. Look at them
   separately: a mean over the rest hides them.
 - XSB's clock has a resolution of 1 ms.
