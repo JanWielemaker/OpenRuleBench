@@ -1,0 +1,53 @@
+From 62d03b37cefdf4d351ce9381e2d2a60b428948cb Mon Sep 17 00:00:00 2001
+From: Jan Wielemaker <jan@swi-prolog.org>
+Date: Sat, 26 Dec 2026 17:48:20 +0100
+Subject: [PATCH 5/5] ENHANCED: tabling: prefetch the next suspension to resume
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Y7pJ6pLZq3jsjhRQaTCAQE
+---
+ src/pl-tabling.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/src/pl-tabling.c b/src/pl-tabling.c
+index 83ace03e0..b886180f3 100644
+--- a/src/pl-tabling.c
++++ b/src/pl-tabling.c
+@@ -7017,6 +7017,24 @@ wkl_next_suspension(wkl_step_state *state)
+ }
+ 
+ 
++/* Get the dependency term of the suspension we resume next into the
++ * cache.  An answer that is passed to many suspensions finds them all
++ * over the memory.  Resuming the current one leaves the time to do so.
++ */
++
++static inline void
++prefetch_suspension(const suspension *sp)
++{
++#if defined(__GNUC__) || defined(__clang__)
++  const char *r = (const char*)UNTNOT(sp->term);
++
++  __builtin_prefetch(r);
++  __builtin_prefetch(r+64);
++  __builtin_prefetch(r+128);
++  __builtin_prefetch(r+192);
++#endif
++}
++
+ #define advance_wkl_state(state) LDFUNC(advance_wkl_state, state)
+ static bool
+ advance_wkl_state(DECL_LD wkl_step_state *state)
+@@ -7337,7 +7355,8 @@ work:
+ 	  });
+ 
+     if ( advance_wkl_state(state) )
+-    { ForeignRedoPtr(state);
++    { prefetch_suspension(state->suspensions.here);
++      ForeignRedoPtr(state);
+     } else
+     { free_wkl_state(state);
+       return true;
+-- 
+2.56.1
+

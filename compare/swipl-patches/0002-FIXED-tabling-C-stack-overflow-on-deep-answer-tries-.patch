@@ -1,0 +1,455 @@
+From 14d574815e2bc225dc547576f35f02bf9f01b167 Mon Sep 17 00:00:00 2001
+From: Jan Wielemaker <jan@swi-prolog.org>
+Date: Sat, 26 Dec 2026 17:48:20 +0100
+Subject: [PATCH 2/5] FIXED: tabling: C-stack overflow on deep answer tries and
+ merging many SCCs
+
+clear_node(), map_trie_node(), compile_trie_node() and merge_children() used C recursion on the size of the data.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Y7pJ6pLZq3jsjhRQaTCAQE
+---
+ src/pl-tabling.c                      |  76 ++++++++++------
+ src/pl-trie.c                         | 103 ++++++++++++++++------
+ tests/tabling/test_tabling_c_stack.pl | 121 ++++++++++++++++++++++++++
+ 3 files changed, 244 insertions(+), 56 deletions(-)
+ create mode 100644 tests/tabling/test_tabling_c_stack.pl
+
+diff --git a/src/pl-tabling.c b/src/pl-tabling.c
+index a47ae54f2..8c3bebb0b 100644
+--- a/src/pl-tabling.c
++++ b/src/pl-tabling.c
+@@ -1398,7 +1398,6 @@ are destroyed and .status is set to SCC_MERGED.
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+ 
+ static void merge_children(tbl_component *c, tbl_component *m);
+-static void merge_one_component(tbl_component *c, tbl_component *m);
+ static void wls_set_component(worklist_set *wls, size_t size0, tbl_component *c);
+ 
+ static size_t
+@@ -1490,24 +1489,6 @@ merge_component_sets(component_set **into, component_set **from)
+ }
+ 
+ 
+-/* Merge all components of cs into c */
+-
+-static void
+-merge_children(tbl_component *c, tbl_component *m)
+-{ component_set *cs;
+-
+-  if ( (cs=m->children) )
+-  { tbl_component **bp = baseBuffer(&cs->members, tbl_component*);
+-    tbl_component **tp = topBuffer(&cs->members, tbl_component*);
+-
+-    for( ; bp < tp; bp++)
+-      merge_one_component(c, *bp);
+-
+-    merge_component_sets(&m->merged, &m->children);
+-  }
+-}
+-
+-
+ static void
+ merge_worklists(worklist_set **into, worklist_set **from)
+ { typedef worklist* Worklist;
+@@ -1527,20 +1508,14 @@ merge_worklists(worklist_set **into, worklist_set **from)
+ }
+ 
+ 
++/* Merge the worklists of `m`, whose children have been merged, into `c` */
++
+ static void
+ merge_one_component(tbl_component *c, tbl_component *m)
+-{ assert(m->magic == COMPONENT_MAGIC);
+-
+-  if ( m->status != SCC_ACTIVE )
+-    return;
+-
+-  merge_children(c, m);
+-
+-  DEBUG(MSG_TABLING_MERGE,
++{ DEBUG(MSG_TABLING_MERGE,
+ 	Sdprintf("Merged %zd into %zd, %zd worklists, %zd created\n",
+ 		 pointerToInt(m), pointerToInt(c),
+-		 entriesBuffer(&m->worklist->members, worklist*),
+-		 entriesBuffer(&m->created_worklists->members, worklist*)));
++		 wls_size(m->worklist), wls_size(m->created_worklists)));
+ 
+   merge_worklists(&c->worklist, &m->worklist);
+   merge_worklists(&c->created_worklists, &m->created_worklists);
+@@ -1549,6 +1524,49 @@ merge_one_component(tbl_component *c, tbl_component *m)
+   set_component_status(m, SCC_MERGED);
+ }
+ 
++
++/* Merge all active components below m into c, children first.  Uses a
++   stack of our own as the depth is that of the nested components, which
++   is only limited by the Prolog stacks.
++*/
++
++typedef struct merge_state
++{ tbl_component *m;			/* component we are merging */
++  size_t	 next;			/* next child to handle */
++} merge_state;
++
++static void
++merge_children(tbl_component *c, tbl_component *m)
++{ tmp_buffer stack;
++  merge_state here = {m, 0};
++
++  initBuffer(&stack);
++  for(;;)
++  { component_set *cs = here.m->children;
++
++    if ( cs && here.next < entriesBuffer(&cs->members, tbl_component*) )
++    { tbl_component *child;
++
++      child = fetchBuffer(&cs->members, here.next, tbl_component*);
++      here.next++;
++      assert(child->magic == COMPONENT_MAGIC);
++      if ( child->status == SCC_ACTIVE )
++      { addBuffer(&stack, here, merge_state);
++	here.m    = child;
++	here.next = 0;
++      }
++    } else
++    { if ( cs )
++	merge_component_sets(&here.m->merged, &here.m->children);
++      if ( isEmptyBuffer(&stack) )
++	break;
++      merge_one_component(c, here.m);
++      here = popBuffer(&stack, merge_state);
++    }
++  }
++  discardBuffer(&stack);
++}
++
+ 		 /*******************************
+ 		 *           WORKLISTS		*
+ 		 *******************************/
+diff --git a/src/pl-trie.c b/src/pl-trie.c
+index 3a030a814..9a5b766ca 100644
+--- a/src/pl-trie.c
++++ b/src/pl-trie.c
+@@ -1459,9 +1459,21 @@ freeZombieTrieChunks(void)
+  * cleared and free_node_chunks() releases the chunk nodes.
+  */
+ 
++typedef struct clear_state
++{ trie_children_block *block;		/* children we are clearing */
++  unsigned	       next;		/* next entry to handle */
++} clear_state;
++
++/* As for the other functions that walk a trie, the depth is that of the
++ * terms in the trie.  Thus, use a stack of our own instead of C recursion.
++ */
++
+ static void
+ clear_node(trie *trie, trie_node *n, int flags, const value_taker *vt)
+ { trie_children children;
++  tmp_buffer stack;
++
++  initBuffer(&stack);
+ 
+ next:
+   children = n->children;
+@@ -1489,21 +1501,31 @@ next:
+     clear(n, TN_PRIMARY|TN_SECONDARY);
+   }
+ 
++  flags |= CN_DEALLOC;			/* always free the children */
+   if ( children )
+   { if ( is_single_child(children) )
+     { n = single_child(children);
+-      flags |= CN_DEALLOC;
+       goto next;
+     } else
+-    { trie_children_block *b = children_block(children);
++    { clear_state st = { children_block(children), 0 };
+ 
+-      for(unsigned i=0; i<b->count; i++)
+-      { if ( b->entries[i].child )
+-	  clear_node(trie, b->entries[i].child, flags|CN_DEALLOC, vt);
+-      }
+-      free_block(trie, b);
++      addBuffer(&stack, st, clear_state);
++    }
++  }
++
++  while( !isEmptyBuffer(&stack) )
++  { clear_state *st = topBuffer(&stack, clear_state)-1;
++    trie_children_block *b = st->block;
++
++    while( st->next < b->count )
++    { if ( (n=b->entries[st->next++].child) )
++	goto next;
+     }
++    (void)popBuffer(&stack, clear_state);
++    free_block(trie, b);
+   }
++
++  discardBuffer(&stack);
+ }
+ 
+ static void
+@@ -2304,12 +2326,15 @@ map_trie_node(trie_node *n,
+ 	      void* (*map)(trie_node *n, void *ctx), void *ctx)
+ { trie_children children;
+   void *rc;
++  tmp_buffer stack;			/* child_iter of the open nodes */
++
++  initBuffer(&stack);
+ 
+ next:
+   children = load_children(n);
+ 
+   if ( (rc=(*map)(n, ctx)) != NULL )
+-    return rc;
++    goto out;
+ 
+   if ( children )
+   { if ( is_single_child(children) )
+@@ -2317,17 +2342,21 @@ next:
+       goto next;
+     } else
+     { child_iter it;
+-      trie_node *n2;
+ 
+       init_child_iter(&it, n);
+-      while( (n2=next_child(&it, NULL)) )
+-      { if ( (rc=map_trie_node(n2, map, ctx)) != NULL )
+-	  return rc;
+-      }
++      addBuffer(&stack, it, child_iter);
+     }
+   }
+ 
+-  return NULL;
++  while( !isEmptyBuffer(&stack) )
++  { if ( (n=next_child(topBuffer(&stack, child_iter)-1, NULL)) )
++      goto next;
++    (void)popBuffer(&stack, child_iter);
++  }
++
++out:
++  discardBuffer(&stack);
++  return rc;
+ }
+ 
+ 
+@@ -5009,6 +5038,11 @@ out:
+ }
+ 
+ 
++typedef struct compile_choice
++{ child_iter it;				/* children after `next` */
++  trie_node *next;			/* child to compile next */
++} compile_choice;
++
+ #define compile_trie_node(n, state) LDFUNC(compile_trie_node, n, state)
+ 
+ static bool
+@@ -5016,6 +5050,9 @@ compile_trie_node(DECL_LD trie_node *n, trie_compile_state *state)
+ { trie_children children;
+   word key;
+   bool rc;
++  tmp_buffer stack;			/* open choices */
++
++  initBuffer(&stack);
+ 
+ next:
+   children = n->children;
+@@ -5156,19 +5193,15 @@ children:
+       trie_node *next;
+ 
+       init_child_iter(&it, n);
+-      if ( !(next=next_child(&it, NULL)) )
+-	return true;				/* empty path */
++      if ( !(n=next_child(&it, NULL)) )
++	goto done;				/* empty path */
+ 
+-      for(;;)
+-      { n = next;
++      if ( (state->try = !!(next=next_child(&it, NULL))) )
++      { compile_choice ch = { it, next };
+ 
+-	if ( !(state->try = !!(next=next_child(&it, NULL))) )
+-	  goto next;
+-
+-	if ( !compile_trie_node(n, state) )
+-	  return false;
+-	fixup_else(state);
++	addBuffer(&stack, ch, compile_choice);
+       }
++      goto next;
+     }
+   } else
+   { if ( n->value )			/* what if we have none? */
+@@ -5192,9 +5225,10 @@ children:
+ 
+ 	    deRef(p);
+ 	    if ( (rc = compile_trie_value(p, state)) != true )
+-	      return rc;
++	      goto out;
+ 	  } else
+-	  { return false;
++	  { rc = false;
++	    goto out;
+ 	  }
+ 	  PL_reset_term_refs(t2);
+ 	}
+@@ -5208,8 +5242,23 @@ children:
+     }
+   }
+ 
++done:
++  if ( !isEmptyBuffer(&stack) )		/* resume the last open choice */
++  { compile_choice *ch = topBuffer(&stack, compile_choice)-1;
++
++    fixup_else(state);
++    n = ch->next;
++    if ( !(state->try = !!(ch->next=next_child(&ch->it, NULL))) )
++      (void)popBuffer(&stack, compile_choice);
++    goto next;
++  }
++
+   DEBUG(CHK_SECURE, checkStacks(NULL));
+-  return true;
++  rc = true;
++
++out:
++  discardBuffer(&stack);
++  return rc;
+ }
+ 
+ 
+diff --git a/tests/tabling/test_tabling_c_stack.pl b/tests/tabling/test_tabling_c_stack.pl
+new file mode 100644
+index 000000000..e89cf7ba4
+--- /dev/null
++++ b/tests/tabling/test_tabling_c_stack.pl
+@@ -0,0 +1,121 @@
++/*  Part of SWI-Prolog
++
++    Author:        Jan Wielemaker
++    E-mail:        jan@swi-prolog.org
++    WWW:           https://www.swi-prolog.org
++    Copyright (c)  2026, SWI-Prolog Solutions b.v.
++    All rights reserved.
++
++    Redistribution and use in source and binary forms, with or without
++    modification, are permitted provided that the following conditions
++    are met:
++
++    1. Redistributions of source code must retain the above copyright
++       notice, this list of conditions and the following disclaimer.
++
++    2. Redistributions in binary form must reproduce the above copyright
++       notice, this list of conditions and the following disclaimer in
++       the documentation and/or other materials provided with the
++       distribution.
++
++    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++    "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
++    FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
++    COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
++    INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
++    BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++    LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
++    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
++    LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
++    ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
++    POSSIBILITY OF SUCH DAMAGE.
++*/
++
++:- module(test_tabling_c_stack, [test_tabling_c_stack/0]).
++:- use_module(library(plunit)).
++:- use_module(library(aggregate)).
++
++/** <module> Tabling must not use C recursion on the size of the data
++
++These tests crash on a C-stack overflow if walking an answer trie or
++merging SCCs uses C recursion.  They run in a thread with a small C-stack
++to need little data.
++*/
++
++test_tabling_c_stack :-
++    run_tests([ tabling_c_stack
++              ]).
++
++:- meta_predicate small_c_stack(0).
++
++small_c_stack(Goal) :-
++    thread_self(Me),
++    thread_create((Goal, thread_send_message(Me, small_c_stack(Goal))), Id,
++                  [ c_stack(262144) ]),
++    thread_join(Id, Status),
++    assertion(Status == true),
++    thread_get_message(Me, small_c_stack(Goal), [timeout(0)]).
++
++:- begin_tests(tabling_c_stack, [condition(current_prolog_flag(threads, true))]).
++
++% The trie has a choice at each level.  `up` has the deepest child last
++% and `down` has it first.
++
++:- table (up/2, down/2) as private.
++
++up(N, X) :-
++    between(1, N, I),
++    nested(I, X).
++
++down(N, X) :-
++    between(1, N, J),
++    I is N-J,
++    nested(I, X).
++
++nested(0, z) :- !.
++nested(N, s(T)) :-
++    N1 is N-1,
++    nested(N1, T).
++
++answers(Goal, Count) :-
++    aggregate_all(count, Goal, _),      % create
++    aggregate_all(count, Goal, Count),  % from the compiled trie
++    abolish_private_tables,
++    garbage_collect_atoms.
++
++test(trie_up, Count == 8000) :-
++    small_c_stack(answers(up(8000, _), Count)).
++test(trie_down, Count == 8000) :-
++    small_c_stack(answers(down(8000, _), Count)).
++test(trie_destroy) :-
++    small_c_stack(( trie_new(Trie),
++                    forall(up(8000, X), trie_insert(Trie, X)),
++                    trie_destroy(Trie)
++                  )).
++
++% Each win(I) creates a new component that depends on win(I+1).  The last
++% depends on the first, which merges all of them.
++
++:- table win/2 as private.
++
++win(N, I) :-
++    move(N, I, J),
++    tnot(win(N, J)).
++
++move(N, I, J) :-
++    (   I < N
++    ->  J is I+1
++    ;   J = 0
++    ).
++
++test(merge_components, Undefined == true) :-    % 10,001 positions: odd loop
++    small_c_stack(( call_delays(win(10_000, 0), Delays),
++                    (   Delays == true
++                    ->  Undefined = false
++                    ;   Undefined = true
++                    ),
++                    abolish_private_tables
++                  )).
++
++:- end_tests(tabling_c_stack).
+-- 
+2.56.1
+

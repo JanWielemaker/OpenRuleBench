@@ -1,0 +1,106 @@
+# Comparing XSB and SWI-Prolog
+
+    python3 compare/compare.py                         # everything; takes hours
+    python3 compare/compare.py --sizes 1 --repeat 1    # smallest data sets
+    python3 compare/compare.py recursion/tc wine       # select by regular expression
+    python3 compare/compare.py --list
+
+This writes `compare/results.md` and `compare/results.json`; use `--output` for
+another name. Data and run directories are in `compare/work/`; the result files
+elsewhere in the repository are not touched. Use `--xsb` and `--swipl` (or
+`$XSB` and `$SWIPL`) to select the executables. LUBM needs `java` for its data
+generator.
+
+## What makes it fair
+
+- **Same program.** Both engines run the files in `<test>/xsb/`, not the older
+  ports in `<test>/swi/`. Those differ in ways that matter, e.g. variant instead
+  of subsumptive tabling, or `\+` without tabling instead of `tnot`. The few
+  XSB-only spellings were replaced by ones both engines accept:
+  `:- table p/2 as subsumptive`, `load_dync/1` and `term_to_atom/2`.
+- **Same data.** Data is generated once, from a fixed seed (`--seed`).
+- **Same answers.** After the timing, a separate run writes all answers and
+  compares their number and contents.
+- **Same limits.** Time, memory and C-stack limits are the same. SWI-Prolog's
+  stack and table limits are raised to the memory limit, as XSB has none.
+- **No user configuration.** SWI-Prolog runs with `-f none`. A personal
+  `init.pl` may e.g. set `prefer_rationals`, which affects arithmetic.
+- **Optimised arithmetic in both.** XSB always compiles arithmetic, SWI-Prolog
+  does so with `-O`.
+- **Compilation is not measured**, only loading the data and running the query.
+- **Same core.** The runs of a case alternate between the engines, on one
+  physical core. The median is reported. `--jobs N` runs N cases at a time;
+  this slows both engines, and not evenly, so use it only to explore.
+  `--screen N` first runs everything once, N at a time, and then times only
+  what completed. That saves waiting for the same time limit again.
+- **Interrupted runs.** Progress is saved in `OUTPUT.partial.json`. Add
+  `--resume` to the same command to continue.
+
+## Reading the results
+
+- Use the *total* (load + query). XSB creates indexes while loading and
+  SWI-Prolog on the first call that needs them, so the query time alone favours
+  XSB and the load time alone favours SWI-Prolog.
+- Cases that do not complete on both engines are not in the means. Look at them
+  separately: a mean over the rest hides them.
+- XSB's clock has a resolution of 1 ms.
+- `--tabling variant` turns all subsumptive tables into variant tables, for both
+  engines.
+- How the engines were built matters. The report shows the SWI-Prolog build
+  type. XSB is normally built with `-O3`.
+
+`database-updates` is not included: it needs an ODBC database server and its
+scripts were never finished.
+
+## More engines
+
+    python3 compare/engines.py                         # XSB, SWI-Prolog and all others
+    python3 compare/engines.py --engines xsb,swi,clingo --sizes 1 recursion
+
+This runs `recursion`, `large-joins` and `stratified-negation` on engines that
+cannot run the XSB programs and writes `compare/engines-results.{md,json}`.
+Engines that are not found are skipped.
+
+- `engines/convert.pl` translates the rules of the XSB program and the data. It
+  only uses the rules the query needs. Facts are indexed for the ways they are
+  called, as SWI-Prolog and YAP find at runtime.
+- The time is the CPU time of the whole run, including reading or compiling the
+  rules and data, as not all engines have a separate load and query phase.
+- Answers are compared to those of SWI-Prolog.
+- clingo, Souffle and Nemo compute all relations, also if the query has a bound
+  argument.
+- `souffle` is the interpreter and `souffle-c` the program compiled to C++. The
+  C++ compilation takes several seconds and is not included in the time.
+- FlowLog compiles the program to Rust, which is not included in the time. We use
+  one worker, `--str-intern` and the runtime from `~/3rdparty/flowlog`. The
+  released runtime only works with a released compiler.
+- Souffle, Nemo and FlowLog have no compound terms or, as we use them, floats. `typed.pl`
+  replaces compound terms by columns. They cannot run programs with recursion
+  through negation (`win`, `magicset`), reported as `-`.
+- `nonstratified-negation` can be selected, but only XSB and SWI-Prolog
+  implement the well-founded semantics. Expect other answers for `win`.
+- `engines/yap-tc-loop.pl`: YAP 8.0.2 loops on right recursive `tc` with a cycle.
+- `engines/nemo-import.rls`: Nemo 0.10.1 derives wrong answers from imported
+  facts. `typed.pl` works around this by copying these facts.
+
+### Jena and Drools
+
+Maven downloads the libraries to `compare/work/java`. If it complains about
+`JAVA_HOME`, this variable refers to a Java version that is not installed.
+
+    cd compare
+    for e in jena drools; do
+      mvn -B -f engines/java/$e/pom.xml dependency:copy-dependencies \
+          -DoutputDirectory=$PWD/work/java/$e/lib
+    done
+
+- The time includes starting Java and reading the rules. This takes 2 to 4
+  seconds for Drools, which translates the rules to Java. The compilation of the
+  Java code around it is not included.
+- Jena uses backward rules, tabled as in the XSB program. `engines/java.pl`
+  describes how relations are represented as triples. `noValue` in backward
+  rules only considers facts, so programs that negate a derived predicate are
+  reported as `-`.
+- Drools fires a rule for each derivation. The working memory uses equality,
+  which removes duplicates. This is faster than the `not` conditions used in the
+  original programs. Lower strata have a higher salience.

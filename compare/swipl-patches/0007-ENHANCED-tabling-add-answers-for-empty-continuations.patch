@@ -1,0 +1,878 @@
+From 9786bcabcc31c2631f05d14d72a24ce6191ffe6d Mon Sep 17 00:00:00 2001
+From: Jan Wielemaker <jan@swi-prolog.org>
+Date: Sat, 26 Dec 2026 21:37:30 +0100
+Subject: [PATCH 7/8] ENHANCED: tabling: add answers for empty continuations in
+ C
+
+If a tabled call is the last call of a tabled clause, resuming it merely
+adds the answer to the target table.  Do so from '$tbl_wkl_work'/6
+instead of returning to Prolog.  A call that is subsumed by an incomplete
+table now suspends on its own instance of the return skeleton, such that
+its continuation is empty as well.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Y7pJ6pLZq3jsjhRQaTCAQE
+---
+ boot/tabling.pl                        |  18 +-
+ src/pl-copyterm.c                      |   2 -
+ src/pl-copyterm.h                      |   3 +
+ src/pl-tabling.c                       | 377 +++++++++++++++++++++++--
+ src/pl-trie.c                          |  21 ++
+ src/pl-trie.h                          |   3 +
+ tests/tabling/test_completion_order.pl | 234 +++++++++++++++
+ 7 files changed, 632 insertions(+), 26 deletions(-)
+ create mode 100644 tests/tabling/test_completion_order.pl
+
+diff --git a/boot/tabling.pl b/boot/tabling.pl
+index de04561f0..80a080d0f 100644
+--- a/boot/tabling.pl
++++ b/boot/tabling.pl
+@@ -559,9 +559,7 @@ start_subsumed_tabling(ATries, Closure, Wrapper, Worker) :-
+         ;   '$idg_add_edge'(ATrie),
+             wrapper_skeleton(GenWrapper, GenSkeleton, Wrapper, Skeleton),
+             mon_consumer(Wrapper, ATrie, Skeleton,
+-                         ( shift_for_copy(call_info(GenSkeleton, Skeleton, Status)),
+-                           unify_subsumptive(Skeleton, GenSkeleton)
+-                         ))
++                         subsumed_consumer(Skeleton, Status))
+         )
+     ;   start_tabling(Closure, Wrapper, Worker)
+     ).
+@@ -576,7 +574,16 @@ wrapper_skeleton(GenWrapper, GenSkeleton, Wrapper, Skeleton) :-
+     tdebug(call_subsumption, 'GenSkeleton+Skeleton = ~p',
+            [GenSkeleton+Skeleton]).
+ 
+-unify_subsumptive(X,X).
++%!  subsumed_consumer(?Skeleton, +WorkList)
++%
++%   Suspend on the incomplete more general  table that is evaluated using
++%   WorkList. Skeleton is the instance of the  return skeleton of this
++%   table that we need.   It is both the filter for the  answers and the
++%   term they are unified with.  As  this   is  a  last  call,  the
++%   continuation starts in our caller.
++
++subsumed_consumer(Skeleton, WorkList) :-
++    shift_for_copy(call_info(Skeleton, Skeleton, WorkList)).
+ 
+ %!  mon_consumer(+Wrapper, +Trie, +Skeleton, :Goal)
+ %
+@@ -637,8 +644,7 @@ start_abstract_tabling_2(Closure, Wrapper, Worker, Trie, Status, Skeleton) :-
+     ->  '$tbl_table_status'(Trie, _, GenWrapper, GenSkeleton),
+         forall(reeval(Trie, GenWrapper, GenSkeleton), true),
+         '$tbl_answer_update_dl'(Trie, Skeleton)
+-    ;   shift_for_copy(call_info(GenSkeleton, Skeleton, Status)),
+-        unify_subsumptive(Skeleton, GenSkeleton)
++    ;   subsumed_consumer(Skeleton, Status)
+     ).
+ 
+ create_abstract_table(Trie, SCC, WorkList, Skeleton, GenSkeleton, Wrapper,
+diff --git a/src/pl-copyterm.c b/src/pl-copyterm.c
+index 5ee1ea4e9..af5bc0362 100644
+--- a/src/pl-copyterm.c
++++ b/src/pl-copyterm.c
+@@ -941,8 +941,6 @@ restoring a single branch-free pass over the cells, and avoids reading
+ back the result of memcpy(), which cannot be store-forwarded.
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
+ 
+-#define FH_ATOMS	0x1			/* Term contains atoms */
+-#define FH_ATTVARS	0x2			/* Term contains attvars */
+ 
+ #define RELOC_BM ( EXBIT(TAGEX_ATTVAR) | \
+ 		   EXBIT(TAGEX_INDIRECT_FLOAT) | \
+diff --git a/src/pl-copyterm.h b/src/pl-copyterm.h
+index d9b8a94f4..1d58198d5 100644
+--- a/src/pl-copyterm.h
++++ b/src/pl-copyterm.h
+@@ -37,6 +37,9 @@
+ #ifndef _PL_COPYTERM_H
+ #define _PL_COPYTERM_H
+ 
++#define FH_ATOMS	0x1			/* Term contains atoms */
++#define FH_ATTVARS	0x2			/* Term contains attvars */
++
+ typedef struct fastheap_term
+ { size_t data_len;				/* total cells */
+   size_t term_len;				/* tagged cells; then indirects */
+diff --git a/src/pl-tabling.c b/src/pl-tabling.c
+index e2217982c..046168414 100644
+--- a/src/pl-tabling.c
++++ b/src/pl-tabling.c
+@@ -98,13 +98,46 @@ typedef struct sindex_key
+   unsigned	key;
+ } sindex_key;
+ 
++/* Describes how the keys of the arguments of a flat answer make the keys
++ * of the answer for the target of a `forward` suspension.  See
++ * wkl_forward().
++ */
++
++#define FORWARD_MAX_ARGS 16
++
++typedef struct forward_arg
++{ word		key;		/* constant */
++  int		from;		/* argument of the answer or -1: constant */
++} forward_arg;
++
++typedef struct forward_map
++{ word		target;		/* handle of the target worklist */
++  functor_t	functor;	/* functor of the target skeleton */
++  unsigned int	src_arity;	/* arity of the answer */
++  unsigned int	arity;		/* arity of the target */
++  forward_arg	args[];
++} forward_map;
++
+ typedef struct suspension
+ { record_t	term;		/* dependency/5 term with TNOT flag */
+   record_t	instance;	/* Filter for call subsumption */
+   sindex_key   *keys;		/* Index to find filter candidates */
+-  bool		exact;		/* keys decide on atomic answers */
++  uintptr_t	info;		/* forward_map and SP_* flags */
+ } suspension;
+ 
++/* A suspension is kept at 4 pointers as programs may have many small
++ * clusters.  The flags use the low bits of the pointer to the
++ * forward_map, which is NULL if it cannot forward answers by key.
++ */
++
++#define SP_EXACT	0x1		/* keys decide on atomic answers */
++#define SP_FORWARD	0x2		/* only adds the answer to its target */
++#define SP_FLAGS	(SP_EXACT|SP_FORWARD)
++
++#define SP_IS_EXACT(sp)	  (!!((sp)->info & SP_EXACT))
++#define SP_IS_FORWARD(sp) (!!((sp)->info & SP_FORWARD))
++#define SP_MAP(sp)	  ((forward_map*)((sp)->info & ~(uintptr_t)SP_FLAGS))
++
+ /* Index of a suspension cluster on a few key paths.  Each member is
+  * placed under the first path it has a key at, if any.  The members
+  * under a path with the same key form a chain from the last to the
+@@ -231,7 +264,7 @@ typedef struct
+ #endif
+ #define mono_index_insert(src, consumer, mdep, dep)	LDFUNC(mono_index_insert, src, consumer, mdep, dep)
+ #define mono_index_build(src)				LDFUNC(mono_index_build, src)
+-#define set_idg_current(atrie)				LDFUNC(set_idg_current, atrie)
++#define	set_idg_current(atrie)				LDFUNC(set_idg_current, atrie)
+ #endif /*USE_LD_MACROS*/
+ 
+ #define LDFUNC_DECLARATIONS
+@@ -4921,6 +4954,112 @@ IS_TNOT(record_t r)
+ { return (uintptr_t)r & 0x1;
+ }
+ 
++/* True if resuming the suspension merely adds the (instantiated) target
++ * skeleton to the target table: the continuation is empty because the
++ * tabled call is the last call of the target's clause, there are no
++ * delays and no constraints.  `term` is a dependency/5 term.
++ */
++
++#define is_forward_suspension(sp, term) LDFUNC(is_forward_suspension, sp, term)
++static bool
++is_forward_suspension(DECL_LD const suspension *sp, term_t term)
++{ Word p = valTermRef(term);
++  Word a;
++  Functor f;
++
++  deRef(p);
++  if ( !isTerm(*p) || (sp->term->flags & FH_ATTVARS) )
++    return false;
++  f = valueTerm(*p);
++  deRef2(&f->arguments[4], a);			/* Delays */
++  if ( !isNil(*a) )
++    return false;
++  deRef2(&f->arguments[1], a);			/* Continuation */
++  if ( !hasFunctor(*a, FUNCTOR_call_continuation1) )
++    return false;
++  deRef2(argTermP(*a, 0), a);
++
++  return isNil(*a);
++}
++
++/* Create the forward_map for a `forward` suspension.  NULL if the source
++ * and target skeleton are not flat, the source shares variables or the
++ * target has variables that are not in the source.
++ */
++
++#define create_forward_map(term) LDFUNC(create_forward_map, term)
++static forward_map *
++create_forward_map(DECL_LD term_t term)
++{ Word p = valTermRef(term);
++  Word src, dst, wl;
++  Word vars[FORWARD_MAX_ARGS];
++  size_t i, j, src_arity, arity;
++  forward_map *map;
++
++  deRef(p);
++  src = argTermP(*p, 0);
++  dst = argTermP(*p, 2);
++  wl  = argTermP(*p, 3);
++  deRef(src);
++  deRef(dst);
++  deRef(wl);
++  if ( !isTerm(*src) || !isTerm(*dst) || !isTaggedInt(*wl) )
++    return NULL;
++  src_arity = arityTerm(*src);
++  arity     = arityTerm(*dst);
++  if ( src_arity > FORWARD_MAX_ARGS || arity > FORWARD_MAX_ARGS )
++    return NULL;
++
++  for(i=0; i<src_arity; i++)
++  { Word a = argTermP(*src, i);
++
++    deRef(a);
++    if ( isVar(*a) )
++    { for(j=0; j<i; j++)
++      { if ( vars[j] == a )
++	  return NULL;
++      }
++      vars[i] = a;
++    } else if ( isAtom(*a) || isTaggedInt(*a) )
++    { vars[i] = NULL;
++    } else
++    { return NULL;
++    }
++  }
++
++  if ( !(map=malloc(sizeof(*map)+arity*sizeof(*map->args))) )
++    return NULL;
++  map->target	 = *wl;
++  map->functor	 = functorTerm(*dst);
++  map->src_arity = (unsigned int)src_arity;
++  map->arity	 = (unsigned int)arity;
++  for(i=0; i<arity; i++)
++  { Word a = argTermP(*dst, i);
++
++    deRef(a);
++    map->args[i].from = -1;
++    map->args[i].key  = *a;
++    if ( isVar(*a) )
++    { for(j=0; j<src_arity; j++)
++      { if ( vars[j] == a )
++	{ map->args[i].from = (int)j;
++	  break;
++	}
++      }
++      if ( map->args[i].from < 0 )
++	goto no_map;
++    } else if ( !(isAtom(*a) || isTaggedInt(*a)) )
++    { goto no_map;
++    }
++  }
++
++  return map;
++
++no_map:
++  free(map);
++  return NULL;
++}
++
+ #define new_suspension(sp, term, is_tnot, instance) LDFUNC(new_suspension, sp, term, is_tnot, instance)
+ static bool
+ new_suspension(DECL_LD suspension *sp, term_t term, int is_tnot,
+@@ -4928,22 +5067,25 @@ new_suspension(DECL_LD suspension *sp, term_t term, int is_tnot,
+ { if ( !(sp->term=PL_record(term)) )
+     return false;
+ 
++  sp->info = 0;
+   if ( unlikely(instance) )
+   { if ( !(sp->instance=PL_record(instance)) )
+     { PL_erase(sp->term);
+       return false;
+     }
+-    sp->keys  = suspension_keys(instance);
+-    sp->exact = sp->keys && instance_is_exact(instance);
++    sp->keys = suspension_keys(instance);
++    if ( sp->keys && instance_is_exact(instance) )
++      sp->info |= SP_EXACT;
+   } else
+   { sp->instance = 0;
+     sp->keys = NULL;
+-    sp->exact = false;
+   }
+ 
+   if ( unlikely(LD->tabling.links != NULL) &&
+        !link_suspension(sp->term, term) )
+     return false;
++  if ( !is_tnot && is_forward_suspension(sp, term) )
++    sp->info |= (uintptr_t)create_forward_map(term)|SP_FORWARD;
+   sp->term = TNOT(sp->term, is_tnot);
+ 
+   return true;
+@@ -4989,6 +5131,7 @@ free_suspension_cluster(cluster *c)
+       PL_erase(s->instance);
+     if ( s->keys )
+       free(s->keys);
++    free(SP_MAP(s));
+   }
+ 
+   discardBuffer(&c->members);
+@@ -7176,7 +7319,7 @@ wkl_first_answer(wkl_step_state *state)
+       { state->prev    = ap->prev;
+ 	state->at      = (ssize_t)lookupHTable(ap->heads, key) - 1;
+ 	state->at_wild = ap->wild;
+-	state->decided = ( sp->exact && ap->exact &&
++	state->decided = ( SP_IS_EXACT(sp) && ap->exact &&
+ 			   sp->keys[1].path == 0 );
+ 	if ( state->at < 0 )
+ 	{ state->at      = state->at_wild;
+@@ -7196,7 +7339,9 @@ wkl_first_answer(wkl_step_state *state)
+ 
+ static bool
+ wkl_next_answer(wkl_step_state *state)
+-{ if ( state->prev )
++{ if ( state->at < 0 )
++    return false;
++  if ( state->prev )
+   { if ( (state->at = state->prev[state->at]) < 0 )
+     { state->at      = state->at_wild;
+       state->at_wild = -1;
+@@ -7361,6 +7506,172 @@ free_wkl_state(wkl_step_state *state)
+ }
+ 
+ 
++/* An answer that resuming a `forward` suspension adds without condition */
++
++static inline bool
++is_forward_answer(trie_node *an)
++{ return ( an && an->value &&
++	   isoff(an, TN_SECONDARY) &&
++	   !answer_is_conditional(an) );
++}
++
++/* Add the current answer to the target of the current suspension, whose
++ * continuation is empty.  This does the same as resuming it using
++ * '$tbl_reset'/6, but without leaving '$tbl_wkl_work'/6.  If we process
++ * the clusters by suspension, continue with the next answers that are
++ * known to match, restoring the suspension only once.
++ *
++ * On FWD_OK we are done with the current pair.  On FWD_PENDING the state
++ * is at a new pair that must be processed.
++ */
++
++#define FWD_ERROR	0		/* exception */
++#define FWD_OK		1
++#define FWD_PENDING	2
++#define FWD_NO		3		/* cannot do this; resume */
++
++/* Get the keys for the target of `map` from the flat answer `an`.  False
++ * if the answer is not flat.
++ */
++
++static inline bool
++forward_keys(const forward_map *map, const trie_node *an, word *keys)
++{ word akeys[FORWARD_MAX_ARGS];
++  size_t i;
++
++  for(i=map->src_arity; i-- > 0; an = an->parent)
++  { word k = an->key;
++
++    if ( !(isAtom(k) || isTaggedInt(k)) || !an->parent )
++      return false;
++    akeys[i] = k;
++  }
++  if ( !an->parent || an->parent->parent )	/* must be ret/N below root */
++    return false;
++
++  for(i=0; i<map->arity; i++)
++  { const forward_arg *a = &map->args[i];
++
++    keys[i] = a->from < 0 ? a->key : akeys[a->from];
++  }
++
++  return true;
++}
++
++#define is_known_answer(node) \
++	( (node)->value == ATOM_trienode && \
++	  isoff(node, TN_IDG_DELETED) && \
++	  !answer_is_conditional(node) )
++
++#define wkl_forward(state) LDFUNC(wkl_forward, state)
++static int
++wkl_forward(DECL_LD wkl_step_state *state)
++{ const suspension *sp = state->suspensions.here;
++  int rc = FWD_ERROR;
++  fid_t outer, fid = 0;
++  term_t dep = 0, srcskel = 0, skel = 0, delays = 0;
++  const forward_map *map = SP_MAP(sp);
++  worklist *wl = NULL;
++
++  if ( !(outer=PL_open_foreign_frame()) )
++    return FWD_ERROR;
++  if ( map )
++  { bool stale = false;
++    wl = word_worklist(map->target, &stale);
++  }
++
++  for(;;)
++  { trie_node *an = state->answer->node;
++    trie_node *node = NULL;
++    word keys[FORWARD_MAX_ARGS];
++    int irc = false;
++    bool have_node;
++
++    LD->statistics.inferences++;
++    have_node = ( wl && map && isoff(wl->table, TRIE_ISMAP) &&
++		  forward_keys(map, an, keys) );
++    if ( have_node )
++    { irc = trie_insert_keys(wl->table, &node, map->functor,
++			     map->arity, keys);
++      if ( irc == true && is_known_answer(node) )
++	goto next;
++    }
++
++    if ( !dep )				/* restore the suspension */
++    { Word dp;
++      Functor f;
++      term_t target;
++
++      if ( !(dep=PL_new_term_refs(5)) ||
++	   !PL_recorded(sp->term, dep) )
++	goto out;
++      srcskel = dep+1;
++      skel    = dep+2;
++      target  = dep+3;
++      delays  = dep+4;
++
++      dp = valTermRef(dep);
++      deRef(dp);
++      f = valueTerm(*dp);
++      *valTermRef(srcskel) = linkValI(&f->arguments[0]);
++      *valTermRef(skel)    = linkValI(&f->arguments[2]);
++      *valTermRef(target)  = linkValI(&f->arguments[3]);
++      *valTermRef(delays)  = linkValI(&f->arguments[4]);
++
++      if ( !get_worklist(target, &wl) )
++	goto out;
++      if ( ison(wl->table, TRIE_ISMAP) )
++      { rc = FWD_NO;
++	goto out;
++      }
++      if ( !(fid=PL_open_foreign_frame()) )
++	goto out;
++    }
++
++    if ( unify_trie_term(an, NULL, srcskel) )
++    { if ( !have_node )
++	irc = trie_insert_flat(wl->table, &node, valTermRef(skel));
++      if ( !(irc == true && is_known_answer(node)) )
++      { if ( !set_idg_current(wl->table) )
++	  goto out;
++	tbl_add_answer_found(wl, skel, delays, irc, node);
++      }
++    }
++    if ( PL_exception(0) )
++      goto out;
++    PL_rewind_foreign_frame(fid);
++
++  next:
++    if ( unlikely(is_signalled()) && PL_handle_signals() < 0 )
++      goto out;
++
++    if ( !state->by_suspension ||
++	 !(state->decided || !sp->instance) ||
++	 !wkl_next_answer(state) )
++    { rc = FWD_OK;
++      break;
++    }
++    state->answer      = get_answer_from_cluster(state->acp, state->at);
++    state->keys_inited = 0;
++    if ( !(state->decided || !sp->instance) ||
++	 !is_forward_answer(state->answer->node) )
++    { rc = FWD_PENDING;
++      break;
++    }
++  }
++
++out:
++  if ( fid )
++    PL_close_foreign_frame(fid);
++  if ( rc == FWD_ERROR )
++    PL_close_foreign_frame(outer);
++  else
++    PL_discard_foreign_frame(outer);
++
++  return rc;
++}
++
++
+ /**
+  * '$tbl_wkl_work'(+WorkList,
+  *		   -Answer,
+@@ -7435,7 +7746,10 @@ work:
+   do
+   { const suspension *sp;
+     term_t susp;
+-    trie_node *an = state->answer->node;
++    trie_node *an;
++
++  again:
++    an = state->answer->node;
+ 
+     /* Ignore (1) removed answer due to simplification
+      *        (2) dummy restart for delayed negation,
+@@ -7507,16 +7821,22 @@ work:
+     if ( sp->instance && an && !state->decided )
+     { int rc;
+ 
+-      if ( can != an )				/* reuse the answer */
+-      { if ( can )
+-	  Undo(fli_context->mark);
+-	if ( !tbl_unify_answer(an, A2) )
+-	  break;				/* resource error */
+-	can = an;
+-      }
++/* Make A2 hold the answer unless it does so already */
++#define NEED_ANSWER() \
++	do \
++	{ if ( can != an ) \
++	  { if ( can ) \
++	      Undo(fli_context->mark); \
++	    can = NULL; \
++	    if ( !tbl_unify_answer(an, A2) ) \
++	      goto out_fail;			/* resource error */ \
++	    can = an; \
++	  } \
++	} while(0)
+ 
+       if ( !state->keys_inited )
+-      { Word p = valTermRef(A2);
++      { NEED_ANSWER();
++	Word p = valTermRef(A2);
+ 	Functor f;
+ 	size_t arity, i;
+ 
+@@ -7544,9 +7864,12 @@ work:
+       skeys--;					/* key args are one based */
+ 
+       for(;;)
+-      { if ( unlikely((suspension_matches_index(sp, skeys, A2))) )
+-	{ if ( sp->exact && state->keys_exact )
++      { if ( !SP_IS_EXACT(sp) )			/* may need deeper keys */
++	  NEED_ANSWER();
++	if ( unlikely((suspension_matches_index(sp, skeys, A2))) )
++	{ if ( SP_IS_EXACT(sp) && state->keys_exact )
+ 	    goto match;
++	  NEED_ANSWER();
+ 	  rc = suspension_matches(A2, sp);
+ 
+ 	  if ( rc == true )  goto match;
+@@ -7571,6 +7894,24 @@ work:
+      */
+ 
+   match:
++    if ( SP_IS_FORWARD(sp) && is_forward_answer(an) &&
++	 likely(LD->tabling.links == NULL) )
++    { if ( can )
++      { Undo(fli_context->mark);
++	can = NULL;
++      }
++      switch( wkl_forward(state) )
++      { case FWD_OK:
++	  goto next;
++	case FWD_PENDING:
++	  goto again;
++	case FWD_NO:
++	  break;
++	default:
++	  goto out_fail;
++      }
++    }
++
+     if ( can && can != an )			/* A2 holds another answer */
+     { Undo(fli_context->mark);
+       can = NULL;
+diff --git a/src/pl-trie.c b/src/pl-trie.c
+index 9a5b766ca..809b4dab6 100644
+--- a/src/pl-trie.c
++++ b/src/pl-trie.c
+@@ -2175,6 +2175,27 @@ trie_insert_flat(DECL_LD trie *trie, trie_node **nodep, Word k)
+   return true;
+ }
+ 
++/* As trie_insert_flat() for a compound with atomic arguments that need
++ * not be interned, where the caller already has the keys.  Returns true
++ * or false (exception).
++ */
++
++int
++trie_insert_keys(DECL_LD trie *trie, trie_node **nodep,
++		 functor_t functor, size_t arity, const word *keys)
++{ trie_node *node;
++
++  TRIE_STAT_INC(trie, lookups);
++  node = follow_node_add(trie, &trie->root, functor);
++  for(size_t i=0; node && i<arity; i++)
++    node = follow_node_add(trie, node, keys[i]);
++
++  if ( !node )
++    return false;
++  *nodep = node;
++  return true;
++}
++
+ 
+ trie *
+ get_trie_from_node(trie_node *node)
+diff --git a/src/pl-trie.h b/src/pl-trie.h
+index d4b1cd2eb..e828429ec 100644
+--- a/src/pl-trie.h
++++ b/src/pl-trie.h
+@@ -282,6 +282,7 @@ trie_clause_cref(struct clause *cl)
+ #define	trie_lookup_abstract(trie, root, nodep, k, add, abstract, vars)		LDFUNC(trie_lookup_abstract, trie, root, nodep, k, add, abstract, vars)
+ #define	trie_lookup_flat(trie, startp, nodep, def, argv, vars)			LDFUNC(trie_lookup_flat, trie, startp, nodep, def, argv, vars)
+ #define	trie_insert_flat(trie, nodep, k)					LDFUNC(trie_insert_flat, trie, nodep, k)
++#define	trie_insert_keys(trie, nodep, f, arity, keys)			LDFUNC(trie_insert_keys, trie, nodep, f, arity, keys)
+ #define	put_trie_value(t, node)							LDFUNC(put_trie_value, t, node)
+ #define	set_trie_value(trie, node, value)					LDFUNC(set_trie_value, trie, node, value)
+ #define	compile_trie(def, trie)							LDFUNC(compile_trie, def, trie)
+@@ -317,6 +318,8 @@ HOT int	trie_lookup_flat(trie *trie, trie_node **startp,
+ 			 trie_node **nodep,
+ 			 Definition def, Word argv, TmpBuffer vars);
+ HOT int	trie_insert_flat(trie *trie, trie_node **nodep, Word k);
++HOT int	trie_insert_keys(trie *trie, trie_node **nodep,
++			 functor_t functor, size_t arity, const word *keys);
+ bool	trie_error(int rc, term_t culprit);
+ bool	trie_trie_error(int rc, trie *trie);
+ atom_t	trie_symbol(trie *trie);
+diff --git a/tests/tabling/test_completion_order.pl b/tests/tabling/test_completion_order.pl
+new file mode 100644
+index 000000000..9ec524713
+--- /dev/null
++++ b/tests/tabling/test_completion_order.pl
+@@ -0,0 +1,234 @@
++/*  Part of SWI-Prolog
++
++    Author:        Jan Wielemaker
++    E-mail:        jan@swi-prolog.org
++    WWW:           https://www.swi-prolog.org
++    Copyright (c)  2026, SWI-Prolog Solutions b.v.
++    All rights reserved.
++
++    Redistribution and use in source and binary forms, with or without
++    modification, are permitted provided that the following conditions
++    are met:
++
++    1. Redistributions of source code must retain the above copyright
++       notice, this list of conditions and the following disclaimer.
++
++    2. Redistributions in binary form must reproduce the above copyright
++       notice, this list of conditions and the following disclaimer in
++       the documentation and/or other materials provided with the
++       distribution.
++
++    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++    "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
++    FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
++    COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
++    INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
++    BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++    LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
++    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
++    LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
++    ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
++    POSSIBILITY OF SUCH DAMAGE.
++*/
++
++:- module(test_completion_order,
++          [ test_completion_order/0
++          ]).
++:- use_module(library(plunit)).
++:- use_module(library(aggregate)).
++:- use_module(library(lists)).
++:- use_module(library(random)).
++:- use_module(library(solution_sequences)).
++:- if(exists_source(library(time))).
++:- use_module(library(time), [call_with_time_limit/2]).
++:- endif.
++
++/** <module> Test passing answers to suspensions during completion
++
++'$tbl_wkl_work'/6 combines a cluster of answers  with one of suspensions
++either by answer or by suspension, using an index on the answers if call
++subsumption is used, and copies answers itself if the tabled call is the
++last call of the clause.  '$tbl_subsumed_table'/5   is the fast path for
++calling an existing more general table. The  tests compare the result to
++a computation that does not use tabling.
++*/
++
++test_completion_order :-
++    run_tests([ completion_order
++              ]).
++
++:- begin_tests(completion_order, [cleanup(abolish_all_tables)]).
++
++:- dynamic e/2, move/2.
++
++:- table (last_v/2, inner_v/2) as variant.
++:- table (last_s/2, inner_s/2, same/2, wrap/2, const/2) as subsumptive.
++:- table win/1.
++:- table (uses/2) as subsumptive.
++:- table loop/2 as subsumptive.
++
++last_v(X,Y) :- e(X,Y).                  % empty continuation
++last_v(X,Y) :- e(X,Z), last_v(Z,Y).
++inner_v(X,Y) :- e(X,Y).
++inner_v(X,Y) :- inner_v(X,Z), e(Z,Y).
++
++last_s(X,Y) :- e(X,Y).
++last_s(X,Y) :- e(X,Z), last_s(Z,Y).
++inner_s(X,Y) :- e(X,Y).
++inner_s(X,Y) :- e(X,Z), inner_s(Z,Y), Y = Y.
++
++same(X,Y) :- e(X,Y).                    % shares a variable
++same(X,Y) :- e(X,Z), same(Z,Y).
++same(X,loop) :- e(X,_), same(X,X).
++
++wrap(X,f(Y)) :- e(X,Y).                 % answers are not flat
++wrap(X,Y) :- e(X,Z), wrap(Z,Y).
++
++const(X,Y) :- e(X,Y).                   % constant in the target
++const(X,none) :- e(X,Z), const(Z,_).
++
++win(X) :- move(X,Y), tnot(win(Y)).
++uses(X,Y) :- move(X,Y), win(X).         % conditional answers
++uses(X,Y) :- move(X,Z), uses(Z,Y).
++
++loop(X,Y) :- e(X,Y).
++loop(X,Y) :- e(X,Z), loop(Z,Y).
++
++graph(Seed, N, E, Map) :-
++    abolish_all_tables,
++    retractall(e(_,_)),
++    set_random(seed(Seed)),
++    forall(between(1, E, _),
++           ( random_between(1, N, X), call(Map, X, XT),
++             random_between(1, N, Y), call(Map, Y, YT),
++             assertz(e(XT,YT)))).
++
++closure(Pairs) :-                       % transitive closure, no tabling
++    findall(X, (e(X,_);e(_,X)), Xs0),
++    sort(Xs0, Xs),
++    findall(X-Y, (member(X, Xs), reach([X], [], Ys), member(Y, Ys)), Pairs0),
++    sort(Pairs0, Pairs).
++
++reach([], Seen, Seen).
++reach([H|T], Seen, Ys) :-
++    findall(Y, (e(H,Y), \+ memberchk(Y, Seen)), New0),
++    sort(New0, New),
++    append(New, Seen, Seen1),
++    append(New, T, T1),
++    reach(T1, Seen1, Ys).
++
++answers(G, X-Y, Pairs) :-
++    call(G, X, Y),
++    !,
++    findall(X1-Y1, call(G, X1, Y1), L),
++    length(L, Len),
++    sort(L, Pairs),
++    length(Pairs, Len).                 % no duplicates
++answers(_, _, []).
++
++id(X, X).
++indirect(X, Y) :-
++    Kind is X mod 5,
++    ind(Kind, X, Y).
++
++ind(0, X, X).
++ind(1, X, Y) :- Y is X+0.5.
++ind(2, X, Y) :- Y is 1<<70 + X.
++ind(3, X, Y) :- Y is 1<<33 + X.         % same low bits as X
++ind(4, X, Y) :- number_string(X, Y).
++
++closures(G) :-
++    closure(C),
++    answers(G, _, P),
++    assertion(P == C).
++
++test(last_call, forall(between(1, 10, Seed))) :-
++    graph(Seed, 40, 80, id),
++    closures(last_v),
++    closures(last_s).
++test(inner_call, forall(between(1, 10, Seed))) :-
++    graph(Seed, 40, 80, id),
++    closures(inner_v),
++    closures(inner_s).
++test(indirect, forall(between(1, 10, Seed))) :-
++    graph(Seed, 40, 80, indirect),
++    closures(last_v),
++    closures(last_s),
++    closures(inner_s).
++test(bound, forall(between(1, 10, Seed))) :-
++    graph(Seed, 40, 80, indirect),
++    closure(C),
++    forall(e(X,_),
++           ( findall(X-Y, last_s(X,Y), L0), sort(L0, L),
++             findall(X-Y, member(X-Y, C), R),
++             assertion(L == R))),
++    abolish_all_tables,
++    closures(last_s),
++    forall(member(X-Y, C), assertion(last_s(X,Y))).
++test(shared_var, forall(between(1, 10, Seed))) :-
++    graph(Seed, 40, 80, id),
++    closure(C),
++    findall(X-loop, (member(X-X, C), once(e(X,_))), Loop),
++    findall(X-loop, (member(X-Y,C), memberchk(Y-loop, Loop)), Via),
++    append([C,Loop,Via], All0),
++    sort(All0, All),
++    answers(same, _, P),
++    assertion(P == All).
++test(compound, forall(between(1, 10, Seed))) :-
++    graph(Seed, 40, 80, indirect),
++    closure(C),
++    findall(X-f(Y), member(X-Y, C), CF0),
++    sort(CF0, CF),
++    answers(wrap, _, P),
++    assertion(P == CF).
++test(constant, forall(between(1, 10, Seed))) :-
++    graph(Seed, 40, 80, id),
++    findall(X-Y, e(X,Y), E),
++    findall(X-none, (e(X,Z), once(e(Z,_))), None),
++    append(E, None, All0),
++    sort(All0, All),
++    answers(const, _, P),
++    assertion(P == All).
++
++% Conditional answers must carry their condition when passed on
++
++test(undefined, Vals == [a-c-undefined,b-c-undefined,a-d-undefined]) :-
++    abolish_all_tables,
++    retractall(move(_,_)),
++    forall(member(X-Y, [a-b, b-a]), assertz(move(X,Y))),
++    retractall(e(_,_)),
++    findall(X-Y-V,
++            ( member(X-Y, [a-c,b-c,a-d]),
++              ( Y == d -> true ; true ),
++              truth(uses(X,_), V)
++            ), Vals).
++test(true, V == true) :-
++    abolish_all_tables,
++    retractall(move(_,_)),
++    forall(member(X-Y, [a-b, b-c, c-d, a-a]), assertz(move(X,Y))),
++    truth(uses(c,d), V).
++
++truth(G, V) :-
++    call_delays(G, D),
++    !,
++    (   D == true
++    ->  V = true
++    ;   V = undefined
++    ).
++truth(_, false).
++
++% Copying answers does not run Prolog, but must handle signals
++
++:- if(current_predicate(call_with_time_limit/2)).
++test(interrupt, [Ex == time_limit_exceeded, cleanup(abolish_all_tables)]) :-
++    graph(1, 1000, 100 000, id),
++    get_time(T0),
++    catch(call_with_time_limit(0.5, forall(loop(_,_), true)), Ex, true),
++    get_time(T1),
++    assertion(T1-T0 < 5),
++    graph(1, 40, 80, id),
++    closures(loop).
++:- endif.
++
++:- end_tests(completion_order).
+-- 
+2.56.1
+

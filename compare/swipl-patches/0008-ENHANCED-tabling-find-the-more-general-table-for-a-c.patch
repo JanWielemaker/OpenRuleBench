@@ -1,0 +1,305 @@
+From dd3c6de319aaa4579813d0976cf575cd1f0b88c9 Mon Sep 17 00:00:00 2001
+From: Jan Wielemaker <jan@swi-prolog.org>
+Date: Sat, 26 Dec 2026 21:37:30 +0100
+Subject: [PATCH 8/8] ENHANCED: tabling: find the more general table for a call
+ in C
+
+Handle flat calls that are answered by a private more general table using
+a single foreign call instead of about ten.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Y7pJ6pLZq3jsjhRQaTCAQE
+---
+ boot/tabling.pl                 |  11 +++
+ doc/tabling/README.md           |   1 +
+ doc/tabling/completion-order.md |  52 +++++++++++
+ src/pl-tabling.c                | 149 +++++++++++++++++++++++++++++++-
+ 4 files changed, 212 insertions(+), 1 deletion(-)
+ create mode 100644 doc/tabling/completion-order.md
+
+diff --git a/boot/tabling.pl b/boot/tabling.pl
+index 80a080d0f..3dde705c5 100644
+--- a/boot/tabling.pl
++++ b/boot/tabling.pl
+@@ -526,10 +526,21 @@ restart_abstract_tabling(Closure, Wrapper, Worker) :-
+ %   would evaluate our call rather than wait for a more general table
+ %   that another thread is completing.
+ %
++%   (****) The common case for flat calls to private tables that are not
++%   incremental or monotonic. Does the same as the second clause using a
++%   single foreign call.
++%
+ %   @tbd  In  the  end  '$tbl_answer_update_dl'/2  is  problematic  with
+ %   incremental and shared tabling  as  we   do  not  get the consistent
+ %   update view from the compiled result.
+ 
++start_subsumptive_tabling(Closure, Wrapper, _Worker) :-
++    '$tbl_subsumed_table'(Closure, Wrapper, Trie, Status, Skeleton), % (****)
++    !,
++    (   Status == complete
++    ->  '$tbl_answer_update_dl'(Trie, Skeleton)
++    ;   subsumed_consumer(Skeleton, Status)
++    ).
+ start_subsumptive_tabling(Closure, Wrapper, Worker) :-
+     (   '$tbl_existing_variant_table'(Closure, Wrapper, Trie, Status, Skeleton)
+     ->  '$idg_add_edge'(Trie),
+diff --git a/doc/tabling/README.md b/doc/tabling/README.md
+index 74e82858e..52d61764b 100644
+--- a/doc/tabling/README.md
++++ b/doc/tabling/README.md
+@@ -27,6 +27,7 @@ Running `SWIPL=<build>/src/swipl ./test.sh` there stores the results as
+ | [Edges of the incremental dependency graph](idg-edges.md) | Implemented |
+ | [ErgoAI cyc150: where memory and time go](ergoai-cyc150.md) | Analysis, partly implemented |
+ | [Removing conditional answers during WFS simplification](wfs-answer-removal.md) | Fixed, one hazard open |
++| [Which suspension gets which answer when](completion-order.md) | Implemented |
+ | [Tools for debugging tabled programs](debugging-tools.md) | Analysis, partly implemented |
+ 
+ Rejected alternatives are described in the document of the topic they
+diff --git a/doc/tabling/completion-order.md b/doc/tabling/completion-order.md
+new file mode 100644
+index 000000000..57ead7721
+--- /dev/null
++++ b/doc/tabling/completion-order.md
+@@ -0,0 +1,52 @@
++# Completion: which suspension gets which answer when
++
++Status: implemented.  Motivated by OpenRuleBench, where open transitive
++closure (`tc`), same generation (`sg`) and `wine` were 5-8 times slower
++than XSB.
++
++`'$tbl_wkl_work'/6` combines a cluster of A answers with a cluster of S
++suspensions.  It used to pass each answer to all suspensions before
++moving to the next answer.
++
++## By suspension
++
++In `tc(X,Y) :- par(X,Z), tc(Z,Y)` using call subsumption, 1,000,000
++answers meet 50,000 suspensions, 50 per answer.  Passing an answer to its
++suspensions reads another suspension and adds the answer to another part
++of the trie for every step: about 1,300 cycles per step, most waiting for
++the L3 cache or memory.  In a profile this shows up as failed store to
++load forwarding in `unify_trie_term()` (`Mark()`) and `nextClause()`,
++because such a load waits for all older instructions to complete.
++Removing the stalls themselves does not help.
++
++Passing a suspension all its answers uses the same suspension and the
++same part of the target trie again and again.  It is also the order in
++which a consumer of XSB gets its answers.  If the suspensions have an
++instance (call subsumption) this needs the answers for a suspension.
++`aindex_create()` indexes the answer cluster on the paths of the index of
++the suspension cluster.  This is only worthwhile if there are enough
++answers: we need at least 8 and one for every 4 suspensions.
++
++## Empty continuations
++
++  - A call answered by an incomplete more general table suspended on the
++    general return skeleton and unified it with its own instance after
++    being resumed.  Now it suspends on the instance, so there is nothing
++    to do after resuming.
++  - If the tabled call is the last call of the clause, the continuation
++    is empty and resuming it only adds an instance of the target skeleton
++    to the target table.  `wkl_forward()` does this without returning to
++    Prolog.  If the answer and target are flat, `forward_map` tells how
++    the keys of the answer make those of the target and an existing
++    answer is found without creating a term.
++
++Conditional answers, delays, attributed variables, tnot/1 and answer
++subsumption use the normal path.
++
++## Calling a subsumed goal
++
++wine makes 3.4M calls that are answered by a more general table.
++`'$tbl_subsumed_table'/5` does so for flat calls to private tables that
++are not incremental or monotonic in one foreign call instead of about
++ten.  The skeleton consists of the arguments of the call that are unbound
++in the table, so no term is copied.
+diff --git a/src/pl-tabling.c b/src/pl-tabling.c
+index 046168414..abfa6998c 100644
+--- a/src/pl-tabling.c
++++ b/src/pl-tabling.c
+@@ -265,12 +265,14 @@ typedef struct
+ #define mono_index_insert(src, consumer, mdep, dep)	LDFUNC(mono_index_insert, src, consumer, mdep, dep)
+ #define mono_index_build(src)				LDFUNC(mono_index_build, src)
+ #define	set_idg_current(atrie)				LDFUNC(set_idg_current, atrie)
++#define idg_current(_)					LDFUNC(idg_current, _)
+ #endif /*USE_LD_MACROS*/
+ 
+ #define LDFUNC_DECLARATIONS
+ 
+ static bool	destroy_answer_trie(trie *atrie);
+ static bool	set_idg_current(trie *atrie);
++static trie *	idg_current(void);
+ static bool	delayed_destroy_table(trie *atrie);
+ static void	free_worklist(worklist *wl);
+ static void	clean_worklist(worklist *wl);
+@@ -8283,6 +8285,151 @@ out:
+ }
+ 
+ 
++/** '$tbl_subsumed_table'(+Closure, :Wrapper, -Trie, -Status,
++ *			  -Skeleton) is semidet.
++ *
++ * Handle the common case for a call to a predicate that uses call
++ * subsumption: the call is flat, there is no table for it and there is a
++ * more general table that is complete or being evaluated by us.  Trie is
++ * this table, Status is `complete` or a worklist and Skeleton is the
++ * instance of the return skeleton of Trie for Wrapper.  As with
++ * '$tbl_consumer_status'/4 and '$idg_add_edge'/1, merges the component
++ * of an incomplete table and adds the IDG edge.
++ *
++ * Fails without side effects in all other cases, notably if there is a
++ * variant table or the predicate is shared, incremental or monotonic.
++ * See start_subsumptive_tabling/3.
++ *
++ * Time: a variant lookup per matching pattern of the predicate's tables.
++ */
++
++static
++PRED_IMPL("$tbl_subsumed_table", 5, tbl_subsumed_table, 0)
++{ PRED_LD
++  Definition def = NULL;
++  table_props *tp;
++  size_t arity;
++  Module m = NULL;
++  Word p, argv;
++  uint64_t callmask[1];
++  trie *variants = LD->tabling.variant_table;
++  trie *best = NULL;
++  uint64_t best_mask = 0;
++  bool best_complete = false;
++  trie_node *start = NULL;
++  tmp_buffer vars;
++
++  if ( !variants ||
++       !get_closure_predicate(A1, &def) ||
++       !(tp=def->tabling) ||
++       tp->sub_unknown ||
++       tp->sub_type != SUB_PATTERNS_WORD ||
++       ison(tp, TP_VARIANT|TP_INCREMENTAL|TP_MONOTONIC) )
++    return false;
++#ifdef O_PLMT
++  if ( tbl_use_shared(tp) )
++    return false;
++#endif
++
++  arity = def->functor->arity;
++  p = stripModule(valTermRef(A2), &m, SM_NOCREATE);
++  deRef(p);
++  if ( arity == 0 || !hasFunctor(*p, def->functor->functor) )
++    return false;
++  argv = argTermP(*p, 0);
++  if ( sub_pattern(argv, arity, callmask) != SUB_FLAT )
++    return false;
++
++  initBuffer(&vars);
++  for(uint64_t bits = tp->sub_patterns.bits; bits; bits &= bits-1)
++  { uint64_t mask = LSB64(bits);
++    word gargv[SUB_PATTERN_WORD_ARITY];
++    trie_node *node;
++    trie *atrie;
++    bool complete;
++
++    if ( (mask & ~callmask[0]) )
++      continue;
++    for(size_t a=0; a<arity; a++)	/* other args are fresh variables */
++    { if ( (mask & ((uint64_t)1<<a)) )
++      { Word ap = &argv[a];
++
++	deRef(ap);
++	gargv[a] = *ap;
++      } else
++      { gargv[a] = 0;
++      }
++    }
++    emptyBuffer(&vars, (size_t)-1);
++    if ( trie_lookup_flat(variants, &start, &node, def, gargv,
++			  &vars) != true ||
++	 !node->value )
++      continue;
++    atrie = value_trie(node->value);
++    if ( table_is_fresh(atrie) )
++      continue;
++    if ( mask == callmask[0] ||		/* variant */
++	 atrie->data.IDG )
++    { best = NULL;
++      break;
++    }
++    complete = ison(atrie, TRIE_COMPLETE);
++    if ( !complete &&
++	 !(WL_IS_WORKLIST(atrie->data.worklist) &&
++	   atrie->data.worklist->owner == LD) )
++    { best = NULL;
++      break;
++    }
++    if ( !best ||
++	 (complete && !best_complete) ||
++	 (complete == best_complete &&
++	  POPCOUNT64(mask) > POPCOUNT64(best_mask)) )
++    { best          = atrie;
++      best_mask     = mask;
++      best_complete = complete;
++    }
++  }
++  discardBuffer(&vars);
++
++  if ( best )
++  { size_t rarity = arity-POPCOUNT64(best_mask);
++    term_t skel = PL_new_term_ref();
++    trie *ctrie;
++    Word r;
++
++    if ( !hasGlobalSpace(rarity+1) )
++    { int rc;
++
++      if ( (rc=ensureGlobalSpace(rarity+1, ALLOW_GC)) != true )
++	return raiseStackOverflow(rc);
++      p = stripModule(valTermRef(A2), &m, SM_NOCREATE);
++      deRef(p);
++      argv = argTermP(*p, 0);
++    }
++    r = allocGlobalNoShift(rarity+1);
++    *valTermRef(skel) = consCompound(r);
++    *r++ = ret_functor(rarity);
++    for(size_t a=0; a<arity; a++)
++    { if ( !(best_mask & ((uint64_t)1<<a)) )
++	*r++ = linkValI(&argv[a]);
++    }
++
++    if ( (ctrie=idg_current()) && ctrie->data.IDG &&
++	 !idg_add_edge(best, ctrie) )
++      return false;
++    if ( !best_complete && !merge_consumer_component(best->data.worklist) )
++      return false;
++
++    return ( PL_unify_atomic(A3, trie_symbol(best)) &&
++	     (best_complete ? PL_unify_atom(A4, ATOM_complete)
++			    : unify_worklist(A4, best->data.worklist)) &&
++	     PL_unify(A5, skel) );
++  }
++
++  return false;
++}
++
++
+ #ifdef O_PLMT
+ #define enum_variant_tables(t, shared, ctx) \
+ 	LDFUNC(enum_variant_tables, t, shared, ctx)
+@@ -10715,7 +10862,6 @@ set_idg_current(DECL_LD trie *atrie)
+   return true;
+ }
+ 
+-#define idg_current(_) LDFUNC(idg_current, _)
+ static trie *
+ idg_current(DECL_LD)
+ { word current = *valTermRef(LD->tabling.idg_current);
+@@ -16330,6 +16476,7 @@ BeginPredDefs(tabling)
+   PRED_DEF("$tbl_abstract_table",       6, tbl_abstract_table,       0)
+   PRED_DEF("$tbl_existing_variant_table", 5, tbl_existing_variant_table, 0)
+   PRED_DEF("$tbl_more_general_tables", 2, tbl_more_general_tables, 0)
++  PRED_DEF("$tbl_subsumed_table", 5, tbl_subsumed_table, 0)
+   PRED_DEF("$tbl_moded_variant_table",	6, tbl_moded_variant_table,  0)
+ #ifdef O_PLMT
+   PRED_DEF("$tbl_variant_table",        1, tbl_variant_table,	  NDET)
+-- 
+2.56.1
+

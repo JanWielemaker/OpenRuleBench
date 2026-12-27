@@ -1,0 +1,51 @@
+From fec7270e9d952a77a0c85414ef52468a28a9fa63 Mon Sep 17 00:00:00 2001
+From: Jan Wielemaker <jan@swi-prolog.org>
+Date: Sat, 26 Dec 2026 17:48:20 +0100
+Subject: [PATCH 1/5] ENHANCED: spread pointer keys in hash tables
+
+The tables use linear probing and the hash placed objects that are allocated next to each other in adjacent slots, causing long runs of used slots.  Notably the table with delay information for well founded semantics suffered.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Y7pJ6pLZq3jsjhRQaTCAQE
+---
+ src/os/pl-table.h | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/src/os/pl-table.h b/src/os/pl-table.h
+index 3834b939e..ff7b0fec5 100644
+--- a/src/os/pl-table.h
++++ b/src/os/pl-table.h
+@@ -331,11 +331,25 @@ htable_valid_kv(void *kv)
+   return kvi > 0 || kvi	< -2;		/* and HTABLE_SENTINEL */
+ }
+ 
+-#define PTR_HASH_SHIFT 7		/* drop alignment and tag bits */
+-#define pointerHashValue(p, size) ((((intptr_t)(p) >> PTR_HASH_SHIFT) ^ \
+-				    ((intptr_t)(p) >> (PTR_HASH_SHIFT+5)) ^ \
+-				    ((intptr_t)(p))) & \
+-				   ((size)-1))
++/* Keys are often pointers to objects allocated at a regular distance.
++   As the tables use linear probing, the hash must spread these: runs of
++   adjacent slots make lookups slow.  This is Fibonacci hashing, taking
++   the well mixed high bits of the product.
++*/
++
++static inline size_t
++pointerHash(uintptr_t p)
++{
++#if SIZEOF_VOIDP == 8
++  p *= (uintptr_t)0x9E3779B97F4A7C15;
++  return (size_t)(p ^ (p>>32));
++#else
++  p *= (uintptr_t)0x9E3779B9;
++  return (size_t)(p ^ (p>>16));
++#endif
++}
++
++#define pointerHashValue(p, size) (pointerHash((uintptr_t)(p)) & ((size)-1))
+ 
+ #define FOR_TABLE(ht, n, v)					     \
+   for( table_key_t n = NULL_KEY,				     \
+-- 
+2.56.1
+

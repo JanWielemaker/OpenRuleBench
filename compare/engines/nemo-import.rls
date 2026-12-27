@@ -1,0 +1,10 @@
+% Nemo 0.10.1 derives s(0,0) instead of s(352,352) and s(397,397).  The result
+% is correct if sib/2 is not imported or if the imported facts are copied to
+% another predicate by a rule.  Run as
+%
+%   echo 352,397 > sib.csv; nmo -o -D . nemo-import.rls; cat s.csv
+
+@import sib :- csv{resource="sib.csv", format=(int,int)} .
+s(?X,?X) :- sib(?X,_).
+s(?X,?X) :- sib(_,?X).
+@export s :- csv{resource="s.csv"} .

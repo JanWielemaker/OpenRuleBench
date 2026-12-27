@@ -1,0 +1,71 @@
+From ba2160eb10fa2e106d299d642bda7d075e0736e4 Mon Sep 17 00:00:00 2001
+From: Jan Wielemaker <jan@swi-prolog.org>
+Date: Sun, 27 Dec 2026 09:13:20 +0100
+Subject: [PATCH] ENHANCED: tabling: resume few suspensions by answer
+
+If the continuation is not empty, what it does typically depends on the
+answer.  Going by suspension loses the locality for that.  Do so only if
+the continuation is empty or there are at least 256 suspensions.  Makes
+variant same generation with one argument bound about 20% faster.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Y7pJ6pLZq3jsjhRQaTCAQE
+---
+ doc/tabling/completion-order.md |  8 ++++++++
+ src/pl-tabling.c                | 14 +++++++++++++-
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/doc/tabling/completion-order.md b/doc/tabling/completion-order.md
+index 57ead7721..e1392a3d3 100644
+--- a/doc/tabling/completion-order.md
++++ b/doc/tabling/completion-order.md
+@@ -27,6 +27,14 @@ instance (call subsumption) this needs the answers for a suspension.
+ the suspension cluster.  This is only worthwhile if there are enough
+ answers: we need at least 8 and one for every 4 suspensions.
+ 
++If the continuation is not empty, what it does typically depends on the
++answer: `par(Y,Z1)` in `sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1)`.  With
++few suspensions these stay in the cache anyway and going by answer keeps
++the clauses for `Z1` there too.  Going by suspension makes variant `sg`
++with one argument bound 20% slower at the same number of instructions,
++with 5 times more L3 fills.  So we do so only if the continuation is
++empty (see below) or there are at least 256 suspensions.
++
+ ## Empty continuations
+ 
+   - A call answered by an incomplete more general table suspended on the
+diff --git a/src/pl-tabling.c b/src/pl-tabling.c
+index abfa6998c..c150dcf34 100644
+--- a/src/pl-tabling.c
++++ b/src/pl-tabling.c
+@@ -7377,6 +7377,16 @@ wkl_next_by_suspension(wkl_step_state *state, bool first)
+   return true;
+ }
+ 
++/* What a non-empty continuation does typically depends on the answer,
++ * e.g., par(Y,Z1) in sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1).  Resuming
++ * all suspensions for the same answer keeps the clauses it needs in the
++ * cache, provided the suspensions fit there as well.  So, below this
++ * number of suspensions we go by answer.  Any value from 64 to 1024 does.
++ * We only look at the top suspension to see what continuations we have.
++ */
++
++#define SCP_BY_SUSPENSION 256
++
+ /* Prepare for the pairs of an answer and suspension cluster, both non
+  * empty.  False if there is nothing to do.
+  */
+@@ -7399,7 +7409,9 @@ wkl_init_pair(DECL_LD wkl_step_state *state, cluster *acp, cluster *scp)
+   state->candidates       = CAND_UNDECIDED;
+   state->by_suspension    = false;
+ 
+-  if ( sz_acp > 1 && sz_scp > 1 )
++  if ( sz_acp > 1 && sz_scp > 1 &&
++       ( SP_IS_FORWARD(state->suspensions.top) ||
++	 sz_scp >= SCP_BY_SUSPENSION ) )
+   { if ( state->sindex )
+     { if ( sz_acp >= 8 && sz_acp >= sz_scp/4 &&
+ 	   (state->aindex=aindex_create(acp, state->sindex)) )
+-- 
+2.56.1
+
