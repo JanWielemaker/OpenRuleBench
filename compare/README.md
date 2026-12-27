@@ -38,6 +38,11 @@ generator.
 
 ## Reading the results
 
+- Loading: all data files only hold facts and are loaded using `load_dync/1`.
+  This reads them as data on both engines. `load_dyn/1`, which the original
+  programs used in many places, handles each fact as source code. That made XSB
+  about ten times slower to load and SWI-Prolog two to three times. With
+  `load_dync/1` the data is dynamic in SWI-Prolog, which slows down some queries.
 - Indexes: XSB creates them while loading. SWI-Prolog creates them when a
   query first needs them. To make the load and query columns comparable, each
   program first runs once on SWI-Prolog, untimed, to find the indexes its query

@@ -38,7 +38,7 @@ test(Filename) :-
 	open('sg_result.txt', append, Output),
 	writeln(Output, Filename),
 	flush_output(Output),
-	measureTime(load_dyn(Filename), LoadT, LoadWT),
+	measureTime(load_dync(Filename), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),

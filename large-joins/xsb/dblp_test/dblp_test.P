@@ -11,7 +11,7 @@ measureTime(Q, T, WT) :-
 
 test :- 
      	open('result.txt', append, Output),
-	measureTime(load_dyn('dblp_data.P'), LoadT, LoadWT),
+	measureTime(load_dync('dblp_data.P'), LoadT, LoadWT),
 	write(Output, 'loading cputime:  '), writeln(Output, LoadT),
 	write(Output, 'loading wallitme: '), writeln(Output, LoadWT),
 	flush_output(Output),

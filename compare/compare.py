@@ -129,7 +129,7 @@ def data_cases(cases, test, directory, pattern, programs):
         for i, path in enumerate(files):
             cases.append(Case('%s/%s/%s' % (test, prog, label(path)),
                               directory, prog, "test('%s')" % path,
-                              "load_dyn('%s')" % path, query, size=i))
+                              "load_dync('%s')" % path, query, size=i))
 
 
 def all_cases():
@@ -143,7 +143,7 @@ def all_cases():
         data_cases(cases, 'recursion', 'recursion/xsb',
                    'sg_*_xsb_%s.P' % kind, sg)
     cases.append(Case('recursion/wine', 'recursion/xsb', 'wine', 'test',
-                      'load_dyn(wine_data)', 'californiawine(_)',
+                      'load_dync(wine_data)', 'californiawine(_)',
                       [('recursion/wine.data', 'wine_data.P')]))
 
     joins = []
@@ -157,11 +157,11 @@ def all_cases():
     cases.append(Case('large-joins/join2', 'large-joins/xsb/join2', 'join2',
                       'test', 'true', 'q(_)'))
     cases.append(Case('large-joins/dblp', 'large-joins/xsb/dblp_test',
-                      'dblp_test', 'test', "load_dyn('dblp_data.P')",
+                      'dblp_test', 'test', "load_dync('dblp_data.P')",
                       'queryrule(_,_,_,_,_)',
                       [('large-joins/dblp.data', 'dblp_data.P')]))
     cases.append(Case('large-joins/mondial', 'large-joins/xsb/mondial_test',
-                      'mondial_test', 'test', "load_dyn('mondial_data.P')",
+                      'mondial_test', 'test', "load_dync('mondial_data.P')",
                       'queryrule(_,_,_)',
                       [('large-joins/mondial.data', 'mondial_data.P')]))
 
