@@ -60,6 +60,24 @@ generator.
 - How the engines were built matters. The report shows the SWI-Prolog build
   type. XSB is normally built with `-O3`.
 
+## Tuned programs
+
+    python3 compare/compare.py --tuned --output compare/results-tuned \
+        /join_ recursion/tc_bf indexing
+
+Some cases time out because of the way the program is written. `--tuned` changes
+the copy of these programs that both engines run; see `TUNED` in `compare.py`:
+
+- `join*`: table all derived predicates. The original only tables the predicate
+  that is queried, so the others are computed again for each duplicate answer.
+- `tc_bf`: use left recursion. Right recursion creates a table for each node that
+  can be reached.
+- `indexing`: use `:- index(p/2, 1+2)`, which matters for XSB if all facts have the
+  same first argument. Note that this test is meant to measure the *default*
+  indexing.
+
+These results are not part of the normal comparison.
+
 `database-updates` is not included: it needs an ODBC database server and its
 scripts were never finished.
 

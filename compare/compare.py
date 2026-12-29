@@ -261,6 +261,42 @@ def variant(text):
                   lambda m: ').' if m.group(0).startswith(')') else '.', text)
 
 
+def table_derived(text):
+    """Table all derived predicates of the join programs"""
+    heads = dict.fromkeys(re.findall(r'^(\w+)\(X, *Y\)\s*:-', text, re.M))
+    done = re.findall(r'^:- table (\w+)/2', text, re.M)
+    return ''.join(':- table %s/2.\n' % h
+                   for h in heads if h not in done) + text
+
+
+def left_recursive(text):
+    """If the first argument of tc/2 is bound, left recursion only needs a
+    table for the query and not for each node that can be reached."""
+    return text.replace('par(X,Z), tc(Z,Y).', 'tc(X,Z), par(Z,Y).')
+
+
+def index_facts(text):
+    """All facts have the same first argument for the pattern (1,i)"""
+    return ':- dynamic p/2.\n:- index(p/2, 1+2).\n' + text
+
+
+# Changes to the programs for --tuned: program (regular expression), change
+TUNED = [
+    (r'large-joins/xsb/join1/join\w*', table_derived),
+    (r'recursion/xsb/tc_bf', left_recursive),
+    (r'indexing/xsb/test', index_facts),
+]
+
+
+def tuned(program, text):
+    for pattern, change in TUNED:
+        if re.fullmatch(pattern, program):
+            new = change(text)
+            assert new != text, program
+            return new
+    return text
+
+
 def engine_command(opts, engine, program, goal, index=None):
     """Index is None or a tuple (action, file) for index.pl"""
     goal = '%s,orb_done' % goal
@@ -294,6 +330,9 @@ def sandbox(opts, case, engine, tag):
             text = fd.read()
         if opts.tabling == 'variant':
             text = variant(text)
+        name = os.path.basename(path)[:-2]
+        if opts.tuned and name == case.program:
+            text = tuned('%s/%s' % (case.directory, name), text)
         if os.path.basename(path) == case.program + '.P':
             text += SUPPORT
         with open(os.path.join(cwd, os.path.basename(path)), 'w',
@@ -665,6 +704,9 @@ def main():
     parser.add_argument('--tabling', choices=('declared', 'variant'),
                         default='declared',
                         help='variant: replace all subsumptive tables')
+    parser.add_argument('--tuned', action='store_true',
+                        help='improve programs that are needlessly slow; '
+                             'see README.md')
     parser.add_argument('--no-warm', dest='warm', action='store_false',
                         help='let SWI-Prolog create indexes in the query '
                              'instead of at the end of loading')
@@ -695,7 +737,7 @@ def main():
     results = {c.name: {} for c in cases}
     settings = {k: getattr(opts, k) for k in (
         'xsb', 'swipl', 'timeout', 'check_timeout', 'memory', 'repeat',
-        'tabling', 'seed', 'warm')}
+        'tabling', 'tuned', 'seed', 'warm')}
     partial = opts.output + '.partial.json'
     finished = {'screen': [], 'time': [], 'check': []}
     if opts.resume:
@@ -787,6 +829,7 @@ def main():
                                "->true;B=unknown),"
                                "format('~w, ~w build',[V,B])", '-t', 'halt']),
         'CPU': model.group(1) if model else 'unknown',
+        'Programs': 'tuned' if opts.tuned else 'original',
         'Tabling': opts.tabling,
         'Runs': '%d per engine, %d case(s) at a time, one core each'
                 % (opts.repeat, opts.jobs) +

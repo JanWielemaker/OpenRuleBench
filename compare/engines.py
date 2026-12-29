@@ -354,6 +354,7 @@ def main():
     opts.rundir = os.path.join(base.WORK, 'run',
                                'engines-' + os.path.basename(opts.output))
     opts.tabling, opts.keep = 'declared', False     # for compare.py
+    opts.tuned = False
 
     names = []
     for name in opts.engines.split(','):

@@ -18,7 +18,8 @@ The original was distributed using CVS from
 <http://rulebench.projects.semwebcentral.org>, which may no longer be online.
 It was imported here in May 2019 (commit `5416026`). The manual and the reports
 of 2009, 2010 and 2011 are in [docs](docs). The manual describes the original
-scripts and systems.
+scripts and systems. The [report of 2026](docs/OpenRuleBenchReport_2026/report.pdf)
+has the results of this version.
 
 This version is maintained by Jan Wielemaker, the author of SWI-Prolog, one of
 the systems that is compared. [compare/README.md](compare/README.md) describes
@@ -99,7 +100,8 @@ create charts.
 
 The latest committed results are [compare/results.md](compare/results.md) for
 XSB and SWI-Prolog and [compare/engines-results.md](compare/engines-results.md)
-for all engines. Each file starts with the versions and limits that were used.
+for all engines. [compare/results-tuned.md](compare/results-tuned.md) has the
+results after improving programs that time out. Each file starts with the versions and limits that were used.
 
 - Do not run other work while timing. A busy machine changes the times, and not
   equally for each system.
