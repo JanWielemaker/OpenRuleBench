@@ -1,0 +1,28 @@
+% Written by tables.py
+\begin{tabular}{|l|l||r|r||r|r|}\hline
+\multirow{2}{*}{test} & \multirow{2}{*}{data} & \multicolumn{2}{c||}{XSB} & \multicolumn{2}{c|}{SWI-Prolog}\\ \cline{3-6}
+ &  & original & tuned & original & tuned\\ \hline\hline
+a(X,Y) & data1 & timeout & 74.0 & timeout & 19.5 \\ \hline
+a(X,Y) & data2 & timeout & 97.2 & timeout & 34.2 \\ \hline
+b1(X,Y) & data1 & 6.76 & 2.24 & 5.05 & 1.50 \\ \hline
+b1(X,Y) & data2 & timeout & 20.7 & timeout & 13.9 \\ \hline\hline
+a(1,Y) & data1 & 9.91 & 0.11 & 8.64 & 0.12 \\ \hline
+a(1,Y) & data2 & timeout & 2.25 & timeout & 2.04 \\ \hline
+b1(1,Y) & data1 & 0.01 & 0.00 & 0.01 & 0.01 \\ \hline
+b1(1,Y) & data2 & 0.58 & 0.02 & 1.53 & 0.04 \\ \hline\hline
+a(X,1) & data1 & timeout & 1.95 & timeout & 1.56 \\ \hline
+a(X,1) & data2 & timeout & 22.3 & timeout & 15.0 \\ \hline
+b1(X,1) & data1 & 1.17 & 0.83 & 0.12 & 0.30 \\ \hline
+b1(X,1) & data2 & timeout & 16.0 & 8.46 & 6.02 \\ \hline\hline
+5*Join1 a & data1 & timeout & 328 & timeout & 99.2 \\ \hline
+5*Join1 a & data2 & timeout & 469 & timeout & 170 \\ \hline
+5*Join1 b1 & data1 & 15.0 & 10.5 & 9.82 & 8.06 \\ \hline
+5*Join1 b1 & data2 & timeout & 121 & timeout & 70.8 \\ \hline\hline
+tc(1,Y) & data2, cyclic & 16.4 & 0.04 & 8.46 & 0.04 \\ \hline
+tc(1,Y) & data2, acyclic & 4.37 & 0.09 & 2.96 & 0.04 \\ \hline
+tc(1,Y) & data4, cyclic & 88.9 & 0.06 & 35.7 & 0.08 \\ \hline
+tc(1,Y) & data4, acyclic & 21.3 & 0.18 & 11.8 & 0.08 \\ \hline\hline
+p(1,i) & 50K & 220 & 0.07 & 0.02 & 0.02 \\ \hline
+p(1,i) & 100K & timeout & 0.15 & 0.04 & 0.04 \\ \hline
+p(1,i) & 1M & timeout & 3.23 & 0.75 & 0.76 \\ \hline
+\end{tabular}

@@ -1,0 +1,11 @@
+% Written by tables.py
+\begin{tabular}{|c|c||r|r||r|r||r|r|}\hline
+\multicolumn{2}{|c||}{} & \multicolumn{2}{c||}{p(1,i)} & \multicolumn{2}{c||}{p(i,1)} & \multicolumn{2}{c|}{p(i,i)}\\ \cline{3-8}
+operation & system & 100K & 1M & 100K & 1M & 100K & 1M\\ \hline\hline
+insert & XSB & timeout & timeout & 0.10 & 2.63 & 0.10 & 2.56 \\ \hline
+insert & SWI-Prolog & 0.02 & 0.18 & 0.02 & 0.19 & 0.02 & 0.18 \\ \hline\hline
+select & XSB & timeout & timeout & 0.00 & 0.01 & 0.00 & 0.01 \\ \hline
+select & SWI-Prolog & 0.00 & 0.03 & 0.00 & 0.03 & 0.00 & 0.03 \\ \hline\hline
+delete & XSB & timeout & timeout & 0.05 & 0.55 & 0.05 & 0.56 \\ \hline
+delete & SWI-Prolog & 0.02 & 0.53 & 0.02 & 0.47 & 0.02 & 0.56 \\ \hline
+\end{tabular}

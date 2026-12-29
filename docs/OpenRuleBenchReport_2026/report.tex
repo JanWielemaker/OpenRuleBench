@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{alltt,multirow,float,url,graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Souffle}{Souffl\'e}
+% \resulttable{name}{caption}: a table written by tables.py
+\newcommand{\resulttable}[2]{%
+  \begin{table}[H]
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \centering
+  \input{tables/#1}
+  \caption{#2}\label{#1}
+  \end{table}}
+
+\begin{document}
+
+\title{OpenRuleBench: Report 2026}
+\author{Jan Wielemaker}
+\date{December 2026}
+\maketitle
+
+\section{Introduction}
+
+OpenRuleBench \cite{LiangFWK09,fullreport09} is a suite of benchmarks for rule
+engines. It was developed at Stony Brook University by Senlin Liang, Paul Fodor,
+Hui Wan and Michael Kifer, who published results in 2009, 2010 and 2011
+\cite{report11}. This report repeats the tests, fifteen years later, on current
+systems and hardware.
+
+Much has changed. Several of the systems tested in 2009 are no longer available
+or maintained and new ones have appeared. The original report also said of
+SWI-Prolog that ``it does not support tabling. As a result, this system cannot
+run most of the recursive tests''. It does now, and comparing its tabling to that
+of XSB, which pioneered it, was the main reason to revive the suite. This is why
+the report has two parts: a comparison of eleven systems on the join, recursion
+and stratified negation tests, and a detailed comparison of XSB and SWI-Prolog on
+the complete suite.
+
+The author of this report is the main developer of SWI-Prolog. SWI-Prolog was
+improved while preparing these tests, guided by their results. The developers
+of the other systems were not consulted and may well know better ways to run the
+tests. To compensate, all systems run programs that derive from one source,
+their answers are compared, and all programs, data generators and scripts are
+available from \url{https://github.com/JanWielemaker/OpenRuleBench}.
+
+This report is organized as follows. Section~\ref{sec-systems} describes the
+systems and Section~\ref{sec-methods} the methodology.
+Section~\ref{sec-results} presents the results. Section~\ref{sec-timeouts} looks
+into the tests that time out on the Prolog systems and what can be done about
+them. Section~\ref{sec-conclusion} presents the conclusions.
+
+\section{Systems Tested}\label{sec-systems}
+
+We tested actively maintained, freely available systems. Of the systems in the
+earlier reports, XSB, YAP, Jena and Drools are still included. Ontobroker, DLV,
+IRIS, Jess, OWLIM, Prova and CYC are not.
+
+\paragraph{Prolog-based systems.}
+These systems evaluate queries top-down and provide \emph{tabling} to memorize
+the answers of selected predicates, which makes them terminate on Datalog
+programs.
+{\bf XSB} 5.1.0 \cite{xsb12} is the reference for tabled Prolog, including the
+well-founded semantics.
+{\bf SWI-Prolog} 11.1.2 \cite{swi12} supports variant and
+subsumptive tabling and the well-founded semantics. It creates indexes on
+the arguments a call has instantiated, just in time.
+{\bf YAP} 8.0.2 \cite{yap12} combines tabling with just-in-time indexing.
+{\bf Ciao} 1.25.0 \cite{ciao12} provides tabling as a library.
+{\bf Picat} 4.0 \cite{picat15} is a logic-based multi-paradigm language with
+tabling, derived from B-Prolog.
+
+\paragraph{Datalog and answer set systems.}
+These systems evaluate rules bottom-up.
+{\bf clingo} 5.8.3 \cite{clingo19} is an answer set solver. Our tests exercise
+its grounder.
+{\bf \Souffle} 2.5 \cite{souffle16} is a Datalog engine designed for program
+analysis. We tested both its interpreter and the C++ program it generates.
+{\bf Nemo} 0.10.1\footnote{\url{https://github.com/knowsys/nemo}} is a rule
+engine written in Rust.
+{\bf FlowLog} 0.9.1\footnote{\url{https://github.com/flowlog-rs/flowlog}}
+compiles Datalog to Differential Dataflow in Rust.
+
+\paragraph{Triple engines and production rules.}
+{\bf Jena} 6.4.0\footnote{\url{https://jena.apache.org}} is a Java framework for
+the semantic web. We use its tabled backward rules.
+{\bf Drools} 10.2.0\footnote{\url{https://www.drools.org}} is a Java production
+rule system.
+
+\section{Methodology}\label{sec-methods}
+
+The tests were performed on an AMD Ryzen AI MAX+ 395 with 109~GB of usable
+memory, running Fedora 45 with Linux 7.3.10. The machine was otherwise idle.
+Timing runs were executed one at a time and each was bound to one core, so all
+systems are compared on sequential performance. This matters for systems that
+can use more cores, notably \Souffle{} and FlowLog. We report the median of
+three runs.
+
+The most important differences from the original suite are:
+
+\begin{description}
+  \item[One source for all programs.]
+  The original has a hand-written program for each system. Here, XSB and
+  SWI-Prolog load the same files. The programs for the other systems are
+  generated from these files, using only the rules a query needs. Tables are
+  taken from the XSB program and indexes from the way the predicates are called.
+  The systems that need them get the types of the arguments.
+
+  \item[Checked answers.]
+  After the timing, each system writes its answers and these are compared.
+  Wherever this check completed, all systems produced the same
+  answers.\footnote{In the comparison of XSB and SWI-Prolog, 3 of the 137 cases
+  that were checked are unconfirmed because XSB did not write its answers within
+  300 seconds. In the comparison of all systems, there are no reference answers
+  for the 6 joins that SWI-Prolog did not complete.}
+
+  \item[Reproducible data.] Random data is generated from a fixed seed.
+
+  \item[Resource limits.] All systems ran with the same limits for a test. If
+  all systems are compared these are 120 seconds and 12~GB. For the comparison
+  of XSB and SWI-Prolog these are 600 seconds and 16~GB. The original used 30
+  minutes.
+\end{description}
+
+SWI-Prolog was compiled using profile guided optimization and run with \texttt{-O}
+to compile arithmetic, which XSB always does. XSB was compiled by its default
+configuration.
+
+\subsection{What Is Measured}
+
+The original reports exclude the time to load the data, but note that this is hard
+to do for systems that combine loading with inference. Therefore, tables that
+compare \emph{all systems} show the CPU time of the \emph{complete run}:
+starting the system, loading the rules and data and computing all answers. The
+compilation of generated C++ and Rust programs is excluded. This is in
+favour of \Souffle{} (C++) and FlowLog. The Java systems have an overhead for
+starting that dominates the smallest tests.
+
+Tables that only compare \emph{XSB and SWI-Prolog} show the CPU time of the
+\emph{query} unless stated otherwise. XSB creates indexes while it loads the
+data. To make the times comparable, SWI-Prolog creates the indexes a query needs
+at the end of loading.
+
+In all tables, times are in seconds; \emph{timeout} means that the time limit was
+exceeded, \emph{memory} that the system ran out of memory and \emph{error} that
+it crashed. A dash indicates that the system or our translation does not support
+the test.
+
+\section{Results}\label{sec-results}
+
+Table~\ref{engines} summarizes the 101 cases that were run on all systems. The last
+column is the geometric mean of the time relative to XSB over the cases both
+completed. This set differs between systems. A system that fails on the hard
+cases therefore looks better than it is, so the two parts of the table must be
+read together.
+
+\resulttable{engines}{All systems: number of cases by outcome and mean time
+relative to XSB}
+
+FlowLog and \Souffle{} complete almost all tests they support. FlowLog is the
+only system that completes all of these and it is also the fastest on average.
+Among the Prolog systems, SWI-Prolog completes most tests and is the fastest. The
+failures of YAP are partly due to a bug: it loops or crashes on right recursive
+transitive closure over cyclic data. Most failures of Drools and all errors
+of Nemo are caused by the memory limit.
+
+Table~\ref{summary} summarizes the comparison of XSB and SWI-Prolog on the
+complete suite. Below 1, SWI-Prolog is faster. Cases that did not complete on both
+systems and times below 0.02 seconds are not in the means.
+
+\resulttable{summary}{XSB and SWI-Prolog: mean ratio of the times}
+
+\subsection{Large Join Tests}
+
+{\bf Join1} is a tree of binary joins over random relations on a domain of 1,000
+constants. Tables~\ref{join1}, \ref{join1bf} and \ref{join1fb} show the times for
+the queries \texttt{a}, \texttt{b1} and \texttt{b2} with no argument, the first
+argument and the second argument bound. The base relations have 10,000 (data0),
+50,000 (data1) and 250,000 (data2) facts each.
+
+\begin{verbatim}
+   a(X,Y)  :- b1(X,Z), b2(Z,Y).       b1(X,Y) :- c1(X,Z), c2(Z,Y).
+   b2(X,Y) :- c3(X,Z), c4(Z,Y).       c1(X,Y) :- d1(X,Z), d2(Z,Y).
+\end{verbatim}
+
+\resulttable{join1}{Join1, no query bindings (complete run)}
+\resulttable{join1bf}{Join1, first argument bound (complete run)}
+\resulttable{join1fb}{Join1, second argument bound (complete run)}
+
+If no argument is bound, all Prolog systems time out on the same queries. These are
+also the queries on which XSB and YAP timed out in 2009. Section~\ref{sec-timeouts}
+explains why and shows that this is caused by the program. \Souffle{} and FlowLog
+complete all queries. The bottom-up systems compute all relations completely. They
+do not benefit if an argument is bound, where the Prolog systems need less than a
+second for most queries on data0 and data1.
+
+{\bf 5*Join1} unites five copies of these rules. Table~\ref{join5} shows the
+result for XSB and SWI-Prolog. Table~\ref{single} shows Join2, which has a
+large intermediate result, the Mondial and DBLP databases and the wine ontology
+from the recursion tests.
+
+\resulttable{join5}{5*Join1, no query bindings (query time)}
+\resulttable{single}{Join2, Mondial, DBLP and the wine ontology (complete run)}
+
+The time for DBLP is dominated by loading about 2.4 million facts. Ciao and Picat do
+not complete this test and YAP crashes while loading the data.
+
+Table~\ref{lubm} shows the queries derived from LUBM for 10 universities. Loading
+dominates these.
+
+\resulttable{lubm}{LUBM-derived tests}
+
+\subsection{Datalog Recursion}
+
+Tables~\ref{tc}, \ref{tcbf} and \ref{tcfb} show the times for transitive closure.
+The data sets have 50,000, 250,000 and 500,000 edges between 1,000 nodes (data0 to
+data2) and 500,000 and 1,000,000 edges between 2,000 nodes (data3 and data4).
+
+\begin{verbatim}
+   tc(X,Y) :- par(X,Y).
+   tc(X,Y) :- par(X,Z), tc(Z,Y).
+\end{verbatim}
+
+\resulttable{tc}{Transitive closure, no query bindings (complete run)}
+\resulttable{tcbf}{Transitive closure, first argument bound (complete run)}
+\resulttable{tcfb}{Transitive closure, second argument bound (complete run)}
+
+\Souffle{} and FlowLog are the fastest if no argument is bound. If the second
+argument is bound, right recursion only explores what is needed. Here SWI-Prolog is
+by far the fastest: about one second for the largest data set. It is faster than
+XSB on all these tests. Part of the difference is the time XSB needs to load the
+larger data sets.
+
+Tables~\ref{sg}, \ref{sgbf} and \ref{sgfb} show the times for the same-generation
+problem. There are 5,000 (data0, data1), 10,000 (data2, data3) and 20,000 (data4)
+\texttt{par} facts and one fifth of that number of \texttt{sib} facts. The domain
+has 500 constants for data0, data2 and data4 and 1,000 for data1 and data3.
+
+\begin{verbatim}
+   sg(X,Y) :- sib(X,Y).
+   sg(X,Y) :- par(X,Z), sg(Z,Z1), par(Y,Z1).
+\end{verbatim}
+
+\resulttable{sg}{Same generation, no query bindings (complete run)}
+\resulttable{sgbf}{Same generation, first argument bound (complete run)}
+\resulttable{sgfb}{Same generation, second argument bound (complete run)}
+
+FlowLog stands out: it is the fastest on most data sets and its time depends little
+on the number of facts.
+
+Table~\ref{wordnet} shows the queries on WordNet. XSB is faster at loading the
+data, while the query times are similar.
+
+\resulttable{wordnet}{WordNet tests}
+
+\subsection{Default Negation}
+
+Table~\ref{stratified} shows the tests with stratified negation: the modified same
+generation problem, using the same data sizes as above, and win-not-win on
+tree-structured data with 50,000, 100,000, 250,000, 500,000 and 1,000,000 as upper
+bound for the nodes.
+
+\begin{verbatim}
+   sg2(X,Y) :- sg(X,Y), not nonsg(X,Y).
+   win(X)   :- move(X,Y), not win(Y).
+\end{verbatim}
+
+\resulttable{stratified}{Stratified negation (complete run)}
+
+\Souffle, Nemo and FlowLog reject the win-not-win rule as it is not
+predicate-stratified. XSB is the fastest system on this test.
+
+Table~\ref{nonstratified} shows the tests that are not stratified: win-not-win on
+cyclic data and MS, the result of a magic sets transformation. These need the
+well-founded semantics \cite{gelder-ross-schlipf-91}, which, of the systems we
+tested, only XSB and SWI-Prolog implement. The base relations of the MS data
+sets have 10,000, 50,000, 100,000, 250,000 and 500,000 facts. The domain is 1,000,
+except for data2 and data4, where it is 5,000.
+
+\resulttable{nonstratified}{Non-stratified negation (query time)}
+
+This is where SWI-Prolog is weakest: it is 4 to 7 times slower than XSB. Part of
+its support for the well-founded semantics is written in Prolog, where XSB uses C.
+
+\subsection{Tests Involving Function Symbols}
+
+Tables~\ref{puzzle}, \ref{queens} and \ref{bitrev} show the 16-puzzle for an
+increasing number of moves, N-queens and the bit reversal of a list of $2^n$
+elements. These measure plain Prolog execution rather than tabling.
+
+\resulttable{puzzle}{16-Puzzle (query time)}
+\resulttable{queens}{N-Queens (query time)}
+\resulttable{bitrev}{BitRev (query time)}
+
+\subsection{Dynamic Indexing}\label{sec-indexing}
+
+These tests insert facts one by one, query all of them and delete them one by one.
+They were designed to measure the default indexing. Table~\ref{indexing} shows
+the results for 100,000 and 1,000,000 facts.
+
+\resulttable{indexing}{Dynamic indexing}
+
+XSB indexes on the first argument by default. All facts of the form \texttt{p(1,i)}
+have the same first argument and the test becomes quadratic. The 2009 report
+already noted that XSB is sensitive to this. The just-in-time indexing of
+SWI-Prolog is not affected.
+
+\section{Looking into the Timeouts}\label{sec-timeouts}
+
+In the comparison of XSB and SWI-Prolog, 14 cases do not complete on XSB within 600
+seconds and 9 of these do not complete on SWI-Prolog either. This section shows that
+these can all be solved by small changes to the programs. Most of these changes
+also apply to the other Prolog systems, but we did not test that.
+
+\paragraph{Joins: table the intermediate relations.}
+All timeouts of SWI-Prolog and ten of those of XSB are Join1 and 5*Join1 queries.
+The programs for Join1 only table the predicate that is queried; those for 5*Join1
+table nothing. In the query \texttt{b1(X,Y)}, for example, \texttt{c1(X,Z)} is a
+relation of at most a million tuples. For data2, each of the 1,000 constants is
+related to about 250 others in each base relation, so Prolog finds these tuples
+in $1000 \times 250^2$, about 62~million, ways. It then continues with
+\texttt{c2(Z,Y)} for \emph{each} of them, which results in about 16~\emph{billion}
+derivations of \texttt{b1}. If \texttt{c1} is tabled, the duplicates are removed
+first and about 250~million derivations remain. The bottom-up systems always work
+this way, which explains why \Souffle{} and FlowLog solve these queries.
+
+The solution is to table all derived predicates:
+
+\begin{verbatim}
+   :- table b1/2, b2/2, c1/2.
+\end{verbatim}
+
+\paragraph{Transitive closure: use left recursion if the first argument is bound.}
+These queries only time out with the limit of 120 seconds, but use far more time than
+needed. Using right recursion, the query \texttt{tc(1,Y)} creates a table for each
+node that can be reached from 1. Using left recursion, a single table suffices:
+
+\begin{verbatim}
+   tc(X,Y) :- par(X,Y).
+   tc(X,Y) :- tc(X,Z), par(Z,Y).
+\end{verbatim}
+
+For the same reason, right recursion is the better choice if the second argument is
+bound.
+
+\paragraph{Dynamic indexing: index on both arguments.}
+The remaining four timeouts of XSB are resolved by the directive
+\texttt{:- index(p/2, 1+2)}. Note that this defeats the purpose of the test, which
+is to measure the default indexing.
+
+\medskip
+
+Table~\ref{tuned} shows the results. With these changes, all 61 cases that use the
+changed programs complete on both systems. The answers agree for all 46 joins and
+transitive closure queries; the indexing test has no answers to compare. This includes the cases for which the answers of the original programs could not be
+verified. The results are from a single run, executing two cases at a time.
+Tabling is not free: \texttt{b1(X,1)} on data1 becomes slower on SWI-Prolog.
+
+\resulttable{tuned}{Original and tuned programs (query time)}
+
+The earlier reports aimed to use the optimizations that were known to be
+beneficial for each system. We nevertheless kept the original programs for the
+main results. This keeps them comparable to the earlier reports and shows what
+happens to a user who writes the obvious program.
+
+\subsection{Improving the Systems}
+
+A user should not have to know this. Bottom-up systems do not need such advice, and
+Prolog systems could give it or act on it. SWI-Prolog's library for learning which
+predicates to table did not suggest these tables. It considers predicates that are
+called often with the same arguments, while \texttt{b1} and \texttt{c1} are called
+once and produce many duplicate \emph{answers}.
+
+The tuned joins also exposed a weakness of SWI-Prolog. After tabling, the time was
+dominated by enumerating the 250 facts that match a call. These are scattered over
+the memory, which causes several cache misses for each fact. Storing the index
+entries for a key next to each other and prefetching the facts reduced the time for
+\texttt{b1(X,Y)} on data2 from 34.9 to 14.1 seconds. The results for the tuned
+programs include this improvement; those in Section~\ref{sec-results} do not.
+
+\section{Conclusions}\label{sec-conclusion}
+
+We repeated OpenRuleBench on eleven current systems.
+
+Compiled and specialized Datalog engines set the standard for pure Datalog:
+FlowLog and \Souffle{} complete almost all tests they support, and FlowLog is the
+fastest system on average. They cannot run the tests with recursion through
+negation, and the time they need to compile the program is not in our results.
+
+Among the Prolog systems, SWI-Prolog completes most tests, followed by XSB and Picat. In 2009,
+SWI-Prolog could not run the recursive tests for lack of tabling. Now, its tabling
+is competitive to that of XSB. Over the complete suite it needs 0.62 times the time
+of XSB, but this average hides large differences. SWI-Prolog is notably faster at
+recursion and dynamic indexing, but 4 to 7 times slower on the non-stratified
+negation tests. XSB remains the best choice for programs that depend on the
+well-founded semantics.
+
+The 2009 report concluded that indexing, memory management and query optimization
+are critical. Just-in-time indexing has largely solved the first for the systems that
+provide it. Memory is still the main reason for failure of Nemo and Drools.
+The third is still open for Prolog. The timeouts on the join tests, which are
+largely the same as in 2009, can all be avoided by tabling the right predicates. Helping the
+user to find these is the most valuable improvement we see.
+
+\medskip
+\emph{Acknowledgments}.
+This work builds on the programs, data and reports of Senlin Liang, Paul Fodor, Hui
+Wan and Michael Kifer. The scripts, the measurements and a draft of this report were
+made with the help of Claude, an AI model by Anthropic.
+
+\bibliography{report}
+\bibliographystyle{plain}
+
+\end{document}
