@@ -1,0 +1,17 @@
+% Written by tables.py
+\begin{tabular}{|c||r|r||r|r||r|r||r|r||r|r|}\hline
+\multirow{2}{*}{system} & \multicolumn{2}{c||}{\texttt{tc(X,Y)}} & \multicolumn{2}{c||}{\texttt{tc(1,Y)}} & \multicolumn{2}{c||}{\texttt{sg(X,Y)}} & \multicolumn{2}{c||}{\texttt{a(X,Y)}} & \multicolumn{2}{c|}{\texttt{a(X,1)}}\\ \cline{2-11}
+ & best & worst & best & worst & best & worst & best & worst & best & worst\\ \hline\hline
+XSB & 3.23 & fail & 0.08 & fail & 1.19 & 1.50 & 2.74 & 23.6 & 0.08 & 1.97 \\ \hline
+SWI-Prolog & 2.29 & 47.0 & 0.07 & 47.5 & 0.81 & 1.18 & 1.29 & 10.1 & 0.08 & 0.74 \\ \hline
+YAP & 2.70 & fail & 0.20 & fail & 1.05 & 1.80 & 3.17 & 9.02 & 0.21 & 0.62 \\ \hline
+Ciao & 6.61 & fail & 2.73 & fail & 1.70 & 8.58 & 6.73 & 32.4 & 2.78 & 4.28 \\ \hline
+Picat & 4.99 & fail & 0.97 & fail & 1.05 & 1.52 & 2.63 & 9.93 & 0.86 & 1.24 \\ \hline\hline
+clingo & 8.65 & fail & 8.57 & fail & 2.60 & 2.64 & 7.61 & 22.9 & 7.60 & 22.6 \\ \hline
+Souffl\'e & 1.30 & 36.1 & 0.02 & fail & 1.55 & 2.26 & 3.08 & 5.64 & 0.03 & 0.46 \\ \hline
+Souffl\'e (C++) & 0.77 & 18.9 & 0.01 & fail & 1.32 & 2.05 & 2.82 & 5.45 & 0.02 & 0.41 \\ \hline
+Nemo & 8.03 & fail & 7.82 & fail & 6.75 & 12.2 & 9.62 & 25.5 & 9.70 & 26.1 \\ \hline
+FlowLog & 1.80 & 50.1 & 1.70 & 50.8 & 0.34 & 0.45 & 1.88 & 2.85 & 1.87 & 2.90 \\ \hline\hline
+Jena & 31.7 & fail & 0.70 & fail & 5.97 & 6.58 & fail & fail & 0.67 & 3.48 \\ \hline
+Drools & fail & fail & fail & fail & 38.2 & 38.7 & fail & fail & fail & fail \\ \hline
+\end{tabular}

@@ -1,0 +1,1215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="986" height="1812" viewBox="0 0 986 1812" font-family="sans-serif" font-size="11" fill="#191919">
+<rect width="986" height="1812" fill="#ffffff"/>
+<text x="10" y="20" font-size="14" font-weight="bold">Time relative to SWI-Prolog 11.1.2</text>
+<text x="10" y="38" fill="#666666">Log scale; left of 1× is faster.  OpenRuleBench, CPU time (load and query).</text>
+<rect x="10" y="49" width="10" height="10" rx="2" fill="#257de0"/><text x="24" y="58">SWI-Prolog 11.1.2, variant tabling</text>
+<rect x="261" y="49" width="10" height="10" rx="2" fill="#f47230"/><text x="275" y="58">XSB 5.1.0</text>
+<rect x="350" y="49" width="10" height="10" rx="2" fill="#00b894"/><text x="364" y="58">XSB 5.1.0, variant tabling</text>
+<line x1="412.0" x2="412.0" y1="90" y2="1782" stroke="#dddddd"/>
+<text x="412.0" y="86" text-anchor="middle" fill="#666666">1/4</text>
+<line x1="486.3" x2="486.3" y1="90" y2="1782" stroke="#dddddd"/>
+<text x="486.3" y="86" text-anchor="middle" fill="#666666">1/2</text>
+<line x1="560.6" x2="560.6" y1="90" y2="1782" stroke="#444444"/>
+<text x="560.6" y="86" text-anchor="middle" fill="#666666">1×</text>
+<line x1="634.9" x2="634.9" y1="90" y2="1782" stroke="#dddddd"/>
+<text x="634.9" y="86" text-anchor="middle" fill="#666666">2×</text>
+<line x1="709.1" x2="709.1" y1="90" y2="1782" stroke="#dddddd"/>
+<text x="709.1" y="86" text-anchor="middle" fill="#666666">4×</text>
+<line x1="783.4" x2="783.4" y1="90" y2="1782" stroke="#dddddd"/>
+<text x="783.4" y="86" text-anchor="middle" fill="#666666">8×</text>
+<line x1="857.7" x2="857.7" y1="90" y2="1782" stroke="#dddddd"/>
+<text x="857.7" y="86" text-anchor="middle" fill="#666666">16×</text>
+<line x1="932.0" x2="932.0" y1="90" y2="1782" stroke="#dddddd"/>
+<text x="932.0" y="86" text-anchor="middle" fill="#666666">32×</text>
+<text x="362" y="109.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d500_parsize5000_sibsize1000_cyc</text>
+<rect x="560.6" y="96" width="61.0" height="6" fill="#257de0"/>
+<rect x="10" y="96" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.740 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.77× slower (1.308 sec)
+   XSB 5.1.0: 1.54× slower (1.139 sec)
+   XSB 5.1.0, variant tabling: 2.85× slower (2.106 sec)</title></rect>
+<rect x="560.6" y="103" width="46.2" height="6" fill="#f47230"/>
+<rect x="10" y="103" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.740 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.77× slower (1.308 sec)
+▶ XSB 5.1.0: 1.54× slower (1.139 sec)
+   XSB 5.1.0, variant tabling: 2.85× slower (2.106 sec)</title></rect>
+<rect x="560.6" y="110" width="112.1" height="6" fill="#00b894"/>
+<rect x="10" y="110" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.740 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.77× slower (1.308 sec)
+   XSB 5.1.0: 1.54× slower (1.139 sec)
+▶ XSB 5.1.0, variant tabling: 2.85× slower (2.106 sec)</title></rect>
+<text x="362" y="136.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d500_parsize5000_sibsize1000_nocyc</text>
+<rect x="560.6" y="123" width="46.1" height="6" fill="#257de0"/>
+<rect x="10" y="123" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.495 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.54× slower (0.761 sec)
+   XSB 5.1.0: 1.48× slower (0.734 sec)
+   XSB 5.1.0, variant tabling: 2.43× slower (1.203 sec)</title></rect>
+<rect x="560.6" y="130" width="42.2" height="6" fill="#f47230"/>
+<rect x="10" y="130" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.495 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.54× slower (0.761 sec)
+▶ XSB 5.1.0: 1.48× slower (0.734 sec)
+   XSB 5.1.0, variant tabling: 2.43× slower (1.203 sec)</title></rect>
+<rect x="560.6" y="137" width="95.2" height="6" fill="#00b894"/>
+<rect x="10" y="137" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.495 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.54× slower (0.761 sec)
+   XSB 5.1.0: 1.48× slower (0.734 sec)
+▶ XSB 5.1.0, variant tabling: 2.43× slower (1.203 sec)</title></rect>
+<text x="362" y="163.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d500_parsize10000_sibsize2000_cyc</text>
+<rect x="560.6" y="150" width="62.5" height="6" fill="#257de0"/>
+<rect x="10" y="150" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.731 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.79× slower (4.894 sec)
+   XSB 5.1.0: 1.47× slower (4.018 sec)
+   XSB 5.1.0, variant tabling: 2.57× slower (7.008 sec)</title></rect>
+<rect x="560.6" y="157" width="41.4" height="6" fill="#f47230"/>
+<rect x="10" y="157" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.731 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.79× slower (4.894 sec)
+▶ XSB 5.1.0: 1.47× slower (4.018 sec)
+   XSB 5.1.0, variant tabling: 2.57× slower (7.008 sec)</title></rect>
+<rect x="560.6" y="164" width="101.0" height="6" fill="#00b894"/>
+<rect x="10" y="164" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.731 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.79× slower (4.894 sec)
+   XSB 5.1.0: 1.47× slower (4.018 sec)
+▶ XSB 5.1.0, variant tabling: 2.57× slower (7.008 sec)</title></rect>
+<text x="362" y="190.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d500_parsize10000_sibsize2000_nocyc</text>
+<rect x="560.6" y="177" width="56.5" height="6" fill="#257de0"/>
+<rect x="10" y="177" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 2.457 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.69× slower (4.163 sec)
+   XSB 5.1.0: 1.50× slower (3.674 sec)
+   XSB 5.1.0, variant tabling: 2.57× slower (6.306 sec)</title></rect>
+<rect x="560.6" y="184" width="43.1" height="6" fill="#f47230"/>
+<rect x="10" y="184" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 2.457 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.69× slower (4.163 sec)
+▶ XSB 5.1.0: 1.50× slower (3.674 sec)
+   XSB 5.1.0, variant tabling: 2.57× slower (6.306 sec)</title></rect>
+<rect x="560.6" y="191" width="101.0" height="6" fill="#00b894"/>
+<rect x="10" y="191" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 2.457 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.69× slower (4.163 sec)
+   XSB 5.1.0: 1.50× slower (3.674 sec)
+▶ XSB 5.1.0, variant tabling: 2.57× slower (6.306 sec)</title></rect>
+<text x="362" y="217.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d500_parsize20000_sibsize4000_cyc</text>
+<rect x="560.6" y="204" width="67.1" height="6" fill="#257de0"/>
+<rect x="10" y="204" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 10.113 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.87× slower (18.920 sec)
+   XSB 5.1.0: 1.45× slower (14.621 sec)
+   XSB 5.1.0, variant tabling: 2.54× slower (25.694 sec)</title></rect>
+<rect x="560.6" y="211" width="39.5" height="6" fill="#f47230"/>
+<rect x="10" y="211" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 10.113 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.87× slower (18.920 sec)
+▶ XSB 5.1.0: 1.45× slower (14.621 sec)
+   XSB 5.1.0, variant tabling: 2.54× slower (25.694 sec)</title></rect>
+<rect x="560.6" y="218" width="99.9" height="6" fill="#00b894"/>
+<rect x="10" y="218" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 10.113 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.87× slower (18.920 sec)
+   XSB 5.1.0: 1.45× slower (14.621 sec)
+▶ XSB 5.1.0, variant tabling: 2.54× slower (25.694 sec)</title></rect>
+<text x="362" y="244.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d500_parsize20000_sibsize4000_nocyc</text>
+<rect x="560.6" y="231" width="56.0" height="6" fill="#257de0"/>
+<rect x="10" y="231" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 9.994 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.69× slower (16.846 sec)
+   XSB 5.1.0: 1.45× slower (14.521 sec)
+   XSB 5.1.0, variant tabling: 2.52× slower (25.151 sec)</title></rect>
+<rect x="560.6" y="238" width="40.0" height="6" fill="#f47230"/>
+<rect x="10" y="238" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 9.994 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.69× slower (16.846 sec)
+▶ XSB 5.1.0: 1.45× slower (14.521 sec)
+   XSB 5.1.0, variant tabling: 2.52× slower (25.151 sec)</title></rect>
+<rect x="560.6" y="245" width="98.9" height="6" fill="#00b894"/>
+<rect x="10" y="245" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 9.994 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.69× slower (16.846 sec)
+   XSB 5.1.0: 1.45× slower (14.521 sec)
+▶ XSB 5.1.0, variant tabling: 2.52× slower (25.151 sec)</title></rect>
+<text x="362" y="271.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d1000_parsize5000_sibsize1000_cyc</text>
+<rect x="560.6" y="258" width="21.6" height="6" fill="#257de0"/>
+<rect x="10" y="258" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 1.617 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.22× slower (1.978 sec)
+   XSB 5.1.0: 1.11× slower (1.790 sec)
+   XSB 5.1.0, variant tabling: 2.02× slower (3.271 sec)</title></rect>
+<rect x="560.6" y="265" width="10.9" height="6" fill="#f47230"/>
+<rect x="10" y="265" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 1.617 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.22× slower (1.978 sec)
+▶ XSB 5.1.0: 1.11× slower (1.790 sec)
+   XSB 5.1.0, variant tabling: 2.02× slower (3.271 sec)</title></rect>
+<rect x="560.6" y="272" width="75.5" height="6" fill="#00b894"/>
+<rect x="10" y="272" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 1.617 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.22× slower (1.978 sec)
+   XSB 5.1.0: 1.11× slower (1.790 sec)
+▶ XSB 5.1.0, variant tabling: 2.02× slower (3.271 sec)</title></rect>
+<text x="362" y="298.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d1000_parsize5000_sibsize1000_nocyc</text>
+<rect x="560.6" y="285" width="12.0" height="6" fill="#257de0"/>
+<rect x="10" y="285" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.496 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.12× slower (0.555 sec)
+   XSB 5.1.0: 1.14× slower (0.568 sec)
+   XSB 5.1.0, variant tabling: 1.69× slower (0.841 sec)</title></rect>
+<rect x="560.6" y="292" width="14.5" height="6" fill="#f47230"/>
+<rect x="10" y="292" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.496 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.12× slower (0.555 sec)
+▶ XSB 5.1.0: 1.14× slower (0.568 sec)
+   XSB 5.1.0, variant tabling: 1.69× slower (0.841 sec)</title></rect>
+<rect x="560.6" y="299" width="56.5" height="6" fill="#00b894"/>
+<rect x="10" y="299" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.496 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.12× slower (0.555 sec)
+   XSB 5.1.0: 1.14× slower (0.568 sec)
+▶ XSB 5.1.0, variant tabling: 1.69× slower (0.841 sec)</title></rect>
+<text x="362" y="325.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d1000_parsize10000_sibsize2000_cyc</text>
+<rect x="560.6" y="312" width="42.5" height="6" fill="#257de0"/>
+<rect x="10" y="312" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 4.224 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.49× slower (6.280 sec)
+   XSB 5.1.0: 1.28× slower (5.391 sec)
+   XSB 5.1.0, variant tabling: 2.31× slower (9.749 sec)</title></rect>
+<rect x="560.6" y="319" width="26.1" height="6" fill="#f47230"/>
+<rect x="10" y="319" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 4.224 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.49× slower (6.280 sec)
+▶ XSB 5.1.0: 1.28× slower (5.391 sec)
+   XSB 5.1.0, variant tabling: 2.31× slower (9.749 sec)</title></rect>
+<rect x="560.6" y="326" width="89.6" height="6" fill="#00b894"/>
+<rect x="10" y="326" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 4.224 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.49× slower (6.280 sec)
+   XSB 5.1.0: 1.28× slower (5.391 sec)
+▶ XSB 5.1.0, variant tabling: 2.31× slower (9.749 sec)</title></rect>
+<text x="362" y="352.5" text-anchor="end" dominant-baseline="middle">recursion/sg/sg_d1000_parsize10000_sibsize2000_nocyc</text>
+<rect x="560.6" y="339" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="339" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 3.570 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (3.603 sec)
+   XSB 5.1.0: 1.04× faster (3.419 sec)
+   XSB 5.1.0, variant tabling: 1.50× slower (5.363 sec)</title></rect>
+<rect x="555.9" y="346" width="4.6" height="6" fill="#f47230"/>
+<rect x="10" y="346" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 3.570 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (3.603 sec)
+▶ XSB 5.1.0: 1.04× faster (3.419 sec)
+   XSB 5.1.0, variant tabling: 1.50× slower (5.363 sec)</title></rect>
+<rect x="560.6" y="353" width="43.6" height="6" fill="#00b894"/>
+<rect x="10" y="353" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 3.570 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (3.603 sec)
+   XSB 5.1.0: 1.04× faster (3.419 sec)
+▶ XSB 5.1.0, variant tabling: 1.50× slower (5.363 sec)</title></rect>
+<text x="362" y="379.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d500_parsize5000_sibsize1000_cyc</text>
+<rect x="560.6" y="366" width="2.3" height="6" fill="#257de0"/>
+<rect x="10" y="366" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.630 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× slower (0.643 sec)
+   XSB 5.1.0: 1.50× slower (0.942 sec)
+   XSB 5.1.0, variant tabling: 1.49× slower (0.935 sec)</title></rect>
+<rect x="560.6" y="373" width="43.2" height="6" fill="#f47230"/>
+<rect x="10" y="373" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.630 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× slower (0.643 sec)
+▶ XSB 5.1.0: 1.50× slower (0.942 sec)
+   XSB 5.1.0, variant tabling: 1.49× slower (0.935 sec)</title></rect>
+<rect x="560.6" y="380" width="42.4" height="6" fill="#00b894"/>
+<rect x="10" y="380" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.630 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× slower (0.643 sec)
+   XSB 5.1.0: 1.50× slower (0.942 sec)
+▶ XSB 5.1.0, variant tabling: 1.49× slower (0.935 sec)</title></rect>
+<text x="362" y="406.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d500_parsize5000_sibsize1000_nocyc</text>
+<rect x="559.8" y="393" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="393" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.257 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.255 sec)
+   XSB 5.1.0: 1.58× slower (0.406 sec)
+   XSB 5.1.0, variant tabling: 1.58× slower (0.407 sec)</title></rect>
+<rect x="560.6" y="400" width="48.9" height="6" fill="#f47230"/>
+<rect x="10" y="400" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.257 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.255 sec)
+▶ XSB 5.1.0: 1.58× slower (0.406 sec)
+   XSB 5.1.0, variant tabling: 1.58× slower (0.407 sec)</title></rect>
+<rect x="560.6" y="407" width="49.2" height="6" fill="#00b894"/>
+<rect x="10" y="407" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.257 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.255 sec)
+   XSB 5.1.0: 1.58× slower (0.406 sec)
+▶ XSB 5.1.0, variant tabling: 1.58× slower (0.407 sec)</title></rect>
+<text x="362" y="433.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d500_parsize10000_sibsize2000_cyc</text>
+<rect x="558.0" y="420" width="2.6" height="6" fill="#257de0"/>
+<rect x="10" y="420" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.427 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× faster (2.369 sec)
+   XSB 5.1.0: 1.33× slower (3.232 sec)
+   XSB 5.1.0, variant tabling: 1.33× slower (3.225 sec)</title></rect>
+<rect x="560.6" y="427" width="30.7" height="6" fill="#f47230"/>
+<rect x="10" y="427" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.427 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (2.369 sec)
+▶ XSB 5.1.0: 1.33× slower (3.232 sec)
+   XSB 5.1.0, variant tabling: 1.33× slower (3.225 sec)</title></rect>
+<rect x="560.6" y="434" width="30.5" height="6" fill="#00b894"/>
+<rect x="10" y="434" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.427 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (2.369 sec)
+   XSB 5.1.0: 1.33× slower (3.232 sec)
+▶ XSB 5.1.0, variant tabling: 1.33× slower (3.225 sec)</title></rect>
+<text x="362" y="460.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d500_parsize10000_sibsize2000_nocyc</text>
+<rect x="560.6" y="447" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="447" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 1.499 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (1.510 sec)
+   XSB 5.1.0: 1.57× slower (2.355 sec)
+   XSB 5.1.0, variant tabling: 1.57× slower (2.360 sec)</title></rect>
+<rect x="560.6" y="454" width="48.4" height="6" fill="#f47230"/>
+<rect x="10" y="454" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 1.499 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (1.510 sec)
+▶ XSB 5.1.0: 1.57× slower (2.355 sec)
+   XSB 5.1.0, variant tabling: 1.57× slower (2.360 sec)</title></rect>
+<rect x="560.6" y="461" width="48.7" height="6" fill="#00b894"/>
+<rect x="10" y="461" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 1.499 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (1.510 sec)
+   XSB 5.1.0: 1.57× slower (2.355 sec)
+▶ XSB 5.1.0, variant tabling: 1.57× slower (2.360 sec)</title></rect>
+<text x="362" y="487.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d500_parsize20000_sibsize4000_cyc</text>
+<rect x="560.6" y="474" width="2.3" height="6" fill="#257de0"/>
+<rect x="10" y="474" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 8.816 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× slower (9.006 sec)
+   XSB 5.1.0: 1.33× slower (11.705 sec)
+   XSB 5.1.0, variant tabling: 1.32× slower (11.658 sec)</title></rect>
+<rect x="560.6" y="481" width="30.4" height="6" fill="#f47230"/>
+<rect x="10" y="481" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 8.816 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× slower (9.006 sec)
+▶ XSB 5.1.0: 1.33× slower (11.705 sec)
+   XSB 5.1.0, variant tabling: 1.32× slower (11.658 sec)</title></rect>
+<rect x="560.6" y="488" width="29.9" height="6" fill="#00b894"/>
+<rect x="10" y="488" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 8.816 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× slower (9.006 sec)
+   XSB 5.1.0: 1.33× slower (11.705 sec)
+▶ XSB 5.1.0, variant tabling: 1.32× slower (11.658 sec)</title></rect>
+<text x="362" y="514.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d500_parsize20000_sibsize4000_nocyc</text>
+<rect x="560.6" y="501" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="501" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 7.487 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× slower (7.511 sec)
+   XSB 5.1.0: 1.54× slower (11.494 sec)
+   XSB 5.1.0, variant tabling: 1.53× slower (11.485 sec)</title></rect>
+<rect x="560.6" y="508" width="45.9" height="6" fill="#f47230"/>
+<rect x="10" y="508" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 7.487 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (7.511 sec)
+▶ XSB 5.1.0: 1.54× slower (11.494 sec)
+   XSB 5.1.0, variant tabling: 1.53× slower (11.485 sec)</title></rect>
+<rect x="560.6" y="515" width="45.9" height="6" fill="#00b894"/>
+<rect x="10" y="515" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 7.487 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (7.511 sec)
+   XSB 5.1.0: 1.54× slower (11.494 sec)
+▶ XSB 5.1.0, variant tabling: 1.53× slower (11.485 sec)</title></rect>
+<text x="362" y="541.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_cyc</text>
+<rect x="558.2" y="528" width="2.4" height="6" fill="#257de0"/>
+<rect x="10" y="528" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× faster (0.902 sec)
+   XSB 5.1.0: 1.47× slower (1.361 sec)
+   XSB 5.1.0, variant tabling: 1.48× slower (1.366 sec)</title></rect>
+<rect x="560.6" y="535" width="41.6" height="6" fill="#f47230"/>
+<rect x="10" y="535" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (0.902 sec)
+▶ XSB 5.1.0: 1.47× slower (1.361 sec)
+   XSB 5.1.0, variant tabling: 1.48× slower (1.366 sec)</title></rect>
+<rect x="560.6" y="542" width="42.0" height="6" fill="#00b894"/>
+<rect x="10" y="542" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (0.902 sec)
+   XSB 5.1.0: 1.47× slower (1.361 sec)
+▶ XSB 5.1.0, variant tabling: 1.48× slower (1.366 sec)</title></rect>
+<text x="362" y="568.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_nocyc</text>
+<rect x="558.9" y="555" width="1.7" height="6" fill="#257de0"/>
+<rect x="10" y="555" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.032 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× faster (0.031 sec)
+   XSB 5.1.0: 1.30× slower (0.041 sec)
+   XSB 5.1.0, variant tabling: 1.24× slower (0.039 sec)</title></rect>
+<rect x="560.6" y="562" width="28.0" height="6" fill="#f47230"/>
+<rect x="10" y="562" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.032 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (0.031 sec)
+▶ XSB 5.1.0: 1.30× slower (0.041 sec)
+   XSB 5.1.0, variant tabling: 1.24× slower (0.039 sec)</title></rect>
+<rect x="560.6" y="569" width="22.6" height="6" fill="#00b894"/>
+<rect x="10" y="569" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.032 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (0.031 sec)
+   XSB 5.1.0: 1.30× slower (0.041 sec)
+▶ XSB 5.1.0, variant tabling: 1.24× slower (0.039 sec)</title></rect>
+<text x="362" y="595.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_cyc</text>
+<rect x="558.8" y="582" width="1.7" height="6" fill="#257de0"/>
+<rect x="10" y="582" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 3.093 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× faster (3.043 sec)
+   XSB 5.1.0: 1.35× slower (4.177 sec)
+   XSB 5.1.0, variant tabling: 1.34× slower (4.154 sec)</title></rect>
+<rect x="560.6" y="589" width="32.2" height="6" fill="#f47230"/>
+<rect x="10" y="589" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 3.093 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (3.043 sec)
+▶ XSB 5.1.0: 1.35× slower (4.177 sec)
+   XSB 5.1.0, variant tabling: 1.34× slower (4.154 sec)</title></rect>
+<rect x="560.6" y="596" width="31.6" height="6" fill="#00b894"/>
+<rect x="10" y="596" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 3.093 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (3.043 sec)
+   XSB 5.1.0: 1.35× slower (4.177 sec)
+▶ XSB 5.1.0, variant tabling: 1.34× slower (4.154 sec)</title></rect>
+<text x="362" y="622.5" text-anchor="end" dominant-baseline="middle">recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_nocyc</text>
+<rect x="560.2" y="609" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="609" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 0.864 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.861 sec)
+   XSB 5.1.0: 1.56× slower (1.348 sec)
+   XSB 5.1.0, variant tabling: 1.56× slower (1.349 sec)</title></rect>
+<rect x="560.6" y="616" width="47.7" height="6" fill="#f47230"/>
+<rect x="10" y="616" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 0.864 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.861 sec)
+▶ XSB 5.1.0: 1.56× slower (1.348 sec)
+   XSB 5.1.0, variant tabling: 1.56× slower (1.349 sec)</title></rect>
+<rect x="560.6" y="623" width="47.8" height="6" fill="#00b894"/>
+<rect x="10" y="623" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_bf/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 0.864 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.861 sec)
+   XSB 5.1.0: 1.56× slower (1.348 sec)
+▶ XSB 5.1.0, variant tabling: 1.56× slower (1.349 sec)</title></rect>
+<text x="362" y="649.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d500_parsize5000_sibsize1000_cyc</text>
+<rect x="559.6" y="636" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="636" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.711 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.705 sec)
+   XSB 5.1.0: 1.77× slower (1.262 sec)
+   XSB 5.1.0, variant tabling: 1.75× slower (1.243 sec)</title></rect>
+<rect x="560.6" y="643" width="61.5" height="6" fill="#f47230"/>
+<rect x="10" y="643" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.711 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.705 sec)
+▶ XSB 5.1.0: 1.77× slower (1.262 sec)
+   XSB 5.1.0, variant tabling: 1.75× slower (1.243 sec)</title></rect>
+<rect x="560.6" y="650" width="59.9" height="6" fill="#00b894"/>
+<rect x="10" y="650" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 0.711 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.705 sec)
+   XSB 5.1.0: 1.77× slower (1.262 sec)
+▶ XSB 5.1.0, variant tabling: 1.75× slower (1.243 sec)</title></rect>
+<text x="362" y="676.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d500_parsize5000_sibsize1000_nocyc</text>
+<rect x="559.9" y="663" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="663" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.386 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.383 sec)
+   XSB 5.1.0: 2.19× slower (0.846 sec)
+   XSB 5.1.0, variant tabling: 2.17× slower (0.838 sec)</title></rect>
+<rect x="560.6" y="670" width="84.1" height="6" fill="#f47230"/>
+<rect x="10" y="670" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.386 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.383 sec)
+▶ XSB 5.1.0: 2.19× slower (0.846 sec)
+   XSB 5.1.0, variant tabling: 2.17× slower (0.838 sec)</title></rect>
+<rect x="560.6" y="677" width="83.1" height="6" fill="#00b894"/>
+<rect x="10" y="677" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.386 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.383 sec)
+   XSB 5.1.0: 2.19× slower (0.846 sec)
+▶ XSB 5.1.0, variant tabling: 2.17× slower (0.838 sec)</title></rect>
+<text x="362" y="703.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d500_parsize10000_sibsize2000_cyc</text>
+<rect x="559.6" y="690" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="690" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.562 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (2.539 sec)
+   XSB 5.1.0: 1.61× slower (4.115 sec)
+   XSB 5.1.0, variant tabling: 1.60× slower (4.100 sec)</title></rect>
+<rect x="560.6" y="697" width="50.8" height="6" fill="#f47230"/>
+<rect x="10" y="697" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.562 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (2.539 sec)
+▶ XSB 5.1.0: 1.61× slower (4.115 sec)
+   XSB 5.1.0, variant tabling: 1.60× slower (4.100 sec)</title></rect>
+<rect x="560.6" y="704" width="50.4" height="6" fill="#00b894"/>
+<rect x="10" y="704" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 2.562 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (2.539 sec)
+   XSB 5.1.0: 1.61× slower (4.115 sec)
+▶ XSB 5.1.0, variant tabling: 1.60× slower (4.100 sec)</title></rect>
+<text x="362" y="730.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d500_parsize10000_sibsize2000_nocyc</text>
+<rect x="559.9" y="717" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="717" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 2.000 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (1.988 sec)
+   XSB 5.1.0: 2.14× slower (4.286 sec)
+   XSB 5.1.0, variant tabling: 2.13× slower (4.262 sec)</title></rect>
+<rect x="560.6" y="724" width="81.7" height="6" fill="#f47230"/>
+<rect x="10" y="724" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 2.000 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (1.988 sec)
+▶ XSB 5.1.0: 2.14× slower (4.286 sec)
+   XSB 5.1.0, variant tabling: 2.13× slower (4.262 sec)</title></rect>
+<rect x="560.6" y="731" width="81.1" height="6" fill="#00b894"/>
+<rect x="10" y="731" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 2.000 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (1.988 sec)
+   XSB 5.1.0: 2.14× slower (4.286 sec)
+▶ XSB 5.1.0, variant tabling: 2.13× slower (4.262 sec)</title></rect>
+<text x="362" y="757.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d500_parsize20000_sibsize4000_cyc</text>
+<rect x="560.0" y="744" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="744" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 9.197 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (9.148 sec)
+   XSB 5.1.0: 1.60× slower (14.732 sec)
+   XSB 5.1.0, variant tabling: 1.59× slower (14.665 sec)</title></rect>
+<rect x="560.6" y="751" width="50.5" height="6" fill="#f47230"/>
+<rect x="10" y="751" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 9.197 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (9.148 sec)
+▶ XSB 5.1.0: 1.60× slower (14.732 sec)
+   XSB 5.1.0, variant tabling: 1.59× slower (14.665 sec)</title></rect>
+<rect x="560.6" y="758" width="50.0" height="6" fill="#00b894"/>
+<rect x="10" y="758" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize20000_sibsize4000_cyc
+   SWI-Prolog 11.1.2: 9.197 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (9.148 sec)
+   XSB 5.1.0: 1.60× slower (14.732 sec)
+▶ XSB 5.1.0, variant tabling: 1.59× slower (14.665 sec)</title></rect>
+<text x="362" y="784.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d500_parsize20000_sibsize4000_nocyc</text>
+<rect x="560.5" y="771" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="771" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 8.063 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (8.056 sec)
+   XSB 5.1.0: 2.12× slower (17.119 sec)
+   XSB 5.1.0, variant tabling: 2.08× slower (16.799 sec)</title></rect>
+<rect x="560.6" y="778" width="80.7" height="6" fill="#f47230"/>
+<rect x="10" y="778" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 8.063 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (8.056 sec)
+▶ XSB 5.1.0: 2.12× slower (17.119 sec)
+   XSB 5.1.0, variant tabling: 2.08× slower (16.799 sec)</title></rect>
+<rect x="560.6" y="785" width="78.7" height="6" fill="#00b894"/>
+<rect x="10" y="785" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d500_parsize20000_sibsize4000_nocyc
+   SWI-Prolog 11.1.2: 8.063 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (8.056 sec)
+   XSB 5.1.0: 2.12× slower (17.119 sec)
+▶ XSB 5.1.0, variant tabling: 2.08× slower (16.799 sec)</title></rect>
+<text x="362" y="811.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_cyc</text>
+<rect x="560.6" y="798" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="798" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 1.115 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (1.121 sec)
+   XSB 5.1.0: 1.72× slower (1.914 sec)
+   XSB 5.1.0, variant tabling: 1.72× slower (1.913 sec)</title></rect>
+<rect x="560.6" y="805" width="57.9" height="6" fill="#f47230"/>
+<rect x="10" y="805" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 1.115 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (1.121 sec)
+▶ XSB 5.1.0: 1.72× slower (1.914 sec)
+   XSB 5.1.0, variant tabling: 1.72× slower (1.913 sec)</title></rect>
+<rect x="560.6" y="812" width="57.8" height="6" fill="#00b894"/>
+<rect x="10" y="812" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_cyc
+   SWI-Prolog 11.1.2: 1.115 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (1.121 sec)
+   XSB 5.1.0: 1.72× slower (1.914 sec)
+▶ XSB 5.1.0, variant tabling: 1.72× slower (1.913 sec)</title></rect>
+<text x="362" y="838.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_nocyc</text>
+<rect x="560.6" y="825" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="825" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.248 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.250 sec)
+   XSB 5.1.0: 2.27× slower (0.564 sec)
+   XSB 5.1.0, variant tabling: 2.26× slower (0.561 sec)</title></rect>
+<rect x="560.6" y="832" width="87.9" height="6" fill="#f47230"/>
+<rect x="10" y="832" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.248 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.250 sec)
+▶ XSB 5.1.0: 2.27× slower (0.564 sec)
+   XSB 5.1.0, variant tabling: 2.26× slower (0.561 sec)</title></rect>
+<rect x="560.6" y="839" width="87.3" height="6" fill="#00b894"/>
+<rect x="10" y="839" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize5000_sibsize1000_nocyc
+   SWI-Prolog 11.1.2: 0.248 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.250 sec)
+   XSB 5.1.0: 2.27× slower (0.564 sec)
+▶ XSB 5.1.0, variant tabling: 2.26× slower (0.561 sec)</title></rect>
+<text x="362" y="865.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_cyc</text>
+<rect x="558.3" y="852" width="2.3" height="6" fill="#257de0"/>
+<rect x="10" y="852" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 3.448 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× faster (3.374 sec)
+   XSB 5.1.0: 1.64× slower (5.661 sec)
+   XSB 5.1.0, variant tabling: 1.64× slower (5.643 sec)</title></rect>
+<rect x="560.6" y="859" width="53.1" height="6" fill="#f47230"/>
+<rect x="10" y="859" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 3.448 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (3.374 sec)
+▶ XSB 5.1.0: 1.64× slower (5.661 sec)
+   XSB 5.1.0, variant tabling: 1.64× slower (5.643 sec)</title></rect>
+<rect x="560.6" y="866" width="52.8" height="6" fill="#00b894"/>
+<rect x="10" y="866" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_cyc
+   SWI-Prolog 11.1.2: 3.448 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× faster (3.374 sec)
+   XSB 5.1.0: 1.64× slower (5.661 sec)
+▶ XSB 5.1.0, variant tabling: 1.64× slower (5.643 sec)</title></rect>
+<text x="362" y="892.5" text-anchor="end" dominant-baseline="middle">recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_nocyc</text>
+<rect x="560.6" y="879" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="879" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 1.571 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× slower (1.577 sec)
+   XSB 5.1.0: 2.17× slower (3.410 sec)
+   XSB 5.1.0, variant tabling: 2.16× slower (3.388 sec)</title></rect>
+<rect x="560.6" y="886" width="83.0" height="6" fill="#f47230"/>
+<rect x="10" y="886" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 1.571 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (1.577 sec)
+▶ XSB 5.1.0: 2.17× slower (3.410 sec)
+   XSB 5.1.0, variant tabling: 2.16× slower (3.388 sec)</title></rect>
+<rect x="560.6" y="893" width="82.3" height="6" fill="#00b894"/>
+<rect x="10" y="893" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/sg_fb/sg_d1000_parsize10000_sibsize2000_nocyc
+   SWI-Prolog 11.1.2: 1.571 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (1.577 sec)
+   XSB 5.1.0: 2.17× slower (3.410 sec)
+▶ XSB 5.1.0, variant tabling: 2.16× slower (3.388 sec)</title></rect>
+<text x="362" y="919.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize50000_cyc</text>
+<rect x="560.6" y="906" width="22.7" height="6" fill="#257de0"/>
+<rect x="10" y="906" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.525 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.24× slower (3.122 sec)
+   XSB 5.1.0: 1.39× slower (3.500 sec)
+   XSB 5.1.0, variant tabling: 2.06× slower (5.191 sec)</title></rect>
+<rect x="560.6" y="913" width="35.0" height="6" fill="#f47230"/>
+<rect x="10" y="913" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.525 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.24× slower (3.122 sec)
+▶ XSB 5.1.0: 1.39× slower (3.500 sec)
+   XSB 5.1.0, variant tabling: 2.06× slower (5.191 sec)</title></rect>
+<rect x="560.6" y="920" width="77.2" height="6" fill="#00b894"/>
+<rect x="10" y="920" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.525 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.24× slower (3.122 sec)
+   XSB 5.1.0: 1.39× slower (3.500 sec)
+▶ XSB 5.1.0, variant tabling: 2.06× slower (5.191 sec)</title></rect>
+<text x="362" y="946.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize50000_nocyc</text>
+<rect x="560.6" y="933" width="24.0" height="6" fill="#257de0"/>
+<rect x="10" y="933" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.890 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.25× slower (1.113 sec)
+   XSB 5.1.0: 1.10× slower (0.981 sec)
+   XSB 5.1.0, variant tabling: 1.04× slower (0.923 sec)</title></rect>
+<rect x="560.6" y="940" width="10.4" height="6" fill="#f47230"/>
+<rect x="10" y="940" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.890 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.25× slower (1.113 sec)
+▶ XSB 5.1.0: 1.10× slower (0.981 sec)
+   XSB 5.1.0, variant tabling: 1.04× slower (0.923 sec)</title></rect>
+<rect x="560.6" y="947" width="3.9" height="6" fill="#00b894"/>
+<rect x="10" y="947" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.890 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.25× slower (1.113 sec)
+   XSB 5.1.0: 1.10× slower (0.981 sec)
+▶ XSB 5.1.0, variant tabling: 1.04× slower (0.923 sec)</title></rect>
+<text x="362" y="973.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize250000_cyc</text>
+<rect x="560.6" y="960" width="42.6" height="6" fill="#257de0"/>
+<rect x="10" y="960" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.526 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.49× slower (14.182 sec)
+   XSB 5.1.0: 2.11× slower (20.067 sec)
+   XSB 5.1.0, variant tabling: 2.96× slower (28.179 sec)</title></rect>
+<rect x="560.6" y="967" width="79.8" height="6" fill="#f47230"/>
+<rect x="10" y="967" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.526 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.49× slower (14.182 sec)
+▶ XSB 5.1.0: 2.11× slower (20.067 sec)
+   XSB 5.1.0, variant tabling: 2.96× slower (28.179 sec)</title></rect>
+<rect x="560.6" y="974" width="116.2" height="6" fill="#00b894"/>
+<rect x="10" y="974" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.526 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.49× slower (14.182 sec)
+   XSB 5.1.0: 2.11× slower (20.067 sec)
+▶ XSB 5.1.0, variant tabling: 2.96× slower (28.179 sec)</title></rect>
+<text x="362" y="1000.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize250000_nocyc</text>
+<rect x="560.6" y="987" width="38.5" height="6" fill="#257de0"/>
+<rect x="10" y="987" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.085 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.43× slower (7.284 sec)
+   XSB 5.1.0: 1.36× slower (6.906 sec)
+   XSB 5.1.0, variant tabling: 1.49× slower (7.558 sec)</title></rect>
+<rect x="560.6" y="994" width="32.8" height="6" fill="#f47230"/>
+<rect x="10" y="994" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.085 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.43× slower (7.284 sec)
+▶ XSB 5.1.0: 1.36× slower (6.906 sec)
+   XSB 5.1.0, variant tabling: 1.49× slower (7.558 sec)</title></rect>
+<rect x="560.6" y="1001" width="42.5" height="6" fill="#00b894"/>
+<rect x="10" y="1001" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.085 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.43× slower (7.284 sec)
+   XSB 5.1.0: 1.36× slower (6.906 sec)
+▶ XSB 5.1.0, variant tabling: 1.49× slower (7.558 sec)</title></rect>
+<text x="362" y="1027.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize500000_cyc</text>
+<rect x="560.6" y="1014" width="4.2" height="6" fill="#257de0"/>
+<rect x="10" y="1014" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.890 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.04× slower (30.031 sec)
+   XSB 5.1.0: 1.78× slower (51.548 sec)
+   XSB 5.1.0, variant tabling: 2.24× slower (64.633 sec)</title></rect>
+<rect x="560.6" y="1021" width="62.1" height="6" fill="#f47230"/>
+<rect x="10" y="1021" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.890 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.04× slower (30.031 sec)
+▶ XSB 5.1.0: 1.78× slower (51.548 sec)
+   XSB 5.1.0, variant tabling: 2.24× slower (64.633 sec)</title></rect>
+<rect x="560.6" y="1028" width="86.3" height="6" fill="#00b894"/>
+<rect x="10" y="1028" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.890 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.04× slower (30.031 sec)
+   XSB 5.1.0: 1.78× slower (51.548 sec)
+▶ XSB 5.1.0, variant tabling: 2.24× slower (64.633 sec)</title></rect>
+<text x="362" y="1054.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize500000_nocyc</text>
+<rect x="560.6" y="1041" width="11.2" height="6" fill="#257de0"/>
+<rect x="10" y="1041" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.949 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.11× slower (16.601 sec)
+   XSB 5.1.0: 1.90× slower (28.390 sec)
+   XSB 5.1.0, variant tabling: 2.13× slower (31.905 sec)</title></rect>
+<rect x="560.6" y="1048" width="68.7" height="6" fill="#f47230"/>
+<rect x="10" y="1048" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.949 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.11× slower (16.601 sec)
+▶ XSB 5.1.0: 1.90× slower (28.390 sec)
+   XSB 5.1.0, variant tabling: 2.13× slower (31.905 sec)</title></rect>
+<rect x="560.6" y="1055" width="81.2" height="6" fill="#00b894"/>
+<rect x="10" y="1055" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.949 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.11× slower (16.601 sec)
+   XSB 5.1.0: 1.90× slower (28.390 sec)
+▶ XSB 5.1.0, variant tabling: 2.13× slower (31.905 sec)</title></rect>
+<text x="362" y="1081.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize500000_cyc</text>
+<rect x="560.6" y="1068" width="29.6" height="6" fill="#257de0"/>
+<rect x="10" y="1068" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.668 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.32× slower (58.879 sec)
+   XSB 5.1.0: 2.11× slower (94.029 sec)
+   XSB 5.1.0, variant tabling: 2.97× slower (132.782 sec)</title></rect>
+<rect x="560.6" y="1075" width="79.8" height="6" fill="#f47230"/>
+<rect x="10" y="1075" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.668 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.32× slower (58.879 sec)
+▶ XSB 5.1.0: 2.11× slower (94.029 sec)
+   XSB 5.1.0, variant tabling: 2.97× slower (132.782 sec)</title></rect>
+<rect x="560.6" y="1082" width="116.8" height="6" fill="#00b894"/>
+<rect x="10" y="1082" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.668 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.32× slower (58.879 sec)
+   XSB 5.1.0: 2.11× slower (94.029 sec)
+▶ XSB 5.1.0, variant tabling: 2.97× slower (132.782 sec)</title></rect>
+<text x="362" y="1108.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize500000_nocyc</text>
+<rect x="560.6" y="1095" width="16.5" height="6" fill="#257de0"/>
+<rect x="10" y="1095" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 46.172 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.17× slower (53.866 sec)
+   XSB 5.1.0: 1.34× slower (61.679 sec)
+   XSB 5.1.0, variant tabling: 1.18× faster (39.247 sec)</title></rect>
+<rect x="560.6" y="1102" width="31.0" height="6" fill="#f47230"/>
+<rect x="10" y="1102" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 46.172 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.17× slower (53.866 sec)
+▶ XSB 5.1.0: 1.34× slower (61.679 sec)
+   XSB 5.1.0, variant tabling: 1.18× faster (39.247 sec)</title></rect>
+<rect x="543.2" y="1109" width="17.4" height="6" fill="#00b894"/>
+<rect x="10" y="1109" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 46.172 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.17× slower (53.866 sec)
+   XSB 5.1.0: 1.34× slower (61.679 sec)
+▶ XSB 5.1.0, variant tabling: 1.18× faster (39.247 sec)</title></rect>
+<text x="362" y="1135.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize1000000_cyc</text>
+<rect x="560.6" y="1122" width="13.6" height="6" fill="#257de0"/>
+<rect x="10" y="1122" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.600 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.14× slower (115.347 sec)
+   XSB 5.1.0: 2.35× slower (238.559 sec)
+   XSB 5.1.0, variant tabling: 2.94× slower (299.066 sec)</title></rect>
+<rect x="560.6" y="1129" width="91.5" height="6" fill="#f47230"/>
+<rect x="10" y="1129" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.600 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.14× slower (115.347 sec)
+▶ XSB 5.1.0: 2.35× slower (238.559 sec)
+   XSB 5.1.0, variant tabling: 2.94× slower (299.066 sec)</title></rect>
+<rect x="560.6" y="1136" width="115.7" height="6" fill="#00b894"/>
+<rect x="10" y="1136" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.600 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.14× slower (115.347 sec)
+   XSB 5.1.0: 2.35× slower (238.559 sec)
+▶ XSB 5.1.0, variant tabling: 2.94× slower (299.066 sec)</title></rect>
+<text x="362" y="1162.5" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize1000000_nocyc</text>
+<rect x="560.6" y="1149" width="17.1" height="6" fill="#257de0"/>
+<rect x="10" y="1149" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.597 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.17× slower (120.401 sec)
+   XSB 5.1.0: 1.76× slower (180.533 sec)
+   XSB 5.1.0, variant tabling: 1.50× slower (153.432 sec)</title></rect>
+<rect x="560.6" y="1156" width="60.6" height="6" fill="#f47230"/>
+<rect x="10" y="1156" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.597 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.17× slower (120.401 sec)
+▶ XSB 5.1.0: 1.76× slower (180.533 sec)
+   XSB 5.1.0, variant tabling: 1.50× slower (153.432 sec)</title></rect>
+<rect x="560.6" y="1163" width="43.1" height="6" fill="#00b894"/>
+<rect x="10" y="1163" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.597 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.17× slower (120.401 sec)
+   XSB 5.1.0: 1.76× slower (180.533 sec)
+▶ XSB 5.1.0, variant tabling: 1.50× slower (153.432 sec)</title></rect>
+<text x="362" y="1189.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize50000_cyc</text>
+<rect x="560.1" y="1176" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1176" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.036 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.036 sec)
+   XSB 5.1.0: 1.07× faster (0.034 sec)
+   XSB 5.1.0, variant tabling: 1.01× faster (0.036 sec)</title></rect>
+<rect x="553.3" y="1183" width="7.3" height="6" fill="#f47230"/>
+<rect x="10" y="1183" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.036 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.036 sec)
+▶ XSB 5.1.0: 1.07× faster (0.034 sec)
+   XSB 5.1.0, variant tabling: 1.01× faster (0.036 sec)</title></rect>
+<rect x="559.4" y="1190" width="1.2" height="6" fill="#00b894"/>
+<rect x="10" y="1190" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.036 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.036 sec)
+   XSB 5.1.0: 1.07× faster (0.034 sec)
+▶ XSB 5.1.0, variant tabling: 1.01× faster (0.036 sec)</title></rect>
+<text x="362" y="1216.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize50000_nocyc</text>
+<rect x="560.5" y="1203" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1203" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.036 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.036 sec)
+   XSB 5.1.0: 1.54× slower (0.056 sec)
+   XSB 5.1.0, variant tabling: 1.51× slower (0.055 sec)</title></rect>
+<rect x="560.6" y="1210" width="46.0" height="6" fill="#f47230"/>
+<rect x="10" y="1210" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.036 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.036 sec)
+▶ XSB 5.1.0: 1.54× slower (0.056 sec)
+   XSB 5.1.0, variant tabling: 1.51× slower (0.055 sec)</title></rect>
+<rect x="560.6" y="1217" width="44.1" height="6" fill="#00b894"/>
+<rect x="10" y="1217" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.036 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.036 sec)
+   XSB 5.1.0: 1.54× slower (0.056 sec)
+▶ XSB 5.1.0, variant tabling: 1.51× slower (0.055 sec)</title></rect>
+<text x="362" y="1243.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize250000_cyc</text>
+<rect x="560.3" y="1230" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1230" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.180 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.180 sec)
+   XSB 5.1.0: 4.63× slower (0.834 sec)
+   XSB 5.1.0, variant tabling: 4.41× slower (0.794 sec)</title></rect>
+<rect x="560.6" y="1237" width="164.2" height="6" fill="#f47230"/>
+<rect x="10" y="1237" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.180 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.180 sec)
+▶ XSB 5.1.0: 4.63× slower (0.834 sec)
+   XSB 5.1.0, variant tabling: 4.41× slower (0.794 sec)</title></rect>
+<rect x="560.6" y="1244" width="158.9" height="6" fill="#00b894"/>
+<rect x="10" y="1244" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.180 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.180 sec)
+   XSB 5.1.0: 4.63× slower (0.834 sec)
+▶ XSB 5.1.0, variant tabling: 4.41× slower (0.794 sec)</title></rect>
+<text x="362" y="1270.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize250000_nocyc</text>
+<rect x="559.9" y="1257" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1257" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.183 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.182 sec)
+   XSB 5.1.0: 8.47× slower (1.547 sec)
+   XSB 5.1.0, variant tabling: 8.36× slower (1.528 sec)</title></rect>
+<rect x="560.6" y="1264" width="228.9" height="6" fill="#f47230"/>
+<rect x="10" y="1264" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.183 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.182 sec)
+▶ XSB 5.1.0: 8.47× slower (1.547 sec)
+   XSB 5.1.0, variant tabling: 8.36× slower (1.528 sec)</title></rect>
+<rect x="560.6" y="1271" width="227.6" height="6" fill="#00b894"/>
+<rect x="10" y="1271" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.183 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.182 sec)
+   XSB 5.1.0: 8.47× slower (1.547 sec)
+▶ XSB 5.1.0, variant tabling: 8.36× slower (1.528 sec)</title></rect>
+<text x="362" y="1297.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize500000_cyc</text>
+<rect x="560.6" y="1284" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1284" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.362 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.364 sec)
+   XSB 5.1.0: 22.1× slower (8.003 sec)
+   XSB 5.1.0, variant tabling: 23.6× slower (8.540 sec)</title></rect>
+<rect x="560.6" y="1291" width="331.9" height="6" fill="#f47230"/>
+<rect x="10" y="1291" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.362 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.364 sec)
+▶ XSB 5.1.0: 22.1× slower (8.003 sec)
+   XSB 5.1.0, variant tabling: 23.6× slower (8.540 sec)</title></rect>
+<rect x="560.6" y="1298" width="338.9" height="6" fill="#00b894"/>
+<rect x="10" y="1298" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.362 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.364 sec)
+   XSB 5.1.0: 22.1× slower (8.003 sec)
+▶ XSB 5.1.0, variant tabling: 23.6× slower (8.540 sec)</title></rect>
+<text x="362" y="1324.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize500000_nocyc</text>
+<rect x="560.6" y="1311" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1311" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.367 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.370 sec)
+   XSB 5.1.0: 44.6× slower (16.370 sec)
+   XSB 5.1.0, variant tabling: 45.7× slower (16.777 sec)</title></rect>
+<rect x="560.6" y="1318" width="371.4" height="6" fill="#f47230"/>
+<text x="935.0" y="1321.0" font-size="9" dominant-baseline="middle">44.6×</text>
+<rect x="10" y="1318" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.367 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.370 sec)
+▶ XSB 5.1.0: 44.6× slower (16.370 sec)
+   XSB 5.1.0, variant tabling: 45.7× slower (16.777 sec)</title></rect>
+<rect x="560.6" y="1325" width="371.4" height="6" fill="#00b894"/>
+<text x="935.0" y="1328.0" font-size="9" dominant-baseline="middle">45.7×</text>
+<rect x="10" y="1325" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.367 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.370 sec)
+   XSB 5.1.0: 44.6× slower (16.370 sec)
+▶ XSB 5.1.0, variant tabling: 45.7× slower (16.777 sec)</title></rect>
+<text x="362" y="1351.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize500000_cyc</text>
+<rect x="560.6" y="1338" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1338" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.376 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.379 sec)
+   XSB 5.1.0: 13.2× slower (4.953 sec)
+   XSB 5.1.0, variant tabling: 10.8× slower (4.076 sec)</title></rect>
+<rect x="560.6" y="1345" width="276.2" height="6" fill="#f47230"/>
+<rect x="10" y="1345" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.376 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.379 sec)
+▶ XSB 5.1.0: 13.2× slower (4.953 sec)
+   XSB 5.1.0, variant tabling: 10.8× slower (4.076 sec)</title></rect>
+<rect x="560.6" y="1352" width="255.4" height="6" fill="#00b894"/>
+<rect x="10" y="1352" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.376 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.379 sec)
+   XSB 5.1.0: 13.2× slower (4.953 sec)
+▶ XSB 5.1.0, variant tabling: 10.8× slower (4.076 sec)</title></rect>
+<text x="362" y="1378.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize500000_nocyc</text>
+<rect x="560.6" y="1365" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1365" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.372 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.375 sec)
+   XSB 5.1.0: 26.7× slower (9.927 sec)
+   XSB 5.1.0, variant tabling: 22.6× slower (8.406 sec)</title></rect>
+<rect x="560.6" y="1372" width="351.9" height="6" fill="#f47230"/>
+<rect x="10" y="1372" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.372 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.375 sec)
+▶ XSB 5.1.0: 26.7× slower (9.927 sec)
+   XSB 5.1.0, variant tabling: 22.6× slower (8.406 sec)</title></rect>
+<rect x="560.6" y="1379" width="334.1" height="6" fill="#00b894"/>
+<rect x="10" y="1379" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.372 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.375 sec)
+   XSB 5.1.0: 26.7× slower (9.927 sec)
+▶ XSB 5.1.0, variant tabling: 22.6× slower (8.406 sec)</title></rect>
+<text x="362" y="1405.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize1000000_cyc</text>
+<rect x="560.6" y="1392" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1392" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.746 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.752 sec)
+   XSB 5.1.0: 46.5× slower (34.688 sec)
+   XSB 5.1.0, variant tabling: 46.7× slower (34.839 sec)</title></rect>
+<rect x="560.6" y="1399" width="371.4" height="6" fill="#f47230"/>
+<text x="935.0" y="1402.0" font-size="9" dominant-baseline="middle">46.5×</text>
+<rect x="10" y="1399" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.746 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.752 sec)
+▶ XSB 5.1.0: 46.5× slower (34.688 sec)
+   XSB 5.1.0, variant tabling: 46.7× slower (34.839 sec)</title></rect>
+<rect x="560.6" y="1406" width="371.4" height="6" fill="#00b894"/>
+<text x="935.0" y="1409.0" font-size="9" dominant-baseline="middle">46.7×</text>
+<rect x="10" y="1406" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.746 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.752 sec)
+   XSB 5.1.0: 46.5× slower (34.688 sec)
+▶ XSB 5.1.0, variant tabling: 46.7× slower (34.839 sec)</title></rect>
+<text x="362" y="1432.5" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize1000000_nocyc</text>
+<rect x="560.6" y="1419" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1419" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.745 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× slower (0.746 sec)
+   XSB 5.1.0: 87.2× slower (64.978 sec)
+   XSB 5.1.0, variant tabling: 86.5× slower (64.464 sec)</title></rect>
+<rect x="560.6" y="1426" width="371.4" height="6" fill="#f47230"/>
+<text x="935.0" y="1429.0" font-size="9" dominant-baseline="middle">87.2×</text>
+<rect x="10" y="1426" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.745 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (0.746 sec)
+▶ XSB 5.1.0: 87.2× slower (64.978 sec)
+   XSB 5.1.0, variant tabling: 86.5× slower (64.464 sec)</title></rect>
+<rect x="560.6" y="1433" width="371.4" height="6" fill="#00b894"/>
+<text x="935.0" y="1436.0" font-size="9" dominant-baseline="middle">86.5×</text>
+<rect x="10" y="1433" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.745 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (0.746 sec)
+   XSB 5.1.0: 87.2× slower (64.978 sec)
+▶ XSB 5.1.0, variant tabling: 86.5× slower (64.464 sec)</title></rect>
+<text x="362" y="1459.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize50000_cyc</text>
+<rect x="560.3" y="1446" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1446" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.044 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.044 sec)
+   XSB 5.1.0: 1.15× faster (0.038 sec)
+   XSB 5.1.0, variant tabling: 1.18× faster (0.037 sec)</title></rect>
+<rect x="545.7" y="1453" width="14.9" height="6" fill="#f47230"/>
+<rect x="10" y="1453" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.044 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.044 sec)
+▶ XSB 5.1.0: 1.15× faster (0.038 sec)
+   XSB 5.1.0, variant tabling: 1.18× faster (0.037 sec)</title></rect>
+<rect x="542.8" y="1460" width="17.8" height="6" fill="#00b894"/>
+<rect x="10" y="1460" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.044 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.044 sec)
+   XSB 5.1.0: 1.15× faster (0.038 sec)
+▶ XSB 5.1.0, variant tabling: 1.18× faster (0.037 sec)</title></rect>
+<text x="362" y="1486.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize50000_nocyc</text>
+<rect x="560.4" y="1473" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1473" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.044 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.044 sec)
+   XSB 5.1.0: 1.36× slower (0.060 sec)
+   XSB 5.1.0, variant tabling: 1.31× slower (0.058 sec)</title></rect>
+<rect x="560.6" y="1480" width="32.7" height="6" fill="#f47230"/>
+<rect x="10" y="1480" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.044 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.044 sec)
+▶ XSB 5.1.0: 1.36× slower (0.060 sec)
+   XSB 5.1.0, variant tabling: 1.31× slower (0.058 sec)</title></rect>
+<rect x="560.6" y="1487" width="29.0" height="6" fill="#00b894"/>
+<rect x="10" y="1487" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.044 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.044 sec)
+   XSB 5.1.0: 1.36× slower (0.060 sec)
+▶ XSB 5.1.0, variant tabling: 1.31× slower (0.058 sec)</title></rect>
+<text x="362" y="1513.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize250000_cyc</text>
+<rect x="560.2" y="1500" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1500" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.220 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.219 sec)
+   XSB 5.1.0: 3.74× slower (0.821 sec)
+   XSB 5.1.0, variant tabling: 3.71× slower (0.815 sec)</title></rect>
+<rect x="560.6" y="1507" width="141.3" height="6" fill="#f47230"/>
+<rect x="10" y="1507" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.220 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.219 sec)
+▶ XSB 5.1.0: 3.74× slower (0.821 sec)
+   XSB 5.1.0, variant tabling: 3.71× slower (0.815 sec)</title></rect>
+<rect x="560.6" y="1514" width="140.5" height="6" fill="#00b894"/>
+<rect x="10" y="1514" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.220 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.219 sec)
+   XSB 5.1.0: 3.74× slower (0.821 sec)
+▶ XSB 5.1.0, variant tabling: 3.71× slower (0.815 sec)</title></rect>
+<text x="362" y="1540.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize250000_nocyc</text>
+<rect x="560.6" y="1527" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1527" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.227 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× slower (0.228 sec)
+   XSB 5.1.0: 6.73× slower (1.530 sec)
+   XSB 5.1.0, variant tabling: 6.66× slower (1.514 sec)</title></rect>
+<rect x="560.6" y="1534" width="204.3" height="6" fill="#f47230"/>
+<rect x="10" y="1534" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.227 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (0.228 sec)
+▶ XSB 5.1.0: 6.73× slower (1.530 sec)
+   XSB 5.1.0, variant tabling: 6.66× slower (1.514 sec)</title></rect>
+<rect x="560.6" y="1541" width="203.2" height="6" fill="#00b894"/>
+<rect x="10" y="1541" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.227 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× slower (0.228 sec)
+   XSB 5.1.0: 6.73× slower (1.530 sec)
+▶ XSB 5.1.0, variant tabling: 6.66× slower (1.514 sec)</title></rect>
+<text x="362" y="1567.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize500000_cyc</text>
+<rect x="560.0" y="1554" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1554" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.449 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.447 sec)
+   XSB 5.1.0: 17.5× slower (7.865 sec)
+   XSB 5.1.0, variant tabling: 18.0× slower (8.080 sec)</title></rect>
+<rect x="560.6" y="1561" width="306.8" height="6" fill="#f47230"/>
+<rect x="10" y="1561" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.449 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.447 sec)
+▶ XSB 5.1.0: 17.5× slower (7.865 sec)
+   XSB 5.1.0, variant tabling: 18.0× slower (8.080 sec)</title></rect>
+<rect x="560.6" y="1568" width="309.7" height="6" fill="#00b894"/>
+<rect x="10" y="1568" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.449 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.447 sec)
+   XSB 5.1.0: 17.5× slower (7.865 sec)
+▶ XSB 5.1.0, variant tabling: 18.0× slower (8.080 sec)</title></rect>
+<text x="362" y="1594.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize500000_nocyc</text>
+<rect x="559.9" y="1581" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1581" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.475 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.472 sec)
+   XSB 5.1.0: 35.5× slower (16.829 sec)
+   XSB 5.1.0, variant tabling: 35.0× slower (16.630 sec)</title></rect>
+<rect x="560.6" y="1588" width="371.4" height="6" fill="#f47230"/>
+<text x="935.0" y="1591.0" font-size="9" dominant-baseline="middle">35.5×</text>
+<rect x="10" y="1588" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.475 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.472 sec)
+▶ XSB 5.1.0: 35.5× slower (16.829 sec)
+   XSB 5.1.0, variant tabling: 35.0× slower (16.630 sec)</title></rect>
+<rect x="560.6" y="1595" width="371.4" height="6" fill="#00b894"/>
+<text x="935.0" y="1598.0" font-size="9" dominant-baseline="middle">35.0×</text>
+<rect x="10" y="1595" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.475 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× faster (0.472 sec)
+   XSB 5.1.0: 35.5× slower (16.829 sec)
+▶ XSB 5.1.0, variant tabling: 35.0× slower (16.630 sec)</title></rect>
+<text x="362" y="1621.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize500000_cyc</text>
+<rect x="560.6" y="1608" width="2.3" height="6" fill="#257de0"/>
+<rect x="10" y="1608" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.461 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.02× slower (0.471 sec)
+   XSB 5.1.0: 9.11× slower (4.202 sec)
+   XSB 5.1.0, variant tabling: 8.74× slower (4.029 sec)</title></rect>
+<rect x="560.6" y="1615" width="236.8" height="6" fill="#f47230"/>
+<rect x="10" y="1615" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.461 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× slower (0.471 sec)
+▶ XSB 5.1.0: 9.11× slower (4.202 sec)
+   XSB 5.1.0, variant tabling: 8.74× slower (4.029 sec)</title></rect>
+<rect x="560.6" y="1622" width="232.3" height="6" fill="#00b894"/>
+<rect x="10" y="1622" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.461 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.02× slower (0.471 sec)
+   XSB 5.1.0: 9.11× slower (4.202 sec)
+▶ XSB 5.1.0, variant tabling: 8.74× slower (4.029 sec)</title></rect>
+<text x="362" y="1648.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize500000_nocyc</text>
+<rect x="560.6" y="1635" width="1.2" height="6" fill="#257de0"/>
+<rect x="10" y="1635" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.480 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.486 sec)
+   XSB 5.1.0: 17.7× slower (8.488 sec)
+   XSB 5.1.0, variant tabling: 17.4× slower (8.361 sec)</title></rect>
+<rect x="560.6" y="1642" width="307.8" height="6" fill="#f47230"/>
+<rect x="10" y="1642" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.480 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.486 sec)
+▶ XSB 5.1.0: 17.7× slower (8.488 sec)
+   XSB 5.1.0, variant tabling: 17.4× slower (8.361 sec)</title></rect>
+<rect x="560.6" y="1649" width="306.2" height="6" fill="#00b894"/>
+<rect x="10" y="1649" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.480 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.01× slower (0.486 sec)
+   XSB 5.1.0: 17.7× slower (8.488 sec)
+▶ XSB 5.1.0, variant tabling: 17.4× slower (8.361 sec)</title></rect>
+<text x="362" y="1675.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize1000000_cyc</text>
+<rect x="560.2" y="1662" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1662" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.954 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.951 sec)
+   XSB 5.1.0: 36.2× slower (34.504 sec)
+   XSB 5.1.0, variant tabling: 36.3× slower (34.661 sec)</title></rect>
+<rect x="560.6" y="1669" width="371.4" height="6" fill="#f47230"/>
+<text x="935.0" y="1672.0" font-size="9" dominant-baseline="middle">36.2×</text>
+<rect x="10" y="1669" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.954 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.951 sec)
+▶ XSB 5.1.0: 36.2× slower (34.504 sec)
+   XSB 5.1.0, variant tabling: 36.3× slower (34.661 sec)</title></rect>
+<rect x="560.6" y="1676" width="371.4" height="6" fill="#00b894"/>
+<text x="935.0" y="1679.0" font-size="9" dominant-baseline="middle">36.3×</text>
+<rect x="10" y="1676" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.954 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (0.951 sec)
+   XSB 5.1.0: 36.2× slower (34.504 sec)
+▶ XSB 5.1.0, variant tabling: 36.3× slower (34.661 sec)</title></rect>
+<text x="362" y="1702.5" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize1000000_nocyc</text>
+<rect x="560.2" y="1689" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="1689" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.004 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 1.00× faster (1.000 sec)
+   XSB 5.1.0: 64.3× slower (64.528 sec)
+   XSB 5.1.0, variant tabling: 65.0× slower (65.206 sec)</title></rect>
+<rect x="560.6" y="1696" width="371.4" height="6" fill="#f47230"/>
+<text x="935.0" y="1699.0" font-size="9" dominant-baseline="middle">64.3×</text>
+<rect x="10" y="1696" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.004 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (1.000 sec)
+▶ XSB 5.1.0: 64.3× slower (64.528 sec)
+   XSB 5.1.0, variant tabling: 65.0× slower (65.206 sec)</title></rect>
+<rect x="560.6" y="1703" width="371.4" height="6" fill="#00b894"/>
+<text x="935.0" y="1706.0" font-size="9" dominant-baseline="middle">65.0×</text>
+<rect x="10" y="1703" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.004 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 1.00× faster (1.000 sec)
+   XSB 5.1.0: 64.3× slower (64.528 sec)
+▶ XSB 5.1.0, variant tabling: 65.0× slower (65.206 sec)</title></rect>
+<text x="362" y="1729.5" text-anchor="end" dominant-baseline="middle">recursion/wine</text>
+<rect x="560.6" y="1716" width="342.4" height="6" fill="#257de0"/>
+<rect x="10" y="1716" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/wine
+   SWI-Prolog 11.1.2: 2.521 sec (base)
+▶ SWI-Prolog 11.1.2, variant tabling: 24.4× slower (61.546 sec)
+   XSB 5.1.0: 2.16× faster (1.169 sec)
+   XSB 5.1.0, variant tabling: 3.79× slower (9.552 sec)</title></rect>
+<rect x="478.2" y="1723" width="82.4" height="6" fill="#f47230"/>
+<rect x="10" y="1723" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>recursion/wine
+   SWI-Prolog 11.1.2: 2.521 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 24.4× slower (61.546 sec)
+▶ XSB 5.1.0: 2.16× faster (1.169 sec)
+   XSB 5.1.0, variant tabling: 3.79× slower (9.552 sec)</title></rect>
+<rect x="560.6" y="1730" width="142.7" height="6" fill="#00b894"/>
+<rect x="10" y="1730" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>recursion/wine
+   SWI-Prolog 11.1.2: 2.521 sec (base)
+   SWI-Prolog 11.1.2, variant tabling: 24.4× slower (61.546 sec)
+   XSB 5.1.0: 2.16× faster (1.169 sec)
+▶ XSB 5.1.0, variant tabling: 3.79× slower (9.552 sec)</title></rect>
+<line x1="10" x2="932" y1="1749" y2="1749" stroke="#999999"/>
+<text x="362" y="1768.5" text-anchor="end" dominant-baseline="middle">geo. mean</text>
+<rect x="560.6" y="1755" width="16.1" height="6" fill="#257de0"/>
+<rect x="10" y="1755" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+▶ SWI-Prolog 11.1.2, variant tabling: 1.16× slower
+   XSB 5.1.0: 2.91× slower
+   XSB 5.1.0, variant tabling: 3.31× slower</title></rect>
+<rect x="560.6" y="1762" width="114.3" height="6" fill="#f47230"/>
+<rect x="10" y="1762" width="966" height="7" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   SWI-Prolog 11.1.2, variant tabling: 1.16× slower
+▶ XSB 5.1.0: 2.91× slower
+   XSB 5.1.0, variant tabling: 3.31× slower</title></rect>
+<rect x="560.6" y="1769" width="128.4" height="6" fill="#00b894"/>
+<rect x="10" y="1769" width="966" height="13" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   SWI-Prolog 11.1.2, variant tabling: 1.16× slower
+   XSB 5.1.0: 2.91× slower
+▶ XSB 5.1.0, variant tabling: 3.31× slower</title></rect>
+</svg>

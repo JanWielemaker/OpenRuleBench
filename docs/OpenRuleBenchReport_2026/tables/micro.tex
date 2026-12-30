@@ -1,0 +1,9 @@
+% Written by tables.py
+\begin{tabular}{|l||r|r|}\hline
+operation & XSB & SWI-Prolog\\ \hline\hline
+create and use a table with one answer & 136 ns & 430 ns \\ \hline
+enumerate a clause and compute & 30 ns & 21 ns \\ \hline
+same, and add a known answer & 41 ns & 29 ns \\ \hline\hline
+\texttt{tc}, recursive call is last & 31 ns & 21 ns \\ \hline
+\texttt{tc}, calculation after the call & 36 ns & 47 ns \\ \hline
+\end{tabular}

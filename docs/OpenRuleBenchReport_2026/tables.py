@@ -28,8 +28,8 @@ def load(name):
         return json.load(fd)['results']
 
 
-MAIN, ENGINES, TUNED = (load(n) for n in
-                        ('results', 'engines-results', 'results-tuned'))
+MAIN, ENGINES, ORIGINAL = (load(n) for n in
+                        ('results', 'engines-results', 'results-original'))
 
 
 def number(v):
@@ -250,13 +250,13 @@ def summary():
 def tuned():
     head = ['\\multirow{2}{*}{test} & \\multirow{2}{*}{data} & ' +
             spans(['XSB', 'SWI-Prolog'], 2) + '\\\\ \\cline{3-6}',
-            ' & ' + ' & original & tuned' * 2]
+            ' & ' + ' & original & improved' * 2]
     rows = []
 
     def add(cases):
         rows.append([[label, data] +
                      [cell(src[c][e], 'query_cpu', e) for e in ('xsb', 'swi')
-                      for src in (MAIN, TUNED)] for label, data, c in cases])
+                      for src in (ORIGINAL, MAIN)] for label, data, c in cases])
 
     for shape, title in (('', '%s(X,Y)'), ('_bf', '%s(1,Y)'),
                          ('_fb', '%s(X,1)'), ('_duplicate', '5*Join1 %s')):
@@ -271,11 +271,283 @@ def tuned():
           'recursion/tc_bf/tc_d%s_%s' % (d, k))
          for i, d in ((2, '1000_parsize500000'), (4, '2000_parsize1000000'))
          for k in ('cyc', 'nocyc')])
-    add([('p(1,i)', '%dK' % (n // 1000) if n < 1000000 else '1M',
-          'indexing/test/upper%d_pattern(1,i)' % n)
-         for n in (50000, 100000, 1000000)])
     table('tuned', '|l|l||r|r||r|r|', head, rows)
+
+
+def cost():
+    """Time per derivation: each edge is combined with each node"""
+    cases = [(n, e, 'recursion/tc/tc_d%d_parsize%d_cyc' % (n, e))
+             for n, e in ((1000, 50000), (1000, 250000), (1000, 500000),
+                          (2000, 500000), (2000, 1000000))]
+
+    def ns(res, engine, count):
+        if res['status'] != 'ok':
+            return cell(res, 'process_cpu', engine)
+        return '%.0f' % (res['process_cpu'] / count * 1e9)
+
+    table('cost', '|c||r|r|r|r|r|',
+          ['system & ' + ' & '.join('data%d' % i for i in range(5)) +
+           '\\\\\n derivations & ' +
+           ' & '.join('%dM' % (n * e // 1000000) for n, e, _ in cases)],
+          [[[NAMES[e]] + [ns(ENGINES[c][e], e, n * m) for n, m, c in cases]
+            for e in g] for g in GROUPS])
+
+
+def micro():
+    m = load('micro-results')
+
+    def row(text, name, unit, count, loop=0):
+        times = [(m[name][e] - loop * m['loop_5M'][e]) / count
+                 for e in ('xsb', 'swi')]
+        return [text] + ['%.0f %s' % (t * unit[1], unit[0]) if t * unit[1] >= 10
+                         else '%.1f %s' % (t * unit[1], unit[0])
+                         for t in times]
+
+    ns, s = ('ns', 1e9), ('s', 1)
+    switch = [('bindings to undo and redo', 'trail'),
+              ('elements of a list needed after resuming', 'term'),
+              ('environments', 'depth')]
+    rows = [[row('no context', 'trail_0', ns, 2e5)]]
+    rows += [[row('%s %s' % (k, text), '%s_%s' % (name, n), ns, 2e5)
+              for k, n in (('10', 10), ('100', 100), ('1,000', 1000))]
+             for text, name in switch]
+    table('switch', '|l||r|r|', ['context & XSB & SWI-Prolog'], rows)
+    rows = [
+        [row('create and use a table with one answer', 'calls_1M', ns, 1e6),
+         row('enumerate a clause and compute', 'loop_5M', ns, 5e6),
+         row('same, and add a known answer', 'dup_answers_5M', ns, 5e6)],
+        [row(r'\texttt{tc}, recursive call is last', 'forward', ns, 5e7),
+         row(r'\texttt{tc}, calculation after the call', 'compute', ns, 5e7)]]
+    table('micro', '|l||r|r|', ['operation & XSB & SWI-Prolog'], rows)
+
+
+# --------------------------------------------------------------------------
+# All formulations of the same rules: ../../compare/permute.py
+# --------------------------------------------------------------------------
+
+LIMIT = 60                              # seconds, for permute-timing
+FACTORS = [1.0 * 10**(i / 10) for i in range(31)]
+
+
+def direction(variant):
+    return variant.replace('-swap', '')
+
+
+def formulations():
+    import sys
+    sys.path.insert(0, COMPARE)
+    import permute
+
+    engines = [e for g in GROUPS for e in g]
+    timing, search = load('permute-timing'), load('permute-search')
+    all_cases = permute.all_cases(0)
+    cases = [c for c in all_cases if c.name in timing]
+    extra = [c for c in all_cases if c.name in search]
+    weight = permute.weights(cases)
+    refs = {}
+    for data, cs in (timing, cases), (search, extra):
+        class Store:
+            pass
+        store = Store()
+        store.data = {'results': data}
+        refs.update(permute.references(cs, store))
+
+    def outcome(data, case, engine):
+        return permute.outcome(data[case.name].get(engine, {}),
+                               refs.get((case.benchmark, case.data)))
+
+    res = {(c.name, e): outcome(timing, c, e) for c in cases for e in engines}
+    res.update({(c.name, e): outcome(search, c, e)
+                for c in extra for e in engines})
+
+    def floor(t):
+        return max(t, permute.FLOOR)
+
+    # Completed, mean and sensitivity
+    groups = {}
+    for c in cases:
+        groups.setdefault((c.benchmark, c.data), []).append(c)
+    rows = []
+    for g in GROUPS:
+        rows.append([])
+        for e in g:
+            ok = [c for c in cases if res[c.name, e][0] == 'ok']
+
+            def mean(factor):
+                return permute.wmean_log(
+                    [(weight[c.name], res[c.name, e][1] if c in ok
+                      else factor * LIMIT) for c in cases])
+            spread = []
+            for cs in groups.values():
+                ts = [floor(res[c.name, e][1]) if c in ok else LIMIT
+                      for c in cs]
+                spread.append(max(ts) / min(ts))
+            rows[-1].append(
+                [NAMES[e], '%.0f\\%%' % (100 * sum(weight[c.name] for c in ok)),
+                 number(mean(10)), number(mean(2)),
+                 '%.1f' % statistics.geometric_mean(spread)])
+    table('formulations', '|c||r||r|r||r|',
+          ['\\multirow{2}{*}{system} & \\multirow{2}{*}{completed} & '
+           '\\multicolumn{2}{c||}{mean time, failure is} & '
+           '\\multirow{2}{*}{worst/best} \\\\ \\cline{3-4}',
+           ' & & $10\\times$ limit & $2\\times$ limit &'], rows)
+
+    # Best and worst time
+    def ranges(name, columns):
+        rows = []
+        for g in GROUPS:
+            rows.append([])
+            for e in g:
+                row = [NAMES[e]]
+                for _, cs in columns:
+                    rs = [res[c.name, e] for c in cs]
+                    ts = [t for s, t in rs if s == 'ok']
+                    if all(s in ('unsupported', None) for s, _ in rs):
+                        row += ['--', '--']
+                    elif not ts:
+                        row += ['fail', 'fail']
+                    else:
+                        row += [number(min(ts)), number(max(ts))
+                                if len(ts) == len(rs) else 'fail']
+                rows[-1].append(row)
+        n = len(columns)
+        table(name, '|c||' + '|'.join(['r|r|'] * n),
+              ['\\multirow{2}{*}{system} & ' +
+               spans([h for h, _ in columns], 2) +
+               '\\\\ \\cline{2-%d}' % (2 * n + 1),
+               ' & ' + ' & '.join(['best', 'worst'] * n)], rows)
+
+    def select(cs, benchmark, data=''):
+        return [c for c in cs if c.benchmark == benchmark and
+                c.data.endswith(data)]
+
+    ranges('range1', [
+        ('\\texttt{tc(X,Y)}', select(cases, 'tc-ff', '_cyc')),
+        ('\\texttt{tc(1,Y)}', select(cases, 'tc-bf', '_cyc')),
+        ('\\texttt{sg(X,Y)}', select(cases, 'sg-ff', '_cyc')),
+        ('\\texttt{a(X,Y)}', select(cases, 'a-ff', '_cyc')),
+        ('\\texttt{a(X,1)}', select(cases, 'a-fb', '_cyc'))])
+    ranges('range2', [
+        ('Modified \\texttt{sg}', select(extra, 'negation')),
+        ('Mondial', select(extra, 'mondial')),
+        ('DBLP', select(extra, 'dblp')),
+        ('Wine', select(extra, 'wine'))])
+
+    # Best direction for the recursion
+    rows = []
+    for g in GROUPS:
+        rows.append([])
+        for e in g:
+            row = [NAMES[e]]
+            for kind in '_cyc', '_nocyc':
+                for q in 'tc-ff', 'tc-bf', 'tc-fb':
+                    best = {}
+                    for c in select(cases, q, 'parsize50000' + kind):
+                        status, t = res[c.name, e]
+                        if status == 'ok':
+                            d = direction(c.variant)
+                            best[d] = min(floor(t), best.get(d, 1e9))
+                    good = [d for d in ('left', 'right', 'double')
+                            if d in best and
+                            best[d] <= 1.2 * min(best.values())]
+                    row.append('fail' if not best else 'any'
+                               if len(good) == 3 else ', '.join(good))
+            rows[-1].append(row)
+    qs = [r'\texttt{%s}' % q for q in ('tc(X,Y)', 'tc(1,Y)', 'tc(X,1)')]
+    table('direction', '|c||l|l|l||l|l|l|',
+          ['\\multirow{2}{*}{system} & ' +
+           spans(['cyclic data', 'acyclic data'], 3) + '\\\\ \\cline{2-7}',
+           ' & ' + ' & '.join(qs * 2)], rows)
+
+    # Performance profile
+    best = {c.name: min(floor(res[c.name, e][1]) for e in engines
+                        if res[c.name, e][0] == 'ok') for c in cases}
+    with open(os.path.join(HERE, 'tables', 'profile.tex'), 'w') as fd:
+        fd.write('% Written by tables.py\n')
+        for title, names in (
+                ('Prolog-based systems', GROUPS[0]),
+                ('Other systems and SWI-Prolog',
+                 ('swi',) + GROUPS[1] + GROUPS[2])):
+            fd.write('\\begin{tikzpicture}\\begin{semilogxaxis}'
+                     '[profile,title={%s}]\n' % title)
+            for e in names:
+                pts = []
+                for f in FACTORS:
+                    pts.append('(%.3f,%.1f)' % (f, 100 * sum(
+                        weight[c.name] for c in cases
+                        if res[c.name, e][0] == 'ok' and
+                        floor(res[c.name, e][1]) <= f * best[c.name] * 1.0001)))
+                fd.write('\\addplot%s coordinates {%s};\n'
+                         '\\addlegendentry{%s}\n'
+                         % ('[black,very thick]' if e == 'swi' else
+                            '+[mark=none,thick]', ' '.join(pts), NAMES[e]))
+            fd.write('\\end{semilogxaxis}\\end{tikzpicture}\n')
+
+
+def calibration():
+    cal = json.load(open(os.path.join(COMPARE, 'permute-results.json')))[
+        'calibration']
+    levels = sorted(cal, key=int)
+    rows = []
+    for g in GROUPS:
+        rows.append([])
+        for e in g:
+            row = [NAMES[e]]
+            for level in levels[1:]:
+                rel = [statistics.median(runs) / statistics.median(cal['1'][k])
+                       for k, runs in cal[level].items()
+                       if k.split()[0] == e and None not in runs
+                       and None not in cal['1'][k]]
+                row.append('%.2f' % statistics.geometric_mean(rel))
+            rows[-1].append(row)
+    table('calibration', '|c||' + 'r|' * len(levels[1:]),
+          ['system & ' + ' & '.join('%s jobs' % n for n in levels[1:])], rows)
+
+
+def transfer():
+    """Is the formulation that is best on small data best on more data?"""
+    import sys
+    sys.path.insert(0, COMPARE)
+    import permute
+
+    def seconds(res):
+        ok = [r['process_cpu'] for r in res.get('runs') or []
+              if r.get('status') == 'ok']
+        return max(0.1, statistics.median(ok)) if ok else None
+
+    times = {e: {} for g in GROUPS for e in g}
+    for i, name in enumerate(('permute-timing', 'permute-results-1')):
+        res = load(name)
+        for c in permute.all_cases(i):
+            key = c.benchmark, c.data.rsplit('_', 1)[-1]
+            for e in times:
+                times[e].setdefault(key, ({}, {}))[i][c.variant] = seconds(
+                    res.get(c.name, {}).get(e, {}))
+    rows = []
+    for g in GROUPS:
+        rows.append([])
+        for e in g:
+            loss, failed = [], 0
+            for small, large in times[e].values():
+                small = {v: t for v, t in small.items() if t}
+                if not small or not any(large.values()):
+                    continue
+                t = large.get(min(small, key=small.get))
+                if t:
+                    loss.append(t / min(v for v in large.values() if v))
+                else:
+                    failed += 1
+            rows[-1].append([NAMES[e], str(len(loss) + failed), str(failed),
+                             str(sum(v <= 1.1 for v in loss)),
+                             '%.2f' % statistics.geometric_mean(loss),
+                             '%.2f' % max(loss)])
+    table('transfer', '|c||r|r|r||r|r|',
+          [r'\multirow{2}{*}{system} & \multirow{2}{*}{queries} & '
+           r'\multirow{2}{*}{fails} & \multirow{2}{*}{within 10\%} & '
+           r'\multicolumn{2}{c|}{time/best} \\ \cline{5-6}',
+           ' & & & & mean & largest'], rows)
 
 
 if __name__ == '__main__':
     joins(); recursion(); negation(); prolog(); summary(); tuned()
+    cost(); micro(); formulations(); calibration(); transfer()

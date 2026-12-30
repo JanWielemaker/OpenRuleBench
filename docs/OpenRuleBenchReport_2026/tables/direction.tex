@@ -1,0 +1,17 @@
+% Written by tables.py
+\begin{tabular}{|c||l|l|l||l|l|l|}\hline
+\multirow{2}{*}{system} & \multicolumn{3}{c||}{cyclic data} & \multicolumn{3}{c|}{acyclic data}\\ \cline{2-7}
+ & \texttt{tc(X,Y)} & \texttt{tc(1,Y)} & \texttt{tc(X,1)} & \texttt{tc(X,Y)} & \texttt{tc(1,Y)} & \texttt{tc(X,1)}\\ \hline\hline
+XSB & left, right & left & right & left, right & left & any \\ \hline
+SWI-Prolog & left, right & left & right & left, right & left & any \\ \hline
+YAP & left, right & left & right & left & left & any \\ \hline
+Ciao & left, right & left & right & left, right & left & any \\ \hline
+Picat & left, right & left & right & left, right & left & any \\ \hline\hline
+clingo & left, right & left, right & left, right & left, right & left, right & left, right \\ \hline
+Souffl\'e & right & left & right & right & left & any \\ \hline
+Souffl\'e (C++) & right & left & right & right & left & any \\ \hline
+Nemo & left & left & left & left & left & left \\ \hline
+FlowLog & left, right & left, right & left, right & left, right & left, right & left, right \\ \hline\hline
+Jena & left, right & left & right & left, right & left & any \\ \hline
+Drools & fail & fail & fail & left, right & left, right & left, right \\ \hline
+\end{tabular}

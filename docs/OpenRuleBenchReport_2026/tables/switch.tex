@@ -1,0 +1,14 @@
+% Written by tables.py
+\begin{tabular}{|l||r|r|}\hline
+context & XSB & SWI-Prolog\\ \hline\hline
+no context & 120 ns & 285 ns \\ \hline\hline
+10 bindings to undo and redo & 160 ns & 287 ns \\ \hline
+100 bindings to undo and redo & 635 ns & 283 ns \\ \hline
+1,000 bindings to undo and redo & 4930 ns & 285 ns \\ \hline\hline
+10 elements of a list needed after resuming & 145 ns & 312 ns \\ \hline
+100 elements of a list needed after resuming & 385 ns & 509 ns \\ \hline
+1,000 elements of a list needed after resuming & 2525 ns & 2156 ns \\ \hline\hline
+10 environments & 265 ns & 662 ns \\ \hline
+100 environments & 1325 ns & 3567 ns \\ \hline
+1,000 environments & 11675 ns & 30986 ns \\ \hline
+\end{tabular}

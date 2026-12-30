@@ -1,0 +1,2853 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="921" height="1564" viewBox="0 0 921 1564" font-family="sans-serif" font-size="11" fill="#191919">
+<rect width="921" height="1564" fill="#ffffff"/>
+<text x="10" y="20" font-size="14" font-weight="bold">Time relative to SWI-Prolog 11.1.2</text>
+<text x="10" y="38" fill="#666666">Log scale; left of 1× is faster.  OpenRuleBench, CPU time (whole run).</text>
+<rect x="10" y="49" width="10" height="10" rx="2" fill="#257de0"/><text x="24" y="58">XSB 5.1.0</text>
+<rect x="99" y="49" width="10" height="10" rx="2" fill="#f47230"/><text x="113" y="58">clingo 5.8.3</text>
+<rect x="207" y="49" width="10" height="10" rx="2" fill="#00b894"/><text x="221" y="58">Soufflé 2.5</text>
+<rect x="309" y="49" width="10" height="10" rx="2" fill="#f2a600"/><text x="323" y="58">Soufflé (compiled) 2.5</text>
+<rect x="482" y="49" width="10" height="10" rx="2" fill="#ee7fac"/><text x="496" y="58">Nemo 0.10.1</text>
+<rect x="584" y="49" width="10" height="10" rx="2" fill="#008a17"/><text x="598" y="58">FlowLog 0.9.1</text>
+<rect x="699" y="49" width="10" height="10" rx="2" fill="#6a4ce2"/><text x="713" y="58">Jena 6.4.0</text>
+<rect x="794" y="49" width="10" height="10" rx="2" fill="#ec4647"/><text x="808" y="58">Drools 10.2.0</text>
+<line x1="347.0" x2="347.0" y1="90" y2="1534" stroke="#dddddd"/>
+<text x="347.0" y="86" text-anchor="middle" fill="#666666">1/4</text>
+<line x1="421.3" x2="421.3" y1="90" y2="1534" stroke="#dddddd"/>
+<text x="421.3" y="86" text-anchor="middle" fill="#666666">1/2</text>
+<line x1="495.6" x2="495.6" y1="90" y2="1534" stroke="#444444"/>
+<text x="495.6" y="86" text-anchor="middle" fill="#666666">1×</text>
+<line x1="569.9" x2="569.9" y1="90" y2="1534" stroke="#dddddd"/>
+<text x="569.9" y="86" text-anchor="middle" fill="#666666">2×</text>
+<line x1="644.1" x2="644.1" y1="90" y2="1534" stroke="#dddddd"/>
+<text x="644.1" y="86" text-anchor="middle" fill="#666666">4×</text>
+<line x1="718.4" x2="718.4" y1="90" y2="1534" stroke="#dddddd"/>
+<text x="718.4" y="86" text-anchor="middle" fill="#666666">8×</text>
+<line x1="792.7" x2="792.7" y1="90" y2="1534" stroke="#dddddd"/>
+<text x="792.7" y="86" text-anchor="middle" fill="#666666">16×</text>
+<line x1="867.0" x2="867.0" y1="90" y2="1534" stroke="#dddddd"/>
+<text x="867.0" y="86" text-anchor="middle" fill="#666666">32×</text>
+<text x="297" y="119.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize50000_cyc</text>
+<rect x="495.6" y="96" width="37.7" height="4" fill="#257de0"/>
+<rect x="10" y="96" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+▶ XSB 5.1.0: 1.42× slower (3.661 sec)
+   clingo 5.8.3: 3.41× slower (8.786 sec)
+   Soufflé 2.5: 2.06× faster (1.253 sec)
+   Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+   Nemo 0.10.1: 9.56× slower (24.621 sec)
+   FlowLog 0.9.1: 1.48× faster (1.742 sec)
+   Jena 6.4.0: 21.8× slower (56.009 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="101" width="131.5" height="4" fill="#f47230"/>
+<rect x="10" y="101" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+   XSB 5.1.0: 1.42× slower (3.661 sec)
+▶ clingo 5.8.3: 3.41× slower (8.786 sec)
+   Soufflé 2.5: 2.06× faster (1.253 sec)
+   Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+   Nemo 0.10.1: 9.56× slower (24.621 sec)
+   FlowLog 0.9.1: 1.48× faster (1.742 sec)
+   Jena 6.4.0: 21.8× slower (56.009 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="418.4" y="106" width="77.2" height="4" fill="#00b894"/>
+<rect x="10" y="106" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+   XSB 5.1.0: 1.42× slower (3.661 sec)
+   clingo 5.8.3: 3.41× slower (8.786 sec)
+▶ Soufflé 2.5: 2.06× faster (1.253 sec)
+   Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+   Nemo 0.10.1: 9.56× slower (24.621 sec)
+   FlowLog 0.9.1: 1.48× faster (1.742 sec)
+   Jena 6.4.0: 21.8× slower (56.009 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="365.9" y="111" width="129.7" height="4" fill="#f2a600"/>
+<rect x="10" y="111" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+   XSB 5.1.0: 1.42× slower (3.661 sec)
+   clingo 5.8.3: 3.41× slower (8.786 sec)
+   Soufflé 2.5: 2.06× faster (1.253 sec)
+▶ Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+   Nemo 0.10.1: 9.56× slower (24.621 sec)
+   FlowLog 0.9.1: 1.48× faster (1.742 sec)
+   Jena 6.4.0: 21.8× slower (56.009 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="116" width="242.0" height="4" fill="#ee7fac"/>
+<rect x="10" y="116" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+   XSB 5.1.0: 1.42× slower (3.661 sec)
+   clingo 5.8.3: 3.41× slower (8.786 sec)
+   Soufflé 2.5: 2.06× faster (1.253 sec)
+   Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+▶ Nemo 0.10.1: 9.56× slower (24.621 sec)
+   FlowLog 0.9.1: 1.48× faster (1.742 sec)
+   Jena 6.4.0: 21.8× slower (56.009 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="453.7" y="121" width="41.9" height="4" fill="#008a17"/>
+<rect x="10" y="121" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+   XSB 5.1.0: 1.42× slower (3.661 sec)
+   clingo 5.8.3: 3.41× slower (8.786 sec)
+   Soufflé 2.5: 2.06× faster (1.253 sec)
+   Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+   Nemo 0.10.1: 9.56× slower (24.621 sec)
+▶ FlowLog 0.9.1: 1.48× faster (1.742 sec)
+   Jena 6.4.0: 21.8× slower (56.009 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="126" width="330.1" height="4" fill="#6a4ce2"/>
+<rect x="10" y="126" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+   XSB 5.1.0: 1.42× slower (3.661 sec)
+   clingo 5.8.3: 3.41× slower (8.786 sec)
+   Soufflé 2.5: 2.06× faster (1.253 sec)
+   Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+   Nemo 0.10.1: 9.56× slower (24.621 sec)
+   FlowLog 0.9.1: 1.48× faster (1.742 sec)
+▶ Jena 6.4.0: 21.8× slower (56.009 sec)
+   Drools 10.2.0: timeout</title></rect>
+<text x="498.6" y="133.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="131" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 2.575 sec (base)
+   XSB 5.1.0: 1.42× slower (3.661 sec)
+   clingo 5.8.3: 3.41× slower (8.786 sec)
+   Soufflé 2.5: 2.06× faster (1.253 sec)
+   Soufflé (compiled) 2.5: 3.35× faster (0.768 sec)
+   Nemo 0.10.1: 9.56× slower (24.621 sec)
+   FlowLog 0.9.1: 1.48× faster (1.742 sec)
+   Jena 6.4.0: 21.8× slower (56.009 sec)
+▶ Drools 10.2.0: timeout</title></rect>
+<text x="297" y="165.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize50000_nocyc</text>
+<rect x="495.6" y="142" width="10.8" height="4" fill="#257de0"/>
+<rect x="10" y="142" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+▶ XSB 5.1.0: 1.11× slower (1.021 sec)
+   clingo 5.8.3: 2.89× slower (2.672 sec)
+   Soufflé 2.5: 1.85× faster (0.500 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+   Nemo 0.10.1: 4.90× slower (4.523 sec)
+   FlowLog 0.9.1: 1.51× faster (0.611 sec)
+   Jena 6.4.0: 12.9× slower (11.892 sec)
+   Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<rect x="495.6" y="147" width="113.9" height="4" fill="#f47230"/>
+<rect x="10" y="147" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   XSB 5.1.0: 1.11× slower (1.021 sec)
+▶ clingo 5.8.3: 2.89× slower (2.672 sec)
+   Soufflé 2.5: 1.85× faster (0.500 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+   Nemo 0.10.1: 4.90× slower (4.523 sec)
+   FlowLog 0.9.1: 1.51× faster (0.611 sec)
+   Jena 6.4.0: 12.9× slower (11.892 sec)
+   Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<rect x="429.9" y="152" width="65.7" height="4" fill="#00b894"/>
+<rect x="10" y="152" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   XSB 5.1.0: 1.11× slower (1.021 sec)
+   clingo 5.8.3: 2.89× slower (2.672 sec)
+▶ Soufflé 2.5: 1.85× faster (0.500 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+   Nemo 0.10.1: 4.90× slower (4.523 sec)
+   FlowLog 0.9.1: 1.51× faster (0.611 sec)
+   Jena 6.4.0: 12.9× slower (11.892 sec)
+   Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<rect x="389.8" y="157" width="105.8" height="4" fill="#f2a600"/>
+<rect x="10" y="157" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   XSB 5.1.0: 1.11× slower (1.021 sec)
+   clingo 5.8.3: 2.89× slower (2.672 sec)
+   Soufflé 2.5: 1.85× faster (0.500 sec)
+▶ Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+   Nemo 0.10.1: 4.90× slower (4.523 sec)
+   FlowLog 0.9.1: 1.51× faster (0.611 sec)
+   Jena 6.4.0: 12.9× slower (11.892 sec)
+   Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<rect x="495.6" y="162" width="170.3" height="4" fill="#ee7fac"/>
+<rect x="10" y="162" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   XSB 5.1.0: 1.11× slower (1.021 sec)
+   clingo 5.8.3: 2.89× slower (2.672 sec)
+   Soufflé 2.5: 1.85× faster (0.500 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+▶ Nemo 0.10.1: 4.90× slower (4.523 sec)
+   FlowLog 0.9.1: 1.51× faster (0.611 sec)
+   Jena 6.4.0: 12.9× slower (11.892 sec)
+   Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<rect x="451.4" y="167" width="44.2" height="4" fill="#008a17"/>
+<rect x="10" y="167" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   XSB 5.1.0: 1.11× slower (1.021 sec)
+   clingo 5.8.3: 2.89× slower (2.672 sec)
+   Soufflé 2.5: 1.85× faster (0.500 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+   Nemo 0.10.1: 4.90× slower (4.523 sec)
+▶ FlowLog 0.9.1: 1.51× faster (0.611 sec)
+   Jena 6.4.0: 12.9× slower (11.892 sec)
+   Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<rect x="495.6" y="172" width="273.9" height="4" fill="#6a4ce2"/>
+<rect x="10" y="172" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   XSB 5.1.0: 1.11× slower (1.021 sec)
+   clingo 5.8.3: 2.89× slower (2.672 sec)
+   Soufflé 2.5: 1.85× faster (0.500 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+   Nemo 0.10.1: 4.90× slower (4.523 sec)
+   FlowLog 0.9.1: 1.51× faster (0.611 sec)
+▶ Jena 6.4.0: 12.9× slower (11.892 sec)
+   Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<rect x="495.6" y="177" width="336.8" height="4" fill="#ec4647"/>
+<rect x="10" y="177" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.923 sec (base)
+   XSB 5.1.0: 1.11× slower (1.021 sec)
+   clingo 5.8.3: 2.89× slower (2.672 sec)
+   Soufflé 2.5: 1.85× faster (0.500 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.344 sec)
+   Nemo 0.10.1: 4.90× slower (4.523 sec)
+   FlowLog 0.9.1: 1.51× faster (0.611 sec)
+   Jena 6.4.0: 12.9× slower (11.892 sec)
+▶ Drools 10.2.0: 23.2× slower (21.389 sec)</title></rect>
+<text x="297" y="211.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize250000_cyc</text>
+<rect x="495.6" y="188" width="78.0" height="4" fill="#257de0"/>
+<rect x="10" y="188" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+▶ XSB 5.1.0: 2.07× slower (20.073 sec)
+   clingo 5.8.3: 3.65× slower (35.444 sec)
+   Soufflé 2.5: 1.57× faster (6.163 sec)
+   Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.36× faster (7.155 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="193" width="138.9" height="4" fill="#f47230"/>
+<rect x="10" y="193" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+   XSB 5.1.0: 2.07× slower (20.073 sec)
+▶ clingo 5.8.3: 3.65× slower (35.444 sec)
+   Soufflé 2.5: 1.57× faster (6.163 sec)
+   Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.36× faster (7.155 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="447.0" y="198" width="48.6" height="4" fill="#00b894"/>
+<rect x="10" y="198" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+   XSB 5.1.0: 2.07× slower (20.073 sec)
+   clingo 5.8.3: 3.65× slower (35.444 sec)
+▶ Soufflé 2.5: 1.57× faster (6.163 sec)
+   Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.36× faster (7.155 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="389.7" y="203" width="105.9" height="4" fill="#f2a600"/>
+<rect x="10" y="203" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+   XSB 5.1.0: 2.07× slower (20.073 sec)
+   clingo 5.8.3: 3.65× slower (35.444 sec)
+   Soufflé 2.5: 1.57× faster (6.163 sec)
+▶ Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.36× faster (7.155 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="210.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="208" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+   XSB 5.1.0: 2.07× slower (20.073 sec)
+   clingo 5.8.3: 3.65× slower (35.444 sec)
+   Soufflé 2.5: 1.57× faster (6.163 sec)
+   Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.36× faster (7.155 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="463.0" y="213" width="32.6" height="4" fill="#008a17"/>
+<rect x="10" y="213" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+   XSB 5.1.0: 2.07× slower (20.073 sec)
+   clingo 5.8.3: 3.65× slower (35.444 sec)
+   Soufflé 2.5: 1.57× faster (6.163 sec)
+   Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 1.36× faster (7.155 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="220.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="218" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+   XSB 5.1.0: 2.07× slower (20.073 sec)
+   clingo 5.8.3: 3.65× slower (35.444 sec)
+   Soufflé 2.5: 1.57× faster (6.163 sec)
+   Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.36× faster (7.155 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="225.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="223" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 9.698 sec (base)
+   XSB 5.1.0: 2.07× slower (20.073 sec)
+   clingo 5.8.3: 3.65× slower (35.444 sec)
+   Soufflé 2.5: 1.57× faster (6.163 sec)
+   Soufflé (compiled) 2.5: 2.69× faster (3.611 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.36× faster (7.155 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="257.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize250000_nocyc</text>
+<rect x="495.6" y="234" width="27.9" height="4" fill="#257de0"/>
+<rect x="10" y="234" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+▶ XSB 5.1.0: 1.30× slower (7.084 sec)
+   clingo 5.8.3: 3.30× slower (17.991 sec)
+   Soufflé 2.5: 2.58× faster (2.118 sec)
+   Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+   Nemo 0.10.1: 5.32× slower (29.064 sec)
+   FlowLog 0.9.1: 2.77× faster (1.969 sec)
+   Jena 6.4.0: 8.34× slower (45.522 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="239" width="127.8" height="4" fill="#f47230"/>
+<rect x="10" y="239" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+   XSB 5.1.0: 1.30× slower (7.084 sec)
+▶ clingo 5.8.3: 3.30× slower (17.991 sec)
+   Soufflé 2.5: 2.58× faster (2.118 sec)
+   Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+   Nemo 0.10.1: 5.32× slower (29.064 sec)
+   FlowLog 0.9.1: 2.77× faster (1.969 sec)
+   Jena 6.4.0: 8.34× slower (45.522 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="394.1" y="244" width="101.5" height="4" fill="#00b894"/>
+<rect x="10" y="244" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+   XSB 5.1.0: 1.30× slower (7.084 sec)
+   clingo 5.8.3: 3.30× slower (17.991 sec)
+▶ Soufflé 2.5: 2.58× faster (2.118 sec)
+   Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+   Nemo 0.10.1: 5.32× slower (29.064 sec)
+   FlowLog 0.9.1: 2.77× faster (1.969 sec)
+   Jena 6.4.0: 8.34× slower (45.522 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="348.3" y="249" width="147.2" height="4" fill="#f2a600"/>
+<rect x="10" y="249" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+   XSB 5.1.0: 1.30× slower (7.084 sec)
+   clingo 5.8.3: 3.30× slower (17.991 sec)
+   Soufflé 2.5: 2.58× faster (2.118 sec)
+▶ Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+   Nemo 0.10.1: 5.32× slower (29.064 sec)
+   FlowLog 0.9.1: 2.77× faster (1.969 sec)
+   Jena 6.4.0: 8.34× slower (45.522 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="254" width="179.2" height="4" fill="#ee7fac"/>
+<rect x="10" y="254" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+   XSB 5.1.0: 1.30× slower (7.084 sec)
+   clingo 5.8.3: 3.30× slower (17.991 sec)
+   Soufflé 2.5: 2.58× faster (2.118 sec)
+   Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+▶ Nemo 0.10.1: 5.32× slower (29.064 sec)
+   FlowLog 0.9.1: 2.77× faster (1.969 sec)
+   Jena 6.4.0: 8.34× slower (45.522 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="386.3" y="259" width="109.3" height="4" fill="#008a17"/>
+<rect x="10" y="259" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+   XSB 5.1.0: 1.30× slower (7.084 sec)
+   clingo 5.8.3: 3.30× slower (17.991 sec)
+   Soufflé 2.5: 2.58× faster (2.118 sec)
+   Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+   Nemo 0.10.1: 5.32× slower (29.064 sec)
+▶ FlowLog 0.9.1: 2.77× faster (1.969 sec)
+   Jena 6.4.0: 8.34× slower (45.522 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="264" width="227.3" height="4" fill="#6a4ce2"/>
+<rect x="10" y="264" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+   XSB 5.1.0: 1.30× slower (7.084 sec)
+   clingo 5.8.3: 3.30× slower (17.991 sec)
+   Soufflé 2.5: 2.58× faster (2.118 sec)
+   Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+   Nemo 0.10.1: 5.32× slower (29.064 sec)
+   FlowLog 0.9.1: 2.77× faster (1.969 sec)
+▶ Jena 6.4.0: 8.34× slower (45.522 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="271.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="269" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 5.459 sec (base)
+   XSB 5.1.0: 1.30× slower (7.084 sec)
+   clingo 5.8.3: 3.30× slower (17.991 sec)
+   Soufflé 2.5: 2.58× faster (2.118 sec)
+   Soufflé (compiled) 2.5: 3.95× faster (1.382 sec)
+   Nemo 0.10.1: 5.32× slower (29.064 sec)
+   FlowLog 0.9.1: 2.77× faster (1.969 sec)
+   Jena 6.4.0: 8.34× slower (45.522 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="303.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize500000_cyc</text>
+<rect x="495.6" y="280" width="66.3" height="4" fill="#257de0"/>
+<rect x="10" y="280" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+▶ XSB 5.1.0: 1.86× slower (53.285 sec)
+   clingo 5.8.3: 3.98× slower (114.260 sec)
+   Soufflé 2.5: 2.19× faster (13.134 sec)
+   Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 2.06× faster (13.943 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="285" width="148.1" height="4" fill="#f47230"/>
+<rect x="10" y="285" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+   XSB 5.1.0: 1.86× slower (53.285 sec)
+▶ clingo 5.8.3: 3.98× slower (114.260 sec)
+   Soufflé 2.5: 2.19× faster (13.134 sec)
+   Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 2.06× faster (13.943 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="411.8" y="290" width="83.8" height="4" fill="#00b894"/>
+<rect x="10" y="290" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+   XSB 5.1.0: 1.86× slower (53.285 sec)
+   clingo 5.8.3: 3.98× slower (114.260 sec)
+▶ Soufflé 2.5: 2.19× faster (13.134 sec)
+   Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 2.06× faster (13.943 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="354.3" y="295" width="141.3" height="4" fill="#f2a600"/>
+<rect x="10" y="295" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+   XSB 5.1.0: 1.86× slower (53.285 sec)
+   clingo 5.8.3: 3.98× slower (114.260 sec)
+   Soufflé 2.5: 2.19× faster (13.134 sec)
+▶ Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 2.06× faster (13.943 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="302.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="300" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+   XSB 5.1.0: 1.86× slower (53.285 sec)
+   clingo 5.8.3: 3.98× slower (114.260 sec)
+   Soufflé 2.5: 2.19× faster (13.134 sec)
+   Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 2.06× faster (13.943 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="418.2" y="305" width="77.4" height="4" fill="#008a17"/>
+<rect x="10" y="305" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+   XSB 5.1.0: 1.86× slower (53.285 sec)
+   clingo 5.8.3: 3.98× slower (114.260 sec)
+   Soufflé 2.5: 2.19× faster (13.134 sec)
+   Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 2.06× faster (13.943 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="312.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="310" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+   XSB 5.1.0: 1.86× slower (53.285 sec)
+   clingo 5.8.3: 3.98× slower (114.260 sec)
+   Soufflé 2.5: 2.19× faster (13.134 sec)
+   Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 2.06× faster (13.943 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="317.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="315" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 28.700 sec (base)
+   XSB 5.1.0: 1.86× slower (53.285 sec)
+   clingo 5.8.3: 3.98× slower (114.260 sec)
+   Soufflé 2.5: 2.19× faster (13.134 sec)
+   Soufflé (compiled) 2.5: 3.74× faster (7.682 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 2.06× faster (13.943 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="349.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d1000_parsize500000_nocyc</text>
+<rect x="495.6" y="326" width="65.9" height="4" fill="#257de0"/>
+<rect x="10" y="326" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+▶ XSB 5.1.0: 1.85× slower (27.641 sec)
+   clingo 5.8.3: 3.33× slower (49.739 sec)
+   Soufflé 2.5: 4.78× faster (3.125 sec)
+   Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+   Nemo 0.10.1: 4.21× slower (62.847 sec)
+   FlowLog 0.9.1: 4.72× faster (3.163 sec)
+   Jena 6.4.0: 5.63× slower (84.142 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="331" width="128.9" height="4" fill="#f47230"/>
+<rect x="10" y="331" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+   XSB 5.1.0: 1.85× slower (27.641 sec)
+▶ clingo 5.8.3: 3.33× slower (49.739 sec)
+   Soufflé 2.5: 4.78× faster (3.125 sec)
+   Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+   Nemo 0.10.1: 4.21× slower (62.847 sec)
+   FlowLog 0.9.1: 4.72× faster (3.163 sec)
+   Jena 6.4.0: 5.63× slower (84.142 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="336" width="148.6" height="4" fill="#00b894"/>
+<text x="344.0" y="338.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.21×</text>
+<rect x="10" y="336" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+   XSB 5.1.0: 1.85× slower (27.641 sec)
+   clingo 5.8.3: 3.33× slower (49.739 sec)
+▶ Soufflé 2.5: 4.78× faster (3.125 sec)
+   Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+   Nemo 0.10.1: 4.21× slower (62.847 sec)
+   FlowLog 0.9.1: 4.72× faster (3.163 sec)
+   Jena 6.4.0: 5.63× slower (84.142 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="341" width="148.6" height="4" fill="#f2a600"/>
+<text x="344.0" y="343.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.12×</text>
+<rect x="10" y="341" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+   XSB 5.1.0: 1.85× slower (27.641 sec)
+   clingo 5.8.3: 3.33× slower (49.739 sec)
+   Soufflé 2.5: 4.78× faster (3.125 sec)
+▶ Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+   Nemo 0.10.1: 4.21× slower (62.847 sec)
+   FlowLog 0.9.1: 4.72× faster (3.163 sec)
+   Jena 6.4.0: 5.63× slower (84.142 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="346" width="154.0" height="4" fill="#ee7fac"/>
+<rect x="10" y="346" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+   XSB 5.1.0: 1.85× slower (27.641 sec)
+   clingo 5.8.3: 3.33× slower (49.739 sec)
+   Soufflé 2.5: 4.78× faster (3.125 sec)
+   Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+▶ Nemo 0.10.1: 4.21× slower (62.847 sec)
+   FlowLog 0.9.1: 4.72× faster (3.163 sec)
+   Jena 6.4.0: 5.63× slower (84.142 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="351" width="148.6" height="4" fill="#008a17"/>
+<text x="344.0" y="353.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.21×</text>
+<rect x="10" y="351" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+   XSB 5.1.0: 1.85× slower (27.641 sec)
+   clingo 5.8.3: 3.33× slower (49.739 sec)
+   Soufflé 2.5: 4.78× faster (3.125 sec)
+   Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+   Nemo 0.10.1: 4.21× slower (62.847 sec)
+▶ FlowLog 0.9.1: 4.72× faster (3.163 sec)
+   Jena 6.4.0: 5.63× slower (84.142 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="356" width="185.2" height="4" fill="#6a4ce2"/>
+<rect x="10" y="356" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+   XSB 5.1.0: 1.85× slower (27.641 sec)
+   clingo 5.8.3: 3.33× slower (49.739 sec)
+   Soufflé 2.5: 4.78× faster (3.125 sec)
+   Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+   Nemo 0.10.1: 4.21× slower (62.847 sec)
+   FlowLog 0.9.1: 4.72× faster (3.163 sec)
+▶ Jena 6.4.0: 5.63× slower (84.142 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="363.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="361" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 14.940 sec (base)
+   XSB 5.1.0: 1.85× slower (27.641 sec)
+   clingo 5.8.3: 3.33× slower (49.739 sec)
+   Soufflé 2.5: 4.78× faster (3.125 sec)
+   Soufflé (compiled) 2.5: 8.02× faster (1.862 sec)
+   Nemo 0.10.1: 4.21× slower (62.847 sec)
+   FlowLog 0.9.1: 4.72× faster (3.163 sec)
+   Jena 6.4.0: 5.63× slower (84.142 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="395.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize500000_cyc</text>
+<rect x="495.6" y="372" width="80.1" height="4" fill="#257de0"/>
+<rect x="10" y="372" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+▶ XSB 5.1.0: 2.11× slower (93.786 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.96× faster (22.608 sec)
+   Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 1.34× faster (33.197 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="379.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="377" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+   XSB 5.1.0: 2.11× slower (93.786 sec)
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 1.96× faster (22.608 sec)
+   Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 1.34× faster (33.197 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="423.2" y="382" width="72.3" height="4" fill="#00b894"/>
+<rect x="10" y="382" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+   XSB 5.1.0: 2.11× slower (93.786 sec)
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 1.96× faster (22.608 sec)
+   Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 1.34× faster (33.197 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="367.7" y="387" width="127.9" height="4" fill="#f2a600"/>
+<rect x="10" y="387" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+   XSB 5.1.0: 2.11× slower (93.786 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.96× faster (22.608 sec)
+▶ Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 1.34× faster (33.197 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="394.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="392" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+   XSB 5.1.0: 2.11× slower (93.786 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.96× faster (22.608 sec)
+   Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+▶ Nemo 0.10.1: error
+   FlowLog 0.9.1: 1.34× faster (33.197 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="464.4" y="397" width="31.2" height="4" fill="#008a17"/>
+<rect x="10" y="397" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+   XSB 5.1.0: 2.11× slower (93.786 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.96× faster (22.608 sec)
+   Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+   Nemo 0.10.1: error
+▶ FlowLog 0.9.1: 1.34× faster (33.197 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="404.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="402" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+   XSB 5.1.0: 2.11× slower (93.786 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.96× faster (22.608 sec)
+   Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 1.34× faster (33.197 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="409.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="407" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 44.405 sec (base)
+   XSB 5.1.0: 2.11× slower (93.786 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.96× faster (22.608 sec)
+   Soufflé (compiled) 2.5: 3.30× faster (13.465 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 1.34× faster (33.197 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="441.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize500000_nocyc</text>
+<rect x="495.6" y="418" width="32.8" height="4" fill="#257de0"/>
+<rect x="10" y="418" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+▶ XSB 5.1.0: 1.36× slower (60.964 sec)
+   clingo 5.8.3: 2.05× slower (92.086 sec)
+   Soufflé 2.5: 5.37× faster (8.351 sec)
+   Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 4.64× faster (9.672 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="423" width="77.0" height="4" fill="#f47230"/>
+<rect x="10" y="423" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+   XSB 5.1.0: 1.36× slower (60.964 sec)
+▶ clingo 5.8.3: 2.05× slower (92.086 sec)
+   Soufflé 2.5: 5.37× faster (8.351 sec)
+   Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 4.64× faster (9.672 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="428" width="148.6" height="4" fill="#00b894"/>
+<text x="344.0" y="430.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.19×</text>
+<rect x="10" y="428" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+   XSB 5.1.0: 1.36× slower (60.964 sec)
+   clingo 5.8.3: 2.05× slower (92.086 sec)
+▶ Soufflé 2.5: 5.37× faster (8.351 sec)
+   Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 4.64× faster (9.672 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="433" width="148.6" height="4" fill="#f2a600"/>
+<text x="344.0" y="435.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.12×</text>
+<rect x="10" y="433" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+   XSB 5.1.0: 1.36× slower (60.964 sec)
+   clingo 5.8.3: 2.05× slower (92.086 sec)
+   Soufflé 2.5: 5.37× faster (8.351 sec)
+▶ Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 4.64× faster (9.672 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="440.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="438" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+   XSB 5.1.0: 1.36× slower (60.964 sec)
+   clingo 5.8.3: 2.05× slower (92.086 sec)
+   Soufflé 2.5: 5.37× faster (8.351 sec)
+   Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 4.64× faster (9.672 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="443" width="148.6" height="4" fill="#008a17"/>
+<text x="344.0" y="445.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.22×</text>
+<rect x="10" y="443" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+   XSB 5.1.0: 1.36× slower (60.964 sec)
+   clingo 5.8.3: 2.05× slower (92.086 sec)
+   Soufflé 2.5: 5.37× faster (8.351 sec)
+   Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 4.64× faster (9.672 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="450.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="448" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+   XSB 5.1.0: 1.36× slower (60.964 sec)
+   clingo 5.8.3: 2.05× slower (92.086 sec)
+   Soufflé 2.5: 5.37× faster (8.351 sec)
+   Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 4.64× faster (9.672 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="455.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="453" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 44.879 sec (base)
+   XSB 5.1.0: 1.36× slower (60.964 sec)
+   clingo 5.8.3: 2.05× slower (92.086 sec)
+   Soufflé 2.5: 5.37× faster (8.351 sec)
+   Soufflé (compiled) 2.5: 8.30× faster (5.409 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 4.64× faster (9.672 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="487.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize1000000_cyc</text>
+<text x="498.6" y="466.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="464" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+▶ XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.90× faster (53.183 sec)
+   Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.58× faster (63.894 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="471.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="469" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+   XSB 5.1.0: timeout
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 1.90× faster (53.183 sec)
+   Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.58× faster (63.894 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="426.8" y="474" width="68.8" height="4" fill="#00b894"/>
+<rect x="10" y="474" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 1.90× faster (53.183 sec)
+   Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.58× faster (63.894 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="375.2" y="479" width="120.4" height="4" fill="#f2a600"/>
+<rect x="10" y="479" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.90× faster (53.183 sec)
+▶ Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.58× faster (63.894 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="486.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="484" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.90× faster (53.183 sec)
+   Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.58× faster (63.894 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="446.4" y="489" width="49.2" height="4" fill="#008a17"/>
+<rect x="10" y="489" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.90× faster (53.183 sec)
+   Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 1.58× faster (63.894 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="496.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="494" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.90× faster (53.183 sec)
+   Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.58× faster (63.894 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="501.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="499" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 101.075 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 1.90× faster (53.183 sec)
+   Soufflé (compiled) 2.5: 3.08× faster (32.867 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 1.58× faster (63.894 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="533.0" text-anchor="end" dominant-baseline="middle">recursion/tc/tc_d2000_parsize1000000_nocyc</text>
+<text x="498.6" y="512.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="510" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+▶ XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 5.97× faster (17.219 sec)
+   Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 6.07× faster (16.930 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="517.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="515" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+   XSB 5.1.0: timeout
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 5.97× faster (17.219 sec)
+   Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 6.07× faster (16.930 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="520" width="148.6" height="4" fill="#00b894"/>
+<text x="344.0" y="522.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.17×</text>
+<rect x="10" y="520" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 5.97× faster (17.219 sec)
+   Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 6.07× faster (16.930 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="525" width="148.6" height="4" fill="#f2a600"/>
+<text x="344.0" y="527.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.11×</text>
+<rect x="10" y="525" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 5.97× faster (17.219 sec)
+▶ Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 6.07× faster (16.930 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="532.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="530" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 5.97× faster (17.219 sec)
+   Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 6.07× faster (16.930 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="347.0" y="535" width="148.6" height="4" fill="#008a17"/>
+<text x="344.0" y="537.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.16×</text>
+<rect x="10" y="535" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 5.97× faster (17.219 sec)
+   Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 6.07× faster (16.930 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="542.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="540" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 5.97× faster (17.219 sec)
+   Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 6.07× faster (16.930 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="547.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="545" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 102.758 sec (base)
+   XSB 5.1.0: timeout
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 5.97× faster (17.219 sec)
+   Soufflé (compiled) 2.5: 9.11× faster (11.284 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 6.07× faster (16.930 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="579.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize50000_cyc</text>
+<rect x="495.6" y="556" width="20.3" height="4" fill="#257de0"/>
+<rect x="10" y="556" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+▶ XSB 5.1.0: 1.21× slower (0.081 sec)
+   clingo 5.8.3: 131.0× slower (8.776 sec)
+   Soufflé 2.5: 18.2× slower (1.218 sec)
+   Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+   Nemo 0.10.1: 368.1× slower (24.664 sec)
+   FlowLog 0.9.1: 25.5× slower (1.711 sec)
+   Jena 6.4.0: 10.3× slower (0.692 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="561" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="563.0" font-size="7" dominant-baseline="middle">131.0×</text>
+<rect x="10" y="561" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.21× slower (0.081 sec)
+▶ clingo 5.8.3: 131.0× slower (8.776 sec)
+   Soufflé 2.5: 18.2× slower (1.218 sec)
+   Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+   Nemo 0.10.1: 368.1× slower (24.664 sec)
+   FlowLog 0.9.1: 25.5× slower (1.711 sec)
+   Jena 6.4.0: 10.3× slower (0.692 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="566" width="310.8" height="4" fill="#00b894"/>
+<rect x="10" y="566" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.21× slower (0.081 sec)
+   clingo 5.8.3: 131.0× slower (8.776 sec)
+▶ Soufflé 2.5: 18.2× slower (1.218 sec)
+   Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+   Nemo 0.10.1: 368.1× slower (24.664 sec)
+   FlowLog 0.9.1: 25.5× slower (1.711 sec)
+   Jena 6.4.0: 10.3× slower (0.692 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="571" width="260.0" height="4" fill="#f2a600"/>
+<rect x="10" y="571" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.21× slower (0.081 sec)
+   clingo 5.8.3: 131.0× slower (8.776 sec)
+   Soufflé 2.5: 18.2× slower (1.218 sec)
+▶ Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+   Nemo 0.10.1: 368.1× slower (24.664 sec)
+   FlowLog 0.9.1: 25.5× slower (1.711 sec)
+   Jena 6.4.0: 10.3× slower (0.692 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="576" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="578.0" font-size="7" dominant-baseline="middle">368.1×</text>
+<rect x="10" y="576" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.21× slower (0.081 sec)
+   clingo 5.8.3: 131.0× slower (8.776 sec)
+   Soufflé 2.5: 18.2× slower (1.218 sec)
+   Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+▶ Nemo 0.10.1: 368.1× slower (24.664 sec)
+   FlowLog 0.9.1: 25.5× slower (1.711 sec)
+   Jena 6.4.0: 10.3× slower (0.692 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="581" width="347.3" height="4" fill="#008a17"/>
+<rect x="10" y="581" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.21× slower (0.081 sec)
+   clingo 5.8.3: 131.0× slower (8.776 sec)
+   Soufflé 2.5: 18.2× slower (1.218 sec)
+   Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+   Nemo 0.10.1: 368.1× slower (24.664 sec)
+▶ FlowLog 0.9.1: 25.5× slower (1.711 sec)
+   Jena 6.4.0: 10.3× slower (0.692 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="586" width="250.2" height="4" fill="#6a4ce2"/>
+<rect x="10" y="586" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.21× slower (0.081 sec)
+   clingo 5.8.3: 131.0× slower (8.776 sec)
+   Soufflé 2.5: 18.2× slower (1.218 sec)
+   Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+   Nemo 0.10.1: 368.1× slower (24.664 sec)
+   FlowLog 0.9.1: 25.5× slower (1.711 sec)
+▶ Jena 6.4.0: 10.3× slower (0.692 sec)
+   Drools 10.2.0: timeout</title></rect>
+<text x="498.6" y="593.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="591" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.21× slower (0.081 sec)
+   clingo 5.8.3: 131.0× slower (8.776 sec)
+   Soufflé 2.5: 18.2× slower (1.218 sec)
+   Soufflé (compiled) 2.5: 11.3× slower (0.758 sec)
+   Nemo 0.10.1: 368.1× slower (24.664 sec)
+   FlowLog 0.9.1: 25.5× slower (1.711 sec)
+   Jena 6.4.0: 10.3× slower (0.692 sec)
+▶ Drools 10.2.0: timeout</title></rect>
+<text x="297" y="625.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize50000_nocyc</text>
+<rect x="495.6" y="602" width="45.0" height="4" fill="#257de0"/>
+<rect x="10" y="602" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+▶ XSB 5.1.0: 1.52× slower (0.102 sec)
+   clingo 5.8.3: 39.7× slower (2.661 sec)
+   Soufflé 2.5: 6.78× slower (0.454 sec)
+   Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+   Nemo 0.10.1: 65.5× slower (4.388 sec)
+   FlowLog 0.9.1: 8.91× slower (0.597 sec)
+   Jena 6.4.0: 10.5× slower (0.702 sec)
+   Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<rect x="495.6" y="607" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="609.0" font-size="7" dominant-baseline="middle">39.7×</text>
+<rect x="10" y="607" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.52× slower (0.102 sec)
+▶ clingo 5.8.3: 39.7× slower (2.661 sec)
+   Soufflé 2.5: 6.78× slower (0.454 sec)
+   Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+   Nemo 0.10.1: 65.5× slower (4.388 sec)
+   FlowLog 0.9.1: 8.91× slower (0.597 sec)
+   Jena 6.4.0: 10.5× slower (0.702 sec)
+   Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<rect x="495.6" y="612" width="205.1" height="4" fill="#00b894"/>
+<rect x="10" y="612" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.52× slower (0.102 sec)
+   clingo 5.8.3: 39.7× slower (2.661 sec)
+▶ Soufflé 2.5: 6.78× slower (0.454 sec)
+   Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+   Nemo 0.10.1: 65.5× slower (4.388 sec)
+   FlowLog 0.9.1: 8.91× slower (0.597 sec)
+   Jena 6.4.0: 10.5× slower (0.702 sec)
+   Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<rect x="495.6" y="617" width="166.9" height="4" fill="#f2a600"/>
+<rect x="10" y="617" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.52× slower (0.102 sec)
+   clingo 5.8.3: 39.7× slower (2.661 sec)
+   Soufflé 2.5: 6.78× slower (0.454 sec)
+▶ Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+   Nemo 0.10.1: 65.5× slower (4.388 sec)
+   FlowLog 0.9.1: 8.91× slower (0.597 sec)
+   Jena 6.4.0: 10.5× slower (0.702 sec)
+   Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<rect x="495.6" y="622" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="624.0" font-size="7" dominant-baseline="middle">65.5×</text>
+<rect x="10" y="622" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.52× slower (0.102 sec)
+   clingo 5.8.3: 39.7× slower (2.661 sec)
+   Soufflé 2.5: 6.78× slower (0.454 sec)
+   Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+▶ Nemo 0.10.1: 65.5× slower (4.388 sec)
+   FlowLog 0.9.1: 8.91× slower (0.597 sec)
+   Jena 6.4.0: 10.5× slower (0.702 sec)
+   Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<rect x="495.6" y="627" width="234.4" height="4" fill="#008a17"/>
+<rect x="10" y="627" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.52× slower (0.102 sec)
+   clingo 5.8.3: 39.7× slower (2.661 sec)
+   Soufflé 2.5: 6.78× slower (0.454 sec)
+   Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+   Nemo 0.10.1: 65.5× slower (4.388 sec)
+▶ FlowLog 0.9.1: 8.91× slower (0.597 sec)
+   Jena 6.4.0: 10.5× slower (0.702 sec)
+   Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<rect x="495.6" y="632" width="251.8" height="4" fill="#6a4ce2"/>
+<rect x="10" y="632" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.52× slower (0.102 sec)
+   clingo 5.8.3: 39.7× slower (2.661 sec)
+   Soufflé 2.5: 6.78× slower (0.454 sec)
+   Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+   Nemo 0.10.1: 65.5× slower (4.388 sec)
+   FlowLog 0.9.1: 8.91× slower (0.597 sec)
+▶ Jena 6.4.0: 10.5× slower (0.702 sec)
+   Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<rect x="495.6" y="637" width="371.4" height="4" fill="#ec4647"/>
+<text x="870.0" y="639.0" font-size="7" dominant-baseline="middle">298.2×</text>
+<rect x="10" y="637" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+   XSB 5.1.0: 1.52× slower (0.102 sec)
+   clingo 5.8.3: 39.7× slower (2.661 sec)
+   Soufflé 2.5: 6.78× slower (0.454 sec)
+   Soufflé (compiled) 2.5: 4.75× slower (0.318 sec)
+   Nemo 0.10.1: 65.5× slower (4.388 sec)
+   FlowLog 0.9.1: 8.91× slower (0.597 sec)
+   Jena 6.4.0: 10.5× slower (0.702 sec)
+▶ Drools 10.2.0: 298.2× slower (19.982 sec)</title></rect>
+<text x="297" y="671.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize250000_cyc</text>
+<rect x="495.6" y="648" width="153.5" height="4" fill="#257de0"/>
+<rect x="10" y="648" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+▶ XSB 5.1.0: 4.19× slower (0.875 sec)
+   clingo 5.8.3: 169.2× slower (35.365 sec)
+   Soufflé 2.5: 29.4× slower (6.143 sec)
+   Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 34.2× slower (7.140 sec)
+   Jena 6.4.0: 40.9× slower (8.556 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="653" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="655.0" font-size="7" dominant-baseline="middle">169.2×</text>
+<rect x="10" y="653" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+   XSB 5.1.0: 4.19× slower (0.875 sec)
+▶ clingo 5.8.3: 169.2× slower (35.365 sec)
+   Soufflé 2.5: 29.4× slower (6.143 sec)
+   Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 34.2× slower (7.140 sec)
+   Jena 6.4.0: 40.9× slower (8.556 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="658" width="362.3" height="4" fill="#00b894"/>
+<rect x="10" y="658" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+   XSB 5.1.0: 4.19× slower (0.875 sec)
+   clingo 5.8.3: 169.2× slower (35.365 sec)
+▶ Soufflé 2.5: 29.4× slower (6.143 sec)
+   Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 34.2× slower (7.140 sec)
+   Jena 6.4.0: 40.9× slower (8.556 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="663" width="306.9" height="4" fill="#f2a600"/>
+<rect x="10" y="663" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+   XSB 5.1.0: 4.19× slower (0.875 sec)
+   clingo 5.8.3: 169.2× slower (35.365 sec)
+   Soufflé 2.5: 29.4× slower (6.143 sec)
+▶ Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 34.2× slower (7.140 sec)
+   Jena 6.4.0: 40.9× slower (8.556 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="670.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="668" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+   XSB 5.1.0: 4.19× slower (0.875 sec)
+   clingo 5.8.3: 169.2× slower (35.365 sec)
+   Soufflé 2.5: 29.4× slower (6.143 sec)
+   Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 34.2× slower (7.140 sec)
+   Jena 6.4.0: 40.9× slower (8.556 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="673" width="371.4" height="4" fill="#008a17"/>
+<text x="870.0" y="675.0" font-size="7" dominant-baseline="middle">34.2×</text>
+<rect x="10" y="673" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+   XSB 5.1.0: 4.19× slower (0.875 sec)
+   clingo 5.8.3: 169.2× slower (35.365 sec)
+   Soufflé 2.5: 29.4× slower (6.143 sec)
+   Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 34.2× slower (7.140 sec)
+   Jena 6.4.0: 40.9× slower (8.556 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="678" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="680.0" font-size="7" dominant-baseline="middle">40.9×</text>
+<rect x="10" y="678" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+   XSB 5.1.0: 4.19× slower (0.875 sec)
+   clingo 5.8.3: 169.2× slower (35.365 sec)
+   Soufflé 2.5: 29.4× slower (6.143 sec)
+   Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 34.2× slower (7.140 sec)
+▶ Jena 6.4.0: 40.9× slower (8.556 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="685.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="683" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+   XSB 5.1.0: 4.19× slower (0.875 sec)
+   clingo 5.8.3: 169.2× slower (35.365 sec)
+   Soufflé 2.5: 29.4× slower (6.143 sec)
+   Soufflé (compiled) 2.5: 17.5× slower (3.662 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 34.2× slower (7.140 sec)
+   Jena 6.4.0: 40.9× slower (8.556 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="717.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize250000_nocyc</text>
+<rect x="495.6" y="694" width="220.1" height="4" fill="#257de0"/>
+<rect x="10" y="694" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+▶ XSB 5.1.0: 7.80× slower (1.653 sec)
+   clingo 5.8.3: 83.9× slower (17.793 sec)
+   Soufflé 2.5: 9.75× slower (2.066 sec)
+   Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+   Nemo 0.10.1: 136.3× slower (28.888 sec)
+   FlowLog 0.9.1: 9.25× slower (1.961 sec)
+   Jena 6.4.0: 32.1× slower (6.799 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="699" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="701.0" font-size="7" dominant-baseline="middle">83.9×</text>
+<rect x="10" y="699" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+   XSB 5.1.0: 7.80× slower (1.653 sec)
+▶ clingo 5.8.3: 83.9× slower (17.793 sec)
+   Soufflé 2.5: 9.75× slower (2.066 sec)
+   Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+   Nemo 0.10.1: 136.3× slower (28.888 sec)
+   FlowLog 0.9.1: 9.25× slower (1.961 sec)
+   Jena 6.4.0: 32.1× slower (6.799 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="704" width="244.0" height="4" fill="#00b894"/>
+<rect x="10" y="704" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+   XSB 5.1.0: 7.80× slower (1.653 sec)
+   clingo 5.8.3: 83.9× slower (17.793 sec)
+▶ Soufflé 2.5: 9.75× slower (2.066 sec)
+   Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+   Nemo 0.10.1: 136.3× slower (28.888 sec)
+   FlowLog 0.9.1: 9.25× slower (1.961 sec)
+   Jena 6.4.0: 32.1× slower (6.799 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="709" width="200.2" height="4" fill="#f2a600"/>
+<rect x="10" y="709" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+   XSB 5.1.0: 7.80× slower (1.653 sec)
+   clingo 5.8.3: 83.9× slower (17.793 sec)
+   Soufflé 2.5: 9.75× slower (2.066 sec)
+▶ Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+   Nemo 0.10.1: 136.3× slower (28.888 sec)
+   FlowLog 0.9.1: 9.25× slower (1.961 sec)
+   Jena 6.4.0: 32.1× slower (6.799 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="714" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="716.0" font-size="7" dominant-baseline="middle">136.3×</text>
+<rect x="10" y="714" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+   XSB 5.1.0: 7.80× slower (1.653 sec)
+   clingo 5.8.3: 83.9× slower (17.793 sec)
+   Soufflé 2.5: 9.75× slower (2.066 sec)
+   Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+▶ Nemo 0.10.1: 136.3× slower (28.888 sec)
+   FlowLog 0.9.1: 9.25× slower (1.961 sec)
+   Jena 6.4.0: 32.1× slower (6.799 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="719" width="238.4" height="4" fill="#008a17"/>
+<rect x="10" y="719" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+   XSB 5.1.0: 7.80× slower (1.653 sec)
+   clingo 5.8.3: 83.9× slower (17.793 sec)
+   Soufflé 2.5: 9.75× slower (2.066 sec)
+   Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+   Nemo 0.10.1: 136.3× slower (28.888 sec)
+▶ FlowLog 0.9.1: 9.25× slower (1.961 sec)
+   Jena 6.4.0: 32.1× slower (6.799 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="724" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="726.0" font-size="7" dominant-baseline="middle">32.1×</text>
+<rect x="10" y="724" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+   XSB 5.1.0: 7.80× slower (1.653 sec)
+   clingo 5.8.3: 83.9× slower (17.793 sec)
+   Soufflé 2.5: 9.75× slower (2.066 sec)
+   Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+   Nemo 0.10.1: 136.3× slower (28.888 sec)
+   FlowLog 0.9.1: 9.25× slower (1.961 sec)
+▶ Jena 6.4.0: 32.1× slower (6.799 sec)
+   Drools 10.2.0: timeout</title></rect>
+<text x="498.6" y="731.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="729" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.212 sec (base)
+   XSB 5.1.0: 7.80× slower (1.653 sec)
+   clingo 5.8.3: 83.9× slower (17.793 sec)
+   Soufflé 2.5: 9.75× slower (2.066 sec)
+   Soufflé (compiled) 2.5: 6.48× slower (1.373 sec)
+   Nemo 0.10.1: 136.3× slower (28.888 sec)
+   FlowLog 0.9.1: 9.25× slower (1.961 sec)
+   Jena 6.4.0: 32.1× slower (6.799 sec)
+▶ Drools 10.2.0: timeout</title></rect>
+<text x="297" y="763.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize500000_cyc</text>
+<rect x="495.6" y="740" width="329.2" height="4" fill="#257de0"/>
+<rect x="10" y="740" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+▶ XSB 5.1.0: 21.6× slower (8.436 sec)
+   clingo 5.8.3: 295.1× slower (115.379 sec)
+   Soufflé 2.5: 33.6× slower (13.129 sec)
+   Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 35.5× slower (13.898 sec)
+   Jena 6.4.0: 88.4× slower (34.560 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="745" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="747.0" font-size="7" dominant-baseline="middle">295.1×</text>
+<rect x="10" y="745" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+   XSB 5.1.0: 21.6× slower (8.436 sec)
+▶ clingo 5.8.3: 295.1× slower (115.379 sec)
+   Soufflé 2.5: 33.6× slower (13.129 sec)
+   Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 35.5× slower (13.898 sec)
+   Jena 6.4.0: 88.4× slower (34.560 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="750" width="371.4" height="4" fill="#00b894"/>
+<text x="870.0" y="752.0" font-size="7" dominant-baseline="middle">33.6×</text>
+<rect x="10" y="750" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+   XSB 5.1.0: 21.6× slower (8.436 sec)
+   clingo 5.8.3: 295.1× slower (115.379 sec)
+▶ Soufflé 2.5: 33.6× slower (13.129 sec)
+   Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 35.5× slower (13.898 sec)
+   Jena 6.4.0: 88.4× slower (34.560 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="755" width="322.0" height="4" fill="#f2a600"/>
+<rect x="10" y="755" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+   XSB 5.1.0: 21.6× slower (8.436 sec)
+   clingo 5.8.3: 295.1× slower (115.379 sec)
+   Soufflé 2.5: 33.6× slower (13.129 sec)
+▶ Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 35.5× slower (13.898 sec)
+   Jena 6.4.0: 88.4× slower (34.560 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="762.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="760" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+   XSB 5.1.0: 21.6× slower (8.436 sec)
+   clingo 5.8.3: 295.1× slower (115.379 sec)
+   Soufflé 2.5: 33.6× slower (13.129 sec)
+   Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 35.5× slower (13.898 sec)
+   Jena 6.4.0: 88.4× slower (34.560 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="765" width="371.4" height="4" fill="#008a17"/>
+<text x="870.0" y="767.0" font-size="7" dominant-baseline="middle">35.5×</text>
+<rect x="10" y="765" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+   XSB 5.1.0: 21.6× slower (8.436 sec)
+   clingo 5.8.3: 295.1× slower (115.379 sec)
+   Soufflé 2.5: 33.6× slower (13.129 sec)
+   Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 35.5× slower (13.898 sec)
+   Jena 6.4.0: 88.4× slower (34.560 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="770" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="772.0" font-size="7" dominant-baseline="middle">88.4×</text>
+<rect x="10" y="770" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+   XSB 5.1.0: 21.6× slower (8.436 sec)
+   clingo 5.8.3: 295.1× slower (115.379 sec)
+   Soufflé 2.5: 33.6× slower (13.129 sec)
+   Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 35.5× slower (13.898 sec)
+▶ Jena 6.4.0: 88.4× slower (34.560 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="777.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="775" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.391 sec (base)
+   XSB 5.1.0: 21.6× slower (8.436 sec)
+   clingo 5.8.3: 295.1× slower (115.379 sec)
+   Soufflé 2.5: 33.6× slower (13.129 sec)
+   Soufflé (compiled) 2.5: 20.2× slower (7.889 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 35.5× slower (13.898 sec)
+   Jena 6.4.0: 88.4× slower (34.560 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="809.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d1000_parsize500000_nocyc</text>
+<rect x="495.6" y="786" width="371.4" height="4" fill="#257de0"/>
+<text x="870.0" y="788.0" font-size="7" dominant-baseline="middle">43.2×</text>
+<rect x="10" y="786" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+▶ XSB 5.1.0: 43.2× slower (16.950 sec)
+   clingo 5.8.3: 126.8× slower (49.691 sec)
+   Soufflé 2.5: 7.98× slower (3.127 sec)
+   Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+   Nemo 0.10.1: 159.7× slower (62.598 sec)
+   FlowLog 0.9.1: 8.09× slower (3.171 sec)
+   Jena 6.4.0: 60.6× slower (23.774 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="791" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="793.0" font-size="7" dominant-baseline="middle">126.8×</text>
+<rect x="10" y="791" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+   XSB 5.1.0: 43.2× slower (16.950 sec)
+▶ clingo 5.8.3: 126.8× slower (49.691 sec)
+   Soufflé 2.5: 7.98× slower (3.127 sec)
+   Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+   Nemo 0.10.1: 159.7× slower (62.598 sec)
+   FlowLog 0.9.1: 8.09× slower (3.171 sec)
+   Jena 6.4.0: 60.6× slower (23.774 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="796" width="222.5" height="4" fill="#00b894"/>
+<rect x="10" y="796" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+   XSB 5.1.0: 43.2× slower (16.950 sec)
+   clingo 5.8.3: 126.8× slower (49.691 sec)
+▶ Soufflé 2.5: 7.98× slower (3.127 sec)
+   Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+   Nemo 0.10.1: 159.7× slower (62.598 sec)
+   FlowLog 0.9.1: 8.09× slower (3.171 sec)
+   Jena 6.4.0: 60.6× slower (23.774 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="801" width="169.7" height="4" fill="#f2a600"/>
+<rect x="10" y="801" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+   XSB 5.1.0: 43.2× slower (16.950 sec)
+   clingo 5.8.3: 126.8× slower (49.691 sec)
+   Soufflé 2.5: 7.98× slower (3.127 sec)
+▶ Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+   Nemo 0.10.1: 159.7× slower (62.598 sec)
+   FlowLog 0.9.1: 8.09× slower (3.171 sec)
+   Jena 6.4.0: 60.6× slower (23.774 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="806" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="808.0" font-size="7" dominant-baseline="middle">159.7×</text>
+<rect x="10" y="806" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+   XSB 5.1.0: 43.2× slower (16.950 sec)
+   clingo 5.8.3: 126.8× slower (49.691 sec)
+   Soufflé 2.5: 7.98× slower (3.127 sec)
+   Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+▶ Nemo 0.10.1: 159.7× slower (62.598 sec)
+   FlowLog 0.9.1: 8.09× slower (3.171 sec)
+   Jena 6.4.0: 60.6× slower (23.774 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="811" width="224.0" height="4" fill="#008a17"/>
+<rect x="10" y="811" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+   XSB 5.1.0: 43.2× slower (16.950 sec)
+   clingo 5.8.3: 126.8× slower (49.691 sec)
+   Soufflé 2.5: 7.98× slower (3.127 sec)
+   Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+   Nemo 0.10.1: 159.7× slower (62.598 sec)
+▶ FlowLog 0.9.1: 8.09× slower (3.171 sec)
+   Jena 6.4.0: 60.6× slower (23.774 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="816" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="818.0" font-size="7" dominant-baseline="middle">60.6×</text>
+<rect x="10" y="816" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+   XSB 5.1.0: 43.2× slower (16.950 sec)
+   clingo 5.8.3: 126.8× slower (49.691 sec)
+   Soufflé 2.5: 7.98× slower (3.127 sec)
+   Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+   Nemo 0.10.1: 159.7× slower (62.598 sec)
+   FlowLog 0.9.1: 8.09× slower (3.171 sec)
+▶ Jena 6.4.0: 60.6× slower (23.774 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="823.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="821" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.392 sec (base)
+   XSB 5.1.0: 43.2× slower (16.950 sec)
+   clingo 5.8.3: 126.8× slower (49.691 sec)
+   Soufflé 2.5: 7.98× slower (3.127 sec)
+   Soufflé (compiled) 2.5: 4.87× slower (1.909 sec)
+   Nemo 0.10.1: 159.7× slower (62.598 sec)
+   FlowLog 0.9.1: 8.09× slower (3.171 sec)
+   Jena 6.4.0: 60.6× slower (23.774 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="855.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize500000_cyc</text>
+<rect x="495.6" y="832" width="244.1" height="4" fill="#257de0"/>
+<rect x="10" y="832" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+▶ XSB 5.1.0: 9.76× slower (3.961 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 56.5× slower (22.922 sec)
+   Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 81.3× slower (32.999 sec)
+   Jena 6.4.0: 31.1× slower (12.636 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="839.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="837" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+   XSB 5.1.0: 9.76× slower (3.961 sec)
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 56.5× slower (22.922 sec)
+   Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 81.3× slower (32.999 sec)
+   Jena 6.4.0: 31.1× slower (12.636 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="842" width="371.4" height="4" fill="#00b894"/>
+<text x="870.0" y="844.0" font-size="7" dominant-baseline="middle">56.5×</text>
+<rect x="10" y="842" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+   XSB 5.1.0: 9.76× slower (3.961 sec)
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 56.5× slower (22.922 sec)
+   Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 81.3× slower (32.999 sec)
+   Jena 6.4.0: 31.1× slower (12.636 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="847" width="371.4" height="4" fill="#f2a600"/>
+<text x="870.0" y="849.0" font-size="7" dominant-baseline="middle">32.9×</text>
+<rect x="10" y="847" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+   XSB 5.1.0: 9.76× slower (3.961 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 56.5× slower (22.922 sec)
+▶ Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 81.3× slower (32.999 sec)
+   Jena 6.4.0: 31.1× slower (12.636 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="854.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="852" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+   XSB 5.1.0: 9.76× slower (3.961 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 56.5× slower (22.922 sec)
+   Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+▶ Nemo 0.10.1: error
+   FlowLog 0.9.1: 81.3× slower (32.999 sec)
+   Jena 6.4.0: 31.1× slower (12.636 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="857" width="371.4" height="4" fill="#008a17"/>
+<text x="870.0" y="859.0" font-size="7" dominant-baseline="middle">81.3×</text>
+<rect x="10" y="857" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+   XSB 5.1.0: 9.76× slower (3.961 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 56.5× slower (22.922 sec)
+   Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+   Nemo 0.10.1: error
+▶ FlowLog 0.9.1: 81.3× slower (32.999 sec)
+   Jena 6.4.0: 31.1× slower (12.636 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="862" width="368.5" height="4" fill="#6a4ce2"/>
+<rect x="10" y="862" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+   XSB 5.1.0: 9.76× slower (3.961 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 56.5× slower (22.922 sec)
+   Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 81.3× slower (32.999 sec)
+▶ Jena 6.4.0: 31.1× slower (12.636 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="869.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="867" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.406 sec (base)
+   XSB 5.1.0: 9.76× slower (3.961 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 56.5× slower (22.922 sec)
+   Soufflé (compiled) 2.5: 32.9× slower (13.376 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 81.3× slower (32.999 sec)
+   Jena 6.4.0: 31.1× slower (12.636 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="901.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize500000_nocyc</text>
+<rect x="495.6" y="878" width="330.6" height="4" fill="#257de0"/>
+<rect x="10" y="878" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+▶ XSB 5.1.0: 21.9× slower (8.727 sec)
+   clingo 5.8.3: 230.2× slower (91.858 sec)
+   Soufflé 2.5: 20.7× slower (8.251 sec)
+   Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 24.1× slower (9.606 sec)
+   Jena 6.4.0: 68.1× slower (27.166 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="883" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="885.0" font-size="7" dominant-baseline="middle">230.2×</text>
+<rect x="10" y="883" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+   XSB 5.1.0: 21.9× slower (8.727 sec)
+▶ clingo 5.8.3: 230.2× slower (91.858 sec)
+   Soufflé 2.5: 20.7× slower (8.251 sec)
+   Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 24.1× slower (9.606 sec)
+   Jena 6.4.0: 68.1× slower (27.166 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="888" width="324.6" height="4" fill="#00b894"/>
+<rect x="10" y="888" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+   XSB 5.1.0: 21.9× slower (8.727 sec)
+   clingo 5.8.3: 230.2× slower (91.858 sec)
+▶ Soufflé 2.5: 20.7× slower (8.251 sec)
+   Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 24.1× slower (9.606 sec)
+   Jena 6.4.0: 68.1× slower (27.166 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="893" width="278.8" height="4" fill="#f2a600"/>
+<rect x="10" y="893" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+   XSB 5.1.0: 21.9× slower (8.727 sec)
+   clingo 5.8.3: 230.2× slower (91.858 sec)
+   Soufflé 2.5: 20.7× slower (8.251 sec)
+▶ Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 24.1× slower (9.606 sec)
+   Jena 6.4.0: 68.1× slower (27.166 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="900.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="898" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+   XSB 5.1.0: 21.9× slower (8.727 sec)
+   clingo 5.8.3: 230.2× slower (91.858 sec)
+   Soufflé 2.5: 20.7× slower (8.251 sec)
+   Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 24.1× slower (9.606 sec)
+   Jena 6.4.0: 68.1× slower (27.166 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="903" width="340.9" height="4" fill="#008a17"/>
+<rect x="10" y="903" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+   XSB 5.1.0: 21.9× slower (8.727 sec)
+   clingo 5.8.3: 230.2× slower (91.858 sec)
+   Soufflé 2.5: 20.7× slower (8.251 sec)
+   Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 24.1× slower (9.606 sec)
+   Jena 6.4.0: 68.1× slower (27.166 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="908" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="910.0" font-size="7" dominant-baseline="middle">68.1×</text>
+<rect x="10" y="908" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+   XSB 5.1.0: 21.9× slower (8.727 sec)
+   clingo 5.8.3: 230.2× slower (91.858 sec)
+   Soufflé 2.5: 20.7× slower (8.251 sec)
+   Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 24.1× slower (9.606 sec)
+▶ Jena 6.4.0: 68.1× slower (27.166 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="915.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="913" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.399 sec (base)
+   XSB 5.1.0: 21.9× slower (8.727 sec)
+   clingo 5.8.3: 230.2× slower (91.858 sec)
+   Soufflé 2.5: 20.7× slower (8.251 sec)
+   Soufflé (compiled) 2.5: 13.5× slower (5.382 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 24.1× slower (9.606 sec)
+   Jena 6.4.0: 68.1× slower (27.166 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="947.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize1000000_cyc</text>
+<rect x="495.6" y="924" width="371.4" height="4" fill="#257de0"/>
+<text x="870.0" y="926.0" font-size="7" dominant-baseline="middle">45.0×</text>
+<rect x="10" y="924" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+▶ XSB 5.1.0: 45.0× slower (34.668 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 69.5× slower (53.551 sec)
+   Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 83.0× slower (64.010 sec)
+   Jena 6.4.0: 115.2× slower (88.838 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="931.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="929" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+   XSB 5.1.0: 45.0× slower (34.668 sec)
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 69.5× slower (53.551 sec)
+   Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 83.0× slower (64.010 sec)
+   Jena 6.4.0: 115.2× slower (88.838 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="934" width="371.4" height="4" fill="#00b894"/>
+<text x="870.0" y="936.0" font-size="7" dominant-baseline="middle">69.5×</text>
+<rect x="10" y="934" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+   XSB 5.1.0: 45.0× slower (34.668 sec)
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 69.5× slower (53.551 sec)
+   Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 83.0× slower (64.010 sec)
+   Jena 6.4.0: 115.2× slower (88.838 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="939" width="371.4" height="4" fill="#f2a600"/>
+<text x="870.0" y="941.0" font-size="7" dominant-baseline="middle">42.9×</text>
+<rect x="10" y="939" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+   XSB 5.1.0: 45.0× slower (34.668 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 69.5× slower (53.551 sec)
+▶ Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 83.0× slower (64.010 sec)
+   Jena 6.4.0: 115.2× slower (88.838 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="946.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="944" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+   XSB 5.1.0: 45.0× slower (34.668 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 69.5× slower (53.551 sec)
+   Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 83.0× slower (64.010 sec)
+   Jena 6.4.0: 115.2× slower (88.838 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="949" width="371.4" height="4" fill="#008a17"/>
+<text x="870.0" y="951.0" font-size="7" dominant-baseline="middle">83.0×</text>
+<rect x="10" y="949" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+   XSB 5.1.0: 45.0× slower (34.668 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 69.5× slower (53.551 sec)
+   Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 83.0× slower (64.010 sec)
+   Jena 6.4.0: 115.2× slower (88.838 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="954" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="956.0" font-size="7" dominant-baseline="middle">115.2×</text>
+<rect x="10" y="954" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+   XSB 5.1.0: 45.0× slower (34.668 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 69.5× slower (53.551 sec)
+   Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 83.0× slower (64.010 sec)
+▶ Jena 6.4.0: 115.2× slower (88.838 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="961.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="959" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.771 sec (base)
+   XSB 5.1.0: 45.0× slower (34.668 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 69.5× slower (53.551 sec)
+   Soufflé (compiled) 2.5: 42.9× slower (33.112 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 83.0× slower (64.010 sec)
+   Jena 6.4.0: 115.2× slower (88.838 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="993.0" text-anchor="end" dominant-baseline="middle">recursion/tc_bf/tc_d2000_parsize1000000_nocyc</text>
+<rect x="495.6" y="970" width="371.4" height="4" fill="#257de0"/>
+<text x="870.0" y="972.0" font-size="7" dominant-baseline="middle">84.1×</text>
+<rect x="10" y="970" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+▶ XSB 5.1.0: 84.1× slower (64.472 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 22.5× slower (17.235 sec)
+   Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 22.0× slower (16.890 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="977.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="975" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+   XSB 5.1.0: 84.1× slower (64.472 sec)
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 22.5× slower (17.235 sec)
+   Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 22.0× slower (16.890 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="980" width="333.5" height="4" fill="#00b894"/>
+<rect x="10" y="980" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+   XSB 5.1.0: 84.1× slower (64.472 sec)
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 22.5× slower (17.235 sec)
+   Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 22.0× slower (16.890 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="985" width="289.2" height="4" fill="#f2a600"/>
+<rect x="10" y="985" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+   XSB 5.1.0: 84.1× slower (64.472 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 22.5× slower (17.235 sec)
+▶ Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 22.0× slower (16.890 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="992.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="990" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+   XSB 5.1.0: 84.1× slower (64.472 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 22.5× slower (17.235 sec)
+   Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 22.0× slower (16.890 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="995" width="331.4" height="4" fill="#008a17"/>
+<rect x="10" y="995" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+   XSB 5.1.0: 84.1× slower (64.472 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 22.5× slower (17.235 sec)
+   Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 22.0× slower (16.890 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1002.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1000" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+   XSB 5.1.0: 84.1× slower (64.472 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 22.5× slower (17.235 sec)
+   Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 22.0× slower (16.890 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1007.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1005" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_bf/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 0.767 sec (base)
+   XSB 5.1.0: 84.1× slower (64.472 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 22.5× slower (17.235 sec)
+   Soufflé (compiled) 2.5: 14.9× slower (11.391 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 22.0× slower (16.890 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="1039.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize50000_cyc</text>
+<rect x="495.6" y="1016" width="12.5" height="4" fill="#257de0"/>
+<rect x="10" y="1016" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+▶ XSB 5.1.0: 1.12× slower (0.082 sec)
+   clingo 5.8.3: 120.1× slower (8.769 sec)
+   Soufflé 2.5: 2.81× faster (0.026 sec)
+   Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+   Nemo 0.10.1: 336.6× slower (24.570 sec)
+   FlowLog 0.9.1: 23.5× slower (1.713 sec)
+   Jena 6.4.0: 12.9× slower (0.945 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1021" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1023.0" font-size="7" dominant-baseline="middle">120.1×</text>
+<rect x="10" y="1021" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+   XSB 5.1.0: 1.12× slower (0.082 sec)
+▶ clingo 5.8.3: 120.1× slower (8.769 sec)
+   Soufflé 2.5: 2.81× faster (0.026 sec)
+   Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+   Nemo 0.10.1: 336.6× slower (24.570 sec)
+   FlowLog 0.9.1: 23.5× slower (1.713 sec)
+   Jena 6.4.0: 12.9× slower (0.945 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="384.9" y="1026" width="110.6" height="4" fill="#00b894"/>
+<rect x="10" y="1026" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+   XSB 5.1.0: 1.12× slower (0.082 sec)
+   clingo 5.8.3: 120.1× slower (8.769 sec)
+▶ Soufflé 2.5: 2.81× faster (0.026 sec)
+   Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+   Nemo 0.10.1: 336.6× slower (24.570 sec)
+   FlowLog 0.9.1: 23.5× slower (1.713 sec)
+   Jena 6.4.0: 12.9× slower (0.945 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="356.8" y="1031" width="138.8" height="4" fill="#f2a600"/>
+<rect x="10" y="1031" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+   XSB 5.1.0: 1.12× slower (0.082 sec)
+   clingo 5.8.3: 120.1× slower (8.769 sec)
+   Soufflé 2.5: 2.81× faster (0.026 sec)
+▶ Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+   Nemo 0.10.1: 336.6× slower (24.570 sec)
+   FlowLog 0.9.1: 23.5× slower (1.713 sec)
+   Jena 6.4.0: 12.9× slower (0.945 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1036" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="1038.0" font-size="7" dominant-baseline="middle">336.6×</text>
+<rect x="10" y="1036" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+   XSB 5.1.0: 1.12× slower (0.082 sec)
+   clingo 5.8.3: 120.1× slower (8.769 sec)
+   Soufflé 2.5: 2.81× faster (0.026 sec)
+   Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+▶ Nemo 0.10.1: 336.6× slower (24.570 sec)
+   FlowLog 0.9.1: 23.5× slower (1.713 sec)
+   Jena 6.4.0: 12.9× slower (0.945 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1041" width="338.2" height="4" fill="#008a17"/>
+<rect x="10" y="1041" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+   XSB 5.1.0: 1.12× slower (0.082 sec)
+   clingo 5.8.3: 120.1× slower (8.769 sec)
+   Soufflé 2.5: 2.81× faster (0.026 sec)
+   Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+   Nemo 0.10.1: 336.6× slower (24.570 sec)
+▶ FlowLog 0.9.1: 23.5× slower (1.713 sec)
+   Jena 6.4.0: 12.9× slower (0.945 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1046" width="274.4" height="4" fill="#6a4ce2"/>
+<rect x="10" y="1046" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+   XSB 5.1.0: 1.12× slower (0.082 sec)
+   clingo 5.8.3: 120.1× slower (8.769 sec)
+   Soufflé 2.5: 2.81× faster (0.026 sec)
+   Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+   Nemo 0.10.1: 336.6× slower (24.570 sec)
+   FlowLog 0.9.1: 23.5× slower (1.713 sec)
+▶ Jena 6.4.0: 12.9× slower (0.945 sec)
+   Drools 10.2.0: timeout</title></rect>
+<text x="498.6" y="1053.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1051" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_cyc
+   SWI-Prolog 11.1.2: 0.073 sec (base)
+   XSB 5.1.0: 1.12× slower (0.082 sec)
+   clingo 5.8.3: 120.1× slower (8.769 sec)
+   Soufflé 2.5: 2.81× faster (0.026 sec)
+   Soufflé (compiled) 2.5: 3.65× faster (0.020 sec)
+   Nemo 0.10.1: 336.6× slower (24.570 sec)
+   FlowLog 0.9.1: 23.5× slower (1.713 sec)
+   Jena 6.4.0: 12.9× slower (0.945 sec)
+▶ Drools 10.2.0: timeout</title></rect>
+<text x="297" y="1085.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize50000_nocyc</text>
+<rect x="495.6" y="1062" width="37.5" height="4" fill="#257de0"/>
+<rect x="10" y="1062" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+▶ XSB 5.1.0: 1.42× slower (0.105 sec)
+   clingo 5.8.3: 36.0× slower (2.664 sec)
+   Soufflé 2.5: 3.36× faster (0.022 sec)
+   Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+   Nemo 0.10.1: 59.7× slower (4.420 sec)
+   FlowLog 0.9.1: 8.09× slower (0.599 sec)
+   Jena 6.4.0: 13.4× slower (0.994 sec)
+   Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<rect x="495.6" y="1067" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1069.0" font-size="7" dominant-baseline="middle">36.0×</text>
+<rect x="10" y="1067" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+   XSB 5.1.0: 1.42× slower (0.105 sec)
+▶ clingo 5.8.3: 36.0× slower (2.664 sec)
+   Soufflé 2.5: 3.36× faster (0.022 sec)
+   Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+   Nemo 0.10.1: 59.7× slower (4.420 sec)
+   FlowLog 0.9.1: 8.09× slower (0.599 sec)
+   Jena 6.4.0: 13.4× slower (0.994 sec)
+   Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<rect x="365.6" y="1072" width="130.0" height="4" fill="#00b894"/>
+<rect x="10" y="1072" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+   XSB 5.1.0: 1.42× slower (0.105 sec)
+   clingo 5.8.3: 36.0× slower (2.664 sec)
+▶ Soufflé 2.5: 3.36× faster (0.022 sec)
+   Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+   Nemo 0.10.1: 59.7× slower (4.420 sec)
+   FlowLog 0.9.1: 8.09× slower (0.599 sec)
+   Jena 6.4.0: 13.4× slower (0.994 sec)
+   Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<rect x="347.0" y="1077" width="148.6" height="4" fill="#f2a600"/>
+<text x="344.0" y="1079.0" font-size="7" text-anchor="end" dominant-baseline="middle">0.22×</text>
+<rect x="10" y="1077" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+   XSB 5.1.0: 1.42× slower (0.105 sec)
+   clingo 5.8.3: 36.0× slower (2.664 sec)
+   Soufflé 2.5: 3.36× faster (0.022 sec)
+▶ Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+   Nemo 0.10.1: 59.7× slower (4.420 sec)
+   FlowLog 0.9.1: 8.09× slower (0.599 sec)
+   Jena 6.4.0: 13.4× slower (0.994 sec)
+   Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<rect x="495.6" y="1082" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="1084.0" font-size="7" dominant-baseline="middle">59.7×</text>
+<rect x="10" y="1082" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+   XSB 5.1.0: 1.42× slower (0.105 sec)
+   clingo 5.8.3: 36.0× slower (2.664 sec)
+   Soufflé 2.5: 3.36× faster (0.022 sec)
+   Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+▶ Nemo 0.10.1: 59.7× slower (4.420 sec)
+   FlowLog 0.9.1: 8.09× slower (0.599 sec)
+   Jena 6.4.0: 13.4× slower (0.994 sec)
+   Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<rect x="495.6" y="1087" width="224.1" height="4" fill="#008a17"/>
+<rect x="10" y="1087" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+   XSB 5.1.0: 1.42× slower (0.105 sec)
+   clingo 5.8.3: 36.0× slower (2.664 sec)
+   Soufflé 2.5: 3.36× faster (0.022 sec)
+   Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+   Nemo 0.10.1: 59.7× slower (4.420 sec)
+▶ FlowLog 0.9.1: 8.09× slower (0.599 sec)
+   Jena 6.4.0: 13.4× slower (0.994 sec)
+   Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<rect x="495.6" y="1092" width="278.4" height="4" fill="#6a4ce2"/>
+<rect x="10" y="1092" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+   XSB 5.1.0: 1.42× slower (0.105 sec)
+   clingo 5.8.3: 36.0× slower (2.664 sec)
+   Soufflé 2.5: 3.36× faster (0.022 sec)
+   Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+   Nemo 0.10.1: 59.7× slower (4.420 sec)
+   FlowLog 0.9.1: 8.09× slower (0.599 sec)
+▶ Jena 6.4.0: 13.4× slower (0.994 sec)
+   Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<rect x="495.6" y="1097" width="371.4" height="4" fill="#ec4647"/>
+<text x="870.0" y="1099.0" font-size="7" dominant-baseline="middle">264.7×</text>
+<rect x="10" y="1097" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize50000_nocyc
+   SWI-Prolog 11.1.2: 0.074 sec (base)
+   XSB 5.1.0: 1.42× slower (0.105 sec)
+   clingo 5.8.3: 36.0× slower (2.664 sec)
+   Soufflé 2.5: 3.36× faster (0.022 sec)
+   Soufflé (compiled) 2.5: 4.62× faster (0.016 sec)
+   Nemo 0.10.1: 59.7× slower (4.420 sec)
+   FlowLog 0.9.1: 8.09× slower (0.599 sec)
+   Jena 6.4.0: 13.4× slower (0.994 sec)
+▶ Drools 10.2.0: 264.7× slower (19.589 sec)</title></rect>
+<text x="297" y="1131.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize250000_cyc</text>
+<rect x="495.6" y="1108" width="137.5" height="4" fill="#257de0"/>
+<rect x="10" y="1108" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+▶ XSB 5.1.0: 3.61× slower (0.913 sec)
+   clingo 5.8.3: 139.4× slower (35.257 sec)
+   Soufflé 2.5: 2.43× faster (0.104 sec)
+   Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 28.2× slower (7.142 sec)
+   Jena 6.4.0: 37.3× slower (9.426 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1113" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1115.0" font-size="7" dominant-baseline="middle">139.4×</text>
+<rect x="10" y="1113" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+   XSB 5.1.0: 3.61× slower (0.913 sec)
+▶ clingo 5.8.3: 139.4× slower (35.257 sec)
+   Soufflé 2.5: 2.43× faster (0.104 sec)
+   Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 28.2× slower (7.142 sec)
+   Jena 6.4.0: 37.3× slower (9.426 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="400.3" y="1118" width="95.3" height="4" fill="#00b894"/>
+<rect x="10" y="1118" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+   XSB 5.1.0: 3.61× slower (0.913 sec)
+   clingo 5.8.3: 139.4× slower (35.257 sec)
+▶ Soufflé 2.5: 2.43× faster (0.104 sec)
+   Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 28.2× slower (7.142 sec)
+   Jena 6.4.0: 37.3× slower (9.426 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="386.0" y="1123" width="109.6" height="4" fill="#f2a600"/>
+<rect x="10" y="1123" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+   XSB 5.1.0: 3.61× slower (0.913 sec)
+   clingo 5.8.3: 139.4× slower (35.257 sec)
+   Soufflé 2.5: 2.43× faster (0.104 sec)
+▶ Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 28.2× slower (7.142 sec)
+   Jena 6.4.0: 37.3× slower (9.426 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1130.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1128" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+   XSB 5.1.0: 3.61× slower (0.913 sec)
+   clingo 5.8.3: 139.4× slower (35.257 sec)
+   Soufflé 2.5: 2.43× faster (0.104 sec)
+   Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 28.2× slower (7.142 sec)
+   Jena 6.4.0: 37.3× slower (9.426 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1133" width="358.0" height="4" fill="#008a17"/>
+<rect x="10" y="1133" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+   XSB 5.1.0: 3.61× slower (0.913 sec)
+   clingo 5.8.3: 139.4× slower (35.257 sec)
+   Soufflé 2.5: 2.43× faster (0.104 sec)
+   Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 28.2× slower (7.142 sec)
+   Jena 6.4.0: 37.3× slower (9.426 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1138" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="1140.0" font-size="7" dominant-baseline="middle">37.3×</text>
+<rect x="10" y="1138" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+   XSB 5.1.0: 3.61× slower (0.913 sec)
+   clingo 5.8.3: 139.4× slower (35.257 sec)
+   Soufflé 2.5: 2.43× faster (0.104 sec)
+   Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 28.2× slower (7.142 sec)
+▶ Jena 6.4.0: 37.3× slower (9.426 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1145.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1143" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_cyc
+   SWI-Prolog 11.1.2: 0.253 sec (base)
+   XSB 5.1.0: 3.61× slower (0.913 sec)
+   clingo 5.8.3: 139.4× slower (35.257 sec)
+   Soufflé 2.5: 2.43× faster (0.104 sec)
+   Soufflé (compiled) 2.5: 2.78× faster (0.091 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 28.2× slower (7.142 sec)
+   Jena 6.4.0: 37.3× slower (9.426 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="1177.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize250000_nocyc</text>
+<rect x="495.6" y="1154" width="194.9" height="4" fill="#257de0"/>
+<rect x="10" y="1154" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+▶ XSB 5.1.0: 6.16× slower (1.614 sec)
+   clingo 5.8.3: 68.8× slower (18.029 sec)
+   Soufflé 2.5: 3.08× faster (0.085 sec)
+   Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+   Nemo 0.10.1: 112.3× slower (29.416 sec)
+   FlowLog 0.9.1: 7.48× slower (1.960 sec)
+   Jena 6.4.0: 28.5× slower (7.479 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1159" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1161.0" font-size="7" dominant-baseline="middle">68.8×</text>
+<rect x="10" y="1159" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+   XSB 5.1.0: 6.16× slower (1.614 sec)
+▶ clingo 5.8.3: 68.8× slower (18.029 sec)
+   Soufflé 2.5: 3.08× faster (0.085 sec)
+   Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+   Nemo 0.10.1: 112.3× slower (29.416 sec)
+   FlowLog 0.9.1: 7.48× slower (1.960 sec)
+   Jena 6.4.0: 28.5× slower (7.479 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="374.9" y="1164" width="120.6" height="4" fill="#00b894"/>
+<rect x="10" y="1164" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+   XSB 5.1.0: 6.16× slower (1.614 sec)
+   clingo 5.8.3: 68.8× slower (18.029 sec)
+▶ Soufflé 2.5: 3.08× faster (0.085 sec)
+   Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+   Nemo 0.10.1: 112.3× slower (29.416 sec)
+   FlowLog 0.9.1: 7.48× slower (1.960 sec)
+   Jena 6.4.0: 28.5× slower (7.479 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="365.7" y="1169" width="129.9" height="4" fill="#f2a600"/>
+<rect x="10" y="1169" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+   XSB 5.1.0: 6.16× slower (1.614 sec)
+   clingo 5.8.3: 68.8× slower (18.029 sec)
+   Soufflé 2.5: 3.08× faster (0.085 sec)
+▶ Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+   Nemo 0.10.1: 112.3× slower (29.416 sec)
+   FlowLog 0.9.1: 7.48× slower (1.960 sec)
+   Jena 6.4.0: 28.5× slower (7.479 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1174" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="1176.0" font-size="7" dominant-baseline="middle">112.3×</text>
+<rect x="10" y="1174" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+   XSB 5.1.0: 6.16× slower (1.614 sec)
+   clingo 5.8.3: 68.8× slower (18.029 sec)
+   Soufflé 2.5: 3.08× faster (0.085 sec)
+   Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+▶ Nemo 0.10.1: 112.3× slower (29.416 sec)
+   FlowLog 0.9.1: 7.48× slower (1.960 sec)
+   Jena 6.4.0: 28.5× slower (7.479 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1179" width="215.7" height="4" fill="#008a17"/>
+<rect x="10" y="1179" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+   XSB 5.1.0: 6.16× slower (1.614 sec)
+   clingo 5.8.3: 68.8× slower (18.029 sec)
+   Soufflé 2.5: 3.08× faster (0.085 sec)
+   Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+   Nemo 0.10.1: 112.3× slower (29.416 sec)
+▶ FlowLog 0.9.1: 7.48× slower (1.960 sec)
+   Jena 6.4.0: 28.5× slower (7.479 sec)
+   Drools 10.2.0: timeout</title></rect>
+<rect x="495.6" y="1184" width="359.2" height="4" fill="#6a4ce2"/>
+<rect x="10" y="1184" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+   XSB 5.1.0: 6.16× slower (1.614 sec)
+   clingo 5.8.3: 68.8× slower (18.029 sec)
+   Soufflé 2.5: 3.08× faster (0.085 sec)
+   Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+   Nemo 0.10.1: 112.3× slower (29.416 sec)
+   FlowLog 0.9.1: 7.48× slower (1.960 sec)
+▶ Jena 6.4.0: 28.5× slower (7.479 sec)
+   Drools 10.2.0: timeout</title></rect>
+<text x="498.6" y="1191.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1189" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize250000_nocyc
+   SWI-Prolog 11.1.2: 0.262 sec (base)
+   XSB 5.1.0: 6.16× slower (1.614 sec)
+   clingo 5.8.3: 68.8× slower (18.029 sec)
+   Soufflé 2.5: 3.08× faster (0.085 sec)
+   Soufflé (compiled) 2.5: 3.36× faster (0.078 sec)
+   Nemo 0.10.1: 112.3× slower (29.416 sec)
+   FlowLog 0.9.1: 7.48× slower (1.960 sec)
+   Jena 6.4.0: 28.5× slower (7.479 sec)
+▶ Drools 10.2.0: timeout</title></rect>
+<text x="297" y="1223.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize500000_cyc</text>
+<rect x="495.6" y="1200" width="309.2" height="4" fill="#257de0"/>
+<rect x="10" y="1200" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+▶ XSB 5.1.0: 17.9× slower (8.376 sec)
+   clingo 5.8.3: 244.1× slower (114.241 sec)
+   Soufflé 2.5: 2.26× faster (0.207 sec)
+   Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 29.7× slower (13.886 sec)
+   Jena 6.4.0: 83.4× slower (39.031 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1205" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1207.0" font-size="7" dominant-baseline="middle">244.1×</text>
+<rect x="10" y="1205" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+   XSB 5.1.0: 17.9× slower (8.376 sec)
+▶ clingo 5.8.3: 244.1× slower (114.241 sec)
+   Soufflé 2.5: 2.26× faster (0.207 sec)
+   Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 29.7× slower (13.886 sec)
+   Jena 6.4.0: 83.4× slower (39.031 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="408.1" y="1210" width="87.4" height="4" fill="#00b894"/>
+<rect x="10" y="1210" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+   XSB 5.1.0: 17.9× slower (8.376 sec)
+   clingo 5.8.3: 244.1× slower (114.241 sec)
+▶ Soufflé 2.5: 2.26× faster (0.207 sec)
+   Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 29.7× slower (13.886 sec)
+   Jena 6.4.0: 83.4× slower (39.031 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="398.4" y="1215" width="97.2" height="4" fill="#f2a600"/>
+<rect x="10" y="1215" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+   XSB 5.1.0: 17.9× slower (8.376 sec)
+   clingo 5.8.3: 244.1× slower (114.241 sec)
+   Soufflé 2.5: 2.26× faster (0.207 sec)
+▶ Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 29.7× slower (13.886 sec)
+   Jena 6.4.0: 83.4× slower (39.031 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1222.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1220" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+   XSB 5.1.0: 17.9× slower (8.376 sec)
+   clingo 5.8.3: 244.1× slower (114.241 sec)
+   Soufflé 2.5: 2.26× faster (0.207 sec)
+   Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 29.7× slower (13.886 sec)
+   Jena 6.4.0: 83.4× slower (39.031 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1225" width="363.3" height="4" fill="#008a17"/>
+<rect x="10" y="1225" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+   XSB 5.1.0: 17.9× slower (8.376 sec)
+   clingo 5.8.3: 244.1× slower (114.241 sec)
+   Soufflé 2.5: 2.26× faster (0.207 sec)
+   Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 29.7× slower (13.886 sec)
+   Jena 6.4.0: 83.4× slower (39.031 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1230" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="1232.0" font-size="7" dominant-baseline="middle">83.4×</text>
+<rect x="10" y="1230" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+   XSB 5.1.0: 17.9× slower (8.376 sec)
+   clingo 5.8.3: 244.1× slower (114.241 sec)
+   Soufflé 2.5: 2.26× faster (0.207 sec)
+   Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 29.7× slower (13.886 sec)
+▶ Jena 6.4.0: 83.4× slower (39.031 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1237.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1235" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.468 sec (base)
+   XSB 5.1.0: 17.9× slower (8.376 sec)
+   clingo 5.8.3: 244.1× slower (114.241 sec)
+   Soufflé 2.5: 2.26× faster (0.207 sec)
+   Soufflé (compiled) 2.5: 2.48× faster (0.189 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 29.7× slower (13.886 sec)
+   Jena 6.4.0: 83.4× slower (39.031 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="1269.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d1000_parsize500000_nocyc</text>
+<rect x="495.6" y="1246" width="371.3" height="4" fill="#257de0"/>
+<rect x="10" y="1246" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+▶ XSB 5.1.0: 32.0× slower (15.954 sec)
+   clingo 5.8.3: 100.0× slower (49.882 sec)
+   Soufflé 2.5: 3.08× faster (0.162 sec)
+   Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+   Nemo 0.10.1: 126.0× slower (62.891 sec)
+   FlowLog 0.9.1: 6.32× slower (3.152 sec)
+   Jena 6.4.0: 58.8× slower (29.328 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1251" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1253.0" font-size="7" dominant-baseline="middle">100.0×</text>
+<rect x="10" y="1251" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+   XSB 5.1.0: 32.0× slower (15.954 sec)
+▶ clingo 5.8.3: 100.0× slower (49.882 sec)
+   Soufflé 2.5: 3.08× faster (0.162 sec)
+   Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+   Nemo 0.10.1: 126.0× slower (62.891 sec)
+   FlowLog 0.9.1: 6.32× slower (3.152 sec)
+   Jena 6.4.0: 58.8× slower (29.328 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="375.0" y="1256" width="120.6" height="4" fill="#00b894"/>
+<rect x="10" y="1256" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+   XSB 5.1.0: 32.0× slower (15.954 sec)
+   clingo 5.8.3: 100.0× slower (49.882 sec)
+▶ Soufflé 2.5: 3.08× faster (0.162 sec)
+   Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+   Nemo 0.10.1: 126.0× slower (62.891 sec)
+   FlowLog 0.9.1: 6.32× slower (3.152 sec)
+   Jena 6.4.0: 58.8× slower (29.328 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="368.9" y="1261" width="126.7" height="4" fill="#f2a600"/>
+<rect x="10" y="1261" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+   XSB 5.1.0: 32.0× slower (15.954 sec)
+   clingo 5.8.3: 100.0× slower (49.882 sec)
+   Soufflé 2.5: 3.08× faster (0.162 sec)
+▶ Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+   Nemo 0.10.1: 126.0× slower (62.891 sec)
+   FlowLog 0.9.1: 6.32× slower (3.152 sec)
+   Jena 6.4.0: 58.8× slower (29.328 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1266" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="1268.0" font-size="7" dominant-baseline="middle">126.0×</text>
+<rect x="10" y="1266" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+   XSB 5.1.0: 32.0× slower (15.954 sec)
+   clingo 5.8.3: 100.0× slower (49.882 sec)
+   Soufflé 2.5: 3.08× faster (0.162 sec)
+   Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+▶ Nemo 0.10.1: 126.0× slower (62.891 sec)
+   FlowLog 0.9.1: 6.32× slower (3.152 sec)
+   Jena 6.4.0: 58.8× slower (29.328 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1271" width="197.5" height="4" fill="#008a17"/>
+<rect x="10" y="1271" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+   XSB 5.1.0: 32.0× slower (15.954 sec)
+   clingo 5.8.3: 100.0× slower (49.882 sec)
+   Soufflé 2.5: 3.08× faster (0.162 sec)
+   Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+   Nemo 0.10.1: 126.0× slower (62.891 sec)
+▶ FlowLog 0.9.1: 6.32× slower (3.152 sec)
+   Jena 6.4.0: 58.8× slower (29.328 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1276" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="1278.0" font-size="7" dominant-baseline="middle">58.8×</text>
+<rect x="10" y="1276" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+   XSB 5.1.0: 32.0× slower (15.954 sec)
+   clingo 5.8.3: 100.0× slower (49.882 sec)
+   Soufflé 2.5: 3.08× faster (0.162 sec)
+   Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+   Nemo 0.10.1: 126.0× slower (62.891 sec)
+   FlowLog 0.9.1: 6.32× slower (3.152 sec)
+▶ Jena 6.4.0: 58.8× slower (29.328 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1283.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1281" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d1000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.499 sec (base)
+   XSB 5.1.0: 32.0× slower (15.954 sec)
+   clingo 5.8.3: 100.0× slower (49.882 sec)
+   Soufflé 2.5: 3.08× faster (0.162 sec)
+   Soufflé (compiled) 2.5: 3.26× faster (0.153 sec)
+   Nemo 0.10.1: 126.0× slower (62.891 sec)
+   FlowLog 0.9.1: 6.32× slower (3.152 sec)
+   Jena 6.4.0: 58.8× slower (29.328 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="1315.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize500000_cyc</text>
+<rect x="495.6" y="1292" width="220.8" height="4" fill="#257de0"/>
+<rect x="10" y="1292" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+▶ XSB 5.1.0: 7.85× slower (3.847 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.25× faster (0.218 sec)
+   Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 67.5× slower (33.053 sec)
+   Jena 6.4.0: 30.7× slower (15.024 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1299.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1297" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+   XSB 5.1.0: 7.85× slower (3.847 sec)
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 2.25× faster (0.218 sec)
+   Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 67.5× slower (33.053 sec)
+   Jena 6.4.0: 30.7× slower (15.024 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="408.8" y="1302" width="86.8" height="4" fill="#00b894"/>
+<rect x="10" y="1302" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+   XSB 5.1.0: 7.85× slower (3.847 sec)
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 2.25× faster (0.218 sec)
+   Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 67.5× slower (33.053 sec)
+   Jena 6.4.0: 30.7× slower (15.024 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="402.2" y="1307" width="93.4" height="4" fill="#f2a600"/>
+<rect x="10" y="1307" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+   XSB 5.1.0: 7.85× slower (3.847 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.25× faster (0.218 sec)
+▶ Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 67.5× slower (33.053 sec)
+   Jena 6.4.0: 30.7× slower (15.024 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1314.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1312" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+   XSB 5.1.0: 7.85× slower (3.847 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.25× faster (0.218 sec)
+   Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+▶ Nemo 0.10.1: error
+   FlowLog 0.9.1: 67.5× slower (33.053 sec)
+   Jena 6.4.0: 30.7× slower (15.024 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1317" width="371.4" height="4" fill="#008a17"/>
+<text x="870.0" y="1319.0" font-size="7" dominant-baseline="middle">67.5×</text>
+<rect x="10" y="1317" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+   XSB 5.1.0: 7.85× slower (3.847 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.25× faster (0.218 sec)
+   Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+   Nemo 0.10.1: error
+▶ FlowLog 0.9.1: 67.5× slower (33.053 sec)
+   Jena 6.4.0: 30.7× slower (15.024 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1322" width="366.8" height="4" fill="#6a4ce2"/>
+<rect x="10" y="1322" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+   XSB 5.1.0: 7.85× slower (3.847 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.25× faster (0.218 sec)
+   Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 67.5× slower (33.053 sec)
+▶ Jena 6.4.0: 30.7× slower (15.024 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1329.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1327" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_cyc
+   SWI-Prolog 11.1.2: 0.490 sec (base)
+   XSB 5.1.0: 7.85× slower (3.847 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.25× faster (0.218 sec)
+   Soufflé (compiled) 2.5: 2.39× faster (0.205 sec)
+   Nemo 0.10.1: error
+   FlowLog 0.9.1: 67.5× slower (33.053 sec)
+   Jena 6.4.0: 30.7× slower (15.024 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="1361.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize500000_nocyc</text>
+<rect x="495.6" y="1338" width="297.9" height="4" fill="#257de0"/>
+<rect x="10" y="1338" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+▶ XSB 5.1.0: 16.1× slower (8.199 sec)
+   clingo 5.8.3: 185.2× slower (94.264 sec)
+   Soufflé 2.5: 2.72× faster (0.187 sec)
+   Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 18.9× slower (9.631 sec)
+   Jena 6.4.0: 68.1× slower (34.655 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1343" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1345.0" font-size="7" dominant-baseline="middle">185.2×</text>
+<rect x="10" y="1343" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+   XSB 5.1.0: 16.1× slower (8.199 sec)
+▶ clingo 5.8.3: 185.2× slower (94.264 sec)
+   Soufflé 2.5: 2.72× faster (0.187 sec)
+   Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 18.9× slower (9.631 sec)
+   Jena 6.4.0: 68.1× slower (34.655 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="388.3" y="1348" width="107.3" height="4" fill="#00b894"/>
+<rect x="10" y="1348" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+   XSB 5.1.0: 16.1× slower (8.199 sec)
+   clingo 5.8.3: 185.2× slower (94.264 sec)
+▶ Soufflé 2.5: 2.72× faster (0.187 sec)
+   Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 18.9× slower (9.631 sec)
+   Jena 6.4.0: 68.1× slower (34.655 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="381.1" y="1353" width="114.4" height="4" fill="#f2a600"/>
+<rect x="10" y="1353" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+   XSB 5.1.0: 16.1× slower (8.199 sec)
+   clingo 5.8.3: 185.2× slower (94.264 sec)
+   Soufflé 2.5: 2.72× faster (0.187 sec)
+▶ Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 18.9× slower (9.631 sec)
+   Jena 6.4.0: 68.1× slower (34.655 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1360.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1358" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+   XSB 5.1.0: 16.1× slower (8.199 sec)
+   clingo 5.8.3: 185.2× slower (94.264 sec)
+   Soufflé 2.5: 2.72× faster (0.187 sec)
+   Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 18.9× slower (9.631 sec)
+   Jena 6.4.0: 68.1× slower (34.655 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1363" width="315.1" height="4" fill="#008a17"/>
+<rect x="10" y="1363" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+   XSB 5.1.0: 16.1× slower (8.199 sec)
+   clingo 5.8.3: 185.2× slower (94.264 sec)
+   Soufflé 2.5: 2.72× faster (0.187 sec)
+   Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 18.9× slower (9.631 sec)
+   Jena 6.4.0: 68.1× slower (34.655 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1368" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="1370.0" font-size="7" dominant-baseline="middle">68.1×</text>
+<rect x="10" y="1368" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+   XSB 5.1.0: 16.1× slower (8.199 sec)
+   clingo 5.8.3: 185.2× slower (94.264 sec)
+   Soufflé 2.5: 2.72× faster (0.187 sec)
+   Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 18.9× slower (9.631 sec)
+▶ Jena 6.4.0: 68.1× slower (34.655 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1375.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1373" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize500000_nocyc
+   SWI-Prolog 11.1.2: 0.509 sec (base)
+   XSB 5.1.0: 16.1× slower (8.199 sec)
+   clingo 5.8.3: 185.2× slower (94.264 sec)
+   Soufflé 2.5: 2.72× faster (0.187 sec)
+   Soufflé (compiled) 2.5: 2.91× faster (0.175 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 18.9× slower (9.631 sec)
+   Jena 6.4.0: 68.1× slower (34.655 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="1407.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize1000000_cyc</text>
+<rect x="495.6" y="1384" width="371.4" height="4" fill="#257de0"/>
+<text x="870.0" y="1386.0" font-size="7" dominant-baseline="middle">35.2×</text>
+<rect x="10" y="1384" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+▶ XSB 5.1.0: 35.2× slower (34.082 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.11× faster (0.460 sec)
+   Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 65.8× slower (63.771 sec)
+   Jena 6.4.0: 92.1× slower (89.211 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1391.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1389" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+   XSB 5.1.0: 35.2× slower (34.082 sec)
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 2.11× faster (0.460 sec)
+   Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 65.8× slower (63.771 sec)
+   Jena 6.4.0: 92.1× slower (89.211 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="415.7" y="1394" width="79.8" height="4" fill="#00b894"/>
+<rect x="10" y="1394" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+   XSB 5.1.0: 35.2× slower (34.082 sec)
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 2.11× faster (0.460 sec)
+   Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 65.8× slower (63.771 sec)
+   Jena 6.4.0: 92.1× slower (89.211 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="413.4" y="1399" width="82.2" height="4" fill="#f2a600"/>
+<rect x="10" y="1399" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+   XSB 5.1.0: 35.2× slower (34.082 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.11× faster (0.460 sec)
+▶ Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 65.8× slower (63.771 sec)
+   Jena 6.4.0: 92.1× slower (89.211 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1406.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1404" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+   XSB 5.1.0: 35.2× slower (34.082 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.11× faster (0.460 sec)
+   Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 65.8× slower (63.771 sec)
+   Jena 6.4.0: 92.1× slower (89.211 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1409" width="371.4" height="4" fill="#008a17"/>
+<text x="870.0" y="1411.0" font-size="7" dominant-baseline="middle">65.8×</text>
+<rect x="10" y="1409" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+   XSB 5.1.0: 35.2× slower (34.082 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.11× faster (0.460 sec)
+   Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 65.8× slower (63.771 sec)
+   Jena 6.4.0: 92.1× slower (89.211 sec)
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1414" width="371.4" height="4" fill="#6a4ce2"/>
+<text x="870.0" y="1416.0" font-size="7" dominant-baseline="middle">92.1×</text>
+<rect x="10" y="1414" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+   XSB 5.1.0: 35.2× slower (34.082 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.11× faster (0.460 sec)
+   Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 65.8× slower (63.771 sec)
+▶ Jena 6.4.0: 92.1× slower (89.211 sec)
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1421.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1419" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_cyc
+   SWI-Prolog 11.1.2: 0.969 sec (base)
+   XSB 5.1.0: 35.2× slower (34.082 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.11× faster (0.460 sec)
+   Soufflé (compiled) 2.5: 2.15× faster (0.450 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 65.8× slower (63.771 sec)
+   Jena 6.4.0: 92.1× slower (89.211 sec)
+▶ Drools 10.2.0: error</title></rect>
+<text x="297" y="1453.0" text-anchor="end" dominant-baseline="middle">recursion/tc_fb/tc_d2000_parsize1000000_nocyc</text>
+<rect x="495.6" y="1430" width="371.4" height="4" fill="#257de0"/>
+<text x="870.0" y="1432.0" font-size="7" dominant-baseline="middle">61.7×</text>
+<rect x="10" y="1430" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+▶ XSB 5.1.0: 61.7× slower (62.633 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.74× faster (0.371 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 16.7× slower (16.970 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1437.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1435" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+   XSB 5.1.0: 61.7× slower (62.633 sec)
+▶ clingo 5.8.3: timeout
+   Soufflé 2.5: 2.74× faster (0.371 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 16.7× slower (16.970 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="387.7" y="1440" width="107.9" height="4" fill="#00b894"/>
+<rect x="10" y="1440" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+   XSB 5.1.0: 61.7× slower (62.633 sec)
+   clingo 5.8.3: timeout
+▶ Soufflé 2.5: 2.74× faster (0.371 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 16.7× slower (16.970 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="390.0" y="1445" width="105.6" height="4" fill="#f2a600"/>
+<rect x="10" y="1445" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+   XSB 5.1.0: 61.7× slower (62.633 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.74× faster (0.371 sec)
+▶ Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 16.7× slower (16.970 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1452.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1450" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+   XSB 5.1.0: 61.7× slower (62.633 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.74× faster (0.371 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+▶ Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 16.7× slower (16.970 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<rect x="495.6" y="1455" width="301.9" height="4" fill="#008a17"/>
+<rect x="10" y="1455" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+   XSB 5.1.0: 61.7× slower (62.633 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.74× faster (0.371 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+   Nemo 0.10.1: timeout
+▶ FlowLog 0.9.1: 16.7× slower (16.970 sec)
+   Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1462.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="1460" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+   XSB 5.1.0: 61.7× slower (62.633 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.74× faster (0.371 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 16.7× slower (16.970 sec)
+▶ Jena 6.4.0: timeout
+   Drools 10.2.0: error</title></rect>
+<text x="498.6" y="1467.0" font-size="6" fill="#999999" dominant-baseline="central">error</text>
+<rect x="10" y="1465" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>recursion/tc_fb/tc_d2000_parsize1000000_nocyc
+   SWI-Prolog 11.1.2: 1.015 sec (base)
+   XSB 5.1.0: 61.7× slower (62.633 sec)
+   clingo 5.8.3: timeout
+   Soufflé 2.5: 2.74× faster (0.371 sec)
+   Soufflé (compiled) 2.5: 2.68× faster (0.379 sec)
+   Nemo 0.10.1: timeout
+   FlowLog 0.9.1: 16.7× slower (16.970 sec)
+   Jena 6.4.0: timeout
+▶ Drools 10.2.0: error</title></rect>
+<line x1="10" x2="867" y1="1482" y2="1482" stroke="#999999"/>
+<text x="297" y="1511.0" text-anchor="end" dominant-baseline="middle">geo. mean</text>
+<rect x="495.6" y="1488" width="194.1" height="4" fill="#257de0"/>
+<rect x="10" y="1488" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+▶ XSB 5.1.0: 6.12× slower
+   clingo 5.8.3: 35.6× slower
+   Soufflé 2.5: 1.44× slower
+   Soufflé (compiled) 2.5: 1.01× slower
+   Nemo 0.10.1: 48.2× slower
+   FlowLog 0.9.1: 5.94× slower
+   Jena 6.4.0: 30.4× slower
+   Drools 10.2.0: 122.3× slower</title></rect>
+<rect x="495.6" y="1493" width="371.4" height="4" fill="#f47230"/>
+<text x="870.0" y="1495.0" font-size="7" dominant-baseline="middle">35.6×</text>
+<rect x="10" y="1493" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   XSB 5.1.0: 6.12× slower
+▶ clingo 5.8.3: 35.6× slower
+   Soufflé 2.5: 1.44× slower
+   Soufflé (compiled) 2.5: 1.01× slower
+   Nemo 0.10.1: 48.2× slower
+   FlowLog 0.9.1: 5.94× slower
+   Jena 6.4.0: 30.4× slower
+   Drools 10.2.0: 122.3× slower</title></rect>
+<rect x="495.6" y="1498" width="38.8" height="4" fill="#00b894"/>
+<rect x="10" y="1498" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   XSB 5.1.0: 6.12× slower
+   clingo 5.8.3: 35.6× slower
+▶ Soufflé 2.5: 1.44× slower
+   Soufflé (compiled) 2.5: 1.01× slower
+   Nemo 0.10.1: 48.2× slower
+   FlowLog 0.9.1: 5.94× slower
+   Jena 6.4.0: 30.4× slower
+   Drools 10.2.0: 122.3× slower</title></rect>
+<rect x="495.6" y="1503" width="1.5" height="4" fill="#f2a600"/>
+<rect x="10" y="1503" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   XSB 5.1.0: 6.12× slower
+   clingo 5.8.3: 35.6× slower
+   Soufflé 2.5: 1.44× slower
+▶ Soufflé (compiled) 2.5: 1.01× slower
+   Nemo 0.10.1: 48.2× slower
+   FlowLog 0.9.1: 5.94× slower
+   Jena 6.4.0: 30.4× slower
+   Drools 10.2.0: 122.3× slower</title></rect>
+<rect x="495.6" y="1508" width="371.4" height="4" fill="#ee7fac"/>
+<text x="870.0" y="1510.0" font-size="7" dominant-baseline="middle">48.2×</text>
+<rect x="10" y="1508" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   XSB 5.1.0: 6.12× slower
+   clingo 5.8.3: 35.6× slower
+   Soufflé 2.5: 1.44× slower
+   Soufflé (compiled) 2.5: 1.01× slower
+▶ Nemo 0.10.1: 48.2× slower
+   FlowLog 0.9.1: 5.94× slower
+   Jena 6.4.0: 30.4× slower
+   Drools 10.2.0: 122.3× slower</title></rect>
+<rect x="495.6" y="1513" width="190.9" height="4" fill="#008a17"/>
+<rect x="10" y="1513" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   XSB 5.1.0: 6.12× slower
+   clingo 5.8.3: 35.6× slower
+   Soufflé 2.5: 1.44× slower
+   Soufflé (compiled) 2.5: 1.01× slower
+   Nemo 0.10.1: 48.2× slower
+▶ FlowLog 0.9.1: 5.94× slower
+   Jena 6.4.0: 30.4× slower
+   Drools 10.2.0: 122.3× slower</title></rect>
+<rect x="495.6" y="1518" width="366.0" height="4" fill="#6a4ce2"/>
+<rect x="10" y="1518" width="901" height="5" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   XSB 5.1.0: 6.12× slower
+   clingo 5.8.3: 35.6× slower
+   Soufflé 2.5: 1.44× slower
+   Soufflé (compiled) 2.5: 1.01× slower
+   Nemo 0.10.1: 48.2× slower
+   FlowLog 0.9.1: 5.94× slower
+▶ Jena 6.4.0: 30.4× slower
+   Drools 10.2.0: 122.3× slower</title></rect>
+<rect x="495.6" y="1523" width="371.4" height="4" fill="#ec4647"/>
+<text x="870.0" y="1525.0" font-size="7" dominant-baseline="middle">122.3×</text>
+<rect x="10" y="1523" width="901" height="11" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+   XSB 5.1.0: 6.12× slower
+   clingo 5.8.3: 35.6× slower
+   Soufflé 2.5: 1.44× slower
+   Soufflé (compiled) 2.5: 1.01× slower
+   Nemo 0.10.1: 48.2× slower
+   FlowLog 0.9.1: 5.94× slower
+   Jena 6.4.0: 30.4× slower
+▶ Drools 10.2.0: 122.3× slower</title></rect>
+</svg>

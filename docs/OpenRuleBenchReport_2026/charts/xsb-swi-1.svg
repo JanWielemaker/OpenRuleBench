@@ -1,0 +1,429 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="934" height="1191" viewBox="0 0 934 1191" font-family="sans-serif" font-size="11" fill="#191919">
+<rect width="934" height="1191" fill="#ffffff"/>
+<text x="10" y="20" font-size="14" font-weight="bold">Time relative to SWI-Prolog 11.1.2</text>
+<text x="10" y="38" fill="#666666">Log scale; left of 1× is faster.  OpenRuleBench, CPU time (load and query).</text>
+<rect x="10" y="49" width="10" height="10" rx="2" fill="#257de0"/><text x="24" y="58">XSB 5.1.0</text>
+<line x1="360.0" x2="360.0" y1="90" y2="1161" stroke="#dddddd"/>
+<text x="360.0" y="86" text-anchor="middle" fill="#666666">1/4</text>
+<line x1="434.3" x2="434.3" y1="90" y2="1161" stroke="#dddddd"/>
+<text x="434.3" y="86" text-anchor="middle" fill="#666666">1/2</text>
+<line x1="508.6" x2="508.6" y1="90" y2="1161" stroke="#444444"/>
+<text x="508.6" y="86" text-anchor="middle" fill="#666666">1×</text>
+<line x1="582.9" x2="582.9" y1="90" y2="1161" stroke="#dddddd"/>
+<text x="582.9" y="86" text-anchor="middle" fill="#666666">2×</text>
+<line x1="657.1" x2="657.1" y1="90" y2="1161" stroke="#dddddd"/>
+<text x="657.1" y="86" text-anchor="middle" fill="#666666">4×</text>
+<line x1="731.4" x2="731.4" y1="90" y2="1161" stroke="#dddddd"/>
+<text x="731.4" y="86" text-anchor="middle" fill="#666666">8×</text>
+<line x1="805.7" x2="805.7" y1="90" y2="1161" stroke="#dddddd"/>
+<text x="805.7" y="86" text-anchor="middle" fill="#666666">16×</text>
+<line x1="880.0" x2="880.0" y1="90" y2="1161" stroke="#dddddd"/>
+<text x="880.0" y="86" text-anchor="middle" fill="#666666">32×</text>
+<text x="310" y="102.5" text-anchor="end" dominant-baseline="middle">terms/bitrev/length16</text>
+<rect x="508.6" y="96" width="128.2" height="6" fill="#257de0"/>
+<rect x="10" y="96" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/bitrev/length16
+   SWI-Prolog 11.1.2: 0.472 sec (base)
+▶ XSB 5.1.0: 3.31× slower (1.562 sec)</title></rect>
+<text x="310" y="115.5" text-anchor="end" dominant-baseline="middle">terms/bitrev/length17</text>
+<rect x="508.6" y="109" width="140.9" height="6" fill="#257de0"/>
+<rect x="10" y="109" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/bitrev/length17
+   SWI-Prolog 11.1.2: 1.043 sec (base)
+▶ XSB 5.1.0: 3.72× slower (3.884 sec)</title></rect>
+<text x="310" y="128.5" text-anchor="end" dominant-baseline="middle">terms/bitrev/length18</text>
+<rect x="508.6" y="122" width="165.7" height="6" fill="#257de0"/>
+<rect x="10" y="122" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/bitrev/length18
+   SWI-Prolog 11.1.2: 2.317 sec (base)
+▶ XSB 5.1.0: 4.69× slower (10.874 sec)</title></rect>
+<text x="310" y="141.5" text-anchor="end" dominant-baseline="middle">terms/bitrev/length19</text>
+<rect x="508.6" y="135" width="193.9" height="6" fill="#257de0"/>
+<rect x="10" y="135" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/bitrev/length19
+   SWI-Prolog 11.1.2: 4.925 sec (base)
+▶ XSB 5.1.0: 6.10× slower (30.062 sec)</title></rect>
+<text x="310" y="154.5" text-anchor="end" dominant-baseline="middle">terms/bitrev/length20</text>
+<rect x="508.6" y="148" width="197.6" height="6" fill="#257de0"/>
+<rect x="10" y="148" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/bitrev/length20
+   SWI-Prolog 11.1.2: 10.638 sec (base)
+▶ XSB 5.1.0: 6.32× slower (67.234 sec)</title></rect>
+<text x="310" y="167.5" text-anchor="end" dominant-baseline="middle">terms/puzzle16/steps14</text>
+<rect x="508.6" y="161" width="108.7" height="6" fill="#257de0"/>
+<rect x="10" y="161" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/puzzle16/steps14
+   SWI-Prolog 11.1.2: 0.357 sec (base)
+▶ XSB 5.1.0: 2.76× slower (0.985 sec)</title></rect>
+<text x="310" y="180.5" text-anchor="end" dominant-baseline="middle">terms/puzzle16/steps16</text>
+<rect x="508.6" y="174" width="111.7" height="6" fill="#257de0"/>
+<rect x="10" y="174" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/puzzle16/steps16
+   SWI-Prolog 11.1.2: 0.609 sec (base)
+▶ XSB 5.1.0: 2.83× slower (1.727 sec)</title></rect>
+<text x="310" y="193.5" text-anchor="end" dominant-baseline="middle">terms/puzzle16/steps18</text>
+<rect x="508.6" y="187" width="120.3" height="6" fill="#257de0"/>
+<rect x="10" y="187" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/puzzle16/steps18
+   SWI-Prolog 11.1.2: 1.163 sec (base)
+▶ XSB 5.1.0: 3.07× slower (3.574 sec)</title></rect>
+<text x="310" y="206.5" text-anchor="end" dominant-baseline="middle">terms/puzzle16/steps20</text>
+<rect x="508.6" y="200" width="118.5" height="6" fill="#257de0"/>
+<rect x="10" y="200" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/puzzle16/steps20
+   SWI-Prolog 11.1.2: 2.012 sec (base)
+▶ XSB 5.1.0: 3.02× slower (6.079 sec)</title></rect>
+<text x="310" y="219.5" text-anchor="end" dominant-baseline="middle">terms/puzzle16/steps22</text>
+<rect x="508.6" y="213" width="121.3" height="6" fill="#257de0"/>
+<rect x="10" y="213" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/puzzle16/steps22
+   SWI-Prolog 11.1.2: 4.407 sec (base)
+▶ XSB 5.1.0: 3.10× slower (13.669 sec)</title></rect>
+<text x="310" y="232.5" text-anchor="end" dominant-baseline="middle">terms/queens/queens10</text>
+<rect x="477.3" y="226" width="31.3" height="6" fill="#257de0"/>
+<rect x="10" y="226" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/queens/queens10
+   SWI-Prolog 11.1.2: 0.035 sec (base)
+▶ XSB 5.1.0: 1.34× faster (0.026 sec)</title></rect>
+<text x="310" y="245.5" text-anchor="end" dominant-baseline="middle">terms/queens/queens12</text>
+<rect x="477.1" y="239" width="31.4" height="6" fill="#257de0"/>
+<rect x="10" y="239" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/queens/queens12
+   SWI-Prolog 11.1.2: 1.083 sec (base)
+▶ XSB 5.1.0: 1.34× faster (0.808 sec)</title></rect>
+<text x="310" y="258.5" text-anchor="end" dominant-baseline="middle">terms/queens/queens14</text>
+<rect x="473.7" y="252" width="34.9" height="6" fill="#257de0"/>
+<rect x="10" y="252" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>terms/queens/queens14
+   SWI-Prolog 11.1.2: 42.445 sec (base)
+▶ XSB 5.1.0: 1.38× faster (30.661 sec)</title></rect>
+<text x="310" y="271.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper50000_pattern(1,i)</text>
+<rect x="508.6" y="265" width="371.4" height="6" fill="#257de0"/>
+<text x="883.0" y="268.0" font-size="9" dominant-baseline="middle">7078.5×</text>
+<rect x="10" y="265" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper50000_pattern(1,i)
+   SWI-Prolog 11.1.2: 0.031 sec (base)
+▶ XSB 5.1.0: 7078.5× slower (219.943 sec)</title></rect>
+<text x="310" y="284.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper50000_pattern(i,1)</text>
+<rect x="508.6" y="278" width="252.5" height="6" fill="#257de0"/>
+<rect x="10" y="278" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper50000_pattern(i,1)
+   SWI-Prolog 11.1.2: 0.030 sec (base)
+▶ XSB 5.1.0: 10.5× slower (0.320 sec)</title></rect>
+<text x="310" y="297.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper50000_pattern(i,i)</text>
+<rect x="508.6" y="291" width="241.2" height="6" fill="#257de0"/>
+<rect x="10" y="291" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper50000_pattern(i,i)
+   SWI-Prolog 11.1.2: 0.033 sec (base)
+▶ XSB 5.1.0: 9.50× slower (0.311 sec)</title></rect>
+<text x="310" y="310.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper100000_pattern(1,i)</text>
+<text x="511.6" y="307.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="304" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper100000_pattern(1,i)
+   SWI-Prolog 11.1.2: 0.064 sec (base)
+▶ XSB 5.1.0: timeout</title></rect>
+<text x="310" y="323.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper100000_pattern(i,1)</text>
+<rect x="508.6" y="317" width="250.8" height="6" fill="#257de0"/>
+<rect x="10" y="317" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper100000_pattern(i,1)
+   SWI-Prolog 11.1.2: 0.062 sec (base)
+▶ XSB 5.1.0: 10.4× slower (0.642 sec)</title></rect>
+<text x="310" y="336.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper100000_pattern(i,i)</text>
+<rect x="508.6" y="330" width="240.6" height="6" fill="#257de0"/>
+<rect x="10" y="330" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper100000_pattern(i,i)
+   SWI-Prolog 11.1.2: 0.067 sec (base)
+▶ XSB 5.1.0: 9.44× slower (0.635 sec)</title></rect>
+<text x="310" y="349.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper250000_pattern(1,i)</text>
+<text x="511.6" y="346.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="343" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper250000_pattern(1,i)
+   SWI-Prolog 11.1.2: 0.199 sec (base)
+▶ XSB 5.1.0: timeout</title></rect>
+<text x="310" y="362.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper250000_pattern(i,1)</text>
+<rect x="508.6" y="356" width="235.5" height="6" fill="#257de0"/>
+<rect x="10" y="356" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper250000_pattern(i,1)
+   SWI-Prolog 11.1.2: 0.190 sec (base)
+▶ XSB 5.1.0: 9.00× slower (1.706 sec)</title></rect>
+<text x="310" y="375.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper250000_pattern(i,i)</text>
+<rect x="508.6" y="369" width="222.1" height="6" fill="#257de0"/>
+<rect x="10" y="369" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper250000_pattern(i,i)
+   SWI-Prolog 11.1.2: 0.209 sec (base)
+▶ XSB 5.1.0: 7.95× slower (1.664 sec)</title></rect>
+<text x="310" y="388.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper500000_pattern(1,i)</text>
+<text x="511.6" y="385.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="382" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper500000_pattern(1,i)
+   SWI-Prolog 11.1.2: 0.452 sec (base)
+▶ XSB 5.1.0: timeout</title></rect>
+<text x="310" y="401.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper500000_pattern(i,1)</text>
+<rect x="508.6" y="395" width="228.3" height="6" fill="#257de0"/>
+<rect x="10" y="395" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper500000_pattern(i,1)
+   SWI-Prolog 11.1.2: 0.423 sec (base)
+▶ XSB 5.1.0: 8.42× slower (3.559 sec)</title></rect>
+<text x="310" y="414.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper500000_pattern(i,i)</text>
+<rect x="508.6" y="408" width="216.8" height="6" fill="#257de0"/>
+<rect x="10" y="408" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper500000_pattern(i,i)
+   SWI-Prolog 11.1.2: 0.467 sec (base)
+▶ XSB 5.1.0: 7.56× slower (3.534 sec)</title></rect>
+<text x="310" y="427.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper1000000_pattern(1,i)</text>
+<text x="511.6" y="424.0" font-size="6" fill="#999999" dominant-baseline="central">timeout</text>
+<rect x="10" y="421" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper1000000_pattern(1,i)
+   SWI-Prolog 11.1.2: 0.955 sec (base)
+▶ XSB 5.1.0: timeout</title></rect>
+<text x="310" y="440.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper1000000_pattern(i,1)</text>
+<rect x="508.6" y="434" width="233.8" height="6" fill="#257de0"/>
+<rect x="10" y="434" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper1000000_pattern(i,1)
+   SWI-Prolog 11.1.2: 0.905 sec (base)
+▶ XSB 5.1.0: 8.86× slower (8.023 sec)</title></rect>
+<text x="310" y="453.5" text-anchor="end" dominant-baseline="middle">indexing/test/upper1000000_pattern(i,i)</text>
+<rect x="508.6" y="447" width="220.8" height="6" fill="#257de0"/>
+<rect x="10" y="447" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>indexing/test/upper1000000_pattern(i,i)
+   SWI-Prolog 11.1.2: 1.019 sec (base)
+▶ XSB 5.1.0: 7.85× slower (7.994 sec)</title></rect>
+<text x="310" y="466.5" text-anchor="end" dominant-baseline="middle">joins/dblp</text>
+<rect x="508.6" y="460" width="3.9" height="6" fill="#257de0"/>
+<rect x="10" y="460" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/dblp
+   SWI-Prolog 11.1.2: 3.258 sec (base)
+▶ XSB 5.1.0: 1.04× slower (3.380 sec)</title></rect>
+<text x="310" y="479.5" text-anchor="end" dominant-baseline="middle">joins/join2</text>
+<rect x="486.8" y="473" width="21.7" height="6" fill="#257de0"/>
+<rect x="10" y="473" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join2
+   SWI-Prolog 11.1.2: 0.588 sec (base)
+▶ XSB 5.1.0: 1.22× faster (0.480 sec)</title></rect>
+<text x="310" y="492.5" text-anchor="end" dominant-baseline="middle">joins/join_a/d1000_relsize10000_cyc</text>
+<rect x="508.6" y="486" width="79.5" height="6" fill="#257de0"/>
+<rect x="10" y="486" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_a/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 1.264 sec (base)
+▶ XSB 5.1.0: 2.10× slower (2.654 sec)</title></rect>
+<text x="310" y="505.5" text-anchor="end" dominant-baseline="middle">joins/join_a/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="499" width="115.5" height="6" fill="#257de0"/>
+<rect x="10" y="499" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_a/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 17.706 sec (base)
+▶ XSB 5.1.0: 2.94× slower (52.003 sec)</title></rect>
+<text x="310" y="518.5" text-anchor="end" dominant-baseline="middle">joins/join_a/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="512" width="96.9" height="6" fill="#257de0"/>
+<rect x="10" y="512" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_a/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 32.476 sec (base)
+▶ XSB 5.1.0: 2.47× slower (80.176 sec)</title></rect>
+<text x="310" y="531.5" text-anchor="end" dominant-baseline="middle">joins/join_b1/d1000_relsize10000_cyc</text>
+<rect x="508.6" y="525" width="16.5" height="6" fill="#257de0"/>
+<rect x="10" y="525" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_b1/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.104 sec (base)
+▶ XSB 5.1.0: 1.17× slower (0.121 sec)</title></rect>
+<text x="310" y="544.5" text-anchor="end" dominant-baseline="middle">joins/join_b1/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="538" width="35.6" height="6" fill="#257de0"/>
+<rect x="10" y="538" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_b1/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 1.536 sec (base)
+▶ XSB 5.1.0: 1.39× slower (2.142 sec)</title></rect>
+<text x="310" y="557.5" text-anchor="end" dominant-baseline="middle">joins/join_b1/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="551" width="54.6" height="6" fill="#257de0"/>
+<rect x="10" y="551" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_b1/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 13.665 sec (base)
+▶ XSB 5.1.0: 1.67× slower (22.753 sec)</title></rect>
+<text x="310" y="570.5" text-anchor="end" dominant-baseline="middle">joins/join_b2/d1000_relsize10000_cyc</text>
+<rect x="472.5" y="564" width="36.1" height="6" fill="#257de0"/>
+<rect x="10" y="564" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_b2/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.043 sec (base)
+▶ XSB 5.1.0: 1.40× faster (0.031 sec)</title></rect>
+<text x="310" y="583.5" text-anchor="end" dominant-baseline="middle">joins/join_b2/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="577" width="40.6" height="6" fill="#257de0"/>
+<rect x="10" y="577" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_b2/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 0.351 sec (base)
+▶ XSB 5.1.0: 1.46× slower (0.513 sec)</title></rect>
+<text x="310" y="596.5" text-anchor="end" dominant-baseline="middle">joins/join_b2/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="590" width="75.2" height="6" fill="#257de0"/>
+<rect x="10" y="590" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_b2/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 6.207 sec (base)
+▶ XSB 5.1.0: 2.02× slower (12.522 sec)</title></rect>
+<text x="310" y="609.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_a/d1000_relsize10000_cyc</text>
+<rect x="463.0" y="603" width="45.6" height="6" fill="#257de0"/>
+<rect x="10" y="603" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_a/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.043 sec (base)
+▶ XSB 5.1.0: 1.53× faster (0.028 sec)</title></rect>
+<text x="310" y="622.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_a/d1000_relsize50000_cyc</text>
+<rect x="497.7" y="616" width="10.9" height="6" fill="#257de0"/>
+<rect x="10" y="616" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_a/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 0.273 sec (base)
+▶ XSB 5.1.0: 1.11× faster (0.247 sec)</title></rect>
+<text x="310" y="635.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_a/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="629" width="52.6" height="6" fill="#257de0"/>
+<rect x="10" y="629" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_a/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 2.702 sec (base)
+▶ XSB 5.1.0: 1.63× slower (4.415 sec)</title></rect>
+<text x="310" y="648.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_b1/d1000_relsize10000_cyc</text>
+<rect x="458.8" y="642" width="49.8" height="6" fill="#257de0"/>
+<rect x="10" y="642" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_b1/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.035 sec (base)
+▶ XSB 5.1.0: 1.59× faster (0.022 sec)</title></rect>
+<text x="310" y="661.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_b1/d1000_relsize50000_cyc</text>
+<rect x="487.5" y="655" width="21.0" height="6" fill="#257de0"/>
+<rect x="10" y="655" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_b1/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 0.162 sec (base)
+▶ XSB 5.1.0: 1.22× faster (0.133 sec)</title></rect>
+<text x="310" y="674.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_b1/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="668" width="107.4" height="6" fill="#257de0"/>
+<rect x="10" y="668" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_b1/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 0.823 sec (base)
+▶ XSB 5.1.0: 2.72× slower (2.242 sec)</title></rect>
+<text x="310" y="687.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_b2/d1000_relsize10000_cyc</text>
+<rect x="459.6" y="681" width="49.0" height="6" fill="#257de0"/>
+<rect x="10" y="681" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_b2/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.035 sec (base)
+▶ XSB 5.1.0: 1.58× faster (0.022 sec)</title></rect>
+<text x="310" y="700.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_b2/d1000_relsize50000_cyc</text>
+<rect x="493.6" y="694" width="15.0" height="6" fill="#257de0"/>
+<rect x="10" y="694" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_b2/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 0.159 sec (base)
+▶ XSB 5.1.0: 1.15× faster (0.138 sec)</title></rect>
+<text x="310" y="713.5" text-anchor="end" dominant-baseline="middle">joins/join_bf_b2/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="707" width="110.4" height="6" fill="#257de0"/>
+<rect x="10" y="707" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_bf_b2/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 0.784 sec (base)
+▶ XSB 5.1.0: 2.80× slower (2.197 sec)</title></rect>
+<text x="310" y="726.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_a/d1000_relsize10000_cyc</text>
+<rect x="508.6" y="720" width="71.2" height="6" fill="#257de0"/>
+<rect x="10" y="720" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_a/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 6.243 sec (base)
+▶ XSB 5.1.0: 1.94× slower (12.136 sec)</title></rect>
+<text x="310" y="739.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_a/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="733" width="106.9" height="6" fill="#257de0"/>
+<rect x="10" y="733" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_a/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 88.406 sec (base)
+▶ XSB 5.1.0: 2.71× slower (239.763 sec)</title></rect>
+<text x="310" y="752.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_a/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="746" width="90.9" height="6" fill="#257de0"/>
+<rect x="10" y="746" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_a/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 156.700 sec (base)
+▶ XSB 5.1.0: 2.33× slower (365.817 sec)</title></rect>
+<text x="310" y="765.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_b1/d1000_relsize10000_cyc</text>
+<rect x="505.5" y="759" width="3.0" height="6" fill="#257de0"/>
+<rect x="10" y="759" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_b1/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.505 sec (base)
+▶ XSB 5.1.0: 1.03× faster (0.491 sec)</title></rect>
+<text x="310" y="778.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_b1/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="772" width="29.6" height="6" fill="#257de0"/>
+<rect x="10" y="772" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_b1/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 7.201 sec (base)
+▶ XSB 5.1.0: 1.32× slower (9.488 sec)</title></rect>
+<text x="310" y="791.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_b1/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="785" width="47.1" height="6" fill="#257de0"/>
+<rect x="10" y="785" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_b1/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 64.355 sec (base)
+▶ XSB 5.1.0: 1.55× slower (99.913 sec)</title></rect>
+<text x="310" y="804.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_b2/d1000_relsize10000_cyc</text>
+<rect x="479.1" y="798" width="29.5" height="6" fill="#257de0"/>
+<rect x="10" y="798" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_b2/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.092 sec (base)
+▶ XSB 5.1.0: 1.32× faster (0.070 sec)</title></rect>
+<text x="310" y="817.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_b2/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="811" width="32.0" height="6" fill="#257de0"/>
+<rect x="10" y="811" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_b2/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 1.353 sec (base)
+▶ XSB 5.1.0: 1.35× slower (1.823 sec)</title></rect>
+<text x="310" y="830.5" text-anchor="end" dominant-baseline="middle">joins/join_duplicate_b2/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="824" width="60.6" height="6" fill="#257de0"/>
+<rect x="10" y="824" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_duplicate_b2/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 27.757 sec (base)
+▶ XSB 5.1.0: 1.76× slower (48.854 sec)</title></rect>
+<text x="310" y="843.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_a/d1000_relsize10000_cyc</text>
+<rect x="508.6" y="837" width="1.0" height="6" fill="#257de0"/>
+<rect x="10" y="837" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_a/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.126 sec (base)
+▶ XSB 5.1.0: 1.00× slower (0.126 sec)</title></rect>
+<text x="310" y="856.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_a/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="850" width="28.7" height="6" fill="#257de0"/>
+<rect x="10" y="850" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_a/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 1.563 sec (base)
+▶ XSB 5.1.0: 1.31× slower (2.044 sec)</title></rect>
+<text x="310" y="869.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_a/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="863" width="51.3" height="6" fill="#257de0"/>
+<rect x="10" y="863" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_a/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 13.676 sec (base)
+▶ XSB 5.1.0: 1.61× slower (22.078 sec)</title></rect>
+<text x="310" y="882.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_b1/d1000_relsize10000_cyc</text>
+<rect x="503.7" y="876" width="4.9" height="6" fill="#257de0"/>
+<rect x="10" y="876" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_b1/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.046 sec (base)
+▶ XSB 5.1.0: 1.05× faster (0.044 sec)</title></rect>
+<text x="310" y="895.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_b1/d1000_relsize50000_cyc</text>
+<rect x="508.6" y="889" width="88.4" height="6" fill="#257de0"/>
+<rect x="10" y="889" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_b1/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 0.388 sec (base)
+▶ XSB 5.1.0: 2.28× slower (0.884 sec)</title></rect>
+<text x="310" y="908.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_b1/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="902" width="115.2" height="6" fill="#257de0"/>
+<rect x="10" y="902" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_b1/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 5.980 sec (base)
+▶ XSB 5.1.0: 2.93× slower (17.520 sec)</title></rect>
+<text x="310" y="921.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_b2/d1000_relsize10000_cyc</text>
+<rect x="476.6" y="915" width="31.9" height="6" fill="#257de0"/>
+<rect x="10" y="915" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_b2/d1000_relsize10000_cyc
+   SWI-Prolog 11.1.2: 0.035 sec (base)
+▶ XSB 5.1.0: 1.35× faster (0.026 sec)</title></rect>
+<text x="310" y="934.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_b2/d1000_relsize50000_cyc</text>
+<rect x="505.4" y="928" width="3.2" height="6" fill="#257de0"/>
+<rect x="10" y="928" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_b2/d1000_relsize50000_cyc
+   SWI-Prolog 11.1.2: 0.159 sec (base)
+▶ XSB 5.1.0: 1.03× faster (0.154 sec)</title></rect>
+<text x="310" y="947.5" text-anchor="end" dominant-baseline="middle">joins/join_fb_b2/d1000_relsize250000_cyc</text>
+<rect x="508.6" y="941" width="154.9" height="6" fill="#257de0"/>
+<rect x="10" y="941" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/join_fb_b2/d1000_relsize250000_cyc
+   SWI-Prolog 11.1.2: 0.789 sec (base)
+▶ XSB 5.1.0: 4.24× slower (3.349 sec)</title></rect>
+<text x="310" y="960.5" text-anchor="end" dominant-baseline="middle">joins/mondial</text>
+<rect x="508.6" y="954" width="85.2" height="6" fill="#257de0"/>
+<rect x="10" y="954" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>joins/mondial
+   SWI-Prolog 11.1.2: 0.084 sec (base)
+▶ XSB 5.1.0: 2.21× slower (0.187 sec)</title></rect>
+<text x="310" y="973.5" text-anchor="end" dominant-baseline="middle">lubm/query1</text>
+<rect x="508.6" y="967" width="35.4" height="6" fill="#257de0"/>
+<rect x="10" y="967" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>lubm/query1
+   SWI-Prolog 11.1.2: 1.137 sec (base)
+▶ XSB 5.1.0: 1.39× slower (1.582 sec)</title></rect>
+<text x="310" y="986.5" text-anchor="end" dominant-baseline="middle">lubm/query2</text>
+<rect x="508.6" y="980" width="34.1" height="6" fill="#257de0"/>
+<rect x="10" y="980" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>lubm/query2
+   SWI-Prolog 11.1.2: 1.184 sec (base)
+▶ XSB 5.1.0: 1.38× slower (1.628 sec)</title></rect>
+<text x="310" y="999.5" text-anchor="end" dominant-baseline="middle">lubm/query9</text>
+<rect x="508.6" y="993" width="33.3" height="6" fill="#257de0"/>
+<rect x="10" y="993" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>lubm/query9
+   SWI-Prolog 11.1.2: 1.204 sec (base)
+▶ XSB 5.1.0: 1.36× slower (1.643 sec)</title></rect>
+<text x="310" y="1012.5" text-anchor="end" dominant-baseline="middle">wfs/magicset/ms_d1000_relsize10000</text>
+<rect x="388.1" y="1006" width="120.5" height="6" fill="#257de0"/>
+<rect x="10" y="1006" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/magicset/ms_d1000_relsize10000
+   SWI-Prolog 11.1.2: 0.954 sec (base)
+▶ XSB 5.1.0: 3.08× faster (0.310 sec)</title></rect>
+<text x="310" y="1025.5" text-anchor="end" dominant-baseline="middle">wfs/magicset/ms_d1000_relsize50000</text>
+<rect x="394.2" y="1019" width="114.3" height="6" fill="#257de0"/>
+<rect x="10" y="1019" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/magicset/ms_d1000_relsize50000
+   SWI-Prolog 11.1.2: 1.058 sec (base)
+▶ XSB 5.1.0: 2.91× faster (0.364 sec)</title></rect>
+<text x="310" y="1038.5" text-anchor="end" dominant-baseline="middle">wfs/magicset/ms_d1000_relsize250000</text>
+<rect x="418.1" y="1032" width="90.4" height="6" fill="#257de0"/>
+<rect x="10" y="1032" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/magicset/ms_d1000_relsize250000
+   SWI-Prolog 11.1.2: 1.544 sec (base)
+▶ XSB 5.1.0: 2.32× faster (0.664 sec)</title></rect>
+<text x="310" y="1051.5" text-anchor="end" dominant-baseline="middle">wfs/magicset/ms_d5000_relsize100000</text>
+<rect x="388.9" y="1045" width="119.7" height="6" fill="#257de0"/>
+<rect x="10" y="1045" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/magicset/ms_d5000_relsize100000
+   SWI-Prolog 11.1.2: 25.107 sec (base)
+▶ XSB 5.1.0: 3.05× faster (8.219 sec)</title></rect>
+<text x="310" y="1064.5" text-anchor="end" dominant-baseline="middle">wfs/magicset/ms_d5000_relsize500000</text>
+<rect x="388.4" y="1058" width="120.1" height="6" fill="#257de0"/>
+<rect x="10" y="1058" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/magicset/ms_d5000_relsize500000
+   SWI-Prolog 11.1.2: 27.165 sec (base)
+▶ XSB 5.1.0: 3.07× faster (8.854 sec)</title></rect>
+<text x="310" y="1077.5" text-anchor="end" dominant-baseline="middle">wfs/win/win_upper50000</text>
+<rect x="425.1" y="1071" width="83.5" height="6" fill="#257de0"/>
+<rect x="10" y="1071" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/win/win_upper50000
+   SWI-Prolog 11.1.2: 0.159 sec (base)
+▶ XSB 5.1.0: 2.18× faster (0.073 sec)</title></rect>
+<text x="310" y="1090.5" text-anchor="end" dominant-baseline="middle">wfs/win/win_upper100000</text>
+<rect x="416.9" y="1084" width="91.7" height="6" fill="#257de0"/>
+<rect x="10" y="1084" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/win/win_upper100000
+   SWI-Prolog 11.1.2: 0.329 sec (base)
+▶ XSB 5.1.0: 2.35× faster (0.140 sec)</title></rect>
+<text x="310" y="1103.5" text-anchor="end" dominant-baseline="middle">wfs/win/win_upper250000</text>
+<rect x="414.0" y="1097" width="94.5" height="6" fill="#257de0"/>
+<rect x="10" y="1097" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/win/win_upper250000
+   SWI-Prolog 11.1.2: 0.853 sec (base)
+▶ XSB 5.1.0: 2.42× faster (0.353 sec)</title></rect>
+<text x="310" y="1116.5" text-anchor="end" dominant-baseline="middle">wfs/win/win_upper500000</text>
+<rect x="408.9" y="1110" width="99.7" height="6" fill="#257de0"/>
+<rect x="10" y="1110" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/win/win_upper500000
+   SWI-Prolog 11.1.2: 1.838 sec (base)
+▶ XSB 5.1.0: 2.54× faster (0.725 sec)</title></rect>
+<text x="310" y="1129.5" text-anchor="end" dominant-baseline="middle">wfs/win/win_upper1000000</text>
+<rect x="410.4" y="1123" width="98.1" height="6" fill="#257de0"/>
+<rect x="10" y="1123" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>wfs/win/win_upper1000000
+   SWI-Prolog 11.1.2: 3.672 sec (base)
+▶ XSB 5.1.0: 2.50× faster (1.470 sec)</title></rect>
+<line x1="10" x2="880" y1="1142" y2="1142" stroke="#999999"/>
+<text x="310" y="1154.5" text-anchor="end" dominant-baseline="middle">geo. mean</text>
+<rect x="508.6" y="1148" width="67.1" height="6" fill="#257de0"/>
+<rect x="10" y="1148" width="914" height="13" fill="#ffffff" fill-opacity="0"><title>geo. mean
+   SWI-Prolog 11.1.2: base
+▶ XSB 5.1.0: 1.87× slower</title></rect>
+</svg>
