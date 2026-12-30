@@ -2,6 +2,12 @@
   join.P is duplicated for five times, and prefixed with prefix[1..5]_ for the
   derived predicates.
 *******************************************************************************/
+% Table all derived predicates, such that duplicate answers are not joined again.
+:- table p1_a/2, p1_b1/2, p1_b2/2, p1_c1/2, p2_a/2, p2_b1/2,
+         p2_b2/2, p2_c1/2, p3_a/2, p3_b1/2, p3_b2/2, p3_c1/2,
+         p4_a/2, p4_b1/2, p4_b2/2, p4_c1/2, p5_a/2, p5_b1/2,
+         p5_b2/2, p5_c1/2, a/2, b1/2, b2/2.
+
 p1_a(X, Y)  :- p1_b1(X, Z), p1_b2(Z, Y).
 p1_b1(X, Y) :- p1_c1(X, Z), c2(Z, Y).
 p1_b2(X, Y) :- c3(X, Z), c4(Z, Y).

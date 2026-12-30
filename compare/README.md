@@ -60,26 +60,60 @@ generator.
 - How the engines were built matters. The report shows the SWI-Prolog build
   type. XSB is normally built with `-O3`.
 
-## Tuned programs
+## Changed programs
 
-    python3 compare/compare.py --tuned --output compare/results-tuned \
-        /join_ recursion/tc_bf indexing
+The XSB programs are those of the original benchmark, except for these. The
+original versions needlessly time out on systems that use tabling:
 
-Some cases time out because of the way the program is written. `--tuned` changes
-the copy of these programs that both engines run; see `TUNED` in `compare.py`:
+- `large-joins/xsb/join1/join*`: table all derived predicates. The original only
+  tables the predicate that is queried or, for `join_duplicate*`, nothing. The
+  others are then computed again for each duplicate answer.
+- `recursion/xsb/tc_bf`: use left recursion. Right recursion creates a table for
+  each node that can be reached. `engines.py` uses the original rules for the
+  engines that do not evaluate the query top-down.
 
-- `join*`: table all derived predicates. The original only tables the predicate
-  that is queried, so the others are computed again for each duplicate answer.
-- `tc_bf`: use left recursion. Right recursion creates a table for each node that
-  can be reached.
-- `indexing`: use `:- index(p/2, 1+2)`, which matters for XSB if all facts have the
-  same first argument. Note that this test is meant to measure the *default*
-  indexing.
+`results-original.*` has the results using the original programs.
 
-These results are not part of the normal comparison.
+## Updating a part of the results
+
+After changing an engine or some programs, use `--reuse` to get the results that
+are still valid from a file and `--run` to select what must run. For example, to
+run SWI-Prolog on everything and XSB only on `join1`:
+
+    python3 compare/compare.py --reuse compare/results.json \
+        --run swi --run 'xsb:large-joins/join_'
+
+Both `compare.py` and `engines.py` support this. They stop if the reused results
+were made using another version of the engine, other limits or other data. The
+machine must also be equally idle, which they cannot verify.
 
 `database-updates` is not included: it needs an ODBC database server and its
 scripts were never finished.
+
+## All formulations of a program
+
+`permute.py` compares the engines on all reasonable ways to write the same
+query: the order of the goals and the direction of the recursion. See
+`permute.py --help` for its commands and
+[evaluation.md](../docs/OpenRuleBenchReport_2026/evaluation.md) for the method.
+
+    python3 compare/permute.py list
+    python3 compare/permute.py time --jobs 2
+    python3 compare/permute.py check --jobs 8
+    python3 compare/permute.py report
+
+Use two jobs for timing: more jobs slow down some engines much more than others.
+The results are:
+
+| File | Contents |
+|---|---|
+| `permute-timing.*` | smallest data, 2 jobs |
+| `permute-search.*` | larger programs (dblp, mondial, negation, wine), 4 jobs |
+| `permute-results-1.*` | next data size, 8 jobs, run once |
+| `permute-results.*` | smallest data, 8 jobs, and the calibration |
+
+`micro.py` measures the basic operations of tabling on XSB and SWI-Prolog using
+the programs in `micro/` and writes `micro-results.json`.
 
 ## Charts
 

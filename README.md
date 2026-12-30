@@ -100,8 +100,9 @@ create charts.
 
 The latest committed results are [compare/results.md](compare/results.md) for
 XSB and SWI-Prolog and [compare/engines-results.md](compare/engines-results.md)
-for all engines. [compare/results-tuned.md](compare/results-tuned.md) has the
-results after improving programs that time out. Each file starts with the versions and limits that were used.
+for all engines. [compare/results-original.md](compare/results-original.md) has the
+results of the original programs, before improving those that time out. Each file
+starts with the versions and limits that were used.
 
 - Do not run other work while timing. A busy machine changes the times, and not
   equally for each system.

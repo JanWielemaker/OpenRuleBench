@@ -1,0 +1,13 @@
+:- import load_dync/1 from consult.
+:- index(par/2,[1,2]).
+/*  Transitive closure.  The recursive call is the last goal for a/2, while
+    b/2 must do something with the result.  Used by ../micro.py
+*/
+:- table a/2, b/2.
+a(X,Y) :- par(X,Y).
+a(X,Y) :- par(X,Z), a(Z,Y).
+b(X,Y) :- par(X,Y).
+b(X,Y) :- par(X,Z), b(Z,Y0), Y is Y0+0.
+tm(Name,G) :- cputime(T0), (call(G), fail ; true), cputime(T1), T is T1-T0,
+    write(Name), write(' '), write(T), nl.
+main :- load_dync('par.P'), tm(warm,par(1,_)), tm(forward,a(1,_)), tm(compute,b(1,_)).

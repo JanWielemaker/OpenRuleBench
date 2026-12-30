@@ -22,6 +22,12 @@ import compare as base
 HERE = base.HERE
 CONVERT = os.path.join(HERE, 'engines', 'convert.pl')
 NATIVE = ('xsb', 'swi')
+# Evaluate the query top-down, using tabling
+TOP_DOWN = NATIVE + ('yap', 'picat', 'ciao', 'jena')
+
+# Programs that use rules that only make sense top-down.  The other engines
+# use the rules from another program.
+RULES = {'recursion/xsb/tc_bf': 'recursion/xsb/tc'}
 
 # The answers are written by different engines: also ignore double quotes and
 # escapes.
@@ -38,8 +44,8 @@ class Engine:
     prepare  shell command to compile the rules (without data).  Not timed
     lang     language for convert.pl if it is not the name of the engine
 
-    In the commands, {exe}, {pred} (predicate of the query) and {memory} (GB)
-    are replaced.
+    In the commands, {exe}, {pred} (predicate of the query), {memory} (GB) and
+    {magic} (see magic()) are replaced.
     """
 
     def __init__(self, exe, ext, run, check=None, version='--version',
@@ -93,6 +99,15 @@ CLINGO_OK = 'rc=$?; [ $rc -eq 10 -o $rc -eq 30 ] && echo done > orb_done.txt'
 RAW = "sed 's/^/{pred}(/; s/$/)/' {raw} > orb_answers.txt; "
 DONE = ' && echo done > orb_done.txt'
 SOUFFLE = '~/3rdparty/souffle-install/bin/souffle'
+
+
+def magic(case):
+    """Option for Souffle to only compute what the query needs.  This makes
+    queries without a bound argument up to three times slower."""
+    return "--magic-transform='*'" if re.search(r'[(,]\s*[^_A-Z\s]',
+                                                case.query) else ''
+
+
 FLOWLOG = '~/3rdparty/flowlog/target/release/flowlog-compiler'
 NEMO = '~/3rdparty/nemo/nemo_v0.10.1_x86_64-unknown-linux-gnu/nmo'
 
@@ -105,13 +120,13 @@ ENGINES = {
     'ciao': Engine('~/3rdparty/ciao/build/bin/ciaoc', 'pl',
                    '{exe} -o prog prog.pl && ./prog', version='--help'),
     'yap': Engine('yap', 'pl', '{exe} -L prog.pl'),
-    'souffle': Engine(SOUFFLE, 'dl', '{exe} -j1 prog.dl' + DONE,
-                      '{exe} -j1 prog.dl && ' +
+    'souffle': Engine(SOUFFLE, 'dl', '{exe} -j1 {magic} prog.dl' + DONE,
+                      '{exe} -j1 {magic} prog.dl && ' +
                       RAW.replace('{raw}', 'orb_raw.txt') + 'true' + DONE),
     'souffle-c': Engine(SOUFFLE, 'dl', './prog -j1' + DONE,
                         './prog -j1 && ' +
                         RAW.replace('{raw}', 'orb_raw.txt') + 'true' + DONE,
-                        prepare='{exe} -j1 -o prog prog.dl', lang='souffle'),
+                        prepare='{exe} -j1 {magic} -o prog prog.dl', lang='souffle'),
     'nemo': Engine(NEMO, 'rls', '{exe} --export none prog.rls' + DONE,
                    '{exe} -o -D . prog.rls && ' +
                    RAW.replace('{raw}', 'orb_raw.txt') + 'true' + DONE),
@@ -152,13 +167,16 @@ def convert(opts, case, name, mode):
     """Create the program.  Not timed.  Returns None if the engine cannot
     run it."""
     engine = ENGINES[name]
+    program = '%s/%s' % (case.directory, case.program)
+    if name not in TOP_DOWN:
+        program = RULES.get(program, program)
     cwd = rundir(opts, case, name, mode)
     shutil.rmtree(cwd, ignore_errors=True)
     os.makedirs(cwd)
     proc = subprocess.run(
         [opts.swipl, '-f', 'none', '--stack_limit=16g', CONVERT,
          engine.lang or name,
-         os.path.join(base.ROOT, case.directory, case.program + '.P'),
+         os.path.join(base.ROOT, program + '.P'),
          case.query, data_file(case), mode,
          os.path.join(cwd, 'prog.' + engine.ext)],
         stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
@@ -169,7 +187,8 @@ def convert(opts, case, name, mode):
     if engine.prepare:
         with open(os.path.join(cwd, 'orb_prepare.txt'), 'w') as log:
             subprocess.run(['bash', '-c',
-                            engine.prepare.format(exe=engine.exe)],
+                            engine.prepare.format(exe=engine.exe,
+                                                  magic=magic(case))],
                            cwd=cwd, check=True, stdin=subprocess.DEVNULL,
                            stdout=log, stderr=log, timeout=900)
     return cwd
@@ -195,7 +214,7 @@ def execute(opts, case, name, mode, cpu, timeout):
             os.unlink(os.path.join(cwd, f))
     script = engine.run if mode == 'time' else engine.check
     script = script.format(exe=engine.exe, pred=case.query.split('(')[0],
-                           memory=opts.memory)
+                           memory=opts.memory, magic=magic(case))
     res = base.execute(opts, ['bash', '-c', script],
                        cwd, cpu, timeout)
     text = base.read(os.path.join(cwd, 'orb_output.txt'))
@@ -206,11 +225,23 @@ def execute(opts, case, name, mode, cpu, timeout):
     return res
 
 
+def files(opts, case, name):
+    return set(os.listdir(rundir(opts, case, name, 'time')))
+
+
+def remove_new_files(opts, case, name, keep):
+    """Remove what a previous run created.  Notably Ciao does not compile the
+    program again if it finds the result of an earlier run."""
+    for f in files(opts, case, name) - keep:
+        os.unlink(os.path.join(rundir(opts, case, name, 'time'), f))
+
+
 def time_case(opts, case, names, cpus):
     """Run all engines on one core.  Total time is that of the process"""
     foreign = [n for n in names if n not in NATIVE]
     prepared = {n: try_convert(opts, case, n, 'time') for n in foreign}
     names = [n for n in names if prepared.get(n, 'ok') == 'ok']
+    created = {n: files(opts, case, n) for n in names if n in foreign}
     cpu = cpus.get()
     runs = {n: [] for n in names}
     try:
@@ -221,6 +252,7 @@ def time_case(opts, case, names, cpus):
                 if name in NATIVE:
                     res = base.timed_run(opts, case, name, i, cpu)
                 else:
+                    remove_new_files(opts, case, name, created[name])
                     res = execute(opts, case, name, 'time', cpu, opts.timeout)
                 runs[name].append(res)
     finally:
@@ -239,12 +271,17 @@ def time_case(opts, case, names, cpus):
     return res
 
 
-def check_case(opts, case, names):
+def check_case(opts, case, names, reuse):
     """Digest of the answers.  SWI-Prolog as run by compare.py is the
     reference."""
-    res = {'swi': base.check_run(opts, case, 'swi')}
+    res = {'swi': reuse.check('swi', case) or
+           base.check_run(opts, case, 'swi')}
     for name in names:
         if name in NATIVE:
+            continue
+        old = reuse.check(name, case)
+        if old:
+            res[name] = old
             continue
         status = try_convert(opts, case, name, 'check')
         if status != 'ok':
@@ -349,12 +386,12 @@ def main():
     parser.add_argument('--resume', action='store_true',
                         help='continue an interrupted run from '
                              'OUTPUT.partial.json')
+    base.add_reuse_options(parser)
     parser.add_argument('--list', action='store_true')
     opts = parser.parse_args()
     opts.rundir = os.path.join(base.WORK, 'run',
                                'engines-' + os.path.basename(opts.output))
     opts.tabling, opts.keep = 'declared', False     # for compare.py
-    opts.tuned = False
 
     names = []
     for name in opts.engines.split(','):
@@ -376,10 +413,14 @@ def main():
     if not cases:
         parser.error('no benchmark matches')
 
-    results = {c.name: {} for c in cases}
+    reuse = base.Reuse(opts, parser, names)
+    torun = {c.name: [n for n in names if reuse.must_run(n, c)]
+             for c in cases}
+    results = {c.name: {n: reuse.result(n, c) for n in names
+                        if n not in torun[c.name]} for c in cases}
     settings = {k: getattr(opts, k) for k in (
         'xsb', 'swipl', 'timeout', 'check_timeout', 'memory', 'repeat',
-        'seed')}
+        'seed', 'reuse', 'run')}
     settings['engines'] = names
     partial = opts.output + '.partial.json'
     finished = {'time': [], 'check': []}
@@ -406,31 +447,6 @@ def main():
     for cpu, _lock in claimed:
         cpus.put(cpu)
 
-    def progress(what, n, total, name):
-        print('[%s %d/%d] %-50s %s' % (what, n, total, name, ' '.join(
-            '%s %s' % (e, cell(results[name], e) or '-') for e in names)),
-              flush=True)
-
-    with cf.ThreadPoolExecutor(opts.jobs) as pool:
-        tasks = {pool.submit(time_case, opts, c, names, cpus): c.name
-                 for c in cases if c.name not in finished['time']}
-        for n, task in enumerate(cf.as_completed(tasks), 1):
-            results[tasks[task]].update(task.result())
-            save('time', tasks[task])
-            progress('time', n, len(tasks), tasks[task])
-    if opts.check:
-        with cf.ThreadPoolExecutor(opts.check_jobs) as pool:
-            tasks = {}
-            for c in cases:
-                if c.name in finished['check']:
-                    continue
-                ok = [n for n in names if results[c.name][n]['status'] == 'ok']
-                tasks[pool.submit(check_case, opts, c, ok)] = c.name
-            for n, task in enumerate(cf.as_completed(tasks), 1):
-                results[tasks[task]]['check'] = task.result()
-                save('check', tasks[task])
-                progress('check', n, len(tasks), tasks[task])
-
     info = {'XSB': base.version([opts.xsb, '--version']),
             'SWI-Prolog': base.version([
                 opts.swipl, '-f', 'none', '-g', "current_prolog_flag("
@@ -444,6 +460,35 @@ def main():
     info['Limits'] = '%g s, %d GB' % (opts.timeout, opts.memory)
     info['Load at start'] = '%.1f' % load
     info['Data seed'] = opts.seed
+    reuse.verify(info, {n: {'xsb': 'XSB', 'swi': 'SWI-Prolog'}.get(n, n)
+                        for n in names}, cases)
+
+    def progress(what, n, total, name):
+        print('[%s %d/%d] %-50s %s' % (what, n, total, name, ' '.join(
+            '%s %s' % (e, cell(results[name], e) or '-') for e in names)),
+              flush=True)
+
+    with cf.ThreadPoolExecutor(opts.jobs) as pool:
+        tasks = {pool.submit(time_case, opts, c, torun[c.name], cpus): c.name
+                 for c in cases if torun[c.name] and
+                 c.name not in finished['time']}
+        for n, task in enumerate(cf.as_completed(tasks), 1):
+            results[tasks[task]].update(task.result())
+            save('time', tasks[task])
+            progress('time', n, len(tasks), tasks[task])
+    if opts.check:
+        with cf.ThreadPoolExecutor(opts.check_jobs) as pool:
+            tasks = {}
+            for c in cases:
+                if c.name in finished['check']:
+                    continue
+                ok = [n for n in names if results[c.name][n]['status'] == 'ok']
+                tasks[pool.submit(check_case, opts, c, ok, reuse)] = c.name
+            for n, task in enumerate(cf.as_completed(tasks), 1):
+                results[tasks[task]]['check'] = task.result()
+                save('check', tasks[task])
+                progress('check', n, len(tasks), tasks[task])
+
     with open(opts.output + '.json', 'w') as fd:
         json.dump({'info': info, 'results': results}, fd, indent=1)
     text = report(info, names, results)

@@ -261,42 +261,6 @@ def variant(text):
                   lambda m: ').' if m.group(0).startswith(')') else '.', text)
 
 
-def table_derived(text):
-    """Table all derived predicates of the join programs"""
-    heads = dict.fromkeys(re.findall(r'^(\w+)\(X, *Y\)\s*:-', text, re.M))
-    done = re.findall(r'^:- table (\w+)/2', text, re.M)
-    return ''.join(':- table %s/2.\n' % h
-                   for h in heads if h not in done) + text
-
-
-def left_recursive(text):
-    """If the first argument of tc/2 is bound, left recursion only needs a
-    table for the query and not for each node that can be reached."""
-    return text.replace('par(X,Z), tc(Z,Y).', 'tc(X,Z), par(Z,Y).')
-
-
-def index_facts(text):
-    """All facts have the same first argument for the pattern (1,i)"""
-    return ':- dynamic p/2.\n:- index(p/2, 1+2).\n' + text
-
-
-# Changes to the programs for --tuned: program (regular expression), change
-TUNED = [
-    (r'large-joins/xsb/join1/join\w*', table_derived),
-    (r'recursion/xsb/tc_bf', left_recursive),
-    (r'indexing/xsb/test', index_facts),
-]
-
-
-def tuned(program, text):
-    for pattern, change in TUNED:
-        if re.fullmatch(pattern, program):
-            new = change(text)
-            assert new != text, program
-            return new
-    return text
-
-
 def engine_command(opts, engine, program, goal, index=None):
     """Index is None or a tuple (action, file) for index.pl"""
     goal = '%s,orb_done' % goal
@@ -330,9 +294,6 @@ def sandbox(opts, case, engine, tag):
             text = fd.read()
         if opts.tabling == 'variant':
             text = variant(text)
-        name = os.path.basename(path)[:-2]
-        if opts.tuned and name == case.program:
-            text = tuned('%s/%s' % (case.directory, name), text)
         if os.path.basename(path) == case.program + '.P':
             text += SUPPORT
         with open(os.path.join(cwd, os.path.basename(path)), 'w',
@@ -388,8 +349,9 @@ def execute(opts, cmd, cwd, cpu, timeout):
         if cpu is not None:
             os.sched_setaffinity(0, {cpu})
         size = opts.memory << 30
-        # Some headroom above the engine's own limits
-        resource.setrlimit(resource.RLIMIT_AS, (size * 5 // 4,) * 2)
+        # Some headroom above the engine's own limits.  Java needs over 1 GB
+        resource.setrlimit(resource.RLIMIT_AS,
+                           (size + max(size // 4, 3 << 30),) * 2)
         soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
         want = 1 << 30
         if hard != resource.RLIM_INFINITY:
@@ -669,6 +631,68 @@ def report(opts, info, results):
     return '\n'.join(lines + summary + body) + '\n'
 
 
+def add_reuse_options(parser):
+    parser.add_argument('--reuse', metavar='JSON',
+                        help='get the results that are not selected by --run '
+                             'from this file')
+    parser.add_argument('--run', action='append', metavar='ENGINE[:REGEX]',
+                        help='with --reuse: only run this engine, on the cases '
+                             'that match REGEX (default all).  Can be repeated')
+
+
+class Reuse:
+    """Old results for the engines and cases that are not selected by --run"""
+
+    def __init__(self, opts, parser, engines):
+        if bool(opts.reuse) != bool(opts.run):
+            parser.error('--reuse and --run must be used together')
+        self.old = None
+        if not opts.reuse:
+            return
+        with open(opts.reuse) as fd:
+            self.old = json.load(fd)
+        self.selected = {}
+        for spec in opts.run:
+            engine, _, pattern = spec.partition(':')
+            if engine not in engines:
+                parser.error('--run: unknown engine: ' + engine)
+            self.selected.setdefault(engine, []).append(pattern)
+
+    def must_run(self, engine, case):
+        """True if we must run the engine, i.e., there is no old result"""
+        return (self.old is None or
+                any(re.search(p, case.name)
+                    for p in self.selected.get(engine, ())) or
+                engine not in self.old['results'].get(case.name, {}))
+
+    def result(self, engine, case):
+        return self.old['results'][case.name][engine]
+
+    def check(self, engine, case):
+        """Old check or None.  Old answers cannot be used for a new run"""
+        if self.must_run(engine, case):
+            return None
+        return self.old['results'][case.name].get('check', {}).get(engine)
+
+    def verify(self, info, engines, cases):
+        """Stop if the old results were made in another way.  Engines is a dict
+        from the name of the engine to its key in info."""
+        if self.old is None:
+            return
+        reused = {e: sum(not self.must_run(e, c) for c in cases)
+                  for e in engines}
+        keys = [k for e, k in engines.items() if reused[e]]
+        keys += ['CPU', 'Tabling', 'Runs', 'Limits', 'Data seed']
+        for key in keys:
+            if key in info and key in self.old['info'] and \
+               info[key] != self.old['info'][key]:
+                sys.exit('--reuse: %s is "%s", but it was "%s"' %
+                         (key, info[key], self.old['info'][key]))
+        info['Results from an earlier run'] = ', '.join(
+            '%s %d of %d' % (engines[e], n, len(cases))
+            for e, n in reused.items() if n)
+
+
 def version(cmd):
     # XSB prints its version to stderr
     out = subprocess.run(cmd, stdin=subprocess.DEVNULL, text=True,
@@ -704,9 +728,6 @@ def main():
     parser.add_argument('--tabling', choices=('declared', 'variant'),
                         default='declared',
                         help='variant: replace all subsumptive tables')
-    parser.add_argument('--tuned', action='store_true',
-                        help='improve programs that are needlessly slow; '
-                             'see README.md')
     parser.add_argument('--no-warm', dest='warm', action='store_false',
                         help='let SWI-Prolog create indexes in the query '
                              'instead of at the end of loading')
@@ -717,6 +738,7 @@ def main():
     parser.add_argument('--resume', action='store_true',
                         help='continue an interrupted run from '
                              'OUTPUT.partial.json')
+    add_reuse_options(parser)
     parser.add_argument('--keep', action='store_true',
                         help='keep the run directories')
     parser.add_argument('--list', action='store_true')
@@ -734,10 +756,14 @@ def main():
     if not cases:
         parser.error('no benchmark matches')
 
-    results = {c.name: {} for c in cases}
+    reuse = Reuse(opts, parser, ENGINES)
+    torun = {c.name: tuple(e for e in ENGINES if reuse.must_run(e, c))
+             for c in cases}
+    results = {c.name: {e: reuse.result(e, c) for e in ENGINES
+                        if e not in torun[c.name]} for c in cases}
     settings = {k: getattr(opts, k) for k in (
         'xsb', 'swipl', 'timeout', 'check_timeout', 'memory', 'repeat',
-        'tabling', 'tuned', 'seed', 'warm')}
+        'tabling', 'seed', 'warm', 'reuse', 'run')}
     partial = opts.output + '.partial.json'
     finished = {'screen': [], 'time': [], 'check': []}
     if opts.resume:
@@ -763,6 +789,27 @@ def main():
         print('Warning: the load is %.1f; timings may be unreliable' % load,
               file=sys.stderr)
 
+    model = re.search(r'model name\s*:\s*(.*)', read('/proc/cpuinfo'))
+    info = {
+        'XSB': version([opts.xsb, '--version']),
+        'SWI-Prolog': version([opts.swipl, '-f', 'none', '-g',
+                               "(current_prolog_flag(version_git,V)->true;"
+                               "current_prolog_flag(version,V)),"
+                               "(current_prolog_flag(cmake_build_type,B)"
+                               "->true;B=unknown),"
+                               "format('~w, ~w build',[V,B])", '-t', 'halt']),
+        'CPU': model.group(1) if model else 'unknown',
+        'Tabling': opts.tabling,
+        'Runs': '%d per engine, %d case(s) at a time, one core each'
+                % (opts.repeat, opts.jobs) +
+                (', after screening %d in parallel' % opts.screen
+                 if opts.screen else ''),
+        'Limits': '%g s, %d GB' % (opts.timeout, opts.memory),
+        'Load at start': '%.1f' % load,
+        'Data seed': opts.seed,
+    }
+    reuse.verify(info, {'xsb': 'XSB', 'swi': 'SWI-Prolog'}, cases)
+
     def time_cases(todo, jobs, repeat, what):
         """Todo is a list of (case, engines)"""
         todo = [(c, e) for c, e in todo if c.name not in finished[what]]
@@ -780,14 +827,15 @@ def main():
                     what, n, len(todo), name, ' '.join(
                         '%s %-9s' % (e, seconds(r['total_cpu'])
                                      if r['status'] == 'ok' else r['status'])
-                        for e, r in results[name].items())), flush=True)
+                        for e, r in results[name].items()
+                        if e in ENGINES)), flush=True)
 
-    todo = [(c, ENGINES) for c in cases]
+    todo = [(c, torun[c.name]) for c in cases if torun[c.name]]
     if opts.screen:
         time_cases(todo, opts.screen, 1, 'screen')
-        todo = [(c, tuple(e for e in ENGINES
+        todo = [(c, tuple(e for e in engines
                           if results[c.name][e]['status'] == 'ok'))
-                for c in cases]
+                for c, engines in todo]
         todo = [(c, engines) for c, engines in todo if engines]
     time_cases(todo, opts.jobs, opts.repeat, 'time')
 
@@ -799,7 +847,7 @@ def main():
         def check_case(c):
             check = {}
             for e in ENGINES:
-                check[e] = check_run(opts, c, e)
+                check[e] = reuse.check(e, c) or check_run(opts, c, e)
                 if check[e]['status'] != 'ok':
                     break               # nothing to compare with
             return check
@@ -819,26 +867,6 @@ def main():
             if not verdict.startswith('same'):
                 print('answers %s: %s' % (c.name, verdict))
 
-    model = re.search(r'model name\s*:\s*(.*)', read('/proc/cpuinfo'))
-    info = {
-        'XSB': version([opts.xsb, '--version']),
-        'SWI-Prolog': version([opts.swipl, '-f', 'none', '-g',
-                               "(current_prolog_flag(version_git,V)->true;"
-                               "current_prolog_flag(version,V)),"
-                               "(current_prolog_flag(cmake_build_type,B)"
-                               "->true;B=unknown),"
-                               "format('~w, ~w build',[V,B])", '-t', 'halt']),
-        'CPU': model.group(1) if model else 'unknown',
-        'Programs': 'tuned' if opts.tuned else 'original',
-        'Tabling': opts.tabling,
-        'Runs': '%d per engine, %d case(s) at a time, one core each'
-                % (opts.repeat, opts.jobs) +
-                (', after screening %d in parallel' % opts.screen
-                 if opts.screen else ''),
-        'Limits': '%g s, %d GB' % (opts.timeout, opts.memory),
-        'Load at start': '%.1f' % load,
-        'Data seed': opts.seed,
-    }
     with open(opts.output + '.json', 'w') as fd:
         json.dump({'info': info, 'results': results}, fd, indent=1)
     text = report(opts, info, results)

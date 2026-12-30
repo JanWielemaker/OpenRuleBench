@@ -1,0 +1,38 @@
+/*  Switching between suspended goals.  Used by ../micro.py; 200,000 switches
+*/
+
+% Two consumers of the same table that need the answers in turn, so each answer
+% causes a switch between the suspended goals.
+%  trail(K):  K variables are bound before suspending; not needed after resuming
+%  term(K):   a list of K elements is needed after resuming
+%  both(K):   K variables are bound before suspending and needed after resuming
+%  depth(K):  K environments between the consumer and the table
+:- table u/2, v/2, w/2, z/2.
+lim(200000).
+mkv(0,[]) :- !.
+mkv(K,[_|T]) :- K1 is K-1, mkv(K1,T).
+mkl(0,[]) :- !.
+mkl(K,[K|T]) :- K1 is K-1, mkl(K1,T).
+bind([],_).
+bind([X|T],X) :- bind(T,X).
+use([_|_]).
+use([]).
+step(P,X,Y) :- X mod 2 =:= P, lim(N), X < N, Y is X+1.
+
+u(_,0).
+u(K,Y) :- mkv(K,S), par2(P), bind(S,P), u(K,X), step(P,X,Y).
+v(_,0).
+v(K,Y) :- mkl(K,S), par2(P), v(K,X), step(P,X,Y), use(S).
+w(_,0).
+w(K,Y) :- mkv(K,S), par2(P), bind(S,P), w(K,X), step(P,X,Y), use(S).
+z(_,0).
+z(K,Y) :- par2(P), deep(K,K,P,Y).
+deep(0,K,P,Y) :- z(K,X), step(P,X,Y).
+deep(D,K,P,Y) :- D > 0, D1 is D-1, deep(D1,K,P,Y), Y >= 0, D > 0.
+par2(0).
+par2(1).
+tm(Name,K,G) :- cputime(T0), (call(G), fail ; true), cputime(T1), T is T1-T0,
+    write(Name), write('_'), write(K), write(' '), write(T), nl.
+k(0). k(10). k(100). k(1000).
+main :- tm(warm,0,u(1,_)), k(K), tm(trail,K,u(K,_)), tm(term,K,v(K,_)), tm(both,K,w(K,_)), tm(depth,K,z(K,_)), fail.
+main.

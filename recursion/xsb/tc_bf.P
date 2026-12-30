@@ -1,9 +1,11 @@
 :- index(par/2, [1,2]).
 %:- table tc/2 as subsumptive.
+% The first argument is bound: left recursion only needs one table.  Right
+% recursion, as in tc.P, needs a table for each node that can be reached.
 :- table tc/2.
 
 tc(X,Y) :- par(X,Y).
-tc(X,Y) :- par(X,Z), tc(Z,Y).
+tc(X,Y) :- tc(X,Z), par(Z,Y).
 
 measureTime(Q, T, WT) :-
         walltime(WT0),

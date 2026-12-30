@@ -1,0 +1,50 @@
+/*  Cost of the basic operations of tabling.  Used by ../micro.py
+
+    calls        create, complete and use a table with one answer
+    new_answers  resume a goal for an answer; this adds a new answer
+    resume       resume a goal for an answer and fail
+    suspend      suspend a goal and resume it once
+    dup_answers  add an answer that is already in the table
+    depthN       resume below N environments
+    termN        suspend with a list of length N as part of the context
+*/
+
+:- table q/1, g/2, t/1, c/1, d/2, e/1, s/2.
+loop(L,H,L) :- L =< H.
+loop(L,H,X) :- L < H, L1 is L+1, loop(L1,H,X).
+
+g(I,I).
+calls(N) :- loop(1,N,I), g(I,_), fail.
+calls(_).
+
+lim(1000000).
+t(0).
+t(Y) :- t(X), lim(N), X < N, Y is X+1.
+
+c(1).
+c(X) :- loop(1,500000,I), c(X0), X0 < 0, X is X0+I.
+
+e(X) :- loop(1,5000000,I), X is I mod 1000.
+
+d(_,0).
+d(D,Y) :- deep(D,D,Y).
+deep(0,D,Y) :- d(D,X), X < 20000, Y is X+1.
+deep(K,D,Y) :- K > 0, K1 is K-1, deep(K1,D,Y), ok(Y,K).
+ok(Y,K) :- Y >= 0, K > 0.
+
+mklist(0,[]) :- !.
+mklist(N,[N|T]) :- N1 is N-1, mklist(N1,T).
+s(_,1).
+s(K,X) :- mklist(K,L), loop(1,100000,I), s(K,X0), X0 < 0, X is X0+I, L = [_|_].
+
+q(X) :- loop(1,1000,X).
+q(X) :- loop(1,2000,_), q(Y), Y < 0, X = Y.
+
+tm(Name,G) :- cputime(T0), (call(G), fail ; true), cputime(T1), T is T1-T0,
+    write(Name), write(' '), write(T), nl.
+lp(N) :- loop(1,N,I), _X is I mod 1000, fail.
+main :- tm(warm,calls(1000)), tm('loop_5M',lp(5000000)),
+    tm('calls_1M',calls(1000000)), tm('new_answers_1M',t(_)),
+    tm('resume_2M',q(_)), tm('suspend_500K',c(_)), tm('dup_answers_5M',e(_)),
+    tm('depth0',d(0,_)), tm('depth100',d(100,_)),
+    tm('term1',s(1,_)), tm('term100',s(100,_)), tm('term1000',s(1000,_)).

@@ -3,6 +3,8 @@
 *******************************************************************************/
 :- import load_dync/1 from consult.
 :- table a/2 as subsumptive.
+% Table all derived predicates, such that duplicate answers are not joined again.
+:- table b1/2, b2/2, c1/2.
 
 a(X, Y)  :- b1(X, Z), b2(Z, Y).
 
